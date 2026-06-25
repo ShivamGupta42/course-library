@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="02-networking">
+  <h1 id="main-heading">Networking: HTTP, TCP, and DNS</h1>
+  <p class="lede">When a browser loads a page, the request crosses four layers before any bytes come back: a DNS lookup turns the hostname into an IP address, a TCP handshake opens a reliable channel, a TLS handshake encrypts it, and an HTTP request rides on top to ask for the resource. Knowing what each layer costs in round trips lets you predict tail latency and find the slow step.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A single page load is a chain of dependent steps, and each step waits on a network round trip. The client resolves the domain through DNS, opens a TCP connection with a three-way handshake, negotiates TLS, then sends the HTTP GET. The server reads its database, builds a response, and ships it back. The total time is the sum of the round trips plus the server's own work.</p>
+    <p data-example>A user in Mumbai loads a product page served from a data center in Virginia, where the one-way latency runs about 110 ms. The cold path costs one round trip for DNS (220 ms if uncached), one for the TCP handshake (220 ms), two for TLS 1.2 (440 ms), and one for the HTTP request and first byte (220 ms), totaling near 1.1 seconds before the page starts to render. Cache the DNS record and reuse a warm connection and the same request returns in one round trip.</p>
+    <p data-metaphor>DNS works like directory assistance for a delivery service: you ask for a business by name and get back a street address before any truck leaves the depot. TCP is the signed handshake at the loading dock that confirms both sides are ready, and HTTP is the packing slip that states exactly which item to pull from the warehouse.</p>
+    <p data-test>Move the server from Virginia to an edge node in Mumbai with 5 ms one-way latency and recompute the cold path. Each round trip drops from 220 ms to 10 ms, so the four serial round trips fall from about 880 ms to 40 ms. The exercise shows that for short requests, distance dominates and server compute barely registers.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/02-networking.png" alt="A sequence diagram showing a client resolving a hostname through a DNS resolver, opening a TCP connection to a server, completing a TLS handshake, sending an HTTP GET, and receiving the response">
+    <figcaption>One page load as a sequence of round trips: the client queries a DNS resolver, completes a TCP three-way handshake and a TLS negotiation with the server, then exchanges an HTTP request and response.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How does one hostname become a private conversation?</p>
+      <ul class="card-points">
+        <li>Packets know IPs, not names or privacy.</li>
+        <li>DNS, TCP, TLS, HTTP decide wait time.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Each network layer fills one missing guarantee.</p>
+      <ul class="card-points">
+        <li>DNS maps name to routable IP.</li>
+        <li>TCP orders bytes; TLS encrypts; HTTP formats messages.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">IP, TCP, TLS, HTTP stack into wait time.</p>
+      <ul class="card-points">
+        <li>TCP costs one RTT before data flows.</li>
+        <li>TLS costs one or two RTTs; HTTP formats requests.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Cold start adds DNS, TCP, TLS, HTTP, server time.</p>
+      <ul class="card-points">
+        <li>Cold path latency: <code>T = RTT_dns + RTT_tcp + n_tls * RTT + RTT_http + T_server</code>.</li>
+        <li>Warm path: <code>T = RTT_http + T_server</code>; throughput <code>requests_per_second &le; 1 / (RTT + T_server)</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">A 3-service warm path lands near 26 ms.</p>
+      <ul class="card-points">
+        <li>Gateway 5 ms; auth 1; product 1; database 4.</li>
+        <li>Server-side 16 ms plus client 10 ms RTT.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Overlapping requests and packet loss ruin serial averages.</p>
+      <ul class="card-points">
+        <li>HTTP/2 avoids 50 separate image RTTs.</li>
+        <li>Slow DNS or TCP timeout can add seconds.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how DNS converts a name to an IP, how the TCP handshake spends one round trip to make delivery reliable, how TLS adds one or two round trips for privacy, and how HTTP carries the actual request on top. Sentence five names a case where the simple serial sum fails, such as HTTP/2 multiplexing or a packet-loss retransmission spike.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Before optimizing, draw the full request path and label every hop with its round-trip time and whether it is cached or warm.</p>
+        <p><strong>Representation:</strong> Write the latency budget as a list of serial terms (DNS, TCP, TLS, HTTP, server) so you can see which term dominates.</p>
+        <p><strong>Evidence check:</strong> Confirm each round-trip count against the protocol version. TLS 1.3 costs one round trip, not two, and a reused connection costs zero handshake round trips.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: trace a cold request and sum its round trips, trace the same request warm and watch the handshake terms vanish, then change the client's distance and recompute.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh request path, write its latency budget, and name the one term you would attack first to cut tail latency.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three layers carry the module: DNS, TCP with TLS, and HTTP. Read them as a pipeline. Resolve the name to an address, open a reliable encrypted channel, then send the request and read the status code and body.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>DNS</td><td>Turn a hostname into an IP address, and read the record's TTL to know how long a resolver caches it before asking again.</td><td>Confirm whether the lookup is cached. A cold lookup adds a round trip; a cached one adds near zero.</td></tr>
+<tr><td>TCP / TLS</td><td>Open a reliable byte stream with a three-way handshake, then negotiate encryption keys and verify the server certificate.</td><td>Count the handshake round trips against the protocol version and check whether the connection is new or reused.</td></tr>
+<tr><td>HTTP</td><td>Send a method, path, and headers, then read the status code (200, 304, 404, 503) and body to interpret the result.</td><td>Verify the method matches intent and the status code distinguishes success, redirect, client error, and server error.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A photo-sharing app serves 8,000 requests per second at peak, and each page load fired four separate HTTPS connections to fetch the feed, avatars, thumbnails, and metadata. Switching to HTTP/2 let all four ride one multiplexed connection, which cut the per-page handshake cost from four TLS negotiations to one and dropped median page load by about 180 ms. The traffic number did not change, but the round-trip count per user fell by three quarters.</p>
+    <p data-boundary>The latency budget holds only while the path stays serial and lossless. Under 2 percent packet loss, a single dropped TCP segment waits for a retransmission timeout that can run 200 ms or more, so the p99 latency detaches from the clean round-trip sum. Treating the average as the user experience hides this tail, and the fix lives at the transport layer rather than in the application code.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A user in London (one-way latency 40 ms to a New York server) loads a JSON API endpoint over a cold connection using TLS 1.2, and the server spends 15 ms querying its database. Walk this case to make DNS, handshake, and HTTP costs concrete before optimizing.</p>
+      <ol>
+        <li>Write the round trip: 40 ms each way gives an RTT of 80 ms. List the serial terms: DNS, TCP, TLS (two round trips), HTTP.</li>
+        <li>Sum the cold handshake: DNS 80 + TCP 80 + TLS 160 + HTTP 80 = 400 ms of network setup.</li>
+        <li>Add the server's 15 ms of database work to get roughly 415 ms total for the first request.</li>
+        <li>Recompute warm: cached DNS and a reused connection drop everything but the final round trip, giving 80 + 15 = 95 ms, a 4x speedup with no code change.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap blames the server for slow page loads when the round trips dominate. In the London-to-New-York case the database takes 15 ms while the network setup takes 400 ms, so tuning the query saves almost nothing on a cold connection.</p>
+    <p><strong>Correction move:</strong> Write the latency budget as serial terms and find the largest one before changing code. If handshake round trips dominate, the fix is connection reuse, a CDN edge, or TLS 1.3, not a faster query.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define what a DNS TTL controls from memory and apply it to a record with a 300-second TTL behind a resolver serving 10,000 clients.</li>
+      <li>Explain why a reused keep-alive connection serving the same user is faster than a fresh one even when both hit the same server.</li>
+      <li>State what happens to the cold-start latency when you upgrade from TLS 1.2 to TLS 1.3 on a path with an 80 ms round trip.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Compute the cold and warm latency for a given request path and show every round-trip term.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why moving servers closer to users helps short requests more than long downloads.</li>
+      <li><strong>Transfer:</strong> Original case: Mumbai client opens a cold connection to Virginia. Changed surface case: the same feed API is served from a Mumbai edge over reused HTTP/2. Invariant: latency is still the sum of serial round trips and compute terms. Broken assumption: TLS setup and distance remain the dominant terms.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page latency budget for a request your own app or a site you use makes. List the serial terms with real round-trip estimates, mark which are cached or warm, name the dominant term, and propose one change with its predicted savings. A strong artifact lets a reader recompute the cold and warm totals from your numbers.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Write a short design doc for the request path of a service with a capacity estimate, then sanity-check the numbers against a back-of-envelope bound.</p>
+    <ol>
+      <li>Pick a service and state its peak load as a target QPS. For a feed API used by 2 million daily users who each refresh 20 times, estimate peak QPS: assume daily requests cluster so that peak is about 10x the daily average, then compute (2,000,000 * 20) / 86,400 seconds &asymp; 460 average, times 10 &asymp; 4,600 QPS.</li>
+      <li>Trace the request path across at least three services (gateway, auth, data) and write the per-hop round-trip and compute time, summing to a server-side latency budget.</li>
+      <li>Size the connection layer: at 4,600 QPS with a 95 ms warm response time, estimate concurrent in-flight requests as QPS * latency = 4,600 * 0.095 &asymp; 437, and name how many server instances you need if one handles 200 concurrent requests.</li>
+      <li>Name the bottleneck explicitly (the database read, the TLS handshake on cold connections, or the connection pool) and state one change that relieves it.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your peak-QPS estimate lands within 2x of the worked value (roughly 2,300 to 9,200 QPS), your doc names a single dominant bottleneck, and your concurrency estimate is consistent with your stated QPS and latency.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a CDN edge cache in front of the path, estimate a realistic cache hit rate, and recompute the QPS that actually reaches your origin servers.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Path trace</td><td>The request path lists at least three hops with RTT and compute time for each.</td></tr>
+          <tr><td>Peak and concurrency</td><td>Peak QPS and in-flight requests are computed with QPS times warm latency.</td></tr>
+          <tr><td>Dominant term</td><td>The bottleneck is one named term, such as TLS setup, database read, or connection pool.</td></tr>
+          <tr><td>Predicted fix</td><td>One change has a millisecond or instance-count savings attached to it.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including peak and concurrency.</p>
+      <p><strong>Weak answer:</strong> "The server is slow, so I will optimize the query."</p>
+      <p><strong>Repair:</strong> If the dominant term is missing, rewrite the latency budget as serial terms and change only the largest term first.</p>
+    </div>
+  </section>
+</article>

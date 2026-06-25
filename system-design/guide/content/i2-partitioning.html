@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="i2-partitioning">
+  <h1 id="main-heading">Partitioning and Sharding</h1>
+  <p class="lede">Partitioning splits one dataset across many nodes so that no single machine holds all the rows or serves all the reads. Pick a partition key and a rule that maps the key to a node, and you decide which writes land where, how evenly load spreads, and how much work a future rebalance costs.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A partition scheme has three moving parts: a partition key drawn from each record, a function that maps the key to a partition, and a placement map that assigns partitions to physical nodes. A request arrives, the router computes the key's partition, looks up which node owns it, and forwards the request there.</p>
+    <p data-example>A photo-sharing service stores 4 billion photo rows in a table that one Postgres box can no longer hold. The team picks <code>user_id</code> as the partition key and runs <code>hash(user_id) mod 16</code> to spread rows across 16 shards of roughly 250 million rows each. A read for user 90210 hashes to shard 6, so the router sends only that query to the node owning shard 6 instead of fanning out to all 16.</p>
+    <p data-metaphor>Sharding by key works like a regional post office sorting mail by ZIP prefix. Every letter carries a key, the sorter applies one fixed rule to that key, and the letter goes to exactly one regional center. Add a center and you must re-sort some routes, which is the rebalance cost in plain form.</p>
+    <p data-test>Switch the partition key from <code>user_id</code> to <code>photo_id</code> and recheck the access pattern. A query for "all photos by user 90210" now touches every shard instead of one, turning a single-shard read into a 16-way scatter-gather. The key choice, not the node count, sets whether common queries stay single-shard.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i2-partitioning.png" alt="A router computing a hash of the partition key and forwarding a request to one of several shard nodes, each holding a slice of the keyspace">
+    <figcaption>A request carries a partition key; the router hashes the key, consults the placement map, and forwards to the single node that owns that partition.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How do 120,000 writes/sec and 30 TB spread cleanly?</p>
+      <ul class="card-points">
+        <li>One node tops near 50,000 writes/sec.</li>
+        <li>One node holds about 4 TB disk.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Partition keys route records to owning nodes.</p>
+      <ul class="card-points">
+        <li>Fixed rule maps each key to a partition.</li>
+        <li>Balanced rule spreads traffic across nodes.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Key, partition function, and placement map.</p>
+      <ul class="card-points">
+        <li><code>f(key) -&gt; partition_id</code>; router caches <code>partition_id -&gt; node</code>.</li>
+        <li>Range uses intervals; hash uses <code>hash(key) mod N</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Hashing spreads load but rebalancing moves keys.</p>
+      <ul class="card-points">
+        <li><code>h(k) mod N</code> gives near-uniform load; changing <code>N</code> remaps almost all keys.</li>
+        <li>Consistent hashing ring <code>2^32</code> moves about <code>1/N</code>; ranges keep scans cheap.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Photo service needs 16 shards for storage headroom.</p>
+      <ul class="card-points">
+        <li>120,000 writes/sec at 30,000/node needs 4 nodes.</li>
+        <li>30 TB at 4 TB/node needs 8; doubled to 16.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Celebrity hot keys defeat uniform hashing.</p>
+      <ul class="card-points">
+        <li>40M followers hammer one <code>user_id</code> shard.</li>
+        <li>Split key, add read replica, or cache hot row.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a partition key plus a partition function plus a placement map route a request to one node, why hash partitioning spreads load but range partitioning keeps scans cheap, and why consistent hashing moves only <code>1/N</code> of keys on a node addition. Sentence five names a case where uniform hashing fails, such as a hot celebrity key that overloads one shard.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Name the partition key, the partition function, and the dominant query before you pick a shard count.</p>
+        <p><strong>Representation:</strong> Write the access pattern as "query Q reads by field X," then confirm X is the partition key so Q stays single-shard.</p>
+        <p><strong>Evidence check:</strong> For the hottest key, estimate its share of total traffic. If one key drives more than <code>1/N</code> of load, hashing alone leaves a hot shard.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: size the shard count from storage and throughput bounds, route the top two queries to confirm they stay single-shard, then add one node and count how many keys move under hash versus consistent hashing.</p>
+        <p><strong>Show you understand:</strong> You can size shards for a fresh workload and name the one query whose key choice forces a scatter-gather.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: partition key, partition function, and rebalancing. Read them as a chain. Pick the key your hottest query filters on, choose a function that spreads load while serving that query, then check what a node addition costs.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>partition key</td><td>Choose the field that the dominant query filters on, such as <code>user_id</code> for "photos by user."</td><td>Confirm the top query filters on this key so it reaches one shard, not all of them.</td></tr>
+<tr><td>partition function</td><td>Map the key to a partition with hash for even load or range for ordered scans.</td><td>Check that the function sends roughly equal traffic per partition for your real key distribution.</td></tr>
+<tr><td>rebalancing</td><td>Estimate how many keys move when you add a node, then pick a scheme that bounds that cost.</td><td>Verify consistent hashing or fixed virtual partitions hold the move near <code>1/N</code> instead of remapping everything.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A ride-hailing backend stores trip records keyed by <code>trip_id</code> across 32 shards using <code>hash(trip_id) mod 32</code>, which spreads 80,000 trip writes per second evenly so no shard exceeds 2,500 writes per second. Looking up one trip by ID hashes straight to its shard. The trouble starts with the dashboard query "all trips in San Francisco today," which filters on city, not <code>trip_id</code>, so it fans out to all 32 shards and stitches the results, the scatter-gather cost the key choice forced.</p>
+    <p data-boundary>Even hashing holds only when traffic per key stays similar. During a citywide event one pickup zone produces 30 percent of all trips, and if the team had keyed by <code>zone_id</code> that single hot key would pin one shard at 100 percent CPU while the rest idle. Reading "hashing spreads load" as a guarantee misleads whenever one key carries a large share of traffic.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A messaging app stores 2 billion messages, ingests 60,000 writes per second, and its top query is "messages in conversation C in time order." Each node holds 4 TB usable and sustains 25,000 writes per second. Walk this case to make the partition key, shard count, and dominant-query routing concrete before committing.</p>
+      <ol>
+        <li>Size from throughput: 60,000 writes per second against 25,000 per node needs at least 3 nodes.</li>
+        <li>Size from storage: at roughly 1 KB per message, 2 billion messages is 2 TB, which fits in 1 node, so throughput binds and you keep 3 to 4 shards.</li>
+        <li>Pick the partition key: choose <code>conversation_id</code> so "messages in conversation C" reaches one shard, and range within it by timestamp for the ordered scan.</li>
+        <li>Check the hot key: a 500-person group chat sends far more writes than a two-person chat, so confirm whether one <code>conversation_id</code> exceeds a single shard's 25,000 writes per second budget.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap treats "more shards" as the fix for a hot key. Splitting 16 shards into 64 still sends every read for the celebrity <code>user_id</code> to the one shard that owns that key, because the key hashes to a single partition no matter how many partitions exist.</p>
+    <p><strong>Correction move:</strong> Estimate the hottest key's share of traffic first. If one key drives more than a single shard can serve, fix it at the key level by splitting that key into sub-keys, adding read replicas for its shard, or caching the hot row, rather than raising the shard count.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a partition key from memory and apply it to route the query "all orders for customer 4471" to a single shard.</li>
+      <li>Explain why hash partitioning spreads load evenly yet makes a range scan like "orders from last Tuesday" touch every shard.</li>
+      <li>State what fraction of keys move when you grow from 8 to 9 nodes under <code>hash(key) mod N</code> versus under consistent hashing.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Size the shard count for a given QPS and storage budget and show both the throughput bound and the storage bound.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why one query stays fast on a single shard while another fans out to all of them.</li>
+      <li><strong>Transfer:</strong> Original case: photo service shards by user_id. Changed surface case: operations asks for all photos uploaded in one city today. Invariant: shard count still comes from the larger of storage and throughput bounds. Broken assumption: the top partition key keeps every important query single-shard.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page partition design for a dataset you know. State the partition key, the partition function, and the resulting shard count from a storage and throughput estimate, then route your two most common queries and mark which stay single-shard. A strong artifact lets a reader recompute your shard count and spot any query that the key choice forces into a scatter-gather.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Write a one-page partition design doc for a real service with a capacity estimate that sizes the shard count and names the binding bottleneck.</p>
+    <ol>
+      <li>Pick a dataset with real numbers: total rows or bytes, write QPS, read QPS, and the two queries that dominate traffic. State the row size you assume.</li>
+      <li>Estimate the shard count two ways: the storage bound (total bytes divided by usable bytes per node) and the throughput bound (write QPS divided by per-node write capacity). Take the larger and add headroom.</li>
+      <li>Choose the partition key so your top query stays single-shard, pick hash or range for the function, and route both dominant queries to confirm which reach one shard and which fan out.</li>
+      <li>Identify the hottest key, estimate its share of traffic, and check whether it exceeds a single shard's capacity; if it does, name the fix (sub-key split, read replica, or cache).</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your shard count comes from both a storage bound and a throughput bound, your design names which of the two binds, and your estimate sits within 2x of the worked photo-service value for a comparable workload.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a second query that filters on a non-key field, then design a secondary index or a second partition scheme that serves it without forcing a scatter-gather on the primary one.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Shard count math</td><td>Storage bound and throughput bound are both computed and the larger one wins.</td></tr>
+          <tr><td>Partition key fit</td><td>The top query routes to one shard using the chosen key.</td></tr>
+          <tr><td>Scatter-gather callout</td><td>The second query is routed and any fan-out is explicitly named.</td></tr>
+          <tr><td>Hot-key check</td><td>The hottest key share is compared with single-shard capacity and a fix is named.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including shard count math and partition key fit.</p>
+      <p><strong>Weak answer:</strong> "Hash the ID across 32 shards and scale horizontally."</p>
+      <p><strong>Repair:</strong> If a hot key remains hot after adding shards, split that key or add targeted replicas instead of raising shard count again.</p>
+    </div>
+  </section>
+</article>

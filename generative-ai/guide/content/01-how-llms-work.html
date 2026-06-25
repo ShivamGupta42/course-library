@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="01-how-llms-work">
+  <h1>How LLMs Work</h1>
+  <p class="lede">A large language model turns text into tokens, scores every possible next token, and samples one. Repeat that loop and you get a paragraph. Once you see the loop, prompts, costs, and latency stop feeling like magic and start reading like a pipeline you can measure.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A model runs one loop: split the input into tokens, compute a probability for every token in its vocabulary, pick one, append it, and feed the longer sequence back in. Each pass produces exactly one new token, so a 200-token answer means 200 passes.</p>
+    <p data-example>Send the prompt <code>Translate to French: good morning</code> to a model. The tokenizer splits it into 7 tokens. The model then emits <code>bon</code>, then <code>jour</code>, then a stop token. The API bills you for 7 input tokens and 2 output tokens, and the 2 output tokens drive most of the 180 ms latency because each one needs its own forward pass.</p>
+    <p data-metaphor>The loop works like a streaming service rendering a video one frame at a time. The input prompt is the cached buffer, each forward pass renders the next frame, and the model holds the whole sequence so far the way a player holds every frame already shown.</p>
+    <p data-test>Take the prompt <code>The capital of France is</code> and ask for the top 3 next tokens with their probabilities. You will see <code>Paris</code> near 0.92 and the rest sharing the remainder. Now raise the sampling temperature to 1.5 and request the same: the gap shrinks and low-probability tokens like <code>a</code> become reachable.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/01-how-llms-work.png" alt="A pipeline showing a prompt entering a tokenizer, then a model that outputs next-token probabilities, then a sampler that picks one token and feeds the longer sequence back into the model">
+    <figcaption>The next-token loop: a prompt is tokenized, the model scores every vocabulary token, the sampler picks one, and the extended sequence feeds back in until a stop token appears.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How does one-next-token sampling produce coherent paragraphs?</p>
+      <ul class="card-points">
+        <li>Fluent answer streams word by word</li>
+        <li>Same prompt can sample different continuations</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Generation loops by scoring the next token.</p>
+      <ul class="card-points">
+        <li>Prefix yields probabilities over every known token</li>
+        <li>Sampler adds one token until stop or limit</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Three primitives: vocabulary, scoring function, sampler.</p>
+      <ul class="card-points">
+        <li>Logits become probabilities through softmax</li>
+        <li>No planning; only next-token prediction</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Next-token probability factors one forward pass at a time.</p>
+      <ul class="card-points">
+        <li><code>P(t_n | t_1, ..., t_{n-1})</code>; sampler draws <code>t_n</code></li>
+        <li><code>softmax(z / T)</code>; sequence multiplies <code>P(t_1) * P(t_2 | t_1) * ...</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Prompt <code>2 + 2 =</code> with greedy sampling repeats exactly.</p>
+      <ul class="card-points">
+        <li>4 input tokens; roughly 0.97 on <code>4</code></li>
+        <li>Two forward passes; 4 input, 2 output tokens</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">The loop breaks on counting, planning, and consistency.</p>
+      <ul class="card-points">
+        <li><code>strawberry</code> letters hide inside tokens</li>
+        <li>Temperature above zero makes runs diverge</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a tokenizer splits a prompt, how the model scores every next token, how a softmax with temperature turns scores into probabilities, and how the sampler picks one token and repeats. Sentence five names a case where the loop surprises a user, such as two runs of one prompt returning different answers.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Before you reason about an output, name the input tokens, the per-token loop, and the sampling settings that shaped the result.</p>
+        <p><strong>Representation:</strong> Write the prompt, its token count, the output token count, and the temperature so cost and variability are both visible.</p>
+        <p><strong>Evidence check:</strong> For a surprising answer, confirm whether temperature was above zero before you blame the model, since a high temperature alone explains run-to-run drift.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: tokenize a prompt and count input tokens, run it at temperature 0 to see the greedy path, then raise temperature and watch the output distribution spread.</p>
+        <p><strong>Show you understand:</strong> You can predict whether a prompt change adds input tokens or output tokens, and you can name one setting that makes the same prompt return varied answers.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: token, next-token prediction, and sampling. Read them as a chain. The tokenizer turns text into tokens, the model predicts a probability for the next token, and the sampler draws one token from that distribution before the loop repeats.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>token</td><td>Split a prompt into the chunks the model bills and processes, then count them to estimate cost.</td><td>Confirm a token is a sub-word chunk, not a word, so <code>tokenization</code> may cost several tokens.</td></tr>
+<tr><td>next-token prediction</td><td>Read the model output as a probability over every vocabulary token given the text so far.</td><td>Check that the probabilities sum to one and that each forward pass produces exactly one new token.</td></tr>
+<tr><td>sampling</td><td>Turn the probability distribution into one chosen token using temperature, top-p, or greedy selection.</td><td>Verify that temperature 0 fixes the output and temperature above zero allows lower-probability tokens.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You ship a support-reply feature that pastes a customer email into a prompt and returns a draft. Bills spike one week. You log token counts and find the email thread grew to 3,000 input tokens per call while the drafts stayed near 120 output tokens. The input tokens, not the model, drove the cost, so you trim the pasted thread to the last two messages and the bill drops by two thirds.</p>
+    <p data-boundary>Token counts predict cost and latency only when you measure the real tokenizer, not word counts. A 500-word prompt is not 500 tokens; code, JSON, and non-English text often run 1.5 tokens per word or more. Estimating cost from word count understates a JSON-heavy prompt and leaves you surprised by the invoice.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> You send the prompt <code>List two primary colors:</code> to a model and want to trace the loop from tokens to bill. Walk this case to make tokens, next-token prediction, and sampling concrete before you reason about cost.</p>
+      <ol>
+        <li>Tokenize the prompt and count the input tokens, noting that punctuation and the colon may each be their own token.</li>
+        <li>Describe the first forward pass: the model scores every vocabulary token and puts high probability on a color word like <code>Red</code>.</li>
+        <li>Pick a sampler: at temperature 0 the model takes the top token every time; at temperature 1 it may pick a different valid color.</li>
+        <li>Continue the loop until a stop token, then read off input tokens, output tokens, and whether two runs would match.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap reads the model as understanding the whole answer before it writes. It does not. It commits to one token, then scores the next from the text including that commitment, so an early wrong token can steer the rest of the answer off course.</p>
+    <p><strong>Correction move:</strong> For a derailed output, look at the first wrong token rather than the final sentence. Lower the temperature or rewrite the prompt so the high-probability first token is the one you want, and the loop tends to stay on track.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a token from memory and explain why a 100-word prompt is rarely exactly 100 tokens.</li>
+      <li>Explain why the same prompt at temperature 1 can return two different answers while temperature 0 returns one.</li>
+      <li>State which token count, input or output, usually drives latency and why each output token costs a full forward pass.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Tokenize three prompts with a real tokenizer and report the input token count for each.</li>
+      <li><strong>Conceptual:</strong> Explain next-token prediction and sampling in words for a product manager planning a budget.</li>
+      <li><strong>Transfer:</strong> Original case: <code>List two primary colors:</code> returns a short sampled answer. Changed case: ask for a 200-token explanation at temperature 1. Invariant: the model still writes one token at a time. Broken assumption: the same prompt family has the same cost, latency, and consistency.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Pick one prompt you sent this week. Write a one-page trace: the prompt, its input token count from a real tokenizer, the output token count, the temperature, and whether two runs matched. Then say what one change, shorter input or temperature 0, would do to cost and consistency. A strong artifact lets a reader recompute your token counts and predict your bill.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a small script that wraps one prompt, logs input and output tokens, runs it at two temperatures, and scores the outputs against named criteria with an eval.</p>
+    <ol>
+      <li>Write a script that sends a fixed prompt, such as <code>Summarize this in one sentence:</code> over a short paragraph, and prints the input token count, output token count, and the response text.</li>
+      <li>Run the script at temperature 0 and again at temperature 1, capturing both outputs and both token counts.</li>
+      <li>Define a 3-criterion rubric (one sentence, factually faithful, under 30 words) and score each output 0 or 1 per criterion, recording the total.</li>
+      <li>Sanity-check the bound: confirm the temperature-0 run returns the identical output across two calls and that the temperature-1 run can differ.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your eval logs a rubric score for each output, the temperature-0 output repeats exactly across runs, and the recorded input token count matches the tokenizer's count for your prompt.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add top-p sampling alongside temperature and measure how the rubric score and output variability shift across three settings.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Token logging</td><td>The script prints input tokens, output tokens, and response text for every run.</td></tr>
+          <tr><td>Sampling comparison</td><td>Temperature 0 repeats exactly and temperature 1 is allowed to vary on the same prompt.</td></tr>
+          <tr><td>Output rubric</td><td>Each output is scored for one sentence, factual faithfulness, and under 30 words.</td></tr>
+          <tr><td>Mechanism explanation</td><td>The write-up connects cost to token counts and variability to sampling, not model mood.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The model gave two summaries, and one sounded better."</p>
+      <p><strong>Repair:</strong> If the mechanism explanation is weak, rerun the same prompt twice at each temperature and annotate the token counts beside the outputs.</p>
+    </div>
+  </section>
+</article>

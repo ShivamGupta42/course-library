@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="i1-agents-tool-use">
+  <h1 id="main-heading">Agents and Tool Use</h1>
+  <p class="lede">An agent is a model wrapped in a loop. The loop sends the model a prompt, reads the model's plan, runs any tool the model asked for, feeds the result back, and repeats until the model says it is done. The model supplies judgment; the tools supply facts and actions the model cannot produce on its own.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>An agent loop has four moving parts on every turn: the model reads the running transcript and plans, it emits an action that names a tool and its arguments, your code runs that tool and captures the result, and the result gets appended to the transcript for the next turn. The loop stops when the model emits a final answer instead of a tool call.</p>
+    <p data-example>Send the model the prompt "What is the total of invoice 4471 plus a 8.25% tax?" with one tool exposed, <code>lookup_invoice(id)</code>. The model returns an action: <code>{"tool":"lookup_invoice","args":{"id":4471}}</code>. Your code runs it, gets <code>{"subtotal":1280.00}</code>, appends that to the messages, and calls the model again. This second call returns the final text "1280.00 plus 8.25% tax is 1385.60." The first call cost 412 input tokens and 28 output tokens at 0.9s latency; the second cost 460 input and 19 output at 0.7s.</p>
+    <p data-metaphor>The loop works like a shell script that pipes a command's output back into the next command. The model is the part that decides which command to run; your runtime is the shell that actually executes it and hands stdout back. Neither half acts alone.</p>
+    <p data-test>Remove the <code>lookup_invoice</code> tool from the request and resend the same prompt. The model now guesses a subtotal or refuses, and the answer drifts from 1385.60. The gap between the two runs measures how much the tool, not the model, supplied the correct fact.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i1-agents-tool-use.png" alt="A loop diagram showing a model planning a tool call, a runtime executing the tool, the result feeding back into the model, and a branch where the model emits a final answer to exit the loop">
+    <figcaption>One pass of an agent loop: the model plans and emits an action, the runtime executes the named tool, the result returns to the model, and the loop either repeats or exits with a final answer.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How fetch today's rate and actually send mail?</p>
+      <ul class="card-points">
+        <li>Frozen weights have no live data</li>
+        <li>One-shot text cannot take grounded actions</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Tools let runtime act while model plans.</p>
+      <ul class="card-points">
+        <li>Tool names and argument shapes guide choices</li>
+        <li>Results reenter conversation for next plan</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Tool, action, and loop carry all state.</p>
+      <ul class="card-points">
+        <li>Growing <code>messages</code> list stores transcript state</li>
+        <li>Stop on final text or turn cap</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Each turn maps state to action or answer.</p>
+      <ul class="card-points">
+        <li><code>a_t = M(s_t)</code>; tool call computes <code>r_t = tool(args)</code></li>
+        <li><code>s_{t+1} = s_t + [a_t, r_t]</code>; cap <code>T_max</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Prime-check tool answers whether 2,371 is prime.</p>
+      <ul class="card-points">
+        <li><code>{"tool":"is_prime","args":{"n":2371}}</code> returns <code>{"prime":true}</code></li>
+        <li>Two model calls, one tool call, correct arithmetic</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Bare loops fail without error and turn handling.</p>
+      <ul class="card-points">
+        <li>Reject invented tools and out-of-order calls</li>
+        <li>Feed tool errors back; enforce cap</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain what a tool schema gives the model, how an action names a tool and its arguments, how the runtime executes the action and appends the result, and how the loop decides to repeat or stop. Sentence five names one failure case, such as a tool that errors or a model that never emits a final answer, and how the loop survives it.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Trace the message history turn by turn before you blame the model for a wrong answer.</p>
+        <p><strong>Representation:</strong> Print the full <code>messages</code> list after each turn so you see the exact action the model emitted and the exact result the tool returned.</p>
+        <p><strong>Evidence check:</strong> For a wrong final answer, confirm whether the tool result in the transcript was correct. A correct result with a wrong answer is a model error; a wrong result is a tool or argument error.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: run the loop with one tool and read the transcript, add a second tool that must run after the first, then inject a tool error and watch how the model recovers.</p>
+        <p><strong>Show you understand:</strong> You can point at the exact turn where a plan, an action, or a result went wrong, and say which of the three to fix.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: agent loop, tool, and action. Read them as a chain. Expose tools with schemas, let the model emit an action that names one, run it and feed the result back, and let the loop repeat until a final answer.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>agent loop</td><td>Drive the cycle: call the model, parse its action, run the tool, append the result, and repeat until a final answer or the turn cap.</td><td>Confirm the loop has a stop condition on both ends: a final answer exits, and a turn cap prevents an infinite run.</td></tr>
+<tr><td>tool</td><td>Wrap a function in a schema the model can read: a name, typed arguments, and a description that says when to call it.</td><td>Check that the model can pick the tool from the description alone, and that the runtime rejects any name not on the menu.</td></tr>
+<tr><td>action</td><td>Read the model's structured request naming one tool and its arguments, then execute exactly that.</td><td>Verify the arguments match the tool schema before running, so a malformed action fails fast instead of corrupting state.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You wire a support bot that answers refund questions over your order database. The user asks "Where is my refund for order 8830?" The model emits an action to call <code>get_order_status(8830)</code>, your runtime returns <code>{"status":"refunded","date":"2026-06-19"}</code>, and the model replies with the real date. Without the tool the model would have invented a date, and a wrong refund date in a support reply turns into a complaint ticket.</p>
+    <p data-boundary>The loop grounds the answer only when the tool result is trustworthy and the model reads it. If the tool returns stale data, or the model ignores the result and answers from its prior, the loop produces a confident wrong answer that looks grounded. Treating "the model called a tool" as proof the answer is correct is the trap; the result still has to be right and the model still has to use it.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Build a two-tool loop that answers "What is the weather in the city where invoice 4471 was billed?" Tools: <code>lookup_invoice(id)</code> returning a city, and <code>get_weather(city)</code> returning a temperature. Walk this case to make the loop, the tools, and the actions concrete before coding.</p>
+      <ol>
+        <li>Write the schema for each tool: name, one typed argument, and a one-line description of when to call it.</li>
+        <li>Send the prompt with both schemas and read the first action; confirm the model calls <code>lookup_invoice</code> first because it needs the city before the weather.</li>
+        <li>Run that tool, append the city as a result, call the model again, and confirm the second action is <code>get_weather</code> with that city.</li>
+        <li>Run the weather tool, append the result, and confirm the third model call returns a final answer with no tool call.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap treats a tool call as proof the answer is right. The model called <code>get_weather</code>, so the temperature must be correct. The model can pass the wrong city, the tool can return stale data, and the model can still misread a correct result.</p>
+    <p><strong>Correction move:</strong> Read the transcript and separate three failure points. Check the action's arguments, check the tool's returned result, and check the model's final use of that result. A wrong answer traces to exactly one of the three, and only that one needs fixing.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define an action from memory and point to the action in the invoice-and-weather transcript that names <code>lookup_invoice</code>.</li>
+      <li>Explain why the loop needs a turn cap even when every tool works correctly.</li>
+      <li>State what happens to the final answer when the first tool returns the wrong city, and which of the three failure points caused it.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Build a single-tool loop that answers a question requiring one lookup, and print the full transcript showing the action and result.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why the model plans and your runtime acts, and what each half contributes to a correct answer.</li>
+      <li><strong>Transfer:</strong> Original case: invoice 4471 supplies the city before <code>get_weather</code> runs. Changed case: <code>lookup_invoice</code> returns a stale city or <code>get_weather</code> errors. Invariant: the transcript still exposes actions, arguments, results, and final use. Broken assumption: a tool call alone proves the answer is grounded.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page trace of a real task you would hand an agent this week, such as drafting a reply that needs a fact from your calendar. Name the tools and their schemas, write the sequence of actions you expect, and mark where a wrong tool result would break the final answer. A strong artifact lets a reader replay every turn and predict each action.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a working two-tool agent loop and score it with an eval against named criteria, so you can measure whether the loop plans, calls tools in order, and grounds its final answer.</p>
+    <ol>
+      <li>Define two tools with schemas where the second depends on the first: <code>lookup_invoice(id)</code> returns a city, and <code>get_weather(city)</code> returns a temperature. Write the loop that calls the model, parses the action, runs the named tool, appends the result, and repeats until a final answer or a 6-turn cap.</li>
+      <li>Run the loop on five prompts that each need both tools in order. Log the full transcript and the token count and latency for every model call.</li>
+      <li>Score each run against three named criteria: called the two tools in the correct order, passed the city the first tool returned into the second, and stated the weather from the tool result rather than a guess. Give one point per criterion for a 0 to 3 score per run.</li>
+      <li>Sanity-bound the cost: with two model calls per successful run averaging under 500 input and 30 output tokens, estimate the total tokens for the five-run eval and confirm your logged total lands within that bound.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your eval scores at least 13 of 15 across the five runs on the three criteria, and one deliberately broken run, where you feed the wrong city into <code>get_weather</code>, drops its score and pinpoints the argument-passing criterion as the failure.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a third tool that errors on some inputs, feed the error back as a result, and extend the eval with a fourth criterion that scores whether the model retries or reports the error instead of inventing an answer.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Tool dependency</td><td><code>lookup_invoice</code> returns the city that <code>get_weather</code> must receive.</td></tr>
+          <tr><td>Transcript log</td><td>Each run shows model action, tool arguments, tool result, final answer, tokens, and latency.</td></tr>
+          <tr><td>Eval criteria</td><td>Order, argument passing, and grounded final answer are scored separately across five prompts.</td></tr>
+          <tr><td>Broken-run proof</td><td>A wrong-city run drops the argument-passing score and leaves the other failure visible.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The agent called tools and gave a weather answer."</p>
+      <p><strong>Repair:</strong> If the transcript is incomplete, rerun one prompt and capture every action/result pair before scoring the final text.</p>
+    </div>
+  </section>
+</article>

@@ -1,0 +1,234 @@
+<header class="module-header">
+  <p class="module-eyebrow">Module 4</p>
+  <h1 id="main-heading">Source Coding and Compression</h1>
+  <p class="module-lede">
+    Compression is the operational meaning of entropy: predictable sources need
+    fewer bits on average.
+  </p>
+</header>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A symbol that shows up often should cost few bits; a rare one can cost more. Huffman coding assigns codeword lengths along that rule, and the average length it reaches settles just above the source entropy <code>H(X)</code>, a floor it can approach but never beat.</p>
+    <p data-example>Imagine logging which dining-hall station a friend visits each meal. The grill comes up most days, the salad bar rarely. Give the grill a 1-bit code and the salad bar a 3-bit code, and your daily log averages fewer bits than a fixed 2-bit code for four equally likely stations.</p>
+    <p data-metaphor>Codeword length plays the role of surprise. A common symbol carries little surprise <code>-log2 p</code>, so it earns a short codeword; a rare symbol carries more surprise and earns a longer one. The average codeword length is the per-symbol cost, and entropy is the smallest that cost can be.</p>
+    <p data-test>Skew the symbol probabilities so one station dominates almost every meal. Both the entropy and the average Huffman length fall, since most symbols now resolve in a single short code.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/04-source-coding.png" alt="A symbol probability distribution feeding a Huffman tree that emits codeword lengths, with the average length resting just above the entropy floor">
+    <figcaption>Symbol probabilities feed a Huffman tree, codeword lengths come out, and the average length sits just above the entropy floor that no lossless code crosses.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Lossless source coding</h2>
+  <p>
+    <span class="term" data-term="source coding">Source coding</span> assigns
+    bit strings to messages so the original message can be recovered exactly.
+    If all symbols are equally likely, fixed-width codes are natural. If symbols
+    are uneven, shorter codewords should go to common symbols.
+  </p>
+  <p>
+    A <span class="term" data-term="prefix code">prefix code</span> makes
+    decoding immediate: no complete codeword is the prefix of another.
+  </p>
+</section>
+
+<section>
+  <h2>Huffman coding</h2>
+  <p>
+    <span class="term" data-term="huffman coding">Huffman coding</span> merges
+    the two least-likely symbols repeatedly. The result is optimal among
+    symbol-by-symbol prefix codes for a known distribution.
+  </p>
+  <div class="lab">
+    <p class="lab-title">Lab 4.1 - Huffman average length <span class="tag tag-lab">Browser lab</span></p>
+    <p class="objective">Change the weights and watch average code length move toward or away from entropy.</p>
+    <div class="huffman-lab" data-values="space:18&#10;e:10&#10;t:7&#10;a:6&#10;o:6&#10;z:1"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Beyond symbol-by-symbol codes</h2>
+  <p>
+    Huffman codes are optimal among symbol-by-symbol prefix codes, yet they
+    leave gains on the table. Longer blocks,
+    <span class="term" data-term="arithmetic coding">arithmetic coding</span>,
+    and dictionary methods exploit structure that single symbols miss.
+  </p>
+  <ul>
+    <li>Block coding reduces integer-length overhead.</li>
+    <li>Arithmetic coding can approach entropy very closely.</li>
+    <li>Lempel-Ziv methods learn repeated phrases without a known distribution.</li>
+  </ul>
+  <div class="quiz" data-quiz-id="m4-prefix">
+    <p class="quiz-q">Why do prefix codes make streaming decoding simple?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">The decoder knows a symbol has ended as soon as it reaches a valid codeword.</li>
+      <li data-correct="false">All codewords have the same length.</li>
+      <li data-correct="false">They remove the need for probabilities.</li>
+    </ul>
+    <div class="quiz-explain">A prefix-free set prevents one codeword from being mistaken for the start of a longer one.</div>
+  </div>
+</section>
+
+
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You zip a folder of lab reports before emailing it, and the archive comes out far smaller than the originals. Your reports repeat the same headers, course terms, and stock phrases, so the compressor hands those frequent patterns short codes and spends bits only on the rare ones. That is source coding running on your homework.</p>
+    <p data-boundary>The "short codes for common symbols" rule needs a skewed distribution to pay off. Try to zip an already-encrypted file, where every byte looks uniformly random, and almost nothing shrinks. With no symbol more likely than another, the entropy floor sits at the fixed width and there is no skew left to exploit.</p>
+  </section>
+
+<section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How few bits per letter decode frequent-e streams?</p>
+      <ul class="card-points"><li>"e" appears far more often than "z"</li><li>No decoder confusion allowed</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Popular names get short prefix-free badges</p>
+      <ul class="card-points"><li>Rare names get longer codes</li><li>No badge starts another badge</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Use <code>p(x)</code> plus a prefix-free bit-string codebook</p>
+      <ul class="card-points"><li>Lengths sit near <code>-log2 p(x)</code></li><li>Average length is probability-weighted cost</li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Prefix-code length sits between <code>H(X)</code> and <code>H(X)+1</code></p>
+      <ul class="card-points"><li>Kraft gives the lower bound</li><li>Huffman minimizes <code>L</code> for known distributions</li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Four power-of-two probabilities make Huffman hit entropy exactly</p>
+      <ul class="card-points"><li>Probabilities: 1/2, 1/4, 1/8, 1/8</li><li>Lengths 1, 2, 3, 3 average 1.75 bits</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">A 0.9-probability symbol exposes whole-bit waste</p>
+      <ul class="card-points"><li>Ideal length is only 0.15 bits</li><li>Arithmetic and block coding close that gap</li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why entropy H is the smallest possible average codeword length, how Huffman gets within one bit of it, what "prefix-free" guarantees for the decoder, and why power-of-two probabilities hit the floor exactly. Sentence five must say when symbol-by-symbol coding still leaves bits on the table.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+  <h2>How to reason about this</h2>
+  <div class="callout callout-note">
+    <p class="callout-title">Expert Check</p>
+    <p>
+      For <strong>Source Coding and Compression</strong>, be able to state the source coding theorem out loud: the
+      expected codeword length L satisfies H(X) &le; L &lt; H(X) + 1 for any prefix code, with the lower bound coming from
+      Kraft's inequality. Then name the one case where L = H(X) exactly (dyadic probabilities) and why it usually does not hold.
+    </p>
+  </div>
+  <div class="callout callout-tip">
+    <p class="callout-title">Study Move</p>
+    <p>
+      Build one Huffman tree from a distribution by hand today, then tomorrow recompute its average length and compare it to
+      the entropy you calculate separately. The habit of always checking L against H is what turns the inequality from a
+      memorized fact into a tool you trust when judging whether a code is near-optimal.
+    </p>
+  </div>
+  <h3>Check your understanding</h3>
+  <ul>
+    <li>Why does the expected codeword length never drop below the entropy <code>H(X)</code>?</li>
+    <li>What gives Huffman coding its one-bit gap above entropy, and when does the gap vanish?</li>
+    <li>How does the average length per symbol move as you code longer blocks at once?</li>
+  </ul>
+  <h3>Show you understand</h3>
+  <p>
+    Pick a four-symbol distribution, build its Huffman code by hand, and compute the average codeword length and the entropy in bits. State whether <code>L</code> equals <code>H(X)</code> or sits above it, and explain the gap from the integer-length constraint.
+  </p>
+</section>
+
+<section class="build-project" data-build-project>
+  <h2>Build it yourself</h2>
+  <p class="project-goal">Build a Huffman code by hand for your own text and confirm its average length lands in the source coding theorem's band.</p>
+  <ol>
+    <li>Grab a short text you wrote, for example a 200-character message or paragraph. Tally each character and divide by the total to get its probability <code>p(x)</code>.</li>
+    <li>Run Huffman on those counts: merge the two least-likely symbols repeatedly until one tree remains, then read each codeword length off the tree. Compute the average length <code>L = Σ p(x) · length(x)</code> and the entropy <code>H(X) = -Σ p(x) log2 p(x)</code>.</li>
+    <li>Predict where <code>L</code> falls, then check it against <code>H(X) &le; L &lt; H(X) + 1</code>. Save the text as a file, zip it, and see the per-character bit count land in the same neighborhood.</li>
+    <li>Sanity-check against a dyadic anchor: feed in probabilities 1/2, 1/4, 1/8, 1/8 and confirm your code gives lengths 1, 2, 3, 3 with <code>L = 1.75</code> bits equal to <code>H(X)</code> exactly.</li>
+  </ol>
+  <p class="project-check"><strong>You have it when</strong> your average length <code>L</code> satisfies <code>H(X) &le; L &lt; H(X) + 1</code> for your real text and hits <code>L = H(X) = 1.75</code> bits on the dyadic anchor.</p>
+  <p class="project-stretch"><strong>Push further:</strong> code pairs of characters as single symbols and watch the per-character average drop closer to <code>H(X)</code> as the integer-length overhead spreads across the block.</p>
+  <div class="self-check">
+    <h3>Self-check</h3>
+    <table class="rubric">
+      <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+      <tbody>
+        <tr><td>Character model</td><td>Your text is tallied into a probability table over characters.</td></tr>
+        <tr><td>Huffman tree</td><td>The two least-likely symbols are merged at every step.</td></tr>
+        <tr><td>Theorem band</td><td>Average length satisfies <code>H(X) &le; L &lt; H(X)+1</code>.</td></tr>
+        <tr><td>Dyadic anchor</td><td><code>1/2,1/4,1/8,1/8</code> gives lengths <code>1,2,3,3</code> and <code>L=H</code>.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+    <p><strong>Weak answer:</strong> "My Huffman code is shorter than the original text."</p>
+    <p><strong>Repair:</strong> If the band or anchor fails, redraw the merge tree and recompute <code>L</code> from codeword lengths, not encoded sample size.</p>
+  </div>
+</section>
+
+<section class="module-check-pack">
+  <h2>Module check</h2>
+  <p>These questions test why the entropy bound holds, what Huffman's output means, and what changes when the source assumptions change.</p>
+  <div class="quiz" data-quiz-id="04-source-coding-q1">
+    <p class="quiz-q">For a source with probabilities 1/2, 1/4, 1/8, 1/8, a Huffman code gives codeword lengths 1, 2, 3, 3 and average length 1.75 bits. Why does this exactly equal the entropy?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Huffman always equals entropy for any four-symbol source.</li>
+      <li data-correct="true">Every probability is a power of 1/2, so the ideal length -log2(p) is already a whole number that Huffman can match.</li>
+      <li data-correct="false">Because the most probable symbol got the shortest codeword.</li>
+    </ul>
+    <div class="quiz-explain">The entropy floor L = H is hit only when each -log2(p) is an integer, i.e. dyadic probabilities.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="04-source-coding-q2">
+    <p class="quiz-q">The source coding theorem says H(X) &le; L &lt; H(X) + 1 for the optimal prefix code. Where does the strict upper bound of one extra bit come from?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">Codeword lengths must be whole numbers, so each ideal length -log2(p) gets rounded up by at most one bit.</li>
+      <li data-correct="false">Decoding noise on the channel adds up to one bit of error per symbol.</li>
+      <li data-correct="false">The decoder needs one extra bit to mark the end of each codeword.</li>
+    </ul>
+    <div class="quiz-explain">Rounding fractional ideal lengths up to integers can cost at most one bit per symbol on average.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="04-source-coding-q3">
+    <p class="quiz-q">A source has one symbol with probability 0.9 and a few rare ones. Why does coding blocks of several symbols together beat coding them one at a time?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Blocking changes the entropy of the source itself, lowering the floor.</li>
+      <li data-correct="true">The fixed one-bit-per-symbol overhead is spread across many symbols, so per-symbol average length drops toward entropy.</li>
+      <li data-correct="false">Blocking makes the code prefix-free, which single-symbol Huffman cannot be.</li>
+    </ul>
+    <div class="quiz-explain">The "+1" overhead is per codeword, so coding n symbols at once shrinks it to at most 1/n bit per symbol.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="04-source-coding-q4">
+    <p class="quiz-q">You try to compress an already-encrypted file, where every byte looks uniformly random. What happens?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">Almost nothing compresses, because a uniform source has maximal entropy and no symbol is more predictable than another.</li>
+      <li data-correct="false">Huffman still halves the size because it always assigns short codes.</li>
+      <li data-correct="false">The file expands to twice its size due to prefix-free overhead.</li>
+    </ul>
+    <div class="quiz-explain">Compression gains come from skew in the distribution; a uniform source already sits at the entropy ceiling.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="04-source-coding-q5">
+    <p class="quiz-q">Lempel-Ziv compresses a text file well even though you never told it the symbol probabilities. How is that possible?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">It assumes a uniform distribution and codes every symbol with the same length.</li>
+      <li data-correct="false">It runs Huffman coding internally on a probability table you must supply first.</li>
+      <li data-correct="true">It builds a dictionary of repeated phrases as it reads, exploiting structure without a known distribution in advance.</li>
+    </ul>
+    <div class="quiz-explain">Dictionary methods learn repetition on the fly, so they need no prior model of the source.</div>
+  </div>
+</section>

@@ -1,0 +1,248 @@
+<header class="module-header">
+  <p class="module-eyebrow">Intermediate 0</p>
+  <h1 id="main-heading">Probability Toolkit</h1>
+  <p class="module-lede">
+    The deeper track assumes comfort with probability notation. This module
+    collects the tools used in the proofs and algorithms that follow.
+  </p>
+</header>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A random variable feeds a distribution, the expectation <code>E[f(X)]</code> reads that distribution as a weighted average, and the curvature of <code>f</code> decides which way Jensen's inequality tilts the result.</p>
+    <p data-example>Your weighted GPA is an expectation. Each grade counts in proportion to its credit hours, the way each outcome <code>x</code> counts in proportion to <code>p(x)</code>. Add a curved grading scale and the GPA stops matching what you would guess from your average raw score, which is Jensen's inequality at work.</p>
+    <p data-metaphor>Expectation is a center of mass. Place each outcome's value at position <code>p(x)</code> along a beam, and <code>E[X]</code> is the balance point. A convex <code>f</code> bows the beam upward, so the balance point of the bent beam sits at or above the bend of the balance point: <code>f(E[X]) &le; E[f(X)]</code>.</p>
+    <p data-test>Make <code>f</code> more convex and the Jensen gap widens. Swap the distribution you average under and the expectation moves. Insert a middle variable so <code>X -> Y -> Z</code> forms a Markov chain, and <code>Y</code> screens <code>X</code> away from <code>Z</code>.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i0-probability-toolkit.png" alt="A distribution feeding a weighted average E[f(X)], a convex curve where f(E[X]) sits below E[f(X)], and a Markov chain X to Y to Z">
+    <figcaption>A distribution feeds the weighted average <code>E[f(X)]</code>, the convex curve forces <code>f(E[X]) &le; E[f(X)]</code>, and the Markov chain <code>X -> Y -> Z</code> shows <code>Y</code> screening <code>X</code> from <code>Z</code>.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Random variables and expectations</h2>
+  <p>
+    A random variable is a function from outcomes to values. Most information
+    quantities are expectations of log probabilities, so keep this pattern in
+    mind:
+  </p>
+  <pre><code>E[f(X)] = sum_x p(x) f(x)</code></pre>
+  <p>
+    In information theory, <code>f(X)</code> is often a surprise term such as
+    <code>-log2 p(X)</code> or a log-likelihood ratio. When a proof looks
+    abstract, rewrite it as "average over the outcomes the source emits." That
+    habit prevents a common error, averaging under the model distribution when
+    the expectation belongs under the data distribution.
+  </p>
+</section>
+
+<section>
+  <h2>Convexity and Jensen's inequality</h2>
+  <p>
+    Many entropy inequalities come from convexity. Jensen's inequality says that
+    for convex <code>f</code>, <code>f(E[X]) <= E[f(X)]</code>. Since
+    <code>-log</code> is convex, it powers Gibbs' inequality and KL
+    non-negativity.
+  </p>
+</section>
+
+<section>
+  <h2>Markov chains</h2>
+  <p>
+    A <span class="term" data-term="data processing inequality">data processing</span>
+    statement often assumes a Markov chain <code>X -> Y -> Z</code>. That means
+    once you know <code>Y</code>, <code>Z</code> has no additional direct access
+    to <code>X</code>.
+  </p>
+  <div class="quiz" data-quiz-id="i0-markov">
+    <p class="quiz-q">In <code>X -> Y -> Z</code>, what does <code>Z</code> depend on directly?</p>
+    <ul class="quiz-options">
+      <li data-correct="false"><code>X</code> after ignoring <code>Y</code></li>
+      <li data-correct="true"><code>Y</code></li>
+      <li data-correct="false">Only the entropy of <code>X</code></li>
+    </ul>
+    <div class="quiz-explain">The Markov condition says <code>Y</code> screens off <code>X</code> from <code>Z</code>.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Worked micro-example</h2>
+  <p>
+    Let <code>X</code> be a biased coin with <code>P(X=1)=0.8</code>. The
+    expected value of the surprise of <code>X=1</code> or <code>X=0</code> is:
+  </p>
+  <pre><code>H(X) = -0.8 log2(0.8) - 0.2 log2(0.2)
+     = 0.7219 bits</code></pre>
+  <p>
+    The rare outcome contributes more surprise per occurrence, but the common
+    outcome contributes more often. Entropy is the balance of those two effects.
+  </p>
+</section>
+
+<section>
+  <h2>Exercises</h2>
+  <ol>
+    <li>Compute <code>E[X]</code> and <code>H(X)</code> for a Bernoulli variable with <code>p=0.25</code>.</li>
+    <li>Draw a Markov chain for raw image -> embedding -> classifier output.</li>
+    <li>Find one place where Jensen's inequality converts an average of logs into a log of averages.</li>
+  </ol>
+</section>
+
+
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Predicting the dining-hall line. Model the wait as a random variable and average it across the days you observe. The average wait you experience, weighted by arrivals, differs from the average the door clock records, because busy moments draw more students into the average. That gap is the expectation-under-the-wrong-distribution trap, the same one that separates entropy from cross-entropy.</p>
+    <p data-boundary>The center-of-mass picture holds only while <code>f</code> stays convex. Make <code>f</code> concave and Jensen's inequality flips to <code>f(E[X]) &ge; E[f(X)]</code>. The screening picture holds only while <code>X -> Y -> Z</code> is a real Markov chain; let <code>Z</code> read <code>X</code> directly and the data-processing argument no longer applies.</p>
+  </section>
+
+<section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Why average <code>-log2 p(X)</code> for a biased coin?</p>
+      <ul class="card-points"><li>Curved functions do not commute with averaging</li><li>This leads to expectation and Jensen</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Expectation weights outcomes; convexity bends averages upward</p>
+      <ul class="card-points"><li>Convex functions bow upward like a smile</li><li>Jensen: average first lands below bend first</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Expectation <code>E[f(X)]</code> weights scores by <code>p(x)</code></p>
+      <ul class="card-points"><li>Score outcomes with <code>f(x)</code>, often <code>-log2 p(x)</code></li><li>Shift distribution or bend function</li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Expectation and Jensen carry later entropy proofs</p>
+      <ul class="card-points"><li>Expectation definition is <code>E[f(X)] = sum_x p(x) f(x)</code></li><li>Convex <code>-log</code> gives Gibbs and KL non-negativity</li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Biased coin <code>P(X=1)=0.8</code> has 0.7219 bits</p>
+      <ul class="card-points"><li>Compute <code>E[X]=0.8</code> directly by hand</li><li><code>E[-log2 p(X)]</code> is the entropy</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Wrong <code>q</code>, nonconvex <code>f</code>, or peeking <code>Z</code> break it</p>
+      <ul class="card-points"><li>Cross term no longer collapses to entropy</li><li>Nonconvexity flips Jensen; peeking kills Markov screening</li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how expectation turns a random surprise term into one number, why <code>-log</code> being convex forces Gibbs' inequality and KL non-negativity, and what the Markov condition <code>X -> Y -> Z</code> guarantees. Sentence five must name the assumption that breaks it: averaging under the wrong distribution.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+  <h2>How to reason about this</h2>
+  <div class="callout callout-note">
+    <p class="callout-title">Expert Check</p>
+    <p>
+      For each tool, name the trap it exists to prevent. Expectation must be taken under the distribution the source emits, not the model. Jensen points one way only while <code>f</code> stays convex. The data-processing argument needs an honest Markov chain <code>X -> Y -> Z</code>. State which of these three is doing the work in any proof you read.
+    </p>
+  </div>
+  <div class="callout callout-tip">
+    <p class="callout-title">Study Move</p>
+    <p>
+      Keep a running "which-inequality-and-why" card: every time a later proof uses <code>f(E[X]) &le; E[f(X)]</code> or KL non-negativity, write down which function is convex and which distribution the expectation runs over. Re-derive the biased-coin entropy <code>0.7219</code> bits from memory once a day until the weighted-average pattern is automatic.
+    </p>
+  </div>
+  <h3>Check your understanding</h3>
+  <ul>
+    <li>What empirical values of <code>X</code> did you collect, and how do their frequencies define <code>p(x)</code>?</li>
+    <li>How do <code>(E[X])^2</code> and <code>E[X^2]</code> expose the Jensen gap?</li>
+    <li>What changes when the function switches from convex <code>x^2</code> to concave <code>log x</code>?</li>
+  </ul>
+  <h3>Show you understand</h3>
+  <p>
+    Use the two-value list <code>X in {1,3}</code> with equal probability to compute <code>E[X]</code>, <code>E[X^2]</code>, and <code>(E[X])^2</code>.
+    Then swap in <code>log X</code> and state why the inequality reverses under the concavity assumption.
+  </p>
+</section>
+
+<section class="build-project" data-build-project>
+  <h2>Build it yourself</h2>
+  <p class="project-goal">Compute an expectation on your own data and watch Jensen's inequality open a measurable gap.</p>
+  <ol>
+    <li>Collect 30 to 50 real values you can list, for example the play counts of your saved songs or the wait times you log at the dining hall. Write each value <code>x</code> and treat the list as draws from <code>X</code>.</li>
+    <li>Apply the expectation <code>E[f(X)] = sum_x p(x) f(x)</code> twice on this data. First take <code>f(x) = x</code> to get <code>E[X]</code>. Then take the convex <code>f(x) = x^2</code> to get <code>E[X^2]</code>, weighting each value by its empirical frequency <code>p(x)</code>.</li>
+    <li>Predict the sign of the Jensen gap before you compute it. For convex <code>f</code>, Jensen forces <code>f(E[X]) &le; E[f(X)]</code>, so predict <code>(E[X])^2 &le; E[X^2]</code>, then compute both numbers and read off the gap, which equals the variance.</li>
+    <li>Sanity-check against a known anchor: feed the biased coin <code>P(X=1)=0.8</code> into the same expectation and confirm it returns <code>E[X]=0.8</code> and entropy <code>0.7219</code> bits, the worked value from this module.</li>
+  </ol>
+  <p class="project-check"><strong>You have it when</strong> your expectation reproduces <code>E[X]=0.8</code> and <code>0.7219</code> bits for the biased coin, and <code>(E[X])^2 &le; E[X^2]</code> holds on your real data with a non-negative gap equal to the variance.</p>
+  <p class="project-stretch"><strong>Push further:</strong> swap in the concave <code>f(x) = log(x)</code> and confirm the Jensen gap flips sign, so <code>log(E[X]) &ge; E[log(X)]</code> on the same data.</p>
+  <div class="self-check">
+    <h3>Self-check</h3>
+    <table class="rubric">
+      <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+      <tbody>
+        <tr><td>Empirical variable</td><td>The observed values of <code>X</code> are listed with frequencies.</td></tr>
+        <tr><td>Expectation</td><td><code>E[X]</code> and <code>E[f(X)]</code> use the same probability weights.</td></tr>
+        <tr><td>Jensen gap</td><td><code>(E[X])^2 &le; E[X^2]</code> holds and the gap matches variance.</td></tr>
+        <tr><td>Anchor</td><td>The biased coin returns <code>E[X]=0.8</code> and entropy about <code>0.7219</code> bits.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+    <p><strong>Weak answer:</strong> "The squared average is smaller."</p>
+    <p><strong>Repair:</strong> If the Jensen row fails, recompute both sides from the same weighted table and verify the coin anchor before changing functions.</p>
+  </div>
+</section>
+
+<section class="module-check-pack">
+  <h2>Module check</h2>
+  <p>These questions test why the toolkit's core results hold and what they mean operationally.</p>
+  <div class="quiz" data-quiz-id="i0-probability-toolkit-q1">
+    <p class="quiz-q">Why does writing an information quantity as <code>E[-log2 p(X)]</code> with the expectation taken under the data distribution matter, rather than under the model distribution?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">The two distributions always give the same expectation, so it is only a notational preference.</li>
+      <li data-correct="true">Averaging the surprise under the data distribution yields the actual entropy the source produces; averaging under a different model distribution silently measures cross-entropy instead.</li>
+      <li data-correct="false">Only the model distribution is allowed inside a logarithm because the data distribution may contain zeros.</li>
+    </ul>
+    <div class="quiz-explain">The expectation must run over the outcomes the source emits, or you compute a cross term instead of the entropy.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i0-probability-toolkit-q2">
+    <p class="quiz-q">Gibbs' inequality and KL non-negativity both follow from Jensen applied to which function, and why does the convexity choice fix the inequality's direction?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">They use the convexity of <code>-log</code>, and because a convex function satisfies <code>f(E[X]) &le; E[f(X)]</code>, the inequality can only point one way.</li>
+      <li data-correct="false">They use the concavity of <code>-log</code>, which is why the inequality can point either way depending on the data.</li>
+      <li data-correct="false">They use the linearity of expectation, so no convexity assumption is needed at all.</li>
+    </ul>
+    <div class="quiz-explain">Since <code>-log</code> is convex, Jensen forces the average of the log to sit on one fixed side, giving non-negativity.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i0-probability-toolkit-q3">
+    <p class="quiz-q">For the biased coin with <code>P(X=1)=0.8</code>, why is its entropy <code>0.7219</code> bits rather than the maximum <code>1</code> bit?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Because the expected value <code>E[X]=0.8</code> is below 1, and entropy always equals the expected value.</li>
+      <li data-correct="true">Because the distribution is skewed: the common outcome contributes low surprise very often, and entropy is maximized only when both outcomes are equally likely.</li>
+      <li data-correct="false">Because surprise is measured in nats here, and converting to bits scales the maximum below 1.</li>
+    </ul>
+    <div class="quiz-explain">Entropy peaks at the uniform distribution; any bias lowers the average surprise below 1 bit.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i0-probability-toolkit-q4">
+    <p class="quiz-q">In a Markov chain <code>X -> Y -> Z</code>, what does the screening property let you conclude about <code>Z</code>?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">Once <code>Y</code> is known, <code>Z</code> gains no further direct dependence on <code>X</code>, which is what licenses data-processing arguments.</li>
+      <li data-correct="false"><code>Z</code> is statistically independent of <code>Y</code> as long as <code>X</code> is observed.</li>
+      <li data-correct="false"><code>Z</code> must have higher entropy than <code>X</code> because information accumulates along the chain.</li>
+    </ul>
+    <div class="quiz-explain">The Markov condition says <code>Y</code> screens off <code>X</code> from <code>Z</code>, so conditioning on <code>Y</code> removes the direct link.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i0-probability-toolkit-q5">
+    <p class="quiz-q">If the function <code>f</code> inside <code>E[f(X)]</code> changes from convex to concave, what happens to the Jensen relationship you were relying on?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Nothing changes; Jensen's inequality holds with the same direction for any function.</li>
+      <li data-correct="false">The expectation becomes undefined because Jensen requires strict convexity to exist.</li>
+      <li data-correct="true">The inequality reverses to <code>f(E[X]) &ge; E[f(X)]</code>, so any bound derived from the convex case no longer holds in the same direction.</li>
+    </ul>
+    <div class="quiz-explain">Jensen flips direction for concave functions, so a result proved via convexity stops applying.</div>
+  </div>
+</section>

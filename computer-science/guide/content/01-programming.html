@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="01-programming">
+  <p class="module-eyebrow">Foundations</p>
+  <h1>Programming Fundamentals</h1>
+  <p class="lede">This module teaches you to write clear programs using values, control flow, and functions. The upgraded version treats the topic as a usable expert habit, not a vocabulary list.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A program reads input into <strong>variables</strong>, decides which path to run with <strong>control flow</strong>, and packages reusable steps into <strong>functions</strong>. Trace one run and you see values flow in, branches pick a route, and functions return results that feed the next step.</p>
+    <p data-example>Picture the campus Wi-Fi login. A variable holds the password you typed, an <code>if</code> compares it to the stored hash, and a <code>login()</code> function returns success or failure. Type the wrong password and the branch sends you back to the form instead of the dashboard.</p>
+    <p data-metaphor>A function works like a vending machine: you put in arguments, it runs fixed internal steps, and it returns one output. You ignore the wiring inside and rely on the contract that the same input gives the same result.</p>
+    <p data-test>Change the login check from <code>password == stored</code> to <code>password != stored</code>. Predict the path each run takes: now correct passwords get rejected and wrong ones get in, so flipping one condition inverts which branch fires.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/01-programming.png" alt="A value flows into a variable, an if-branch splits the path into two routes, and a function box returns a result that feeds the next step">
+    <figcaption>One run of a program: input lands in a variable, a branch selects a path, and a function returns a result for the next step.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How do you turn "log a student in" into repeatable machine steps?</p>
+      <ul class="card-points">
+        <li>Hold data, choose actions, reuse steps</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Variables hold values; control flow chooses next statements</p>
+      <ul class="card-points">
+        <li>Functions bundle many lines behind one call</li>
+        <li>Read and update named boxes</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Value, variable, conditional, and function are the primitives</p>
+      <ul class="card-points">
+        <li><code>true</code>, <code>42</code>, <code>if</code>/<code>else</code>, arguments, result</li>
+        <li>Sequence statements, loop, and call other functions</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Contract for <code>login(password) -> bool</code> ties inputs to output</p>
+      <ul class="card-points">
+        <li>Precondition: inputs are valid</li>
+        <li>Postcondition: true exactly when password matches stored hash</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead"><code>abs(-3)</code> takes the <code>else</code> branch and returns <code>3</code></p>
+      <ul class="card-points">
+        <li><code>-3 >= 0</code> is false</li>
+        <li><code>abs(5)</code> test passes and returns <code>5</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Shared variables across calls or threads break intuition</p>
+      <ul class="card-points">
+        <li>Two counter updates can interleave and lose one</li>
+        <li>Local state and immutability close the gap</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a variable holds a value, how control flow picks a path, how a function packages steps behind a contract, and how one call composes with the next. Sentence five names a case where shared state breaks the contract.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Read three things off any function at once: its inputs and their types, the branch each input drives, and the output the contract promises. A function you can call without reading its body has a clear contract.</p>
+        <p><strong>Representation:</strong> Write the interface contract and a short trace table before you finalize the code.</p>
+        <p><strong>Evidence check:</strong> Cover each branch with a test, add a boundary case such as an empty input, and run the tests to confirm the contract holds.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Keep one small function such as <code>abs(n)</code> in your head and trace it from memory each day. Once the trace falls out fast, change one condition and predict which branch fires before you run it.</p>
+        <p><strong>Show you understand:</strong> You can teach variables, branching, and functions through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are variables, control flow, functions. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>variables</td><td>Bind a name to a value, then read and update it as the program runs.</td><td>Trace the value at each line and confirm it holds what you expect.</td></tr>
+<tr><td>control flow</td><td>Pick which statements run next based on a test or a loop.</td><td>Write a test for each branch and confirm every path runs at least once.</td></tr>
+<tr><td>functions</td><td>Package steps behind a name with a contract so one call replaces many lines.</td><td>Call it from its contract alone, then check the output against the postcondition.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A food-order queue app holds each order in a variable, runs an <code>if</code> to check the kitchen has stock, and calls a <code>place_order()</code> function that returns a confirmation. Trace one order and you watch the value move from the form into a branch and out through a function that the next screen reads.</p>
+    <p data-boundary>A clean contract for one call does not promise correctness when two calls share state. Two students hitting "place order" on the last item can both pass the stock check before either decrements it, so the single-call contract holds while the program oversells. Reasoning about one function in isolation misleads once state is shared.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A campus Wi-Fi login flow reads a password, checks it, and returns access or rejection. Use this small case to make variables, control flow, and functions visible before solving.</p>
+      <ol>
+        <li>Name the inputs and state: the typed password lands in a variable, the stored hash stays fixed, and the answer is a success or failure the next screen reads.</li>
+        <li>Choose the representation: write the contract <code>login(password) -> bool</code> and a trace table with one matching and one mismatching password.</li>
+        <li>Apply the model: write the function with an <code>if</code> that compares the password to the stored hash and returns the result.</li>
+        <li>Audit the result: run a test for the matching case, a test for the mismatching case, and a boundary test for an empty password.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is reading <code>=</code> as a comparison. In most languages <code>=</code> assigns a value and <code>==</code> compares, so <code>if (x = 5)</code> sets <code>x</code> to 5 and runs the branch every time.</p>
+    <p><strong>Correction move:</strong> Write the tempting line <code>if (x = 5)</code>, then annotate that assignment returns the assigned value, which the <code>if</code> reads as true, so the branch always fires.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a variable from memory and give one example of reading and updating it.</li>
+      <li>Explain how an <code>if</code>/<code>else</code> changes which statements run, and name the test that decides the path.</li>
+      <li>Describe a case where a function with a clean contract still fails because two calls share state.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Write and test a function <code>max2(a, b)</code> that returns the larger value, and cover both branches with tests.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why a function contract lets you call it without reading its body.</li>
+      <li><strong>Transfer:</strong> Change <code>max2</code> to handle three inputs and explain which part of the contract and which branches change.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Programming Fundamentals with four parts: the definition of a variable, control flow, and a function; a traced small case; the assignment-versus-comparison trap; and a transfer variant that shares state. A strong artifact makes these primitives operational rather than merely naming them.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Write and test a small <code>login(password)</code> function and use a trace table to predict its output before you run it.</p>
+    <ol>
+      <li>Gather real inputs: pick a stored password and list five attempts, including the correct one, a wrong one, and an empty string.</li>
+      <li>Apply the tool: write <code>login(password) -> bool</code> with one <code>if</code> that compares the attempt to the stored value, and write the contract above it.</li>
+      <li>Predict then check: fill a trace table with the branch and return value you expect for each of the five attempts, then run the function and compare.</li>
+      <li>Sanity-check against a limiting case: confirm the empty string returns false and the exact stored password returns true.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> every row of your trace table matches the function output, and a test covers both the true and false branches.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a counter that locks the account after three failed attempts, then trace two interleaved login flows and find where shared state breaks the per-call contract.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Contract clarity</td><td><code>login(password)</code> states the input, return value, and stored-password condition.</td></tr>
+          <tr><td>Trace table</td><td>Every attempt lists the condition result, branch taken, and returned boolean before running code.</td></tr>
+          <tr><td>Branch tests</td><td>There is at least one passing test for the true branch and one for the false branch.</td></tr>
+          <tr><td>Boundary case</td><td>The empty string and exact stored password are both tested and interpreted.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "My login works for the password I tried once."</p>
+      <p><strong>Repair:</strong> If the trace table is weak, fill it before running the function and add the missing branch or boundary test.</p>
+    </div>
+  </section>
+</article>

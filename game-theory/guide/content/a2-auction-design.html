@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="a2-auction-design">
+  <h1>Auction Design Project</h1>
+  <p class="lede">This module teaches you to design and stress-test an auction under bidder incentives. You name the incentives, beliefs, deviations, and welfare effects behind every rule you choose.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>An auction is a game whose rules you write. You pick how bids map to a winner and a price, then bidders pick bids that maximize their own surplus given what they believe others will do. A good design makes truthful or simple bidding the best response, so the outcome you predict on paper survives contact with self-interested bidders.</p>
+    <p data-example>Your dorm floor auctions the one single room for next year among four students. Run it as a sealed first-price auction and each student shades their bid below their true value, guessing how much the others want it. Switch to a second-price (Vickrey) rule, where the winner pays the second-highest bid, and each student's best move is to bid exactly what the room is worth to them.</p>
+    <p data-metaphor>A second-price auction works like a Vickrey sealed bid: the price you pay depends on a rival's bid, not your own, so raising or lowering your bid only changes whether you win, never how much you pay when you win. That severed link is what makes honest bidding a dominant strategy.</p>
+    <p data-test>Add a reserve price below which the room goes unsold. Bidders whose value sits under the reserve drop out, the seller risks an empty room, and revenue rises only when a bidder values the room above the reserve. Predict the reserve that balances the chance of no sale against the higher price on a sale.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a2-auction-design.png" alt="Four bidders with private values feeding into an auction rule that outputs a winner and a price, with a reserve price floor and the second-price payment marked">
+    <figcaption>Private bidder values feed an auction rule that returns a winner and a price, with the reserve-price floor and the second-price payment link marked.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">What auction rules reveal enough to pick the winner?</p>
+      <ul class="card-points">
+        <li>One item; true bidder values unseen.</li>
+        <li>Bids are strategic, not honest readings.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Private values feed bids, winners, and payments.</p>
+      <ul class="card-points">
+        <li>Values are drawn from known distribution.</li>
+        <li>Bid maximizes chance-weighted value-payment gap.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Bidders, private values, prior, allocation, and payment rules.</p>
+      <ul class="card-points">
+        <li>Allocation says who wins.</li>
+        <li>Fix rules, then solve each type's bid.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Revenue equivalence compares auctions with same allocation.</p>
+      <ul class="card-points">
+        <li>Highest value wins; zero value gets zero surplus.</li>
+        <li>First-price and second-price raise equal expected revenue.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Two bidders draw values uniformly on <code>[0, 1]</code>.</p>
+      <ul class="card-points">
+        <li>Second-price bids value; price is lower draw.</li>
+        <li>First-price bids <code>v/2</code>; revenue <code>1/3</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Revenue equivalence breaks under risk, correlation, or collusion.</p>
+      <ul class="card-points">
+        <li>Bidding ring suppresses competing bids.</li>
+        <li>Price moves toward reserve; revenue collapses.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain auction design using revenue equivalence, reserve price, and collusion. Sentence five names when revenue equivalence fails, such as risk-averse or colluding bidders.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Identify players, information, timing, payoffs, and incentive constraints for auction design project.</p>
+        <p><strong>Representation:</strong> Build a payoff table, game tree, belief table, mechanism rule, or welfare comparison before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Verify players, actions, information, timing, payoff comparisons, unilateral deviations, and incentive compatibility.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: model the game, solve the equilibrium or incentive claim, then change one assumption and predict the new behavior.</p>
+        <p><strong>Show you understand:</strong> You can explain revenue equivalence with a fresh strategic example and a failed-example boundary case.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The core concepts are revenue equivalence, reserve price, collusion. Learn them as a chain: model primitives, strategic reasoning, equilibrium or design conclusion, and welfare critique.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>revenue equivalence</td><td>Use revenue equivalence to explain the campus example in plain language, then define it from memory.</td><td>Verify players, beliefs, deviations, and payoff comparisons.</td></tr>
+<tr><td>reserve price</td><td>Connect reserve price to the example, then name one situation where the analogy stops working.</td><td>Ask what changes if reserve price is hidden, noisy, repeated, or strategically manipulated.</td></tr>
+<tr><td>collusion</td><td>Connect collusion to the example, then name one situation where the analogy stops working.</td><td>Ask what changes if collusion is hidden, noisy, repeated, or strategically manipulated.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Your student club auctions ad space in its event program to local cafes. Run it as a second-price sealed-bid auction and each cafe bids its true willingness to pay, so the slot goes to the cafe that values it most and the club sets a reserve to cover printing costs. Search-ad platforms and government spectrum sales use these same rules at scale.</p>
+    <p data-boundary>Revenue equivalence predicts equal expected revenue across formats only when bidders are risk-neutral, hold independent private values, and bid competitively. Let three of the four cafes agree in advance to bid low and split the savings, and the colluding ring pushes the price to the reserve, so the format you picked no longer protects the club's revenue.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Two bidders draw private values uniformly on <code>[0, 1]</code> for one item. Compare a second-price and a first-price sealed-bid auction and make revenue equivalence, the reserve price, and a collusion deviation visible before solving.</p>
+      <ol>
+        <li>Name the players, actions, information, timing, and payoff-relevant outcomes.</li>
+        <li>Choose a representation: payoff matrix, game tree, type table, matching instance, mechanism rule, or network diagram.</li>
+        <li>Apply the strategic model: identify players, information, timing, payoffs, and incentive constraints for auction design project.</li>
+        <li>Audit the answer by checking deviations, beliefs, equilibrium stability, welfare, and distributional effects.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is reading revenue equivalence as a guarantee that any two auction formats raise the same revenue. The theorem holds only under its conditions: risk-neutral bidders, independent private values, and competitive bidding.</p>
+    <p><strong>Correction move:</strong> For any claimed revenue-equivalence result, mark bidder risk attitude, value independence, competitive bidding, and reserve rule; then change one marked condition and predict which format gains revenue.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define revenue equivalence from memory and give a strategic example.</li>
+      <li>Explain how the idea of reserve price changes the incentive analysis.</li>
+      <li>Describe a case where collusion would mislead you if payoffs or information changed.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Simulate first-price and second-price auctions with independent private values and compare average seller revenue.</li>
+      <li><strong>Conceptual:</strong> Explain why a reserve price can raise revenue on sold items while creating no-sale risk.</li>
+      <li><strong>Transfer:</strong> Start from independent private values with competitive bidders, then add a bidding ring; the invariant is the allocation and payment rule, while the broken assumption is independent competitive bidding.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page auction-design brief: value model, payment rule, equilibrium bid function, expected revenue, and one assumption break such as collusion or risk aversion. A strong artifact states exactly why revenue equivalence applies or fails.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Design and simulate a sealed-bid auction, then measure whether first-price and second-price rules raise the same expected revenue and find the reserve price that maximizes it.</p>
+    <ol>
+      <li>Draw 1000 sets of private values for 3 bidders, each value uniform on <code>[0, 1]</code>. These are your real inputs, one auction per row.</li>
+      <li>Apply the rules: under second-price, each bidder bids their value and the winner pays the second-highest bid; under first-price with 3 bidders, each bids <code>2v/3</code> and the winner pays their own bid. Record the seller's revenue per auction.</li>
+      <li>Predict that both formats yield the same average revenue, then check by averaging revenue across all 1000 draws for each rule.</li>
+      <li>Sanity-check against a limiting case: drop to 1 bidder with no reserve. Revenue should fall to 0, since a lone bidder pays the second price of nothing or bids toward 0.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your two average revenues match within simulation noise and a swept reserve price shows a single revenue-maximizing value above 0.</p>
+    <p class="project-stretch"><strong>Push further:</strong> make 2 of the 3 bidders collude by submitting one low bid for the ring, then measure how far seller revenue drops below the revenue-equivalence prediction.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Simulation inputs</td><td>The value draws, bidder count, reserve rule, and auction format are all specified.</td></tr>
+          <tr><td>Equilibrium bids</td><td>First-price bids use the correct shading formula and second-price bids use values.</td></tr>
+          <tr><td>Revenue comparison</td><td>Average revenues are compared across many draws with simulation noise acknowledged.</td></tr>
+          <tr><td>Assumption break</td><td>A reserve, risk aversion, or collusion case shows why revenue equivalence can fail.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including Equilibrium bids.</p>
+      <p><strong>Weak answer:</strong> "I ran both auctions once and the higher revenue rule is better."</p>
+      <p><strong>Repair:</strong> If Revenue comparison is weak, rerun enough draws and compare averages, not a single auction.</p>
+    </div>
+  </section>
+</article>

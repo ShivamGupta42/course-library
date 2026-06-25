@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="01-units-vectors">
+  <h1>Units, Vectors, and Estimation</h1>
+  <p class="lede">This module teaches you to translate physical situations into units, scales, and vector components. You learn units, vectors, and estimation as a working habit you reach for before any equation.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A vector quantity like displacement or force carries both a size and a direction. Split it into perpendicular components <code>(A_x, A_y)</code>, and every direction reduces to two independent numbers you can add, scale, and check for units. The diagram tracks one arrow from its raw length and angle to its <code>x</code> and <code>y</code> parts.</p>
+    <p data-example>You walk 30 m east across the quad, then 40 m north to the library. Your displacement is not 70 m. Resolve into components <code>(30, 40)</code>, then the straight-line distance is <code>sqrt(30^2 + 40^2) = 50</code> m at <code>53</code> degrees north of east. The components, not the path lengths, set the answer.</p>
+    <p data-metaphor>A vector behaves like a recipe written in two ingredients: so many meters east, so many meters north. Two recipes combine by mixing matching ingredients, the same way you add <code>x</code> to <code>x</code> and <code>y</code> to <code>y</code>, never length to angle.</p>
+    <p data-test>Rotate your coordinate axes by 20 degrees. The component numbers <code>A_x</code> and <code>A_y</code> change, yet the vector's length <code>sqrt(A_x^2 + A_y^2)</code> stays fixed. Predict which quantities move and which hold before you recompute.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/01-units-vectors.png" alt="A single vector arrow resolved into perpendicular x and y components, with its length recovered from the Pythagorean sum of the two parts">
+    <figcaption>One vector becomes two perpendicular components <code>(A_x, A_y)</code>, and its length returns as <code>sqrt(A_x^2 + A_y^2)</code> regardless of the axes you pick.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Field walk: 30 m east, then 40 m north.</p>
+      <ul class="card-points">
+        <li>Find distance from start and direction.</li>
+        <li>Track direction, not just magnitude.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Carry every arrow as two perpendicular axis numbers.</p>
+      <ul class="card-points">
+        <li>Add east parts with east parts.</li>
+        <li>Add north parts with north parts.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Length, direction, and chosen axes define the vector.</p>
+      <ul class="card-points">
+        <li>Project with <code>A_x = A cos(theta)</code> and <code>A_y = A sin(theta)</code>.</li>
+        <li>Recover size from <code>sqrt(A_x^2 + A_y^2)</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Vector equation <code>A = A_x x_hat + A_y y_hat</code> turns geometry into algebra.</p>
+      <ul class="card-points">
+        <li>Length <code>|A| = sqrt(A_x^2 + A_y^2)</code> stays invariant.</li>
+        <li>Estimate with one significant figure and powers of ten.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">A 10 N force pulls 37 degrees above horizontal.</p>
+      <ul class="card-points">
+        <li>Horizontal component: <code>A_x = 10 cos(37) = 8</code> N.</li>
+        <li><code>A_y = 10 sin(37) = 6</code> N; length <code>sqrt(8^2 + 6^2) = 10</code> N.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Components change when axes rotate; the arrow does not.</p>
+      <ul class="card-points">
+        <li>Magnitude sum <code>30 + 40 = 70</code> overshoots.</li>
+        <li>True displacement is 50 m.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a vector splits into components, how you add two vectors through their components, how you recover length and angle, and why estimation tracks powers of ten. Sentence five names a case where adding magnitudes instead of components gives the wrong answer.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Resolve vectors into components and verify dimensional consistency before doing algebra.</p>
+        <p><strong>Representation:</strong> Build a free-body diagram, graph, field sketch, or conservation ledger before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use dimensions, limiting cases, sign conventions, and agreement with measurable behavior.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach SI units through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are SI units, components, order of magnitude. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>SI units</td><td>Use SI units to explain the campus example in plain language, then define it from memory.</td><td>dimensions, limiting cases, sign conventions, and agreement with measurable behavior</td></tr>
+<tr><td>components</td><td>Connect components to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if components were absent, reversed, or measured differently.</td></tr>
+<tr><td>order of magnitude</td><td>Connect order of magnitude to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if order of magnitude were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Walking from your dorm to the lab, you head 200 m east then 150 m north. A campus map app reports the straight-line distance as 250 m, the same <code>sqrt(200^2 + 150^2)</code> a physicist computes from components. The same arithmetic sizes a lab estimate: a sheet of paper near 0.1 mm thick stacks to about 10 cm in a ream of 1000, an order-of-magnitude check you can run before measuring.</p>
+    <p data-boundary>Components depend on the axes you choose, so two students with tilted coordinate frames write different <code>A_x</code> and <code>A_y</code> for the same force, yet agree on its length. Estimation has its own limit: rounding to one significant figure is fine for a sanity check, but reporting <code>250.0</code> m from rough paces claims a precision your inputs never had.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Model units, vectors, and estimation with a backpack, bike, elevator, ball, circuit kit, lab cart, or cooling drink before touching a formal problem set. Use this small case to make SI units, components, order of magnitude visible before solving.</p>
+      <ol>
+        <li>Name the everyday situation, what changes, what stays fixed, and what answer would actually help someone decide.</li>
+        <li>Choose the representation: free-body diagram, graph, field sketch, or conservation ledger, then label it with the real objects from the scenario.</li>
+        <li>Apply the model: resolve vectors into components and verify dimensional consistency before doing algebra.</li>
+        <li>Audit the result using dimensions, limiting cases, sign conventions, and agreement with measurable behavior.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating SI units as a memorized keyword instead of using it to explain a new case.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate exactly which assumption, definition, or measurement invalidates it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define SI units from memory and give one example.</li>
+      <li>Explain how the idea of components changes the solution strategy.</li>
+      <li>Describe a case where order of magnitude would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Solve a standard exercise on units, vectors, and estimation and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Original case: a two-leg campus walk. Changed surface case: the same route described in axes rotated 30 degrees. Invariant: displacement magnitude stays fixed. Broken assumption: east and north components are the only natural components.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Units, Vectors, and Estimation with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes SI units operational in College Physics rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Measure your own displacement across campus with vector components and confirm it against a map, then bracket the answer with an order-of-magnitude estimate.</p>
+    <ol>
+      <li>Walk a two-leg route, for example from your room to a class, and record each leg as a distance and a compass direction using your phone's step counter or pacing.</li>
+      <li>Resolve each leg into east and north components with <code>A_x = A cos(theta)</code> and <code>A_y = A sin(theta)</code>, add the east parts and the north parts, then compute the resultant length <code>sqrt(sum_x^2 + sum_y^2)</code> and angle <code>arctan(sum_y / sum_x)</code>.</li>
+      <li>Predict the straight-line distance, then check it against the map app's reading between the two endpoints.</li>
+      <li>Sanity-check a limiting case: if both legs point the same direction, your component sum must equal the plain sum of leg lengths, and if they are perpendicular, the resultant must follow the Pythagorean value.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your component-based distance lands within 10 percent of the map reading and your perpendicular and parallel limiting cases both reproduce the expected sums.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a third leg, repeat the calculation in axes rotated 30 degrees, and confirm the resultant length stays unchanged even though every component shifts.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Route data</td><td>Each walking leg has a distance, compass direction, and sensible significant figures.</td></tr>
+          <tr><td>Components</td><td>East and north parts are resolved, signed, and added before the resultant is computed.</td></tr>
+          <tr><td>Map check</td><td>The straight-line displacement is compared with a map reading, not the path length.</td></tr>
+          <tr><td>Invariant check</td><td>Rotating the axes changes components while leaving the resultant length unchanged.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "I walked 250 m, so my displacement is 250 m."</p>
+      <p><strong>Repair:</strong> If your resultant equals the path length for a bent route, redo the component table before moving on.</p>
+    </div>
+  </section>
+</article>

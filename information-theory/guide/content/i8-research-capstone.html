@@ -1,0 +1,243 @@
+<header class="module-header">
+  <p class="module-eyebrow">Intermediate 8</p>
+  <h1 id="main-heading">Intermediate Research Capstone</h1>
+  <p class="module-lede">
+    Practice reading an information-theory paper by reconstructing its variables,
+    assumptions, theorem, and operational meaning.
+  </p>
+</header>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Read the diagram as a reading map. A paper starts with named random variables, moves through its joint-distribution assumptions, settles on the one information quantity it bounds or optimizes, and ends with an operational claim about compression, communication, inference, or representation.</p>
+    <p data-example>Open Shannon's noisy-channel theorem and list its parts before you trust its conclusion: the source message, the channel input and output sequences, the codebook, the decoding rule, the rate <code>R</code>, and the block length <code>n</code>. Re-read the claim as "for any <code>R</code> below capacity, the error vanishes as <code>n</code> grows," and the abstract's one-line summary stops being enough.</p>
+    <p data-metaphor>A theorem statement works like a syllabus grading formula. The symbols sit inert until you map each one to a real quantity, which exam and which weight, and only then does the final number mean anything. Reconstructing a paper is the same act of binding symbols to the things they measure.</p>
+    <p data-test>Cover the abstract and restate the theorem from your variable list alone. Then drop one assumption, independence or stationarity, and predict what moves. If you cannot say which quantity is bounded or what changes, the reconstruction has a hole.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i8-research-capstone.png" alt="A paper-reading pipeline: named random variables and their sample spaces feed joint-distribution assumptions, which feed the bounded information quantity, which feeds the paper's operational claim">
+    <figcaption>The reading worksheet as a pipeline: variables and their sample spaces set up the joint-distribution assumptions, which fix the bounded information quantity, which yields the paper's operational claim.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Choose a paper</h2>
+  <p>Good starting points:</p>
+  <ul>
+    <li>Shannon, "A Mathematical Theory of Communication" (1948).</li>
+    <li>A tutorial chapter from MacKay's <em>Information Theory, Inference, and Learning Algorithms</em>.</li>
+    <li>A modern ML paper using KL, mutual information, or an information bottleneck objective.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Reading worksheet</h2>
+  <ol>
+    <li>Name every random variable and its sample space.</li>
+    <li>Write the joint distribution assumptions.</li>
+    <li>Identify the information quantity being bounded or optimized.</li>
+    <li>Find the operational claim: compression, communication, inference, or representation.</li>
+    <li>Reproduce one small calculation or proof step.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Worked reading target</h2>
+  <p>
+    For Shannon's noisy-channel result, your worksheet should identify the
+    source messages, channel input sequence, channel output sequence, codebook,
+    decoding rule, rate, block length, and error probability. The theorem makes a
+    precise claim: for any rate below capacity, the error probability vanishes as
+    block length grows. "Noise can be handled" drops the two conditions that carry
+    the result.
+  </p>
+</section>
+
+<section>
+  <h2>Deliverable</h2>
+  <p>
+    Produce a two-page note with a diagram of variables, a theorem statement in
+    your own words, and one paragraph on what the result lets an engineer do or
+    know.
+  </p>
+  <div class="quiz" data-quiz-id="i8-reading">
+    <p class="quiz-q">What is the first thing to recover when reading a dense information-theory paper?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">The bibliography formatting.</li>
+      <li data-correct="true">The random variables and assumptions connecting them.</li>
+      <li data-correct="false">The implementation language.</li>
+    </ul>
+    <div class="quiz-explain">The variables and dependency assumptions determine what every entropy or mutual-information term means.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Rubric</h2>
+  <table>
+    <thead><tr><th>Criterion</th><th>Pass condition</th></tr></thead>
+    <tbody>
+      <tr><td>Variables</td><td>Every entropy or mutual-information term has named variables.</td></tr>
+      <tr><td>Assumptions</td><td>Independence, Markov, stationarity, or memory assumptions are explicit.</td></tr>
+      <tr><td>Math</td><td>At least one derivation step is reproduced correctly.</td></tr>
+      <tr><td>Meaning</td><td>The operational result is stated without hiding behind symbols.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>In a journal-club session, each student gets one page of a paper and the group rebuilds the theorem together. It only works once everyone agrees on what each symbol stands for and which assumptions link the variables. Disagreements trace back to a sample space nobody pinned down or an independence assumption two people read differently.</p>
+    <p data-boundary>The map stops helping the moment you paraphrase the abstract instead of reconstructing it. Quote "noise can be handled" and you miss that Shannon's result holds only for rates strictly below capacity. A clean variable list with the wrong dependency assumption is worse than no reconstruction, because it reads as understanding while hiding the gap.</p>
+  </section>
+
+<section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Which variables and independencies hide inside an IB objective?</p>
+      <ul class="card-points"><li>Inputs, representations, and assumptions come before algebra</li><li>Only then judge the paper's claim</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Paper reading reconstructs variables, assumptions, and one optimized quantity</p>
+      <ul class="card-points"><li>Name sample spaces and joint assumptions</li><li>Translate claim into compress, communicate, infer, or represent</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Fill the five worksheet lines in order</p>
+      <ul class="card-points"><li>Variables, joint assumptions, optimized quantity, operational claim</li><li>Reproduce one calculation by hand</li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">The theorem is an assumption-bound inequality</p>
+      <ul class="card-points"><li>Noisy channel: <code>R &lt; C</code>, block length <code>n</code></li><li>Error probability goes to zero as <code>n → ∞</code></li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Practice on a two-codeword binary symmetric channel</p>
+      <ul class="card-points"><li>Reproduce one capacity or error-probability line</li><li>Ground the worksheet before forty-page proofs</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Smuggled assumptions silently break paper reconstruction</p>
+      <ul class="card-points"><li>Memoryless channel versus stationarity</li><li>Mutual-information bound misread as equality</li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, walk a peer through one paper you read: name its variables and sample spaces, state its joint-distribution assumptions, identify the bounded or optimized quantity, give its operational meaning, and in sentence five name one assumption that, if dropped, would break the theorem.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+  <h2>How to reason about this</h2>
+  <div class="callout callout-note">
+    <p class="callout-title">Expert Check</p>
+    <p>
+      An expert reader skips the top-to-bottom pass. Extract the variable list and dependency assumptions first, locate the single bounded or optimized information quantity, then restate the operational claim, whether compression, communication, inference, or representation, without quoting a symbol you cannot define.
+    </p>
+  </div>
+  <div class="callout callout-tip">
+    <p class="callout-title">Study Move</p>
+    <p>
+      Build the two-page deliverable incrementally: today, fill the reading worksheet (variables, assumptions, bounded quantity); tomorrow, reproduce one small calculation or proof step by hand; before marking the module complete, write the one-paragraph operational interpretation and flag the assumption you found hardest to pin down.
+    </p>
+  </div>
+  <h3>Check your understanding</h3>
+  <ul>
+    <li>Which paper section, variables, alphabets, and dependency assumptions did your reconstruction worksheet record?</li>
+    <li>Which single bound or objective did you reproduce, and what number should it match in the paper?</li>
+    <li>What changes when stationarity or independence is removed from the worksheet?</li>
+  </ul>
+  <h3>Show you understand</h3>
+  <p>
+    Reproduce a binary symmetric channel capacity line for <code>p=0</code>, <code>p=0.1</code>, and <code>p=0.5</code>, then identify which line of the paper's argument uses memorylessness.
+    State the bit unit and whether the theorem is a finite-block equality or an asymptotic rate claim.
+  </p>
+</section>
+
+<section class="build-project" data-build-project>
+  <h2>Build it yourself</h2>
+  <p class="project-goal">Build a one-page reconstruction worksheet for a real paper and verify it reproduces a number the paper states.</p>
+  <ol>
+    <li>Open Shannon's 1948 paper or one chapter of MacKay and copy out the raw inputs: every random variable, its sample space, the joint-distribution assumptions, and the one bound or objective the section turns on.</li>
+    <li>Run the five-line worksheet on those inputs: name each variable and alphabet, write the dependency assumptions, mark the single bounded or optimized quantity, state the operational claim in plain words, and pick one small calculation to reproduce.</li>
+    <li>Predict a number the paper reports, for example the capacity of a binary symmetric channel with crossover <code>p</code> as <code>C = 1 - H(p)</code> bits, compute it by hand from your worksheet, then check it against the paper's stated value.</li>
+    <li>Sanity-check against a known limiting case: a noiseless channel (<code>p = 0</code>) must give <code>C = 1</code> bit, and a useless channel (<code>p = 0.5</code>) must give <code>C = 0</code>, matching the two anchors any capacity formula has to hit.</li>
+  </ol>
+  <p class="project-check"><strong>You have it when</strong> your worksheet reproduces the paper's number within rounding, returns <code>C = 1</code> at <code>p = 0</code> and <code>C = 0</code> at <code>p = 0.5</code>, and restates the theorem with its rate condition and limit intact rather than as an equality.</p>
+  <p class="project-stretch"><strong>Push further:</strong> drop one assumption you wrote down, stationarity or independence, and trace which line of your reproduced calculation breaks and which way the bound moves.</p>
+  <div class="self-check">
+    <h3>Self-check</h3>
+    <table class="rubric">
+      <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+      <tbody>
+        <tr><td>Worksheet inputs</td><td>Variables, alphabets, assumptions, and target bound are all listed.</td></tr>
+        <tr><td>Reproduced value</td><td>The hand calculation matches the paper within rounding.</td></tr>
+        <tr><td>Limit cases</td><td>The BSC checks return <code>C=1</code> at <code>p=0</code> and <code>C=0</code> at <code>p=0.5</code>.</td></tr>
+        <tr><td>Assumption trace</td><td>Dropping stationarity or independence names the exact line that breaks.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+    <p><strong>Weak answer:</strong> "The theorem says the rate is capacity."</p>
+    <p><strong>Repair:</strong> If the value or limit cases fail, redo the worksheet on the BSC capacity example before summarizing the paper.</p>
+  </div>
+</section>
+
+<section class="module-check-pack">
+  <h2>Module check</h2>
+  <p>These questions test whether you can reconstruct a paper's claim rather than paraphrase its abstract.</p>
+  <div class="quiz" data-quiz-id="i8-research-capstone-q1">
+    <p class="quiz-q">A paper's abstract says "noise can be handled at rate R." Why is that summary insufficient for your worksheet?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Because R should always be set equal to the channel capacity for the claim to hold.</li>
+      <li data-correct="true">Because Shannon's theorem only guarantees vanishing error for rates strictly below capacity as block length grows, so the qualifier on R is the whole content of the result.</li>
+      <li data-correct="false">Because noise can never be handled, so the abstract is overstating the result.</li>
+    </ul>
+    <div class="quiz-explain">The operational claim lives in the condition R &lt; C plus the n → ∞ limit, not in the phrase "noise can be handled."</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i8-research-capstone-q2">
+    <p class="quiz-q">While reconstructing a result you find you cannot name the sample space of one random variable. What does that gap most directly threaten?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">The meaning of every entropy or mutual-information term that variable appears in, since those quantities are defined over its sample space.</li>
+      <li data-correct="false">Only the bibliography, since sample spaces are a presentation detail rather than part of the math.</li>
+      <li data-correct="false">Nothing important, because the theorem statement stands on its own without the variables.</li>
+    </ul>
+    <div class="quiz-explain">An entropy or mutual-information term is undefined until you know the alphabet and distribution of the variable it is computed over.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i8-research-capstone-q3">
+    <p class="quiz-q">A modern ML paper optimizes an information-bottleneck objective. Which worksheet item decides whether you have understood it?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Whether you can identify which programming language and library the authors used to implement it.</li>
+      <li data-correct="true">Whether you can name the operational claim, that the objective trades compression of the input against prediction of the target, and state which conditional independence it assumes.</li>
+      <li data-correct="false">Whether you can recite the symbol names for the mutual-information terms without saying what they bound.</li>
+    </ul>
+    <div class="quiz-explain">Understanding is reaching the operational claim and its assumptions, not naming symbols or implementation tooling.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i8-research-capstone-q4">
+    <p class="quiz-q">Your restated theorem treats a mutual-information bound as an exact equality. Why is that a reconstruction error rather than a harmless simplification?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">Because a bound only constrains the quantity on one side, so claiming equality asserts an attainability the paper never proved.</li>
+      <li data-correct="false">Because bounds and equalities mean the same thing once the variables are named.</li>
+      <li data-correct="false">Because equalities are always weaker statements than bounds, so nothing is lost.</li>
+    </ul>
+    <div class="quiz-explain">Turning an inequality into an equality smuggles in an attainability claim the original result did not establish.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i8-research-capstone-q5">
+    <p class="quiz-q">A proof step you are reproducing relies on the source being stationary, but you assumed it was merely memoryless. What is the operational consequence of that mismatch?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">None, since memoryless and stationary are interchangeable labels for the same property.</li>
+      <li data-correct="false">The theorem becomes stronger, because memoryless is a more general assumption than stationary.</li>
+      <li data-correct="true">Your derivation may use a per-symbol independence the proof never had, so the bound you reproduce can be invalid for the actual source the paper studied.</li>
+    </ul>
+    <div class="quiz-explain">Memoryless implies independence across symbols; a merely stationary source need not, so the mismatch can break the very step you are copying.</div>
+  </div>
+</section>

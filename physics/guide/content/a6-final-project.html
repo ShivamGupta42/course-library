@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="a6-final-project">
+  <h1>Physics Final Project</h1>
+  <p class="lede">This module trains you to produce a rigorous physics model, simulation, experiment, or literature synthesis. You carry one question through a proposal, marshal evidence, and defend the result against a limiting case.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A final project runs as a pipeline: a <strong>proposal</strong> names the system and the claim, <strong>evidence</strong> tests that claim with data or derivation, and the <strong>defense</strong> survives one limiting case. Treat the diagram as a sketching prompt: draw the object, the forces, the units, the coordinate choice, and one limiting case before you pick an equation.</p>
+    <p data-example>You propose to predict how long a 0.3 kg coffee cools from 80 C to room temperature on a dorm desk. You log the temperature every two minutes, fit it against Newton's cooling law <code>T(t) = T_room + (T_0 - T_room) e^(-kt)</code>, and read off the time constant <code>1/k</code>. The measured curve becomes your evidence, and the fitted <code>k</code> becomes the number you defend.</p>
+    <p data-metaphor>A proposal works like a free-body diagram for the whole project. A free-body diagram draws every force before you write <code>F = ma</code>; a proposal draws every interaction, boundary, and assumption before you commit to a governing law.</p>
+    <p data-test>Move the coffee cup next to an open window. The room behaves like a colder, larger reservoir, so <code>T_room</code> drops and the fitted <code>k</code> rises. Predict the steeper cooling curve before you remeasure, then check whether your model still fits.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a6-final-project.png" alt="A three-stage pipeline carrying one physics question from proposal through evidence to defense">
+    <figcaption>One question flows from proposal, where you isolate the system and state the claim, through evidence that tests it, to a defense that holds at a limiting case.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Coffee cooling or backpack sliding: pick a measurable question.</p>
+      <ul class="card-points">
+        <li>Name the system first.</li>
+        <li>Name the quantity before formal terms.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Explain the project with a campus object first.</p>
+      <ul class="card-points">
+        <li>State system and expected behavior.</li>
+        <li>Use one number to settle it.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Objects, interactions, fields, energy, momentum, position, and time.</p>
+      <ul class="card-points">
+        <li>State what varies and stays fixed.</li>
+        <li>Cooling fixes mass and room temperature.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Derive governing law from conservation, geometry, or measured rate.</p>
+      <ul class="card-points">
+        <li>Cooling energy balance: <code>dT/dt = -k(T - T_room)</code>.</li>
+        <li>Fitted constant pins down evidence.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Dorm-room cooling test: one object, one interaction, quick estimate.</p>
+      <ul class="card-points">
+        <li>Take two readings to estimate <code>k</code>.</li>
+        <li>Use <code>k = -ln((T_1 - T_room)/(T_0 - T_room))/t_1</code>; check half-life.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Boundary, approximation, or scale shifts break the model.</p>
+      <ul class="card-points">
+        <li>Near-boiling cup adds radiation terms.</li>
+        <li>Drafts add convection terms.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain a final project using proposal, evidence, and defense. Sentence five names the limiting case where your model fails and what a better model would add.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Fix the system boundary, choose the conserved quantity or governing law, then check that the scale of your project matches the law you picked.</p>
+        <p><strong>Representation:</strong> Build a free-body diagram, graph, field sketch, or conservation ledger before you finalize the answer.</p>
+        <p><strong>Evidence check:</strong> Test with dimensions, limiting cases, sign conventions, and agreement with measured behavior.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in short cycles: retrieve the definition, solve one small case, then alter a condition and explain how the result transfers.</p>
+        <p><strong>Show you understand:</strong> You can teach the proposal through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are proposal, evidence, defense. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>proposal</td><td>Use the proposal to explain the campus example in plain language, then define the system and claim from memory.</td><td>dimensions, limiting cases, sign conventions, and agreement with measured behavior</td></tr>
+<tr><td>evidence</td><td>Connect evidence to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if the evidence were absent, reversed, or measured differently.</td></tr>
+<tr><td>defense</td><td>Connect the defense to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if the defense were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A lab partner models a cooling coffee, a sliding backpack, or a charging phone before touching a formal problem set. Each becomes a final project once you name the system, log one measured quantity over time, and fit it to a governing law. The cooling cup gives you a clean exponential and a single time constant <code>1/k</code> to defend.</p>
+    <p data-boundary>A clean fit tempts you to trust the law everywhere, yet Newton's cooling law holds only for a small temperature gap and a steady room. Push the cup near boiling or set it in a draft and radiation and convection break the single-exponential shape, so reading the fitted <code>k</code> as a universal constant misleads you.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Model a cooling coffee, a sliding backpack, or a charging phone before touching a formal problem set. Use this small case to make proposal, evidence, defense visible before you solve.</p>
+      <ol>
+        <li>Name the everyday situation, what changes, what stays fixed, and what answer would help someone decide.</li>
+        <li>Choose the representation: free-body diagram, graph, field sketch, or conservation ledger, then label it with the real objects from the scenario.</li>
+        <li>Apply the model: fix the system boundary, choose the conserved quantity or governing law, then check that the scale matches.</li>
+        <li>Audit the result with dimensions, limiting cases, sign conventions, and agreement with measured behavior.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap treats the proposal as a memorized keyword instead of a tool to explain a new case.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate which assumption, definition, or measurement invalidates it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a proposal from memory and give one example.</li>
+      <li>Explain how the idea of evidence changes the solution strategy.</li>
+      <li>Describe a case where a defense would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Solve a standard exercise on a physics final project and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Original case: a hot drink cooling in a steady room. Changed surface case: the cup sits by an open window. Invariant: the curve must still approach the environment temperature. Broken assumption: one constant <code>k</code> from a steady reservoir describes the whole run.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Physics Final Project with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes the proposal operational in College Physics rather than naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Run a complete cooling-curve final project: measure how a hot drink cools, fit Newton's law, and predict its temperature at a future time.</p>
+    <ol>
+      <li>Gather real inputs: heat a 0.3 kg mug of water, record its temperature every two minutes for 30 minutes, and note the room temperature <code>T_room</code>.</li>
+      <li>Apply the governing law <code>T(t) = T_room + (T_0 - T_room) e^(-kt)</code>: fit your data to recover the time constant <code>1/k</code>.</li>
+      <li>Predict the temperature at minute 40, then check it against a fresh reading taken at that time.</li>
+      <li>Sanity-check against a limiting case: as <code>t</code> grows large the model must approach <code>T_room</code>, and at <code>t = 0</code> it must return <code>T_0</code>.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your predicted minute-40 temperature lands within a degree of the measured value and your fitted curve passes through <code>T_0</code> at the start and flattens toward <code>T_room</code>.</p>
+    <p class="project-stretch"><strong>Push further:</strong> repeat with a draft from an open window and show that the larger fitted <code>k</code> tracks the faster heat loss.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Cooling data</td><td>Temperatures, times, water mass, and room temperature are recorded in a table.</td></tr>
+          <tr><td>Fit parameter</td><td>The fitted <code>k</code> and time constant <code>1/k</code> are reported with units.</td></tr>
+          <tr><td>Prediction</td><td>Minute-40 temperature is predicted before the fresh reading.</td></tr>
+          <tr><td>Limit and variant</td><td>The curve approaches <code>T_room</code>, and a draft changes <code>k</code> in the expected direction.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The drink cooled exponentially."</p>
+      <p><strong>Repair:</strong> If the fitted curve does not approach room temperature, redo the model and boundary conditions before moving on.</p>
+    </div>
+  </section>
+</article>

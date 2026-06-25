@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="05-operating-systems">
+  <h1>Operating Systems</h1>
+  <p class="lede">An operating system stands between your programs and the hardware. It hands each process the illusion of a private CPU and a private memory, then multiplexes the real chip and the real RAM underneath. Learn it as a set of guarantees the kernel keeps so your code never has to.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>The kernel takes one CPU and a finite block of RAM and presents each running program with a private machine. A <code>process</code> sees its own address space, its own registers, and a fair slice of CPU time. The scheduler swaps the real CPU between processes fast enough that each one feels continuous.</p>
+    <p data-example>You open a code editor, Spotify, and a browser on a laptop with one CPU core. All three appear to run at once because the scheduler gives each a few milliseconds of CPU, saves its registers, and loads the next. None of the three can read the others' memory, so a crash in the browser leaves your unsaved code intact.</p>
+    <p data-metaphor>Virtual memory works like the page table behind a library catalog. Each book has a catalog number a reader cites, and the catalog maps that number to a physical shelf. The reader never learns the shelf, so the librarian can move books between shelves, or off to storage, without breaking a single citation.</p>
+    <p data-test>Cut RAM so the working set no longer fits. The page table now maps some virtual pages to disk instead of RAM, so each access to an evicted page triggers a page fault and a disk read. Throughput collapses into thrashing once the fault rate dominates useful work.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/05-operating-systems.png" alt="A process passing through the kernel to a virtual address space, a page table mapping virtual pages to physical RAM and disk, and a scheduler queue feeding one CPU">
+    <figcaption>One process, its virtual address space mapped through a page table to physical RAM and disk, and a scheduler queue that time-slices the single CPU among many processes.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How does one core give each program private CPU and memory?</p>
+      <ul class="card-points">
+        <li>Dozens of programs expect isolation</li>
+        <li>Kernel prevents memory overwrites</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Kernel lends hardware through processes, scheduling, and virtual memory</p>
+      <ul class="card-points">
+        <li>Scheduler rents one CPU at a time</li>
+        <li>Page maps virtual addresses to physical RAM</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead"><code>process</code>, <code>page table</code>, <code>scheduler</code>, and timer interrupt</p>
+      <ul class="card-points">
+        <li><code>0x400000</code> can map differently per process</li>
+        <li>Timer returns control so no process hogs CPU</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Context switch saves one process and loads another</p>
+      <ul class="card-points">
+        <li>Triggered by timer interrupt or blocking syscall</li>
+        <li>Round-robin wait bound: <code>(n - 1) x quantum</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Three processes A, B, C with 10 ms quantum</p>
+      <ul class="card-points">
+        <li>A: 0-10 ms, B: 10-20, C: 20-30</li>
+        <li>B blocks at 12 ms, so scheduler skips it</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Shared state punctures the private-machine illusion</p>
+      <ul class="card-points">
+        <li>Same frame, same counter, same file</li>
+        <li>Locks or atomics fix races; locks can deadlock</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how the kernel gives each process a private CPU and private memory using the scheduler and the page table. Name the context switch as the mechanism, give one scheduling guarantee, and in sentence five name the case where isolation breaks and you need a lock.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>For any concurrency or memory question, name three things at once: which state is shared, which guarantee the kernel keeps (isolation, fair scheduling, virtual-to-physical mapping), and which guarantee breaks under contention.</p>
+        <p><strong>Representation:</strong> Draw the page table or the scheduler queue, or write the invariant a lock protects, before you answer.</p>
+        <p><strong>Evidence check:</strong> Confirm with a trace table of context switches, a measured page-fault rate, or a deadlock cycle in the wait-for graph.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Keep one scheduling trace in your head, three processes on one core under round-robin. Recompute each process's wait time from memory, then change one quantum or block one process and predict which finish time moves.</p>
+        <p><strong>Show you understand:</strong> You can explain a context switch and a page fault on a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The three concepts connect into one system: the process is the unit the OS schedules and isolates, virtual memory is how it isolates the address space, and the filesystem is how it names persistent state across processes.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>process</td><td>Identify the unit the scheduler time-slices: an address space, registers, and open file descriptors saved in a process control block on every context switch.</td><td>Trace a round-robin schedule and read off each process's wait and finish time.</td></tr>
+<tr><td>virtual memory</td><td>Map a virtual address to a physical frame through the page table, and explain why a page fault costs a disk read.</td><td>Estimate slowdown once the working set exceeds RAM and the fault rate climbs.</td></tr>
+<tr><td>filesystem</td><td>Name persistent bytes by path, and reason about what a crash mid-write leaves behind.</td><td>Check whether two processes writing one file need a lock to avoid a corrupt result.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>During course registration, thousands of students hit the registration server at once. The OS runs each request handler as a scheduled task and uses locks so two students cannot both claim the last seat in a full section. When the server slows to a crawl at 8 a.m., the scheduler is time-slicing among more ready processes than the CPU can clear, and requests queue behind the timer quantum.</p>
+    <p data-boundary>Virtual memory hides physical RAM, so your program runs even when its address space exceeds installed memory. That illusion costs latency: a page that lives on disk takes about 100,000 times longer to read than one in RAM. Code that assumes every access is fast falls apart once the working set spills past RAM and the page-fault rate climbs.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Three processes A, B, C arrive at time 0 and need 30, 10, and 20 ms of CPU on one core. The scheduler runs round-robin with a 10 ms quantum.</p>
+      <ol>
+        <li>List what stays fixed (the burst lengths, the quantum, one core) and what the scheduler controls (the order each quantum runs).</li>
+        <li>Build the trace table: A 0 to 10, B 10 to 20, C 20 to 30, A 30 to 40, C 40 to 50, A 50 to 60.</li>
+        <li>Read off finish times: B finishes at 20 ms, C at 50 ms, A at 60 ms. The short job B clears early even though it arrived with the others.</li>
+        <li>Check the result against first-come-first-served: there A would run 0 to 30 and B would wait the full 30 ms. Round-robin trades a little total throughput for shorter waits on short jobs.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is assuming more processes always means more work done. Past the core count, extra processes only add context-switch overhead and cache misses, so total throughput stalls or drops while each process slows.</p>
+    <p><strong>Correction move:</strong> Separate CPU-bound from I/O-bound work. Adding processes helps when most of them block on I/O and leave the CPU idle, and hurts when they all compete for the same cores.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>What state does the kernel save and restore on a context switch, and why must it save the page-table root?</li>
+      <li>Why does a page fault cost so much more than a normal memory access, and what happens to throughput when faults dominate?</li>
+      <li>Two processes write the same file at once. Describe the corruption that follows and the lock that prevents it.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Given four processes with arrival times and burst lengths, build the round-robin trace table and compute each process's wait and finish time.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why virtual memory lets a program run with an address space larger than installed RAM, and what it pays in latency.</li>
+      <li><strong>Transfer:</strong> Shrink the quantum toward zero, then grow it toward infinity. Explain how round-robin degenerates into pure overhead at one end and into first-come-first-served at the other.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Build a one-page reference for Operating Systems with four parts: a context-switch diagram showing what the kernel saves, a worked round-robin trace, the page-fault cost that breaks the fast-memory assumption, and one deadlock example with the lock ordering that prevents it. A strong page lets you reason about a new concurrency bug, not just recite the terms.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Measure how the OS scheduler shares one CPU by running more CPU-bound work than cores you have, then predicting and checking the slowdown.</p>
+    <ol>
+      <li>Write a short program that spins a tight arithmetic loop for a fixed count and prints its wall-clock time. Run one copy alone to get the single-process baseline time <code>t1</code>.</li>
+      <li>Launch <code>n</code> copies at once on a machine with <code>c</code> cores (use <code>nproc</code> or check About This Mac) and record each copy's wall-clock time with <code>time</code>.</li>
+      <li>Predict before you run: for <code>n &gt; c</code>, each copy should take about <code>t1 x n / c</code> because the scheduler splits the cores among all copies. Check your measured times against that prediction.</li>
+      <li>Sanity-check the limiting case: with <code>n = c</code> copies, each should finish in roughly <code>t1</code>, since every copy gets a full core and no time-slicing is needed.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your measured slowdown for <code>n &gt; c</code> tracks <code>n / c</code> within about 20 percent, and the <code>n = c</code> run stays close to <code>t1</code>.</p>
+    <p class="project-stretch"><strong>Push further:</strong> mix in one I/O-bound copy that sleeps between bursts and watch it barely slow the CPU-bound copies, then explain why using how the scheduler treats a blocked process.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Core count recorded</td><td>You state the number of cores and the number of CPU-bound processes in each run.</td></tr>
+          <tr><td>Slowdown prediction</td><td>The expected <code>n / c</code> slowdown is computed before measurement.</td></tr>
+          <tr><td>Scheduler evidence</td><td>Measured time, context-switch behavior, or CPU saturation supports the claim.</td></tr>
+          <tr><td>I/O contrast</td><td>You distinguish CPU-bound saturation from I/O-bound work that can raise throughput.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "More processes made my machine slower."</p>
+      <p><strong>Repair:</strong> If the prediction row is weak, record core count and rerun with <code>n = c</code> and <code>n > c</code>.</p>
+    </div>
+  </section>
+</article>

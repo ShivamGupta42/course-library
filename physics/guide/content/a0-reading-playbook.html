@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="a0-reading-playbook">
+  <h1>Physics Paper Reading Playbook</h1>
+  <p class="lede">This module teaches you to extract the assumptions, approximations, and validation that hold a physics paper together. You read the paper as a chain of physical claims, each resting on a regime where it stays true.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A paper's headline result rests on a stack of choices: the assumptions that define the system, the approximations that simplify the math, the regime where those approximations hold, and the validation that checks the prediction against data. Read each layer and you know exactly when the result applies.</p>
+    <p data-example>You read a condensed-matter paper claiming a material's heat capacity scales as <code>T^3</code> at low temperature. The Debye model derivation assumes phonons fill a continuous elastic medium and ignores electrons. So you flag the regime: the <code>T^3</code> law holds well below the Debye temperature, and in a metal an added electronic term linear in <code>T</code> takes over near absolute zero.</p>
+    <p data-metaphor>A physics paper works like a free-body diagram. The authors isolate a system, draw only the forces that matter at their scale, and drop the rest. Each dropped arrow is an approximation, and the result holds while those arrows stay small.</p>
+    <p data-test>Push the temperature in that heat-capacity paper up toward the Debye temperature. The continuous-medium approximation breaks because short-wavelength phonons see discrete atoms, the <code>T^3</code> scaling flattens, and the curve bends toward the classical Dulong-Petit constant.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a0-reading-playbook.png" alt="A physics result resting on stacked layers labeled assumptions, approximations, regime of validity, and validation against data">
+    <figcaption>A physics result sits on a stack of claims: assumptions fix the system, approximations simplify it, a regime bounds where they hold, and validation tests the prediction against measurement.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Damped oscillator or galaxy curve: what did authors isolate?</p>
+      <ul class="card-points">
+        <li>Find system, kept terms, discarded terms.</li>
+        <li>Trust the number only after those choices.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Read every physics paper as four linked parts.</p>
+      <ul class="card-points">
+        <li>Assumptions define the system.</li>
+        <li>Approximations, regime, and validation test measurement.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">System boundary, governing law, symmetries, scales, and error bars.</p>
+      <ul class="card-points">
+        <li>Name what authors hold fixed.</li>
+        <li>Name what varies and what they neglect.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Audit each central equation before trusting the claim.</p>
+      <ul class="card-points">
+        <li>Check ratios like <code>v/c &lt;&lt; 1</code> or <code>kT &gt;&gt; hf</code>.</li>
+        <li>Find limiting case and confirming data.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Audit the small-angle pendulum equation: <code>T = 2π√(L/g)</code>.</p>
+      <ul class="card-points">
+        <li>Point mass on massless rigid rod.</li>
+        <li><code>sin θ ≈ θ</code>; validate with stopwatch error.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Results fail when used outside their stated regime.</p>
+      <ul class="card-points">
+        <li>At 90 degrees, period grows roughly 18 percent.</li>
+        <li><code>sin θ ≈ θ</code> no longer holds.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how to read a physics paper using assumptions, approximations, regime of validity, and validation. Sentence five names a regime where the paper's headline result stops holding.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Model the system boundary, choose the conserved quantity or governing law, then validate the scale for physics paper reading playbook.</p>
+        <p><strong>Representation:</strong> Build a free-body diagram, graph, field sketch, or conservation ledger before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use dimensions, limiting cases, sign conventions, and agreement with measurable behavior.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach abstract audit through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are abstract audit, model scope, reproducibility. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>abstract audit</td><td>Use abstract audit to explain the campus example in plain language, then define it from memory.</td><td>dimensions, limiting cases, sign conventions, and agreement with measurable behavior</td></tr>
+<tr><td>model scope</td><td>Connect model scope to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if model scope were absent, reversed, or measured differently.</td></tr>
+<tr><td>reproducibility</td><td>Connect reproducibility to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if reproducibility were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>In a lab course you reproduce a published measurement of <code>g</code> from a pendulum. The paper's stated 0.1 percent uncertainty assumes small swings, a rigid support, and negligible air drag. When your value lands 2 percent high, the audit pays off: you trace it to a large release angle, the one assumption you violated, and the correction closes the gap.</p>
+    <p data-boundary>The audit misleads when you treat an approximation as a law. A paper deriving ideal-gas behavior is correct in its dilute regime, but quoting <code>PV = nRT</code> for a gas near its critical point predicts the wrong pressure because the molecules no longer move independently. The result is true inside its regime and false outside it, so always read the regime before you reuse the equation.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Model physics paper reading playbook with a backpack, bike, elevator, ball, circuit kit, lab cart, or cooling drink before touching a formal problem set. Use this small case to make abstract audit, model scope, reproducibility visible before solving.</p>
+      <ol>
+        <li>Name the everyday situation, what changes, what stays fixed, and what answer would actually help someone decide.</li>
+        <li>Choose the representation: free-body diagram, graph, field sketch, or conservation ledger; then label it with the real objects from the scenario; then label it with the real objects from the scenario.</li>
+        <li>Apply the model: model the system boundary, choose the conserved quantity or governing law, then validate the scale for physics paper reading playbook.</li>
+        <li>Audit the result using dimensions, limiting cases, sign conventions, and agreement with measurable behavior.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating abstract audit as a memorized keyword instead of using it to explain a new case.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate exactly which assumption, definition, or measurement invalidates it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define abstract audit from memory and give one example.</li>
+      <li>Explain how the idea of model scope changes the solution strategy.</li>
+      <li>Describe a case where reproducibility would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Solve a standard exercise on physics paper reading playbook and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Original case: a Debye-model heat-capacity paper in its low-temperature regime. Changed surface case: an ideal-gas equation used near a critical point. Invariant: the audit still asks for assumptions, ratios, and limiting cases. Broken assumption: the stated dilute or continuum regime still holds.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Physics Paper Reading Playbook with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes the assumption-and-regime audit operational in College Physics rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Audit one real physics paper end to end and produce a one-page regime card that states exactly when its headline result holds.</p>
+    <ol>
+      <li>Pick a short physics paper or a single derivation from your textbook, and copy out its central equation and its claimed result with units.</li>
+      <li>Apply the audit pass: list every assumption that defines the system, every approximation that drops a term, the dimensionless ratio that justifies each one, and the data the authors used to validate the prediction.</li>
+      <li>Predict where the result fails, then check: pick a condition that violates one approximation and work out which way the prediction shifts.</li>
+      <li>Sanity-check against a limiting case: confirm the equation reduces to a known simpler law when you take the relevant ratio to zero or infinity.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your one-page card names each assumption, ties each approximation to a stated dimensionless ratio, gives the regime in physical units, and shows the result reducing correctly in at least one limiting case.</p>
+    <p class="project-stretch"><strong>Push further:</strong> find a second paper that extends the first into a broader regime and mark which assumption it relaxes and what new term that adds to the equation.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Central claim</td><td>The paper's main equation, variables, and units are copied accurately.</td></tr>
+          <tr><td>Assumption audit</td><td>Assumptions and approximations are separated, with a dimensionless ratio for each approximation.</td></tr>
+          <tr><td>Regime boundary</td><td>The card states the physical range where the result should hold.</td></tr>
+          <tr><td>Limit check</td><td>The equation reduces to a known simpler law in a named limit.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The paper assumes ideal conditions."</p>
+      <p><strong>Repair:</strong> If an approximation lacks a ratio, return to the derivation and find the small parameter before moving on.</p>
+    </div>
+  </section>
+</article>

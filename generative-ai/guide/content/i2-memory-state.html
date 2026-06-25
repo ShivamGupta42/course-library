@@ -1,0 +1,182 @@
+<!doctype html>
+<article class="module-page" data-module="i2-memory-state">
+  <h1 id="main-heading">Memory and Conversation State</h1>
+  <p class="lede">A language model holds no memory between calls. Every turn you resend the whole conversation as input tokens, so the running history is the state. Manage that state with raw history, rolling summaries, and a retrieved long-term store, and you control what the model remembers, what it costs, and how fast it answers.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A chat model is stateless. The API forgets the last turn the moment it responds. To make a conversation feel continuous you rebuild the state on every request: you concatenate the prior messages, a system prompt, and any retrieved facts, then send the whole bundle as the prompt. The model reads that bundle, predicts the next reply, and forgets again. State lives in your code, not in the model.</p>
+    <p data-example>A support assistant runs on this prompt at turn 6: a 90-token system instruction, five prior user-and-assistant turns totaling 2,300 tokens, and the new user line "what about the refund I mentioned earlier?" of 12 tokens. The model answers correctly only because the earlier refund turn still sits in those 2,300 tokens. The call bills 2,402 input tokens at roughly 0.0024 USD and returns in 1.4 seconds. Drop the early turns and the same question gets "which refund?".</p>
+    <p data-metaphor>Conversation state works like a stateless web server behind a load balancer. The server keeps nothing between requests, so every request carries a session cookie that the server reads to rebuild context. The message history is that cookie, and the system prompt is the server's startup config replayed on each hit.</p>
+    <p data-test>Take the turn-6 prompt and delete turns 1 through 3 to save tokens. Re-ask "what about the refund I mentioned earlier?" and measure two things: input token count drops by about 1,400, and answer correctness drops because the refund fact left the window. The trade between cost and recall becomes a number you can read.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i2-memory-state.png" alt="A pipeline showing raw message history feeding a summarizer and a long-term memory store, both merging into an assembled prompt that the model reads to produce a reply">
+    <figcaption>Memory pipeline: raw recent turns pass through unchanged, older turns get compressed into a rolling summary, and durable facts get retrieved from a long-term store, then all three assemble into the prompt sent to the model.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How keep forty trip turns coherent cheaply?</p>
+      <ul class="card-points">
+        <li>Full history overflows and costs ten times</li>
+        <li>Last turn alone forgets destination</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Recent turns, summary, and memory form prompt.</p>
+      <ul class="card-points">
+        <li>Keep last few turns verbatim</li>
+        <li>Store timezone-like facts by relevance</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Messages plus budget drive summarization and memory.</p>
+      <ul class="card-points">
+        <li>Summarize oldest turns past recent window</li>
+        <li>Key-value facts survive any summary</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Prompt budget combines system, memory, recent, summary.</p>
+      <ul class="card-points">
+        <li><code>P = S + M + H_recent + H_summary</code>; <code>tokens(P) + tokens(reply) &lt;= context_limit</code></li>
+        <li><code>tokens(P) * price_in + tokens(reply) * price_out</code>; <code>compress(H_old) -> H_summary</code>; <code>tokens(H_summary) &lt;&lt; tokens(H_old)</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Tokyo 3-day trip summarized under 1,500 tokens.</p>
+      <ul class="card-points">
+        <li>Store <code>location=Tokyo</code>; keep turns 1 and 2</li>
+        <li>18-token summary: "User in Tokyo, wants a 3-day itinerary..."</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Summaries can drop future load-bearing facts.</p>
+      <ul class="card-points">
+        <li>200 USD/day budget vanishes before ryokan question</li>
+        <li>Repeated summary passes compound error</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why a chat model needs the history resent every turn, how a token budget forces you to compress older turns, what a rolling summary keeps and what it risks dropping, and why durable facts belong in a separate retrieved memory. Sentence five names one failure, such as a summary omitting a fact a later turn queries.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Before you ship a memory strategy, write down the token budget, the recent-window size, and the summarization trigger as numbers.</p>
+        <p><strong>Representation:</strong> Draw the assembled prompt as four labeled blocks (system, memory, recent turns, summary) with a token count on each, summing to under the context limit.</p>
+        <p><strong>Evidence check:</strong> Pick a fact stated at turn 2 and trace whether it survives to turn 30 through either the summary or the long-term store. If neither carries it, the design loses it.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: build a raw-history bot, add a summarizer that triggers on a token budget, then add a fact store and test recall of an early detail at a late turn.</p>
+        <p><strong>Show you understand:</strong> You can take a 40-turn transcript, name which turns stay verbatim, what the summary holds, and which one fact you would write to long-term memory.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: conversation state, summarization, and long-term memory. Read them as a chain. Hold the running state, compress it when it outgrows the budget, and lift durable facts into a store that survives compression.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>conversation state</td><td>Rebuild the prompt each turn from system prompt, retrieved memory, and message history, since the model keeps nothing.</td><td>Confirm the assembled prompt alone, with no hidden server memory, would let a fresh model answer the turn.</td></tr>
+<tr><td>summarization</td><td>Replace older turns with a short summary once history crosses the token budget, keeping names, decisions, and open threads.</td><td>Check the summary still answers a question that the dropped turns answered, or the compression lost a needed fact.</td></tr>
+<tr><td>long-term memory</td><td>Write facts stated once into a keyed store and retrieve the relevant ones by matching the current question.</td><td>Verify a fact from turn 2 is retrievable at turn 30 independent of whatever the summary kept.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You build a coding assistant that helps you refactor a service over a two-hour session. By the fortieth message the prompt holds the entire transcript and each call costs 0.04 USD and takes four seconds, because you resend every prior message. You add a summarizer that compresses anything older than the last six turns, and the per-call cost drops to 0.009 USD and latency to 1.6 seconds. The assistant still knows the module you renamed at message three because you wrote that rename to a long-term store the summarizer cannot drop.</p>
+    <p data-boundary>A summary-based memory holds only while the dropped facts are truly redundant for future turns. If the user returns hours later and references a detail that lived in a turn you summarized away, the model answers from the lossy summary and may invent the detail. Treating the summary as a faithful record of the whole conversation misleads, because compression is lossy by construction and the model will fill gaps with plausible guesses.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A user plans a dinner party over eight turns. They state a 12-person headcount at turn 1, a nut allergy at turn 2, then ask six menu questions. Your token budget forces a summary after turn 5. Walk this case to make state, summarization, and long-term memory concrete before coding.</p>
+      <ol>
+        <li>List the messages with a role and a rough token count, and mark the running total against a 1,200-token budget.</li>
+        <li>Identify the two load-bearing facts (headcount and allergy) and write them to a long-term store keyed by topic.</li>
+        <li>When turn 6 crosses the budget, summarize turns 1 through 4 into one line and drop the originals from the prompt.</li>
+        <li>At turn 8 ask "is the almond tart safe?" and confirm the allergy fact reaches the model through the store, not the summary.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap assumes the model remembers earlier turns on its own. It does not. Every fact the model uses came from the prompt you assembled this turn, so a fact you summarized away or trimmed is gone unless your store carries it.</p>
+    <p><strong>Correction move:</strong> For any answer that relies on history, trace the load-bearing fact back to a concrete block in the current prompt. If you cannot point to the system prompt, the retrieved memory, the recent turns, or the summary, the model is guessing and you have a memory bug.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Explain from memory why a stateless model still produces a coherent multi-turn conversation, naming what your code resends each turn.</li>
+      <li>Explain why a rolling summary can answer turn 6 correctly yet fail turn 30, and what compounding compression does to a detail.</li>
+      <li>State which facts belong in long-term memory rather than the summary, and how you decide at write time.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Take a 20-turn transcript and a 1,500-token budget, and mark where the summarizer fires and what it keeps.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why per-call cost climbs with conversation length and how summarization bends that curve.</li>
+      <li><strong>Transfer:</strong> Original case: the dinner-party allergy must survive after summarization. Changed case: the context window is larger but the fact store is disabled. Invariant: the model only uses prompt blocks assembled this turn. Broken assumption: larger context or model state guarantees durable recall.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page design for a memory strategy on a real assistant you would use this week. State the token budget, the recent-window size, the summarization trigger, and which facts go to long-term memory. Show one early fact and trace its path to a late turn. A strong artifact lets a reader predict the prompt assembled at any given turn.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a working chat script with three-layer memory (recent turns, rolling summary, long-term fact store) and an eval that measures whether an early fact survives to a late turn.</p>
+    <ol>
+      <li>Write a loop that keeps a message list, a token count per message, and a budget. Resend system prompt plus history on each call so the conversation stays coherent.</li>
+      <li>When history crosses the budget, summarize all turns older than the last six into one short note and replace them in the prompt. Keep the recent six verbatim.</li>
+      <li>Add a fact store: when a turn states a durable fact (name, constraint, preference), write it keyed by topic, and retrieve relevant facts into the prompt by matching the current question.</li>
+      <li>Build a 10-item eval: each item plants a fact early in a scripted conversation and asks about it after the summary fires. Score the fraction the assistant recalls correctly against the reference answers.</li>
+      <li>Run a sanity bound: with the fact store off, recall after summarization should fall toward zero; with it on, recall should approach one. Confirm the gap.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your eval scores recall at or above 0.9 with the fact store enabled and visibly lower with it disabled, and your per-call input token count stays under the budget across a 40-turn run.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add semantic retrieval so the store returns facts by embedding similarity rather than exact topic keys, then re-run the eval and measure recall on questions that paraphrase the original fact.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Three layers</td><td>The prompt assembly uses recent turns, a rolling summary, and retrieved long-term facts.</td></tr>
+          <tr><td>Fact capture</td><td>Durable facts are written to a keyed store instead of relying on the summary alone.</td></tr>
+          <tr><td>Delayed recall eval</td><td>Ten scripted conversations plant early facts and ask after summarization fires.</td></tr>
+          <tr><td>Store-off bound</td><td>Recall falls when the fact store is disabled and stays within token budget when enabled.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The assistant has a summary, so it should remember."</p>
+      <p><strong>Repair:</strong> If recall does not change with the store off, inspect the assembled prompt and move the planted fact into the durable store.</p>
+    </div>
+  </section>
+</article>

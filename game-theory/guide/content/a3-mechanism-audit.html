@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="a3-mechanism-audit">
+  <h1>Mechanism Audit</h1>
+  <p class="lede">Audit a real rule system for the incentives it creates, the manipulations it invites, and the distribution of outcomes it produces. Every claim names the players, their beliefs, the profitable deviation, and who gains or loses.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A mechanism audit traces a rule from its incentives to the move each player actually makes. List the players, the actions the rule allows, what each player knows, and the payoffs. Then find the player who profits by deviating from the behavior the rule assumes.</p>
+    <p data-example>Your dorm rates roommates on a chore chart and gives the cleanest room a prize each month. Audit it: a roommate who logs chores they skipped scores higher at no cost, so the rule rewards reporting over cleaning. The honest report is a dominated action once logging goes unverified.</p>
+    <p data-metaphor>The audit is a unilateral-deviation check run on a payoff table. For each player you hold the others' actions fixed and ask whether one player can switch to a better-paying action. A rule survives the audit only when no player gains from that switch, which is the Nash condition applied to the mechanism's induced game.</p>
+    <p data-test>Add verification so a false chore log carries a penalty larger than the prize. The deviation that paid before now costs more than it earns, the honest report stops being dominated, and the rule's assumed behavior becomes an equilibrium.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a3-mechanism-audit.png" alt="A payoff table for a chore-chart rule with the profitable unilateral deviation highlighted and a verification penalty closing it">
+    <figcaption>A mechanism audit on a chore-chart rule: the payoff table exposes the action a player gains by deviating, and a verification penalty closes that gap.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">What behavior does a rule induce before deployment?</p>
+      <ul class="card-points">
+        <li>Chore chart rewards padded logs, not cleaning.</li>
+        <li>Spot the gaming the rule invites.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">People follow rule payoffs, not author intent.</p>
+      <ul class="card-points">
+        <li>Read the rule as a game.</li>
+        <li>Induced equilibrium predicts what happens.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Audit players, actions, observations, timing, and payoffs.</p>
+      <ul class="card-points">
+        <li>Every action profile gets a payoff.</li>
+        <li>The rule defines each player's choices.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Wanted action must beat every deviation.</p>
+      <ul class="card-points">
+        <li><code>u_i(honest, a_-i) &gt;= u_i(deviate, a_-i)</code>.</li>
+        <li>Truthful play satisfying it is strategyproof.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Chore chart rewards whoever logs more chores.</p>
+      <ul class="card-points">
+        <li>Unverified logs make skip-and-log dominate.</li>
+        <li>Both skip; prize rewards no cleaning.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Audit verdict flips when incentives or information change.</p>
+      <ul class="card-points">
+        <li>False-log penalty or repetition can stop deviation.</li>
+        <li>Compare one-shot unverified with repeated verified.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain a mechanism audit using incentives, deviation, and equilibrium. Sentence five names a rule that passes the audit one-shot but fails once players move repeatedly.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Identify players, information, timing, payoffs, and incentive constraints for mechanism audit.</p>
+        <p><strong>Representation:</strong> Build a payoff table, game tree, belief table, mechanism rule, or welfare comparison before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Verify players, actions, information, timing, payoff comparisons, unilateral deviations, and incentive compatibility.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: model the game, solve the equilibrium or incentive claim, then change one assumption and predict the new behavior.</p>
+        <p><strong>Show you understand:</strong> You can explain gaming with a fresh strategic example and a failed-example boundary case.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The core concepts are gaming, constraint, fairness. Learn them as a chain: model primitives, strategic reasoning, equilibrium or design conclusion, and welfare critique.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>gaming</td><td>Use gaming to explain the campus example in plain language, then define it from memory.</td><td>Verify players, beliefs, deviations, and payoff comparisons.</td></tr>
+<tr><td>constraint</td><td>Connect constraint to the example, then name one situation where the analogy stops working.</td><td>Ask what changes if constraint is hidden, noisy, repeated, or strategically manipulated.</td></tr>
+<tr><td>fairness</td><td>Connect fairness to the example, then name one situation where the analogy stops working.</td><td>Ask what changes if fairness is hidden, noisy, repeated, or strategically manipulated.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Your course grades on a curve, so a fixed share of A grades exists no matter how the class performs. Audit it: each student gains by raising their own rank, and sharing notes lifts a rival's rank for free, so the rule rewards hoarding. The curve induces less cooperation than a fixed-threshold rule, and study groups thin out near exams.</p>
+    <p data-boundary>A passed audit covers only the assumptions you encoded. A course-registration mechanism can be strategyproof under truthful preferences yet break once students collude or learn each other's rankings. Reading "incentive-compatible" as "manipulation-proof in all settings" overstates what the audit proved, since it certified one information structure, not every one.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Use two roommates deciding whether to clean, two teams splitting project work, or clubs bidding for the same room to model mechanism audit. Use this small case to make gaming, constraint, fairness visible before solving.</p>
+      <ol>
+        <li>Name the players, actions, information, timing, and payoff-relevant outcomes.</li>
+        <li>Choose a representation: payoff matrix, game tree, type table, matching instance, mechanism rule, or network diagram.</li>
+        <li>Apply the strategic model: identify players, information, timing, payoffs, and incentive constraints for mechanism audit.</li>
+        <li>Audit the answer by checking deviations, beliefs, equilibrium stability, welfare, and distributional effects.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is judging a rule by its stated goal instead of the payoff table it creates. A chore chart that rewards logged chores invites false logs if Skip and log pays more than cleaning after the other roommate's action is fixed.</p>
+    <p><strong>Correction move:</strong> Write the intended action and the best cheating action in the same payoff table, then add the smallest penalty that makes cheating lose.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define gaming from memory and give a strategic example.</li>
+      <li>Explain how the idea of constraint changes the incentive analysis.</li>
+      <li>Describe a case where fairness would mislead you if payoffs or information changed.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Audit a chore chart or course-bidding rule by listing each profitable deviation from the intended action.</li>
+      <li><strong>Conceptual:</strong> Explain why a rule can be well-intended and still fail incentive compatibility.</li>
+      <li><strong>Transfer:</strong> Start from the unverified chore-log rule, then add audit probability and a false-log penalty; the invariant is the unilateral-deviation audit, while the broken assumption is that cheating is undetected and costless.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page mechanism audit: rule goal, induced payoff table, profitable deviations, and a redesign that removes the highest-paying deviation. A strong artifact predicts the gaming before proposing the repair.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Run a mechanism audit on one rule you actually live under and predict the gaming it invites.</p>
+    <ol>
+      <li>Pick a real rule with a stated goal and a measurable reward: a class participation grade, a dorm-points prize, a club-funding formula, or a course bidding system. Write its players, allowed actions, what each player observes, and the payoff it assigns.</li>
+      <li>Apply the incentive-compatibility check: for each player, hold the others fixed and find the highest-paying action. Mark any action that beats the rule's intended behavior as a profitable deviation.</li>
+      <li>Predict the behavior the rule induces from those deviations, then check it against what people around you do under the rule.</li>
+      <li>Sanity-check against a limiting case: set the deviation's penalty so high that honesty dominates, and confirm the predicted gaming disappears.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> you can name the exact action a player deviates to, show its payoff beats the intended action, and point to that deviation happening in the real rule.</p>
+    <p class="project-stretch"><strong>Push further:</strong> repeat the same audit with the rule played weekly so reputations form, and identify which deviations a repeated game shuts down that the one-shot audit missed.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Rule map</td><td>The rule's players, actions, information, rewards, and penalties are explicit.</td></tr>
+          <tr><td>Deviation table</td><td>Each player's intended action is compared with the best alternative while others hold fixed.</td></tr>
+          <tr><td>Gaming prediction</td><td>The predicted behavior follows from the highest-paying deviation, not from the rule's stated goal.</td></tr>
+          <tr><td>Repair test</td><td>A penalty, verification step, or repeated-game reputation removes the profitable deviation.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including Deviation table.</p>
+      <p><strong>Weak answer:</strong> "The rule is meant to reward cleaning, so cleaning should happen."</p>
+      <p><strong>Repair:</strong> If Repair test is weak, set the false-log penalty above the prize and recompute the deviation payoff.</p>
+    </div>
+  </section>
+</article>

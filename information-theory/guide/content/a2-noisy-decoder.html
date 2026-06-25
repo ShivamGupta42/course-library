@@ -1,0 +1,239 @@
+<header class="module-header">
+  <p class="module-eyebrow">Advanced 2</p>
+  <h1 id="main-heading">Project: Noisy Channel Decoder</h1>
+  <p class="module-lede">
+    Simulate a channel, choose redundancy, and explain whether your communication
+    rate is plausible relative to capacity.
+  </p>
+</header>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>The diagram traces the whole pipeline: a message bit enters a repetition or parity code that adds redundant channel symbols, a binary symmetric channel flips bits with probability <code>p</code>, a majority-vote decoder reconstructs the bit, and the achieved code rate gets compared against the channel capacity <code>1 - H(p)</code>.</p>
+    <p data-example>Suppose you text a one-word answer to a study group over a flaky dorm connection that garbles roughly 8% of characters. You send the answer three times and the group trusts whichever version arrives twice. The triple message survives the noise, but you spend three sends to deliver one real answer.</p>
+    <p data-metaphor>The repetition code works like a panel of three graders scoring the same exam, where each grader has an 8% chance of misreading. The class takes the majority verdict, so the grade is wrong only when two graders slip at once. Code rate maps to how many graders you pay per real score, and capacity caps how much signal the noisy panel can carry.</p>
+    <p data-test>Raise the flip probability <code>p</code> and switch repetition-3 for repetition-5. The code rate (message bits / channel uses) drops, while the residual decoding-error rate and the capacity ceiling <code>1 - H(p)</code> both shift. Predict which moves first before you check the lab.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a2-noisy-decoder.png" alt="A message bit passes through a repetition encoder, a binary symmetric channel flipping symbols at rate p, and a majority-vote decoder, with the code rate compared against the capacity 1 minus H of p">
+    <figcaption>The decoder pipeline: a message bit enters a repetition code, the binary symmetric channel flips symbols at rate <code>p</code>, a majority vote recovers the bit, and the achieved rate is checked against capacity <code>1 - H(p)</code>.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Project brief</h2>
+  <p>
+    Use a binary symmetric channel model. Pick a bit-flip probability, choose a
+    repetition or parity-based code, simulate decoding by hand for a few cases,
+    and compare the effective rate to channel capacity.
+  </p>
+  <div class="lab">
+    <p class="lab-title">Project lab - Capacity budget <span class="tag tag-lab">Browser lab</span></p>
+    <div class="channel-lab" data-p="0.08"></div>
+  </div>
+  <p>
+    Start with a repetition code because it is easy to reason about. Then use
+    the capacity lab to explain why repetition becomes wasteful: it spends many
+    channel uses per message bit even when the channel could support a higher
+    reliable rate with a better code.
+  </p>
+</section>
+
+<section>
+  <h2>Questions to answer</h2>
+  <ol>
+    <li>What is the raw bit-flip probability?</li>
+    <li>What redundancy does your code add?</li>
+    <li>What effective message rate does the code achieve?</li>
+    <li>Is that rate below the channel capacity?</li>
+    <li>What failure pattern does your simple decoder still miss?</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Stretch</h2>
+  <p>
+    Compare repetition-3, repetition-5, and a Hamming-style parity-check code.
+    Explain the latency, rate, and reliability trade-offs.
+  </p>
+</section>
+
+<section>
+  <h2>Acceptance criteria</h2>
+  <ul>
+    <li>The channel model and flip probability are stated explicitly.</li>
+    <li>The code rate is calculated as message bits divided by channel uses.</li>
+    <li>The empirical decoding rule is described, not just the encoder.</li>
+    <li>The conclusion compares the chosen rate with capacity.</li>
+  </ul>
+</section>
+
+
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A roommate reads you a locker combination over a noisy video call that garbles some digits. When a digit comes through smudged, you ask them to repeat it three times and write down the value you hear twice. That majority rule over a flip-prone channel is the repetition decoder you build here, and the call-quality percentage plays the role of the flip probability <code>p</code>.</p>
+    <p data-boundary>The example holds only while the garbled digits are independent. If the call freezes and corrupts a whole run of digits at once, several repeats fail together and the majority can land on the wrong value. The same break hits the formula <code>3p^2(1-p)+p^3</code>, which assumes each copy flips on its own. A rate below capacity is also necessary, not sufficient: it permits a reliable code to exist without promising your particular decoder reaches low error.</p>
+  </section>
+
+<section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How much redundancy repairs bits flipped with probability <code>p</code>?</p>
+      <ul class="card-points"><li>Need rare errors without wasted channel uses</li><li>Decoder must recover original bits</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Repetition coding out-votes binary symmetric channel noise</p>
+      <ul class="card-points"><li>Send one bit three times</li><li>Majority vote guesses the original</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Repetition-<code>n</code> sends <code>n</code> copies through a BSC</p>
+      <ul class="card-points"><li>Rate is <code>1/n</code> message bits per use</li><li>Error means more than half flip</li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Capacity and repetition error set the operational comparison</p>
+      <ul class="card-points"><li><code>C = 1 - H(p)</code> is reachable-rate limit</li><li>Repetition-3 error probability is <code>3p^2(1-p) + p^3</code></li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Repetition-3 at <code>p = 0.08</code> drops error below 8%</p>
+      <ul class="card-points"><li>Two or three flips give about 0.018</li><li>Rate <code>1/3</code> sits below capacity about 0.60</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">More repetition stops helping near <code>p = 0.5</code></p>
+      <ul class="card-points"><li>Capacity <code>1 - H(p)</code> goes to 0</li><li>Correlated bursts violate the BSC assumption</li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how your decoder turns a noisy binary symmetric channel into reliable bits: define the flip probability p, state the code and its rate (message bits / channel uses), give the decoding rule, and compare the rate to capacity 1 - H(p). Sentence five must say when repetition stops being worth it (p near 0.5, or bursty non-independent noise).</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+  <h2>How to reason about this</h2>
+  <div class="callout callout-note">
+    <p class="callout-title">Expert Check</p>
+    <p>
+      Whenever you report a result for this project, pin down three numbers together: the flip probability p, your code rate (message bits / channel uses),
+      and capacity 1 - H(p). A credible decoder runs below capacity and shows a measured error rate, not just an encoder description; if the rate exceeds capacity, no decoder can be reliable, and that is the first thing an expert checks.
+    </p>
+  </div>
+  <div class="callout callout-tip">
+    <p class="callout-title">Study Move</p>
+    <p>
+      Simulate before you trust algebra: run repetition-3 at p = 0.08 for many trials, count majority-vote failures, and compare the empirical error to the predicted 3p^2(1-p)+p^3.
+      Then change one knob at a time (p, code length, or code family) and predict whether the rate or the error moves first, before re-running the lab to confirm.
+    </p>
+  </div>
+  <h3>Check your understanding</h3>
+  <ul>
+    <li>What binary symmetric channel flip probability <code>p</code> and repetition length <code>n</code> does your decoder simulate?</li>
+    <li>How does the measured majority-vote error compare with <code>3p^2(1-p)+p^3</code> for repetition-3?</li>
+    <li>What changes when flips arrive in bursts instead of independently?</li>
+  </ul>
+  <h3>Show you understand</h3>
+  <p>
+    For <code>p=0.08</code>, compute the repetition-3 error formula, simulate 100000 trials, and compare both with the raw <code>8%</code> error.
+    Then replace independent flips with a two-bit burst and state why the formula no longer predicts the decoder.
+  </p>
+</section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a repetition decoder over a simulated noisy channel and measure its error rate against the formula.</p>
+    <ol>
+      <li>Pick a flip probability you can defend, for example <code>p = 0.08</code> from a flaky video call where about 8 in 100 digits arrive garbled. Write a script that sends a known message bit as <code>n</code> copies and flips each copy with probability <code>p</code>.</li>
+      <li>Decode by majority vote, run 100000 trials, and record the fraction of trials where the decoder outputs the wrong bit. That fraction is your measured error rate.</li>
+      <li>Predict the repetition-3 error with <code>3p^2(1-p) + p^3</code> before you run, then compare it to the measured rate from step 2.</li>
+      <li>Sanity-check against the capacity anchor: confirm your rate <code>1/n</code> sits below <code>C = 1 - H(p)</code>, and confirm the measured error drops far under the raw <code>p</code>.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your measured repetition-3 error at <code>p = 0.08</code> lands within a percent of the predicted <code>3p^2(1-p) + p^3 ≈ 0.018</code>, well below the raw <code>8%</code>, and your rate <code>1/3</code> sits under capacity <code>1 - H(0.08) ≈ 0.60</code>.</p>
+    <p class="project-stretch"><strong>Push further:</strong> sweep <code>p</code> from 0.05 toward 0.5 and plot measured error against capacity, then mark the point where added repetition stops buying reliability.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>BSC setup</td><td>The simulator flips each copy independently with the chosen <code>p</code>.</td></tr>
+          <tr><td>Majority formula</td><td>Measured repetition-3 error matches <code>3p^2(1-p)+p^3</code> within sampling error.</td></tr>
+          <tr><td>Capacity check</td><td>Rate <code>1/n</code> is compared with <code>1-H(p)</code>.</td></tr>
+          <tr><td>Sweep</td><td>The plot shows reliability fading as <code>p</code> approaches <code>0.5</code>.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "Repetition-3 had fewer errors in my run."</p>
+      <p><strong>Repair:</strong> If the formula row fails, rerun independent-flip trials with a fixed seed and compare against the exact count of two-or-three-flip failures.</p>
+    </div>
+  </section>
+
+<section class="module-check-pack">
+  <h2>Module check</h2>
+  <p>These questions test reasoning about the binary symmetric channel, code rate, majority-vote decoding, and the capacity ceiling you compare against.</p>
+  <div class="quiz" data-quiz-id="a2-noisy-decoder-q1">
+    <p class="quiz-q">For repetition-3 over a binary symmetric channel with flip probability p, why is the majority-vote decoding error 3p^2(1-p) + p^3 rather than p?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Because each of the three copies is decoded separately, so the errors simply add to 3p.</li>
+      <li data-correct="true">Because the vote is only wrong when at least two of the three independent copies flip, which is much rarer than a single flip when p is small.</li>
+      <li data-correct="false">Because repetition changes the channel's flip probability from p down to p^3 for every transmitted bit.</li>
+    </ul>
+    <div class="quiz-explain">Majority vote fails only on the events of exactly two flips (3p^2(1-p)) or all three flipping (p^3).</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a2-noisy-decoder-q2">
+    <p class="quiz-q">Your repetition-5 code sends 5 channel symbols per message bit. What is its code rate, and why does that number matter?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">Rate 1/5: it is message bits divided by channel uses, and reliable communication is only possible when it stays below the channel capacity 1 - H(p).</li>
+      <li data-correct="false">Rate 5: it is channel uses per message bit, and a higher rate always means a more reliable code.</li>
+      <li data-correct="false">Rate 1/5: it equals the bit-flip probability p, so it tells you the decoder's error rate directly.</li>
+    </ul>
+    <div class="quiz-explain">Code rate = message bits / channel uses = 1/5, and Shannon's theorem allows reliability only for rates below capacity.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a2-noisy-decoder-q3">
+    <p class="quiz-q">A classmate reports a code with rate 0.7 that "decodes perfectly" on a channel with p = 0.11, where 1 - H(0.11) is approximately 0.5. What should you conclude?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">The code is excellent because its rate is comfortably above the capacity number.</li>
+      <li data-correct="true">Something is wrong: a rate of 0.7 exceeds capacity 0.5, so no decoder can achieve arbitrarily low error on that channel.</li>
+      <li data-correct="false">Capacity is irrelevant for repetition-style codes, so a rate above 0.5 is fine here.</li>
+    </ul>
+    <div class="quiz-explain">Shannon's converse says any rate above capacity forces a bounded-away-from-zero error probability, so the claim is implausible.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a2-noisy-decoder-q4">
+    <p class="quiz-q">As the flip probability p moves from 0.05 toward 0.5, what happens to the channel capacity 1 - H(p) and to the value of adding more repetition?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">Capacity falls toward 0, so even very long repetition codes buy almost no reliable rate and the channel becomes nearly useless.</li>
+      <li data-correct="false">Capacity rises toward 1, so longer repetition codes become increasingly efficient.</li>
+      <li data-correct="false">Capacity stays fixed because it depends only on the code, not on the flip probability p.</li>
+    </ul>
+    <div class="quiz-explain">H(p) peaks at p = 0.5, driving 1 - H(p) to 0; a coin-flip channel carries no information no matter the code.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a2-noisy-decoder-q5">
+    <p class="quiz-q">The acceptance criteria require describing the decoding rule, not just the encoder. Why is that the load-bearing part of this project?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Because the encoder is trivial to write down while the decoder determines the code rate.</li>
+      <li data-correct="true">Because the same redundant symbols can be decoded by different rules, and the empirical error rate you compare to capacity depends on which rule the receiver actually uses.</li>
+      <li data-correct="false">Because the decoder sets the bit-flip probability p that the channel applies to each symbol.</li>
+    </ul>
+    <div class="quiz-explain">Reliability is a property of the encoder-and-decoder pair; without the decoding rule the measured error rate is undefined.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a2-noisy-decoder-q6">
+    <p class="quiz-q">Your BSC simulation assumes each bit flips independently with probability p, but the real link drops bits in correlated bursts. How does that break your repetition decoder's analysis?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">Bursts can flip several adjacent copies at once, so the independence assumption behind 3p^2(1-p)+p^3 fails and majority vote can lose more often than predicted.</li>
+      <li data-correct="false">Correlated noise only changes the code rate, leaving the predicted decoding-error formula exactly correct.</li>
+      <li data-correct="false">It makes no difference, because capacity 1 - H(p) already accounts for any pattern of flips.</li>
+    </ul>
+    <div class="quiz-explain">The error formula relies on independent flips; bursts violate that, so the BSC model and its predictions no longer apply.</div>
+  </div>
+</section>

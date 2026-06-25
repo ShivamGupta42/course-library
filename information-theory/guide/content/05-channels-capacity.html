@@ -1,0 +1,230 @@
+<header class="module-header">
+  <p class="module-eyebrow">Module 5</p>
+  <h1 id="main-heading">Noisy Channels and Capacity</h1>
+  <p class="module-lede">
+    A channel is a probabilistic system between sender and receiver. Capacity is
+    the limit on reliable communication through that system.
+  </p>
+</header>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>An input bit <code>x</code> enters the channel and crosses to the output through transition probabilities <code>p(y|x)</code>. The binary symmetric channel flips each bit with probability <code>p</code>, and the highest reliable rate that survives is <code>C = 1 - h2(p)</code> bits per use.</p>
+    <p data-example>You text a friend single yes/no answers, but one character in ten gets autocorrected to its opposite. That flip probability <code>p = 0.1</code> is a binary symmetric channel, and <code>1 - h2(0.1) ≈ 0.53</code> bounds how many true answers per character you can recover after enough texts.</p>
+    <p data-metaphor>Capacity is the safe speed on a foggy road, not the width of the lane. The lane width is how many bit-slots you can attempt per use; the flip rate <code>p</code> is the fog; <code>C</code> is the fastest you can still arrive without crashing into an error.</p>
+    <p data-test>Slide the flip probability <code>p</code> from 0 toward 0.5 and <code>C = 1 - h2(p)</code> collapses to zero. Push <code>p</code> past 0.5 and capacity climbs back, because a wire that usually flips is a wire with relabeled outputs.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/05-channels-capacity.png" alt="A binary symmetric channel: input bit x crosses to output y with flip probability p, and capacity C equals 1 minus h2 of p marks the reliable-rate ceiling">
+    <figcaption>Input bit <code>x</code> crosses to output <code>y</code> with flip probability <code>p</code>, and capacity <code>C = 1 - h2(p)</code> marks the reliable-rate ceiling.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>The channel model</h2>
+  <p>
+    A <span class="term" data-term="channel">channel</span> is described by
+    probabilities <code>p(y|x)</code>: if you send input <code>x</code>, the
+    receiver observes output <code>y</code> with that probability.
+  </p>
+  <p>
+    The sender chooses inputs, the channel adds uncertainty, and the receiver
+    decodes outputs. The core question is how much information can be sent
+    reliably per channel use.
+  </p>
+</section>
+
+<section>
+  <h2>Binary symmetric channel</h2>
+  <p>
+    The <span class="term" data-term="binary symmetric channel">binary symmetric
+    channel</span> flips each bit with probability <code>p</code>. Its capacity
+    is:
+  </p>
+  <pre><code>C = 1 - h2(p)</code></pre>
+  <p>
+    where <code>h2(p)</code> is the entropy of a Bernoulli variable with
+    probability <code>p</code>.
+  </p>
+  <div class="lab">
+    <p class="lab-title">Lab 5.1 - Binary symmetric channel capacity <span class="tag tag-lab">Browser lab</span></p>
+    <p class="objective">Move p from 0 to 0.5. Capacity falls to zero as output becomes pure noise.</p>
+    <div class="channel-lab" data-p="0.1"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Bandwidth is not capacity</h2>
+  <p>
+    Raw channel uses per second do not tell you how many reliable bits per
+    second are possible. Noise reduces the useful rate. Coding below capacity
+    can make errors arbitrarily rare in principle; trying to communicate above
+    capacity forces errors.
+  </p>
+  <div class="quiz" data-quiz-id="m5-capacity">
+    <p class="quiz-q">What is the capacity of a binary symmetric channel at <code>p=0.5</code>?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">1 bit per use</li>
+      <li data-correct="true">0 bits per use</li>
+      <li data-correct="false">0.5 bits per use</li>
+    </ul>
+    <div class="quiz-explain">At <code>p=0.5</code>, the output is independent of the input. It carries no information about what was sent.</div>
+  </div>
+</section>
+
+
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>The dorm Wi-Fi corrupts roughly one bit in twenty of your video call. Model that link as a binary symmetric channel with <code>p = 0.05</code>, and its capacity <code>1 - h2(0.05) ≈ 0.71</code> bits per use sets the ceiling. Error-correcting codes spend the remaining 0.29 bits per use to hold the picture together.</p>
+    <p data-boundary>The model assumes each bit flips independently. When the Wi-Fi drops bits in correlated bursts, a stretch of consecutive errors is not a memoryless binary symmetric channel, so <code>1 - h2(p)</code> using the average flip rate stops being the right capacity and you need a channel-with-memory model instead.</p>
+  </section>
+
+<section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How many real bits survive a wire flipping one in ten?</p>
+      <ul class="card-points"><li>Nine tenths ignores unknown flip locations</li><li>Exact reliable rate becomes capacity</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">A channel maps input <code>x</code> to output <code>y</code> probabilistically</p>
+      <ul class="card-points"><li>Transition rule is <code>p(y|x)</code></li><li>Capacity is near-perfect messages per use</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Capacity maximizes input information minus leftover receiver uncertainty</p>
+      <ul class="card-points"><li>Start from transition probabilities <code>p(y|x)</code></li><li>Symmetric flip channel: 50-50 input, leftover <code>h2(p)</code></li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead"><code>C = max_{p(x)} I(X;Y)</code> gives bits per channel use</p>
+      <ul class="card-points"><li>Binary symmetric channel: <code>C = 1 - h2(p)</code></li><li><code>h2(p)</code> pays for flip uncertainty</li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">At <code>p = 0.11</code>, the channel carries 0.5 bits</p>
+      <ul class="card-points"><li>Flip entropy <code>h2(0.11) &approx; 0.5</code>, so <code>C=0.5</code></li><li><code>p=0</code> gives 1; <code>p=0.5</code> gives 0</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Capacity is a ceiling, not an error-free promise</p>
+      <ul class="card-points"><li>Rates above <code>C</code> force errors up</li><li>Rates below <code>C</code> can become arbitrarily reliable</li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain what <code>p(y|x)</code> defines, why the binary symmetric channel's capacity is <code>1 - h2(p)</code>, what "reliable rate" means operationally, and why <code>p = 0.5</code> kills the channel. Sentence five must say what breaks the formula, for example correlated or non-symmetric noise.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+  <h2>How to reason about this</h2>
+  <div class="callout callout-note">
+    <p class="callout-title">Expert Check</p>
+    <p>
+      An expert recovers <code>C = 1 - h2(p)</code> from the picture rather than reciting it. The channel can carry one raw bit per use, but <code>h2(p)</code> bits of that pay for the receiver's uncertainty about whether each bit flipped. If you cannot explain why the subtracted term is exactly the flip entropy, you have memorized the formula instead of understanding it.
+    </p>
+  </div>
+  <div class="callout callout-tip">
+    <p class="callout-title">Study Move</p>
+    <p>
+      Keep the capacity curve in your head as a tool: it starts at 1 when <code>p = 0</code>, dips to 0 at <code>p = 0.5</code>, and rises back to 1 at <code>p = 1</code> because a wire that always flips is a wire with relabeled outputs. Sketch that U-shape from memory and you can sanity-check any binary-symmetric-channel claim in seconds.
+    </p>
+  </div>
+  <h3>Check your understanding</h3>
+  <ul>
+    <li>Why is the subtracted term <code>h2(p)</code> rather than the flip probability <code>p</code>?</li>
+    <li>What does maximizing mutual information over input distributions buy you, and which input wins for a symmetric flip channel?</li>
+    <li>What happens to capacity, and to your model, once the bit flips become correlated instead of independent?</li>
+  </ul>
+  <h3>Show you understand</h3>
+  <p>
+    Compute the capacity of a binary symmetric channel at <code>p = 0.2</code> by hand, then build one edge case such as <code>p = 0</code> or <code>p = 0.5</code> and explain the result. State the log base, the assumption of independent flips, and what each number means per channel use.
+  </p>
+</section>
+
+<section class="build-project" data-build-project>
+  <h2>Build it yourself</h2>
+  <p class="project-goal">Build a binary symmetric channel out of a real noisy process, measure its flip rate, and predict its capacity.</p>
+  <ol>
+    <li>Pick a process that corrupts bits you control, for example sending a friend a 200-character string of <code>0</code>s and <code>1</code>s through a lossy channel such as a photo of handwriting fed to an OCR app, or a voice note transcribed back to text. Record what you sent and what came back.</li>
+    <li>Align the two strings and count flips: divide the number of mismatched positions by the total to estimate <code>p</code>, then compute capacity <code>C = 1 - h2(p)</code> with <code>h2(p) = -p log2 p - (1-p) log2(1-p)</code>.</li>
+    <li>Predict the reliable rate: over 200 uses, <code>C</code> bits per use says you can recover at most about <code>200 C</code> bits of true message. Send a short coded message that repeats each bit three times and decode by majority vote, then check whether your measured error rate drops the way the capacity margin predicts.</li>
+    <li>Sanity-check against the anchors: a clean channel with no flips must read <code>p = 0</code> and <code>C = 1</code>, and a process that flips half the bits must read <code>p ≈ 0.5</code> and <code>C ≈ 0</code>.</li>
+  </ol>
+  <p class="project-check"><strong>You have it when</strong> your measured <code>p</code> yields a <code>C</code> between 0 and 1, the no-flip case returns <code>C = 1</code> and the coin-flip case returns <code>C ≈ 0</code>, and majority-vote repetition lowers your decoded error rate while staying under the <code>C</code> ceiling.</p>
+  <p class="project-stretch"><strong>Push further:</strong> measure whether your flips arrive in bursts rather than independently, and explain why <code>1 - h2(p)</code> on the average flip rate then overstates the true capacity of your link.</p>
+  <div class="self-check">
+    <h3>Self-check</h3>
+    <table class="rubric">
+      <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+      <tbody>
+        <tr><td>Flip estimate</td><td>Sent and received bits are aligned before estimating <code>p</code>.</td></tr>
+        <tr><td>Capacity</td><td><code>C=1-h2(p)</code> is between 0 and 1 with base-2 logs.</td></tr>
+        <tr><td>Reliability test</td><td>Repetition lowers decoded error while its effective rate stays below <code>C</code>.</td></tr>
+        <tr><td>Anchors</td><td>No flips give <code>C=1</code> and half flips give <code>C=0</code>.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+    <p><strong>Weak answer:</strong> "The channel is noisy, so I used repetition."</p>
+    <p><strong>Repair:</strong> If capacity or reliability fails, recalc <code>p</code> from aligned positions and compare the code rate with <code>C</code> before judging the decoder.</p>
+  </div>
+</section>
+
+<section class="module-check-pack">
+  <h2>Module check</h2>
+  <p>Each question probes why the capacity result holds and what its numbers mean operationally.</p>
+  <div class="quiz" data-quiz-id="05-channels-capacity-q1">
+    <p class="quiz-q">Why does the binary symmetric channel's capacity equal <code>1 - h2(p)</code> rather than just <code>1 - p</code>?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Because <code>p</code> bits are lost outright and only <code>1 - p</code> survive each use.</li>
+      <li data-correct="true">Because the cost is the receiver's uncertainty about whether each bit flipped, which is the Bernoulli entropy <code>h2(p)</code>, not the flip probability itself.</li>
+      <li data-correct="false">Because <code>h2(p)</code> is just a smoother approximation of <code>p</code> used for convenience.</li>
+    </ul>
+    <div class="quiz-explain">The channel removes the entropy of the noise variable, and that entropy is <code>h2(p)</code>, so capacity subtracts <code>h2(p)</code>, not <code>p</code>.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="05-channels-capacity-q2">
+    <p class="quiz-q">A binary symmetric channel has <code>p = 0.5</code>. What does its capacity of 0 bits per use mean operationally?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Each use still carries half a bit, just at half speed.</li>
+      <li data-correct="true">No coding scheme can make the output depend on the input, so no information can be sent reliably at any positive rate.</li>
+      <li data-correct="false">It means transmission is slow but error-free with enough repetition.</li>
+    </ul>
+    <div class="quiz-explain">At <code>p = 0.5</code> the output is statistically independent of the input, so the receiver learns nothing about what was sent.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="05-channels-capacity-q3">
+    <p class="quiz-q">A binary symmetric channel has flip probability <code>p = 0.9</code>. How does its capacity compare to a channel with <code>p = 0.1</code>?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">It is much lower, because the channel flips almost every bit.</li>
+      <li data-correct="true">It is identical, because <code>h2(0.9) = h2(0.1)</code> and the receiver can just invert every output to recover a <code>p = 0.1</code> channel.</li>
+      <li data-correct="false">It is negative, since the channel actively corrupts more than it transmits.</li>
+    </ul>
+    <div class="quiz-explain">A consistent flip is predictable: relabeling outputs turns <code>p = 0.9</code> into <code>p = 0.1</code>, and <code>h2</code> is symmetric about 0.5.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="05-channels-capacity-q4">
+    <p class="quiz-q">You try to transmit at a rate slightly above the channel capacity <code>C</code>. What does the theory predict?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">A small, fixed error rate proportional to how far above <code>C</code> you went.</li>
+      <li data-correct="true">The error probability cannot be driven to zero by any code; reliable communication is impossible above <code>C</code>.</li>
+      <li data-correct="false">Errors vanish as long as the code is long enough, just like below <code>C</code>.</li>
+    </ul>
+    <div class="quiz-explain"><code>C</code> is a hard ceiling: below it errors can be made arbitrarily small, but above it the error probability is bounded away from zero.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="05-channels-capacity-q5">
+    <p class="quiz-q">A real link drops bits in correlated bursts instead of independently. Why might <code>1 - h2(p)</code> using the average flip rate <code>p</code> mislead you?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">It cannot mislead you, since capacity depends only on the long-run flip rate.</li>
+      <li data-correct="true">The formula assumes a memoryless symmetric channel; with memory the errors are correlated, so the true capacity differs and needs a channel-with-memory model.</li>
+      <li data-correct="false">Bursts only change bandwidth, not capacity, so the formula still applies unchanged.</li>
+    </ul>
+    <div class="quiz-explain"><code>1 - h2(p)</code> is derived for independent flips; correlated noise violates that assumption, so the memoryless capacity no longer describes the link.</div>
+  </div>
+</section>

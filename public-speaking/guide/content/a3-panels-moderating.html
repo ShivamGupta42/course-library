@@ -1,0 +1,182 @@
+<!doctype html>
+<article class="module-page" data-module="a3-panels-moderating">
+  <h1 id="main-heading">Panels and Moderating</h1>
+  <p class="lede">A panel runs on three moving parts: who speaks next, how long each voice holds the floor, and which thread the room follows. A moderator points those parts at one shared question, spreads the airtime, and digs with follow-ups so the hour stays lively, fair, and on topic.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Moderating a panel is a turn-taking loop. The moderator opens a thread, hands the floor to one panelist, listens for the claim worth pulling on, then either follows up with that same panelist or passes the floor to another voice. Three levers control the room: who holds the floor, how long they hold it, and whether the next turn deepens the thread or opens a new one.</p>
+    <p data-example>Record yourself moderating a four-minute mock panel with two friends on the question "should our team return to the office." Watch the clip back with a stopwatch. Mark the start and end of every turn. You will see one friend held the floor for ninety seconds while the other got twenty, and that you opened a new topic before anyone answered the first one. The clip shows the airtime gap and the dropped thread on tape.</p>
+    <p data-metaphor>A moderator works like a host at a dinner table who keeps one conversation going for the whole table. The host catches the quiet guest's half-finished thought, asks the talkative guest to land their point, and steers every reply back to the dish everyone is tasting rather than letting three side chats break out.</p>
+    <p data-test>Re-cut the same clip and cap every answer at forty seconds, then hand the next turn to the quieter friend each time the louder one finishes. Count the turns again. Balanced airtime and a single unbroken thread show the three levers working together.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a3-panels-moderating.png" alt="A sequence diagram showing a moderator opening a thread, passing the floor to panelist A, following up, then passing to panelist B, with turn lengths marked">
+    <figcaption>A moderated panel turn loop: the moderator opens a thread, hands the floor to one panelist, follows up on the claim worth deepening, then passes to the next voice to balance airtime.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How does a moderator stop lopsided, off-topic panel drift?</p>
+      <ul class="card-points">
+        <li>Four panelists, one hour, one microphone</li>
+        <li>Sharpest claim goes untested</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Moderating spends a shared floor budget</p>
+      <ul class="card-points">
+        <li>Each turn uses one voice and one thread</li>
+        <li>Moderator controls speaker, length, and thread</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Panel state is speaker, thread, and time</p>
+      <ul class="card-points">
+        <li>Follow-up deepens the current thread</li>
+        <li>Pass hands the floor to a new speaker</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Panel is a sequence of turn triples</p>
+      <ul class="card-points">
+        <li>Speakers: <code>S = {p_1, ..., p_n}</code>; turns: <code>(speaker, thread, length)</code></li>
+        <li>Fairness: <code>airtime(p_i) ≈ T_panel / n</code>; on-topic traces to <code>q</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Thirty-second risk exchange gets a follow-up</p>
+      <ul class="card-points">
+        <li>Panelist A drifts after twenty seconds</li>
+        <li>"How big is that number?" lands cost claim</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Fair airtime breaks when value is uneven</p>
+      <ul class="card-points">
+        <li>Firsthand knowledge can deserve more time</li>
+        <li>Hostile exchange may need interruption</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a panel is a time budget spent over turns, how each turn fixes a speaker and a thread, how a follow-up deepens a thread while a pass spreads airtime, and how the moderator picks the next turn to keep things fair and on topic. Sentence five names one case where equal airtime is the wrong call, such as a panelist who alone holds the firsthand answer.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Before the panel, write the anchor question, the names, and the one claim you want to pull from each person, so every turn has a target.</p>
+        <p><strong>Representation:</strong> Sketch a turn loop on a card: open thread, pass to a voice, follow up on the live claim, pass to the next voice, and mark a rough time cap per turn.</p>
+        <p><strong>Evidence check:</strong> Watch the recording and tally airtime per panelist plus the count of threads that closed with an answer; balanced tallies and closed threads confirm the loop ran.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: record a mock panel, score it on airtime spread and on-topic threads, then re-run one exchange with a sharper follow-up and compare the two clips.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh recorded exchange, name the dropped thread, and write the one follow-up sentence that would have landed the claim.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: moderation, turn-taking, and follow-up questions. Read them as a chain. Moderation sets the anchor question and the budget, turn-taking spreads the floor across voices, and follow-up questions deepen each thread until it reaches an answer.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>moderation</td><td>Point every turn at one anchor question and a fixed time budget, then steer drifting answers back to it.</td><td>Confirm each turn's thread traces back to the anchor question you wrote down.</td></tr>
+<tr><td>turn-taking</td><td>Hand the floor so airtime lands near even across panelists, pulling in the quiet voice before the loud one repeats.</td><td>Tally airtime per panelist on the recording and check the spread stays close.</td></tr>
+<tr><td>follow-up questions</td><td>Ask the same panelist to go deeper on the live claim instead of moving on, naming the specific word to pull on.</td><td>Check that the follow-up quotes the panelist's own claim rather than opening a fresh topic.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You agree to moderate the Q&amp;A after a colleague's product demo at the monthly team meeting. Three engineers sit on the panel and the room has fifteen minutes. One engineer answers every question first and runs long, so the other two barely speak and the demo's hardest design question never gets an answer. You record the session on your phone, watch it back that evening, and see exactly where you let one voice eat the airtime and where you moved on before the design answer landed.</p>
+    <p data-boundary>The balance-the-airtime habit holds only when each panelist can answer the question on the table. When one engineer built the feature under discussion and the other two have never touched it, forcing equal turns trades a real answer for a fair-looking transcript. Read even airtime as the default, not the rule, and break it on purpose when one voice holds the firsthand knowledge the room came for.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> You moderate a three-person panel on "should we ship the feature this week," with twelve minutes and one anchor question. Walk this case to make the anchor question, the turn loop, and the airtime tally concrete before you run it live.</p>
+      <ol>
+        <li>Write the anchor question and one claim you want to pull from each of the three panelists.</li>
+        <li>Plan the opening loop: open the thread, pass to the first voice, follow up on their live claim, then pass to the second voice.</li>
+        <li>Set a rough time cap per turn so twelve minutes covers every voice at least twice.</li>
+        <li>After a mock run, tally airtime per panelist and mark any thread that closed without an answer, then name the follow-up that would have closed it.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap treats "thanks, let's hear from someone else" as the moderator's main move, so every answer gets a polite nod and a pass. Airtime looks balanced, yet no claim gets tested and the panel stays shallow.</p>
+    <p><strong>Correction move:</strong> Before you pass the floor, ask whether the live claim deserves one follow-up. Quote the panelist's own word, push for the number or the example, and only then pass. A pass that skips the obvious follow-up wastes the thread you just opened.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a follow-up question from memory and apply it to one answer in a panel you have watched.</li>
+      <li>Explain why even airtime can be the wrong target when one panelist holds the only firsthand answer.</li>
+      <li>State what changes in the turn loop when an audience question pulls the panel off the prepared thread.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Moderate a mock panel and show your airtime tally and your list of follow-ups for every thread.</li>
+      <li><strong>Conceptual:</strong> Explain to a first-time moderator why turn-taking and follow-ups pull against each other and how you trade them.</li>
+      <li><strong>Transfer:</strong> Start from the balanced product panel, move the surface case to a shortened panel where one person has the only firsthand answer, keep the airtime-as-budget model, and name the broken assumption: equal turns no longer equal useful moderation.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page plan for a panel you could moderate this month. Name the anchor question, the panelists, the one claim you want from each, and a rough time cap per turn. Add the three follow-up questions you would keep ready. A strong plan lets another moderator pick it up and run the same loop.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Record yourself moderating a short panel, then score the recording against a named rubric for airtime balance, on-topic threads, and follow-up depth.</p>
+    <ol>
+      <li>Recruit two or three people, pick one anchor question, and record a six-minute panel where you moderate. Save the clip so you can rewatch it.</li>
+      <li>Watch the recording with a stopwatch and tally airtime per panelist, then compute the gap between the loudest and quietest voice.</li>
+      <li>Mark every thread you opened and note whether it closed with an answer or got dropped at a pass.</li>
+      <li>Score the clip against the rubric: airtime spread (max 4), threads closed (max 3), follow-ups that quoted a live claim (max 3). Add the points for a total out of 10.</li>
+      <li>Re-cut one weak exchange in your head: write the single follow-up sentence that would have raised your follow-up score, and rerun a sanity bound by checking that capping each turn at forty seconds would have fit every voice into the six minutes.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your scored recording reaches at least 7 of 10 on the rubric, the airtime gap between your loudest and quietest panelist sits under thirty seconds, and every thread you opened either closed with an answer or has a written follow-up that would have closed it.</p>
+    <p class="project-stretch"><strong>Push further:</strong> moderate a second panel with a deliberately dominant speaker and score whether your interrupt-and-redirect moves pull the airtime gap back under thirty seconds without losing the thread.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+        <tr><td>Airtime tally</td><td>Each panelist's seconds are counted and the loudest-quietest gap is visible.</td></tr>
+        <tr><td>Follow-up choice</td><td>At least one live claim gets a quoted follow-up before the moderator passes.</td></tr>
+        <tr><td>Thread control</td><td>Audience questions and panelist drift are steered back to a useful thread.</td></tr>
+        <tr><td>Fairness with value</td><td>Airtime is balanced unless firsthand knowledge justifies a deliberate exception.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "I thanked everyone and moved to the next person evenly."</p>
+      <p><strong>Repair:</strong> If follow-up choice is weak, mark the strongest live claim and script one number-or-example follow-up before your next panel.</p>
+    </div>
+  </section>
+</article>

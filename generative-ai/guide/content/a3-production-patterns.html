@@ -1,0 +1,182 @@
+<!doctype html>
+<article class="module-page" data-module="a3-production-patterns">
+  <h1 id="main-heading">Production Patterns: Fallback, Retry, and Circuit Breaking</h1>
+  <p class="lede">A model call in production fails in ordinary ways: the API times out, returns a 529 overload, or hands back malformed JSON. Three patterns keep your pipeline answering. Retry buys you another attempt at a transient fault, fallback swaps in a cheaper or simpler path when the primary one stays down, and a circuit breaker stops hammering a dead dependency so you fail fast instead of timing out every request.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A production model call passes through three guards before it gives up. Retry catches a transient error and tries the same call again after a short backoff. If retries exhaust, fallback routes the request to a backup path, a smaller model or a cached answer. A circuit breaker watches the failure rate and, once it crosses a threshold, opens to send every request straight to the fallback without touching the failing dependency.</p>
+    <p data-example>Send the prompt "Summarize this 800-word support ticket in two sentences" to gpt-4o. The first call returns HTTP 529 (overloaded) after 4.2s and 0 output tokens. A retry with 1s backoff returns 529 again. The second retry succeeds in 1.8s, costs 0.9 cents for 1,180 input and 38 output tokens, and returns the summary. Three attempts, one usable answer, total latency 7.0s.</p>
+    <p data-metaphor>The circuit breaker works like the breaker panel in a house. When a downstream short keeps tripping current, the breaker opens so the wiring stops trying to push power into a fault. Requests skip the dead model and reach the fallback in milliseconds instead of waiting out a timeout every time.</p>
+    <p data-test>Set the breaker to open after 5 failures in 10 seconds. Fire 8 requests at a model returning 529. Count how many actually call the model: the first 5 do, then the breaker opens and requests 6 through 8 go straight to the fallback. Drop the threshold to 2 and rerun. Now only 2 requests touch the model before the breaker opens.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a3-production-patterns.png" alt="A request pipeline showing a model call wrapped by retry, then fallback to a backup model, with a circuit breaker that diverts traffic when the failure rate crosses a threshold">
+    <figcaption>A production model call guarded by three patterns: retry re-attempts transient errors, fallback routes to a backup path on exhaustion, and a circuit breaker opens under sustained failure to skip the dead dependency.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How keep answering through a ten-minute 529 incident?</p>
+      <ul class="card-points">
+        <li>Requests wait full 30-second timeout</li>
+        <li>Queue backs up; spinners and latency spike</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Retry transients; breaker stops sustained failures.</p>
+      <ul class="card-points">
+        <li>Fallback returns degraded answer instead of error</li>
+        <li>Sustained retries only waste time</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Retry policy, fallback chain, and breaker wrap calls.</p>
+      <ul class="card-points">
+        <li>Breaker states: closed, open, half-open</li>
+        <li>Threshold failures route to fallback</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Circuit breaker is a three-state failure machine.</p>
+      <ul class="card-points">
+        <li><code>CLOSED</code> -> <code>OPEN</code> at <code>threshold</code>; cooldown <code>T</code></li>
+        <li>Retry waits <code>base * 2^(k-1)</code>; fallback folds <code>h_1..h_n</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Three 529 attempts then gpt-4o-mini fallback.</p>
+      <ul class="card-points">
+        <li>Policy: 3 attempts, 1s base, threshold 5</li>
+        <li>Fallback returns "normal" in 0.6s for 0.02 cents</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Retries fail when errors are nontransient or unsafe.</p>
+      <ul class="card-points">
+        <li>400 or policy refusal repeats same failure</li>
+        <li>Partial streamed output can double-bill side effects</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how retry re-attempts a transient model error with backoff, how fallback routes an exhausted request to a cheaper backup model, and how a circuit breaker opens under sustained failure to skip the dead dependency. Name which error classes deserve a retry and which do not. Sentence five names one failure where retry makes things worse, such as repeating a 400 or double-billing a non-idempotent call.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Classify the error before you react to it. Retry transient errors (429, 529, timeouts, connection resets). Never retry deterministic ones (400, 401, content-policy refusal).</p>
+        <p><strong>Representation:</strong> Write the failure budget as numbers: max attempts, backoff base, breaker threshold, cooldown, and the fallback chain in order of cost.</p>
+        <p><strong>Evidence check:</strong> Run a forced-failure test that returns 529, confirm the breaker opens at the threshold count, and confirm a 400 takes zero retries.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: wrap one model call in a retry, add a fallback handler and watch a forced failure route to it, then add a breaker and measure how many calls reach a dead model before it opens.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh pipeline, name which errors retry and which fall back, and predict the request count that hits the model before the breaker trips.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three patterns carry the module: retry, fallback, and circuit breaker. Read them as a chain of defense. Retry handles the brief fault, fallback handles the persistent one with a degraded answer, and the breaker stops you from paying the timeout cost on every request once a dependency is clearly down.</p>
+    <table>
+      <thead><tr><th>Pattern</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>retry</td><td>Re-attempt a transient error (529, 429, timeout) with exponential backoff and jitter, capped at a max attempt count.</td><td>Confirm the error class is transient and the call is idempotent, so a repeat cannot double-charge or duplicate output.</td></tr>
+<tr><td>fallback</td><td>Route an exhausted or rejected request to the next handler in a chain: a smaller model, a cached answer, or a templated default.</td><td>Check that each fallback is cheaper or more available than the one above it and still returns a usable answer.</td></tr>
+<tr><td>circuit breaker</td><td>Count recent failures; once they cross a threshold, open and send requests straight to the fallback for a cooldown, then test recovery with one trial call.</td><td>Verify the breaker opens at the threshold and half-opens after the cooldown to probe recovery rather than staying open forever.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You run a nightly job that calls gpt-4o to tag 5,000 incoming support tickets. At 2am the provider has an incident and starts returning 529 on a third of calls. Without these patterns the job throws on the first sustained failure and leaves 4,200 tickets untagged by morning. With a 3-attempt retry, a fallback to gpt-4o-mini, and a breaker that opens after 20 failures in a minute, the job finishes: transient blips retry, the rest fall to the mini model, and the breaker keeps the run from stalling on full timeouts. Your morning eval shows tag accuracy dropped from 94% to 91% on the fallback batch, which you flag for re-tagging once the primary recovers.</p>
+    <p data-boundary>These patterns protect availability, not correctness. A fallback model that returns a fluent but wrong answer still counts as a "success" to the breaker, so failure-rate alone never tells you quality dropped. If your fallback hallucinates a ticket priority, retry and breaker logic happily serve it. Pair the patterns with an output check (schema validation, a confidence threshold, or an eval score) so a degraded answer registers as degraded, not as a healthy 200.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A 3-step pipeline tags a ticket, drafts a reply, then checks the reply against a policy. The drafting step calls a model that is currently flaky. Walk this case to make retry, fallback, and the breaker concrete before wiring them in.</p>
+      <ol>
+        <li>Name the error you expect on the drafting call (529 overload) and decide whether it is transient. It is, so retry applies.</li>
+        <li>Set a retry policy: 3 attempts, 1s base backoff with jitter. Write what happens if all three return 529.</li>
+        <li>Define the fallback: route to gpt-4o-mini with the same prompt. State the cost and latency you expect from the backup.</li>
+        <li>Add a breaker at threshold 5. Send 10 failing requests and count how many reach the flaky model before the breaker opens and the rest fall straight to mini.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap retries every error. A 400 from a malformed prompt, a 401 from a bad key, and a content-policy refusal all fail identically on the second and third try. Retrying them triples your latency and token spend and still returns the same error.</p>
+    <p><strong>Correction move:</strong> Split errors into retryable and terminal before the retry loop. Retry 429, 529, timeouts, and connection resets. Return terminal errors (400, 401, 403, policy refusal) on the first response and let them fall back or surface immediately.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a transient error from memory and name three status codes that deserve a retry and two that do not.</li>
+      <li>Explain why a circuit breaker reduces total latency during a sustained outage even though it returns no answer from the primary model.</li>
+      <li>State what changes in request volume reaching the model when you drop the breaker threshold from 5 to 2.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Wrap a single model call in a 3-attempt retry with exponential backoff and show the attempt log for a forced 529.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why fallback to a smaller model keeps the service answering during an outage and what quality cost it carries.</li>
+      <li><strong>Transfer:</strong> Original case: the drafting model is flaky with retryable 529s. Changed case: the prompt is malformed and returns 400. Invariant: errors must be classified before retry, fallback, or breaker logic acts. Broken assumption: every failure is retryable.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page resilience plan for a model call you actually run. List the error classes you expect and mark each retryable or terminal. State your retry policy, your fallback chain in order of cost, and your breaker threshold and cooldown. Then name the output check that catches a degraded-but-successful fallback answer. A strong plan lets a reader predict the request's path for any given failure.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a working script that wraps one model call with retry, fallback, and a circuit breaker, then prove each pattern fires with a forced-failure eval.</p>
+    <ol>
+      <li>Pick one real prompt (for example, "Classify this email as urgent or normal") and a primary model. Write a mock that returns 529 on demand so you can force failures without an outage.</li>
+      <li>Add a retry policy: 3 attempts, exponential backoff with jitter, retry only on 429/529/timeout. Log each attempt's status and latency.</li>
+      <li>Add a fallback chain: on retry exhaustion, call a smaller model with the same prompt; if that fails too, return a templated default. Record cost and latency at each tier.</li>
+      <li>Add a circuit breaker: threshold 5 failures in a rolling window, open for a 10s cooldown, half-open with one trial call. Fire 10 forced-failure requests and capture how many reach the primary before the breaker opens.</li>
+      <li>Run a forced-failure eval: assert (a) a 400 takes exactly 1 attempt, (b) a 529 sequence retries up to the cap then falls back, and (c) the breaker opens at the 5th failure and routes the rest to the fallback.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your eval scores 3 of 3 named criteria: terminal errors take one attempt, transient errors retry then fall back, and the breaker opens at the threshold count. Your attempt log measures the request path for each case and a sanity bound confirms calls-to-primary never exceed the threshold once the breaker is open.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a quality gate to the fallback path so a fluent-but-wrong answer scores below a rubric threshold and gets flagged for re-processing instead of counting as a clean success.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Retry policy</td><td>Only 429, 529, timeouts, and connection resets retry with capped backoff and jitter.</td></tr>
+          <tr><td>Fallback chain</td><td>Retry exhaustion moves to a smaller model or default, with cost and latency logged per tier.</td></tr>
+          <tr><td>Breaker behavior</td><td>The circuit opens after the threshold, cools down, and half-opens with one trial call.</td></tr>
+          <tr><td>Forced-failure eval</td><td>Forced 429 and 529 cases prove retry, fallback, breaker, and primary-call bounds fire.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "I retry failed requests and use a backup model."</p>
+      <p><strong>Repair:</strong> If terminal errors retry, split the error classes and rerun the forced-failure eval before adding another fallback.</p>
+    </div>
+  </section>
+</article>

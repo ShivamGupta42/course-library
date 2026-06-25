@@ -1,0 +1,184 @@
+<!doctype html>
+<article class="module-page" data-module="i2-compilers">
+  <p class="module-eyebrow">Systems and Theory</p>
+  <h1>Compilers and Interpreters</h1>
+  <p class="lede">This module teaches you to translate source code through lexing, parsing, semantic analysis, and code generation. It treats translation as a pipeline of small, checkable stages rather than a vocabulary list.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A compiler moves a program down a pipeline. The lexer turns characters into tokens, the parser turns tokens into an abstract syntax tree, semantic analysis checks types and scopes, and code generation emits target instructions. Each stage hands a cleaner representation to the next.</p>
+    <p data-example>You type <code>x = 3 + 4 * 2</code> into a grading-script editor on campus. The lexer reads the characters into tokens <code>x</code>, <code>=</code>, <code>3</code>, <code>+</code>, <code>4</code>, <code>*</code>, <code>2</code>. The parser groups them into a tree that puts <code>*</code> below <code>+</code>, so the program computes <code>3 + (4*2) = 11</code> rather than <code>(3+4)*2 = 14</code>.</p>
+    <p data-metaphor>The pipeline works like a registration form that passes through offices. The front desk splits your handwriting into fields (lexer), the clerk arranges fields into a structured record (parser), the registrar checks the record obeys the rules (semantic analysis), and the printer issues your schedule (code generation). A later office trusts the structure the earlier office produced.</p>
+    <p data-test>Remove operator precedence from the parser so it groups left to right. Now <code>3 + 4 * 2</code> parses as <code>(3+4)*2</code> and the generated code returns 14. The change shows the parser, not the lexer, decides meaning.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i2-compilers.png" alt="A compiler pipeline: source characters flow into a lexer producing tokens, a parser producing an abstract syntax tree, semantic analysis, and code generation emitting target code">
+    <figcaption>The compiler pipeline carries a program from raw characters to tokens, to an abstract syntax tree, through type and scope checks, and out as target instructions.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How does <code>x = 3 + 4 * 2</code> become bytes?</p>
+      <ul class="card-points">
+        <li>Campus grading script needs operations order</li>
+        <li>Machine cannot guess intent</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Translation stages turn text into instructions</p>
+      <ul class="card-points">
+        <li>Tokenize, parse tree, check rules</li>
+        <li>Walk tree and emit instructions</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Tokens, grammar, AST, and symbol table drive compilation</p>
+      <ul class="card-points">
+        <li>Lexer is a finite automaton</li>
+        <li>Parser builds tree; semantic analysis rejects violations</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Context-free grammar encodes precedence and nesting</p>
+      <ul class="card-points">
+        <li><code>expr -&gt; expr "+" term | term</code></li>
+        <li><code>term -&gt; term "*" factor | factor</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Parse <code>3 + 4 * 2</code> by hand</p>
+      <ul class="card-points">
+        <li>Tree: <code>(+ 3 (* 4 2))</code></li>
+        <li><code>*</code> child computes first; result is 11</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Ambiguous grammar makes one token stream build multiple trees</p>
+      <ul class="card-points">
+        <li><code>expr -&gt; expr "+" expr</code> can produce 11 or 14</li>
+        <li>Left recursion and undeclared names break stages</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a compiler turns <code>3 + 4 * 2</code> into the answer 11 using a lexer, a parser, an abstract syntax tree, and code generation. Sentence five names a grammar that is ambiguous and says why the compiler cannot pick a tree.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>For any translation question, name the stage that owns it. Tokenization questions belong to the lexer, structure and precedence belong to the parser and grammar, types and scopes belong to semantic analysis, and instruction choice belongs to code generation.</p>
+        <p><strong>Representation:</strong> Draw the abstract syntax tree before you reason about meaning. The tree, not the source text, carries precedence and evaluation order.</p>
+        <p><strong>Evidence check:</strong> Trace a small input through each stage and confirm the output of one stage is a legal input to the next.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Pick one expression, write its tokens, draw its tree, and emit a few stack instructions from memory. Then change one operator and redraw the tree before checking.</p>
+        <p><strong>Show you understand:</strong> You can parse a fresh expression and explain why precedence sits in the tree shape, not in the lexer.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are lexer, parser, and AST. Learn them as a connected pipeline: each stage has a definition, an input representation, a mechanism, and a way to check its output.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>lexer</td><td>Turn raw characters into a token stream, classifying each token by type such as number, identifier, or operator.</td><td>Feed it whitespace and comments and confirm it drops them while keeping token positions.</td></tr>
+<tr><td>parser</td><td>Apply grammar rules to assemble tokens into a tree whose shape encodes precedence and nesting.</td><td>Ask whether the grammar is ambiguous: can the same tokens build two trees?</td></tr>
+<tr><td>AST</td><td>Hold the program structure with grammar scaffolding stripped, so a tree walk can evaluate or generate code.</td><td>Check that operator precedence shows up as parent-child depth, not token order.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Every time you run a Python grading script or compile a Java assignment, this pipeline runs. A syntax error message like "unexpected token" comes from the parser failing to fit your tokens into the grammar, and a "name not defined" error comes from semantic analysis finding a symbol the table never recorded.</p>
+    <p data-boundary>An interpreter runs the same front end but skips code generation, walking the abstract syntax tree directly instead of emitting machine code. So a parse error surfaces the same way in both, but only the compiler produces a separate artifact you run later. Reading interpreter speed as a sign of a simpler front end misleads: the lexer and parser are identical.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A campus grading script needs to evaluate <code>3 + 4 * 2</code> from a config file. Make the lexer, parser, and AST visible before computing the answer.</p>
+      <ol>
+        <li>Name the input (the text <code>3 + 4 * 2</code>), what changes (the operators and operands), and what stays fixed (the grammar rules for precedence).</li>
+        <li>Choose the representation: write the token stream, then draw the abstract syntax tree the grammar produces.</li>
+        <li>Apply the model: walk the tree bottom up, computing <code>4 * 2 = 8</code> first, then <code>3 + 8 = 11</code>.</li>
+        <li>Audit the result: confirm the <code>*</code> node sits below the <code>+</code> node, which is what forces 11 rather than 14.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is believing the lexer decides operator precedence. The lexer only labels tokens, so it reads <code>3 + 4 * 2</code> as a flat list with no grouping.</p>
+    <p><strong>Correction move:</strong> Write the flat token stream first, then draw the tree the grammar builds, and notice precedence appears only when the parser nests the multiplication below the addition.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a lexer from memory and give one token it produces for <code>x = 3</code>.</li>
+      <li>Explain how the parser encodes operator precedence in the tree shape.</li>
+      <li>Describe a grammar that is ambiguous and the failure it causes.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Tokenize and parse <code>5 * 6 + 1</code>, draw the tree, and compute the result.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why the same compiler front end serves both a compiler and an interpreter.</li>
+      <li><strong>Transfer:</strong> Add a unary minus to the grammar, then state which stage changes and which trees gain a new node.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Compilers and Interpreters with four parts: the four-stage pipeline, a worked parse of <code>3 + 4 * 2</code>, the precedence misconception with its correction, and one transfer case such as adding a new operator. A strong artifact lets you parse a fresh expression by hand rather than only naming the stages.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a calculator that lexes, parses, and evaluates arithmetic expressions with correct operator precedence, then confirm the tree shape drives the answer.</p>
+    <ol>
+      <li>Gather five real expressions you would type, such as <code>3 + 4 * 2</code>, <code>10 - 2 - 3</code>, and <code>2 * 3 + 4 * 5</code>.</li>
+      <li>Write a lexer that emits tokens and a recursive-descent parser whose <code>expr</code>, <code>term</code>, and <code>factor</code> rules encode precedence, then evaluate the tree.</li>
+      <li>Predict each result by hand from the tree you draw, then run the calculator and compare.</li>
+      <li>Sanity-check against a limiting case: a single number like <code>7</code> must parse to a one-node tree and return 7, and a flat left-associative chain like <code>10 - 2 - 3</code> must return 5, not 11.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your calculator returns 11 for <code>3 + 4 * 2</code>, 5 for <code>10 - 2 - 3</code>, and 26 for <code>2 * 3 + 4 * 5</code>, matching the tree you drew by hand.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add parentheses to the grammar and confirm <code>(3 + 4) * 2</code> now returns 14 by lifting the addition above the multiplication in the tree.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Token stream</td><td>The lexer output lists numbers and operators without adding precedence.</td></tr>
+          <tr><td>AST shape</td><td>The tree groups multiplication, subtraction, and unary cases according to the grammar.</td></tr>
+          <tr><td>Evaluation match</td><td>The calculator answers match the hand-drawn tree for all required expressions.</td></tr>
+          <tr><td>Stage diagnosis</td><td>Errors are attributed to lexer, parser, semantic analysis, or evaluation correctly.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The calculator gave the right answer once."</p>
+      <p><strong>Repair:</strong> If AST shape is weak, draw the tree for <code>3 + 4 * 2</code> and evaluate from the leaves up.</p>
+    </div>
+  </section>
+</article>

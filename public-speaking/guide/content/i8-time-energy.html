@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="i8-time-energy">
+  <h1 id="main-heading">Managing Time and Energy</h1>
+  <p class="lede">A talk has two clocks running at once: the wall clock that says how many minutes you get, and the energy clock that says how alert your audience stays. Pace your material against the first and shape your delivery against the second, and you finish on time with the room still leaning in.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Managing a talk packs two budgets into one performance: a time budget that splits your minutes across the open, body, and close, and an energy curve that tracks how much attention the room can give you minute by minute. You spend time as you speak, and you spend the audience's attention faster than you think. The plan works when your heaviest content lands where the energy is highest and you reach the close with a minute to spare.</p>
+    <p data-example>You record a six-minute talk on your phone and rewatch it. The opening story runs ninety seconds, the first point runs two minutes, the second point runs two minutes, and you planned thirty seconds to close. On the replay you cross the six-minute mark mid-sentence in the second point, so the close gets cut and your voice flattens after minute four. The recording shows both clocks failing at once.</p>
+    <p data-metaphor>A talk runs like a conversation at a dinner where the host will clear the plates at a fixed time. You watch the table the way you watch a listener across from you: when their eyes drift, you raise your energy or move on, and you keep glancing at how much time the meal has left so you reach the toast before the plates leave.</p>
+    <p data-test>Rewatch your recording and mark the timestamp where you start the close. Subtract it from your time limit. If that gap is negative, cut thirty seconds from the longest middle section and re-record. Watch whether the close now lands inside the limit and whether your energy lifts back up for the final lines.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i8-time-energy.png" alt="An energy curve across a talk's timeline, rising at the open, dipping in the mid-body, and lifting again at the close, with time-budget markers dividing the minutes">
+    <figcaption>The energy curve of a talk plotted against its time budget: attention peaks at the open, sags in the middle body, and must be lifted again to land the close before the clock runs out.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How do you cut eight minutes into six without losing attention?</p>
+      <ul class="card-points">
+        <li>Room listens hardest in first minute</li>
+        <li>Middle drift demands strongest delivery placement</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Time is budget; attention is curve</p>
+      <ul class="card-points">
+        <li>Open, body, close split fixed minutes</li>
+        <li>Pace, story, or volume can lift the sag</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Total time, section durations, attention per minute</p>
+      <ul class="card-points">
+        <li>Durations must sum to <code>T</code> or less</li>
+        <li>Mode switches raise attention before you stand up</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Budget and attention become section payoff</p>
+      <ul class="card-points">
+        <li><code>sum(d_i) + buffer = T</code>, <code>buffer >= 0</code></li>
+        <li>Payoff: <code>w_i * avg(a(t))</code>; cut lowest <code>w_i</code>/minute</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Thirty-second open that runs forty seconds</p>
+      <ul class="card-points">
+        <li>Over by a third before body starts</li>
+        <li>Twenty-five-second rewrite gains fifteen seconds buffer</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Plan breaks when time or attention curve changes</p>
+      <ul class="card-points">
+        <li>Floor question eats two minutes</li>
+        <li>Post-lunch graveyard starts low</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a time budget splits minutes across sections with a buffer, how the energy curve starts high and sags in the middle, and how you place your most important section where attention peaks. Sentence four explains how cutting the lowest-value minute keeps the close intact. Sentence five names a case that breaks the plan, such as a Q and A that overruns or a post-lunch audience.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>List your sections, the planned duration of each, and the buffer before you rehearse a single line aloud.</p>
+        <p><strong>Representation:</strong> Write the section list with a duration beside each, sum the durations, and confirm the total plus buffer equals your time limit.</p>
+        <p><strong>Evidence check:</strong> Record one full run, mark the timestamp where the close begins, and confirm it sits inside the limit with energy rising into the final lines.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: build the time budget on paper, record a run and mark the real durations against it, then cut the lowest-value minute and re-record to check the close lands on time.</p>
+        <p><strong>Show you understand:</strong> You can take a new topic, budget it to a fixed limit, and name which section you would cut first and why.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: time budget, energy curve, and cutting for time. Read them as a chain. Split your minutes into a budget, map the attention curve onto those minutes, then cut the lowest-value section until the budget holds and the peaks line up.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>time budget</td><td>Assign a planned duration to each section and leave a buffer so the durations sum to your limit or less.</td><td>Confirm the durations plus buffer equal the time limit and the buffer is not zero.</td></tr>
+<tr><td>energy curve</td><td>Mark which minutes carry high attention and which sag, then place your key section in a high-attention window.</td><td>Check that your most important section sits where the curve peaks, not in the mid-body sag.</td></tr>
+<tr><td>cutting for time</td><td>Drop or shorten the section with the lowest value per minute until the total fits the budget.</td><td>Confirm the close survives the cut and the section you removed had the least importance per minute.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You record yourself giving a five-minute toast for a friend's send-off and rewatch it on your phone that night. The opening anecdote runs strong, but you ramble through two middle stories that blur together, and you hit five minutes still setting up the punchline, so the toast ends with a mumbled "anyway, cheers." Plotting the recording against a time budget shows the two middle stories each ran past their slot and your energy flattened by minute three, which is why the ending landed weak even though the open was sharp.</p>
+    <p data-boundary>The energy curve assumes an audience that starts alert and a clock you control. It misfires when you speak right after lunch to a tired room, when a moderator cuts your time in half on the spot, or when an audience question hijacks two minutes mid-body. In those cases attention starts low or the budget shrinks live, so a plan that opened high and cut the middle now needs you to front-load the close and drop a whole section in the moment.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> You have a four-minute slot and a recording of a five-minute draft. The draft has an open, two points, and a close. Walk this case to make the time budget, energy curve, and the cut concrete before re-recording.</p>
+      <ol>
+        <li>Watch the recording and write the real duration of each of the four sections from the timestamps.</li>
+        <li>Sum the durations and find how far over four minutes you ran.</li>
+        <li>Mark which section carries the least value per minute and which minutes show the lowest energy on the replay.</li>
+        <li>Cut or shorten the lowest-value section so the total fits four minutes with a buffer, then confirm the close still lands.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap treats speaking faster as the way to fit more material. Rushing crams the words in but drops the energy curve to a flat drone, so the audience tunes out and the close lands on a room that stopped listening.</p>
+    <p><strong>Correction move:</strong> Instead of speeding up, cut the lowest-value section. Re-record and confirm your pace stays steady and the energy lifts into the close, rather than checking only that the words fit the clock.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a time budget from memory and apply it to a five-minute talk with an open, two points, and a close.</li>
+      <li>Explain why placing your strongest point in the mid-body sag weakens the talk even when the timing fits.</li>
+      <li>State what you cut first when a draft runs a minute over and why that choice protects the close.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Take a recorded draft that runs over, write each section's real duration, and cut it to fit the limit with a buffer.</li>
+      <li><strong>Conceptual:</strong> Explain to a friend why the close needs reserved time and where on the curve the key point belongs.</li>
+      <li><strong>Transfer:</strong> Start from the six-minute talk that ran eight, move the surface case to a post-lunch four-minute slot, keep the time-budget and energy-curve model, and name the broken assumption: the open no longer begins on a natural attention peak.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Record a talk you actually have to give this month and rewatch it once. Write each section's real duration from the timestamps, mark where the close begins, and note the minutes where your energy sagged on screen. Cut the lowest-value section, re-record, and write a short note on what the second take fixed. A strong artifact lets a viewer see the close land inside the limit with energy rising into the final lines.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Record a real talk, score it against a time-and-energy rubric, then re-record once and prove the score went up.</p>
+    <ol>
+      <li>Pick a talk you owe someone this month and set its time limit. Write a time budget that splits the limit across open, body sections, and close, leaving a buffer.</li>
+      <li>Record one full run on your phone and rewatch it with the budget beside you. Write the real duration of each section and the timestamp where the close begins.</li>
+      <li>Score the take against four named criteria: finished inside the limit, close had its reserved time, energy rose into the final lines, and the key point sat in a high-attention minute. Give each a yes or no.</li>
+      <li>Cut the lowest-value section, re-record, and re-score against the same four criteria. Run a sanity bound: a four-minute talk with four equal sections gives each roughly one minute, so any single section past ninety seconds is your first cut.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your second recording scores yes on all four rubric criteria where the first take scored no on at least one, and the close lands inside the time limit with your energy visibly rising into the final lines.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a live curveball to the rubric by having someone interrupt with a thirty-second question mid-body, then re-score whether you still landed the close on time.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+        <tr><td>Time budget</td><td>Open, body sections, close, and buffer are assigned minutes before recording.</td></tr>
+        <tr><td>Actual timestamps</td><td>The replay records real section durations and the timestamp where the close begins.</td></tr>
+        <tr><td>Energy placement</td><td>The key point lands in a high-attention window and the close rises in energy.</td></tr>
+        <tr><td>Cut decision</td><td>The rerecord removes the lowest-value section instead of rushing the whole talk.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, with actual timestamps required.</p>
+      <p><strong>Weak answer:</strong> "I talked faster and finished close enough to time."</p>
+      <p><strong>Repair:</strong> If the cut decision is weak, identify the longest low-value middle section, remove it, and rerecord at a steady pace.</p>
+    </div>
+  </section>
+</article>

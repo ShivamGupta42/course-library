@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="02-dominance-best-response">
+  <h1>Dominance and Best Response</h1>
+  <p class="lede">A best response is the action that maximizes your payoff once you fix a belief about what the other players do. A strategy is dominated when some other strategy beats it against every opponent action, so a rational player never plays it.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Lay the game out as a payoff table. For each of your actions, find your best response to each column the opponent might pick. If one of your rows scores worse than another row in every column, that row is dominated and you delete it. What survives repeated deletion is what rational players can justify.</p>
+    <p data-example>Two roommates each choose Clean or Slack on chore night. Cleaning costs you effort but a filthy dorm costs you more, so Clean beats Slack for you whether your roommate cleans or slacks. Clean dominates Slack, so you clean regardless of what your roommate does, and the same logic predicts they clean too.</p>
+    <p data-metaphor>A dominated strategy is a chess opening that loses material in every line your opponent can reply with. You discard it without reading your opponent's mind, because no belief about their reply rescues it.</p>
+    <p data-test>Cut the cost of a dirty dorm until a clean room is worth less to you than the effort of cleaning. Now Slack beats Clean in at least one column, the dominance disappears, and your best response flips to depend on what your roommate does.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/02-dominance-best-response.png" alt="A two-by-two payoff matrix with each player's best-response payoff circled per column and the dominated row struck through">
+    <figcaption>A payoff matrix with each player's best response marked in every column and the dominated row struck out, the move that elimination removes first.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Which chore-night action can each roommate pick without guessing?</p>
+      <ul class="card-points">
+        <li>Each wants the dorm clean.</li>
+        <li>Each wants to skip effort.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Best responses depend on others; dominance needs no guess.</p>
+      <ul class="card-points">
+        <li>Fix the opponent, then maximize payoff.</li>
+        <li>Another strategy pays more in every column.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Players, actions, payoffs, beliefs, and deletable losing rows.</p>
+      <ul class="card-points">
+        <li>Belief fixes the payoff-maximizing row.</li>
+        <li>Strict dominance deletes rows beaten every column.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead"><code>s'</code> strictly dominates <code>s</code> when every opponent action loses.</p>
+      <ul class="card-points">
+        <li><code>u_i(s', a) &gt; u_i(s, a)</code> for every <code>a</code>.</li>
+        <li>Iterated deletion leaves the rationalizable set.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Prisoner's Dilemma: Confess or Stay silent.</p>
+      <ul class="card-points">
+        <li>Confess pays more in both opponent columns.</li>
+        <li>Both confess, though both silent pays more.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Dominance vanishes when no row wins every column.</p>
+      <ul class="card-points">
+        <li>Shrink dorm-mess cost or move first.</li>
+        <li>Term repetition makes beliefs matter.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain a best response, strict dominance, iterated deletion, and rationalizability, using the Prisoner's Dilemma. Sentence five names a game where no strategy is dominated and the method predicts nothing.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Compare strategies against every opponent action and only eliminate when the dominance claim is justified.</p>
+        <p><strong>Representation:</strong> Build a payoff table, game tree, belief table, mechanism rule, or welfare comparison before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Verify players, actions, information, timing, payoff comparisons, unilateral deviations, and incentive compatibility.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: model the game, solve the equilibrium or incentive claim, then change one assumption and predict the new behavior.</p>
+        <p><strong>Show you understand:</strong> You can explain dominance with a fresh strategic example and a failed-example boundary case.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The core concepts are dominance, best response, rationalizability. Learn them as a chain: model primitives, strategic reasoning, equilibrium or design conclusion, and welfare critique.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>dominance</td><td>Use dominance to explain the campus example in plain language, then define it from memory.</td><td>Verify players, beliefs, deviations, and payoff comparisons.</td></tr>
+<tr><td>best response</td><td>Connect best response to the example, then name one situation where the analogy stops working.</td><td>Ask what changes if best response is hidden, noisy, repeated, or strategically manipulated.</td></tr>
+<tr><td>rationalizability</td><td>Connect rationalizability to the example, then name one situation where the analogy stops working.</td><td>Ask what changes if rationalizability is hidden, noisy, repeated, or strategically manipulated.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>On a group project, submitting solid work strictly dominates coasting when your grade tracks the final product and a failed submission hurts you more than the effort to contribute. Each teammate reasons the same way, so contribution survives iterated deletion and you predict the outcome before anyone announces a plan.</p>
+    <p data-boundary>Dominance predicts a single outcome only when one strategy wins in every column. Coordination games like picking which dining hall to meet at have no dominated strategy, so deletion removes nothing and you need a richer concept than best response alone to call the result.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Use two roommates deciding whether to clean, two teams splitting project work, or clubs bidding for the same room to model dominance and best response. Use this small case to make dominance, best response, rationalizability visible before solving.</p>
+      <ol>
+        <li>Name the players, actions, information, timing, and payoff-relevant outcomes.</li>
+        <li>Choose a representation: payoff matrix, game tree, type table, matching instance, mechanism rule, or network diagram.</li>
+        <li>Apply the strategic model: compare strategies against every opponent action and only eliminate when the dominance claim is justified.</li>
+        <li>Audit the answer by checking deviations, beliefs, equilibrium stability, welfare, and distributional effects.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is deleting an action because it feels bad in one column. A strictly dominated action must lose to the same alternative in every opponent column; otherwise it may still be a best response under some belief.</p>
+    <p><strong>Correction move:</strong> Before deleting Clean or Slack, write both payoff comparisons across all opponent actions and circle the column where the dominance claim would fail.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define dominance from memory and give a strategic example.</li>
+      <li>Explain how the idea of best response changes the incentive analysis.</li>
+      <li>Describe a case where rationalizability would mislead you if payoffs or information changed.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> In a two-action payoff table, prove one row dominates by writing the two column inequalities.</li>
+      <li><strong>Conceptual:</strong> Explain why a best response depends on a belief while a dominant strategy does not.</li>
+      <li><strong>Transfer:</strong> Start from the dorm-cleaning dominance case, then lower the dirt cost until Slack beats Clean in one column; the invariant is column-by-column comparison, while the broken assumption is that one action wins everywhere.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page dominance audit: payoff table, every strict-dominance inequality, the iterated deletion trace, and one changed payoff where deletion stops. A strong artifact shows exactly which column makes a strategy removable.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Take a real two-person choice you face this week and solve it by iterated deletion of dominated strategies, then test your prediction against what actually happens.</p>
+    <ol>
+      <li>Pick a real situation with one other person and two clear actions each, such as you and a roommate deciding whether to split a grocery run. Write the payoff each of you gets in all four action profiles using rough numbers for time and money saved.</li>
+      <li>For each player, scan the two rows: if one row beats the other in every column, mark it dominant and delete the loser. Repeat the scan after each deletion until nothing more drops.</li>
+      <li>Predict the surviving action profile, then run the situation for real and record what each person chose.</li>
+      <li>Sanity-check against the limiting case: shrink one payoff until no row wins every column and confirm the dominance disappears, so deletion no longer names a single outcome.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your payoff table predicts the profile both people actually played, and you can point to the exact column comparison that made one action dominant.</p>
+    <p class="project-stretch"><strong>Push further:</strong> rebuild the table as a coordination game with no dominated strategy and show that iterated deletion returns the full action set, so best response alone fixes nothing.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Dominance scan</td><td>One action is compared against the alternative in every opponent column before any deletion.</td></tr>
+          <tr><td>Deletion trace</td><td>Each removed strategy has a cited dominating strategy and payoff comparison.</td></tr>
+          <tr><td>Prediction check</td><td>The surviving profile is compared with the real observed choice or a plausible belief.</td></tr>
+          <tr><td>No-dominance limit</td><td>A changed payoff removes dominance and leaves the richer best-response problem visible.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including Dominance scan.</p>
+      <p><strong>Weak answer:</strong> "I deleted Slack because cleaning feels better overall."</p>
+      <p><strong>Repair:</strong> If Deletion trace is weak, rebuild the table and write the two column-by-column inequalities that justify each deletion.</p>
+    </div>
+  </section>
+</article>

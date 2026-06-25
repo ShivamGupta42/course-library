@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="04-energy-momentum">
+  <h1>Energy, Momentum, and Collisions</h1>
+  <p class="lede">This module teaches you to choose the conservation law that simplifies a dynamics problem. You read off whether momentum, kinetic energy, or both survive an interaction, then solve with the law that does the least work.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Total momentum <code>p = mv</code> stays fixed whenever no outside force acts, so the vector sum before a collision equals the vector sum after. Kinetic energy <code>KE = &frac12;mv&sup2;</code> survives only when the collision is elastic. Naming which quantity is conserved picks the equation before you plug in numbers.</p>
+    <p data-example>Two lab carts on a track, one loaded at 2 kg moving 0.5 m/s and one empty at 1 kg at rest, stick together on impact. Momentum before is <code>2(0.5) + 1(0) = 1.0</code> kg&middot;m/s, so the joined 3 kg pair must leave at <code>1.0 / 3 = 0.33</code> m/s. You solved the exit speed without a single force or friction value.</p>
+    <p data-metaphor>Momentum behaves like cash in a closed room: people trade it back and forth, but the total in the room never changes until someone outside reaches in. Kinetic energy is cash that can be spent on heat and dents, so an inelastic collision burns some of it.</p>
+    <p data-test>Make the two carts bounce apart elastically instead of sticking. Momentum still sums to 1.0 kg&middot;m/s, but now kinetic energy is also conserved, so you need both equations and the carts leave at different speeds than the 0.33 m/s shared value.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/04-energy-momentum.png" alt="Two carts approaching, colliding, and separating, with the total momentum vector unchanged across the impact and kinetic energy split between conserved and lost">
+    <figcaption>Total momentum before a collision equals total momentum after; kinetic energy is conserved in an elastic collision and partly lost in an inelastic one.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Two colliding carts: predict exit speeds without impact forces.</p>
+      <ul class="card-points">
+        <li>Known: masses and starting speeds.</li>
+        <li>Unknown: force curve and contact time.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Equal opposite pushes preserve the pair's total momentum.</p>
+      <ul class="card-points">
+        <li>Deformation or heat removes kinetic energy.</li>
+        <li>Clean bounce keeps kinetic energy.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead"><code>m</code>, <code>v</code>, <code>p = mv</code>, and contact-time force are enough.</p>
+      <ul class="card-points">
+        <li>Third-law impulses cancel over <code>&Delta;t</code>.</li>
+        <li>Vector directions decide momentum signs.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Impulse <code>F&Delta;t = &Delta;p</code> explains conserved collision momentum.</p>
+      <ul class="card-points">
+        <li>Use momentum balance <code>m&#8321;v&#8321; + m&#8322;v&#8322; = m&#8321;v&#8321;' + m&#8322;v&#8322;'</code>.</li>
+        <li>Elastic cases add <code>&frac12;m&#8321;v&#8321;&sup2; + &frac12;m&#8322;v&#8322;&sup2; = &frac12;m&#8321;v&#8321;'&sup2; + &frac12;m&#8322;v&#8322;'&sup2;</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">A 2 kg cart sticks to a 1 kg cart.</p>
+      <ul class="card-points">
+        <li>Momentum: <code>(2)(0.5) = (3)v'</code>, so <code>v' = 0.33</code> m/s.</li>
+        <li>Energy drops <code>0.25</code> J to <code>0.17</code> J; <code>0.08</code> J heats deformation.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Outside impulse leaks momentum through the system boundary.</p>
+      <ul class="card-points">
+        <li>Hand, friction, or wall absorbs recoil.</li>
+        <li>Account for external <code>F&Delta;t</code>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why momentum is conserved in a collision, how the impulse-momentum theorem proves it, what separates an elastic from an inelastic collision, and how you pick which conservation law to apply. Sentence five names a case where momentum conservation breaks because an external force enters.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Before solving, decide which quantities survive the interaction: momentum is conserved whenever no external force acts, and kinetic energy is conserved only in an elastic collision. State both verdicts and then pick the equation that needs no force-versus-time detail.</p>
+        <p><strong>Representation:</strong> Draw a momentum ledger with one row per object and before-and-after columns, signing each velocity by direction.</p>
+        <p><strong>Evidence check:</strong> Confirm the answer with dimensions (kg&middot;m/s for momentum), a limiting case (equal masses in a head-on elastic collision swap velocities), and the sign of each final velocity.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Work one two-cart collision per day: write the momentum equation, solve for the exit speeds, then compute kinetic energy before and after to label it elastic or inelastic.</p>
+        <p><strong>Show you understand:</strong> You predict whether a given collision keeps or loses kinetic energy before computing it, using only how the objects separate.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are work, impulse, and elasticity. Learn them as a connected system: each has a definition, a representation, a calculation, and an evidence check.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>work</td><td>Compute <code>W = Fd cos&theta;</code> to find the energy a force adds to or removes from an object, which sets the change in kinetic energy.</td><td>Confirm units land in joules and the sign matches whether the force speeds the object up or slows it down.</td></tr>
+<tr><td>impulse</td><td>Compute <code>J = F&Delta;t = &Delta;p</code> to find how a force over a time interval changes an object's momentum, even without the detailed force curve.</td><td>Check that impulse and momentum change carry the same units, kg&middot;m/s, and the same direction.</td></tr>
+<tr><td>elasticity</td><td>Compare kinetic energy before and after a collision to label it elastic (energy conserved) or inelastic (energy lost to heat and deformation).</td><td>Verify that momentum is conserved either way, and that any kinetic-energy drop is zero only in the elastic case.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>When you catch a thrown football, you pull your hands back as it arrives. The ball's change in momentum is fixed by its mass and incoming speed, so stretching the contact time <code>&Delta;t</code> lowers the peak force <code>F = &Delta;p / &Delta;t</code> your hands feel. The same impulse logic explains why airbags and crumple zones save lives: they lengthen the stopping time and cut the force.</p>
+    <p data-boundary>Momentum conservation holds only for the whole interacting system with no external force. Track a single cart through a collision and its momentum changes, since its partner pushed on it. Pick a boundary that leaks force, such as one cart while a hand grips the other, and the conservation equation gives a wrong answer.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A 60 kg skater glides at 3 m/s and catches a 5 kg medicine ball thrown toward her at 4 m/s along the same line. Find her speed right after the catch.</p>
+      <ol>
+        <li>Name the system as skater plus ball, with no external horizontal force during the brief catch, so total momentum stays fixed.</li>
+        <li>Build the momentum ledger: before, <code>(60)(3) + (5)(-4) = 180 - 20 = 160</code> kg&middot;m/s, signing the ball negative since it moves opposite the skater.</li>
+        <li>Apply conservation: the combined 65 kg pair carries 160 kg&middot;m/s, so <code>v' = 160 / 65 = 2.46</code> m/s in the skater's original direction.</li>
+        <li>Audit the result: the speed dropped from 3 m/s, which fits, since the oncoming ball pushed back; kinetic energy fell, confirming an inelastic catch.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>Students often assume kinetic energy is conserved in every collision because momentum is. Momentum is conserved in all collisions with no external force, but kinetic energy is conserved only when the collision is elastic. Apply energy conservation to an inelastic crash and you compute exit speeds that are too high.</p>
+    <p><strong>Correction move:</strong> Before writing the energy equation, ask whether the objects stick, dent, or generate heat. If they do, drop the kinetic-energy equation and solve from momentum alone.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>State the impulse-momentum theorem and explain why a longer contact time lowers the peak force for a fixed change in momentum.</li>
+      <li>Explain why momentum conservation lets you solve a collision without knowing the force between the objects.</li>
+      <li>Describe a collision where assuming kinetic energy is conserved gives the wrong exit speeds, and say why.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> A 1500 kg car at 20 m/s rear-ends a stationary 1000 kg car and they lock together. Use momentum conservation to find their shared speed, then show the kinetic-energy check that labels the crash inelastic.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer who has not seen the formula why a head-on elastic collision between equal masses swaps their velocities.</li>
+      <li><strong>Transfer:</strong> Take the same rear-end crash and let the cars bounce apart elastically instead of locking. Explain which result still holds, which changes, and why you now need a second equation.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Energy, Momentum, and Collisions with four parts: the two conservation laws and when each applies, a worked inelastic collision, the kinetic-energy check that distinguishes elastic from inelastic, and an impulse example such as a catch or a crumple zone. A strong artifact lets you pick the right law and solve a fresh collision without rereading the module.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Measure a real one-dimensional collision and predict its outcome with momentum conservation before you check the recording.</p>
+    <ol>
+      <li>Set two objects on a low-friction line, for example two toy cars or two coins on a smooth table. Weigh each one and pick a starting speed you can clock, sliding one into the other while a phone films at a known frame rate.</li>
+      <li>Apply momentum conservation <code>m&#8321;v&#8321; + m&#8322;v&#8322; = m&#8321;v&#8321;' + m&#8322;v&#8322;'</code> to predict the exit speeds, treating a stick-together hit as one combined mass.</li>
+      <li>Step through the video frame by frame to measure the actual speeds after impact, then compare them against your prediction.</li>
+      <li>Sanity-check against the limiting case: set the moving mass far heavier than the target and confirm your equation predicts the heavy object barely slows, the way a bowling ball shrugs off a marble.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your predicted post-collision speeds match the video measurement within your timing error, and your kinetic-energy tally before and after correctly flags the collision as elastic or inelastic.</p>
+    <p class="project-stretch"><strong>Push further:</strong> estimate the contact time from the frames and use <code>F = &Delta;p / &Delta;t</code> to compute the average impact force, then explain how padding the collision would lower it.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Collision data</td><td>Both masses and before/after speeds are measured from the same video scale.</td></tr>
+          <tr><td>Momentum ledger</td><td>Initial and final momentum terms are written with signs and units.</td></tr>
+          <tr><td>Outcome check</td><td>Predicted exit speeds are compared with frame-by-frame measurements.</td></tr>
+          <tr><td>Energy audit</td><td>Kinetic energy before and after is used to classify elastic or inelastic behavior.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The carts bounced, so momentum was conserved."</p>
+      <p><strong>Repair:</strong> If signs or system boundary are unclear, redraw the two-cart momentum ledger before moving on.</p>
+    </div>
+  </section>
+</article>

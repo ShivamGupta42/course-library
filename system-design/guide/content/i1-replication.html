@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="i1-replication">
+  <h1 id="main-heading">Replication and Read Scaling</h1>
+  <p class="lede">Replication keeps copies of the same data on more than one machine. One copy takes writes and ships its changes to the others, which serve reads. You buy availability and read throughput with the change you ship, and you pay in replication lag and extra storage.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A replicated database names one node the leader. Every write lands on the leader, which appends the change to its log and streams that log to follower nodes. Followers apply the changes in order and answer read queries. Clients send writes to the leader and spread reads across the followers.</p>
+    <p data-example>A product catalog serves 50,000 reads per second and 500 writes per second, a 100-to-1 read-to-write ratio. A single Postgres node tops out near 8,000 reads per second on its hardware. Add the leader plus six followers and the seven nodes together clear 50,000 read queries per second while the lone leader absorbs the 500 writes.</p>
+    <p data-metaphor>The leader is the central post office that stamps every outgoing letter. Branch offices hold copies of the stamped mail so customers can pick up nearby instead of crossing town. New mail reaches a branch only after the truck arrives, so a customer reading at the branch sees yesterday's batch until the next delivery lands.</p>
+    <p data-test>Cut the followers from six to three. Three followers plus the leader serve about 32,000 reads per second, short of the 50,000 demand, so queries queue and tail latency climbs. Adding the fourth and fifth followers back restores headroom, which shows read capacity scales with follower count until the leader's write-shipping bandwidth caps it.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i1-replication.png" alt="A leader database node receiving writes and streaming its replication log to three follower nodes, with read clients querying the followers and a clock showing replication lag between leader and followers">
+    <figcaption>A leader-follower topology: writes hit the leader, the replication log streams to followers, and read clients fan out across followers that trail the leader by the replication lag.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How do six-times reads survive one database failure?</p>
+      <ul class="card-points">
+        <li>One node saturates at 8,000 reads/sec.</li>
+        <li>Product page needs 50,000 reads/sec peak.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Leader orders writes; followers scale reads.</p>
+      <ul class="card-points">
+        <li>Leader streams changes to follower copies.</li>
+        <li>Followers serve reads and can take over.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Replication log, leader, and followers define scaling.</p>
+      <ul class="card-points">
+        <li>Leader assigns sequence numbers and appends writes.</li>
+        <li>Followers track last applied sequence; lag permits stale reads.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Follower count and lag bound read scaling.</p>
+      <ul class="card-points">
+        <li>Read capacity <code>R = F * r</code>; followers <code>F = ceil(D / r)</code>.</li>
+        <li>Lag <code>L</code>: reads see <code>t - L</code>; leader ships <code>W</code> to <code>F</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">50,000 reads/sec needs 6 to 7 followers.</p>
+      <ul class="card-points">
+        <li>Follower count: <code>F = ceil(50000 / 8000) = 7</code> read-serving nodes.</li>
+        <li>Writes at 500/sec stay under one leader's ceiling.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Read-after-write and write bursts expose follower lag.</p>
+      <ul class="card-points">
+        <li>Profile reload can hit follower 200 ms behind.</li>
+        <li>Bulk import can push lag from 50 ms to 4 seconds.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why all writes go to one leader, how the replication log lets followers serve reads, and how adding followers multiplies read capacity. State the formula <code>F = ceil(D / r)</code> and plug in 50,000 over 8,000. Sentence five names the case where replication lag returns a stale read, such as a user reloading right after a profile edit.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Separate the read rate from the write rate before you size anything, since replication scales reads and does nothing for write throughput.</p>
+        <p><strong>Representation:</strong> Draw the leader, the followers, the log stream between them, and label each edge with its rate in queries per second.</p>
+        <p><strong>Evidence check:</strong> Confirm the follower count covers peak read demand with <code>F = ceil(D / r)</code>, then confirm the single leader still absorbs the full write rate without saturating.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Work in three passes: size followers from the read demand, check the leader against the write demand, then estimate replication lag and decide which reads must hit the leader.</p>
+        <p><strong>Show you understand:</strong> You can size a replica set for a given read-to-write ratio and name one query path that lag would break, with the fix.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: leader/follower roles, replication lag, and read scaling. Read them as a chain. One leader orders writes and ships a log, followers replay it with some lag, and you add followers until read demand is met or the leader's bandwidth caps out.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>leader/follower</td><td>Send every write to the leader and every read to a follower, naming which node owns ordering.</td><td>Confirm exactly one node takes writes so the log stays a single ordered sequence.</td></tr>
+<tr><td>replication lag</td><td>Estimate how far a follower trails the leader in time and decide which reads tolerate stale data.</td><td>Check that any read needing the user's own latest write routes to the leader or a caught-up follower.</td></tr>
+<tr><td>read scaling</td><td>Compute follower count from read demand with F = ceil(D / r) and verify the leader still ships the write log.</td><td>Confirm aggregate read capacity F times r meets peak demand and the leader's outbound bandwidth supports F followers.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A news site shows the same article to 200,000 readers a minute during a breaking story, about 3,300 reads per second, while editors push 5 edits per second. Editors write to the leader, readers fan out across four followers, and each reader sees the article within the replication lag of the edit. The 660-to-1 read-to-write ratio makes this the textbook case where replication carries the load: four cheap follower replicas beat one impossible giant write node.</p>
+    <p data-boundary>Replication scales reads and gives failover, and it does nothing for write throughput. When the news site's write rate climbs past what one leader handles, say a comment system taking 40,000 writes per second, adding followers cannot help, because every write still funnels through the single leader. That ceiling calls for sharding, where the write keyspace splits across many leaders, a different tool than replication.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A session-store service answers 24,000 reads per second and 1,000 writes per second. A single node serves 6,000 reads per second and 10,000 writes per second on its hardware. Size a leader-follower setup and trace one read.</p>
+      <ol>
+        <li>Compute the followers needed for reads: F = ceil(24000 / 6000) = 4 read-serving nodes.</li>
+        <li>Check the leader against writes: 1,000 writes per second sits well under the 10,000 ceiling, so one leader holds the write path.</li>
+        <li>Decide layout: use the leader for writes only and add 4 followers, or let the leader serve reads too and add 3 followers.</li>
+        <li>Trace a read: the client hits a follower, the follower returns the session as of its last applied sequence number, and if that read followed the same user's login write, route it to the leader to avoid a logged-out flash.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap reads replication as a fix for write load. Adding followers multiplies read capacity and leaves write capacity flat, since every write still passes through the one leader that orders the log.</p>
+    <p><strong>Correction move:</strong> Split the demand into reads and writes first. Size followers against the read rate, then check the single leader against the write rate. If writes alone saturate the leader, replication is the wrong tool and the design needs sharding.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define replication lag from memory and state what a follower with 300 ms lag returns for a read issued now.</li>
+      <li>Explain why adding followers raises read capacity but not write capacity.</li>
+      <li>State what changes in the design when read demand jumps from 24,000 to 60,000 reads per second at a 6,000-per-node rate.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Size a replica set for a stated read demand and per-node rate, showing the F = ceil(D / r) computation.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why a feature that reads a user's own just-written data needs special routing.</li>
+      <li><strong>Transfer:</strong> Original case: catalog serves 50,000 reads per second and 500 writes per second. Changed surface case: comments rise to 40,000 writes per second. Invariant: read and write demand are checked separately. Broken assumption: adding followers raises write capacity.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page capacity note for a read-heavy service you use. State its peak read and write rates, pick a realistic per-node read rate, compute the follower count with F = ceil(D / r), and name the one query path where replication lag would surface a stale result. A strong note lets a reader recompute the follower count and points at the exact read that must hit the leader.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Write a short design doc that sizes a leader-follower replica set for a real read-heavy product and names its bottleneck with a back-of-envelope capacity estimate.</p>
+    <ol>
+      <li>Pick a read-heavy service, such as a product catalog, news feed, or user-profile API. State its peak read rate D and write rate W in queries per second, and pick a per-node read rate r the hardware supports.</li>
+      <li>Compute the follower count F = ceil(D / r) and write the topology: one leader for writes, F followers for reads, with the replication log streaming between them.</li>
+      <li>Estimate replication lag under normal load and under a write burst, then list which read paths must route to the leader to dodge stale reads.</li>
+      <li>Sanity-check the bottleneck: confirm the single leader absorbs W without saturating its write ceiling. If W alone saturates the leader, name sharding as the next step.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your follower-count estimate sits within 2x of the worked value for your stated D and r, your doc names the bottleneck as either read capacity or the single-leader write ceiling, and you point at one query path that replication lag would break.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a second region with its own followers fed by cross-region replication, estimate the added lag from network distance, and decide whether writes still route to the one global leader or call for multi-leader replication.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Read and write split</td><td>Peak reads, peak writes, and per-node read rate are stated separately.</td></tr>
+          <tr><td>Follower count</td><td>F equals read demand divided by per-node read capacity, rounded up.</td></tr>
+          <tr><td>Lag-sensitive reads</td><td>At least one read path that must hit the leader is named.</td></tr>
+          <tr><td>Leader ceiling</td><td>The single leader write rate is checked against its write capacity.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including follower count.</p>
+      <p><strong>Weak answer:</strong> "Add replicas so both reads and writes scale."</p>
+      <p><strong>Repair:</strong> If writes are above the leader ceiling, stop adding followers and redesign with sharding or a different write topology.</p>
+    </div>
+  </section>
+</article>

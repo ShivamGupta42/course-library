@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="05-databases">
+  <h1 id="main-heading">SQL vs NoSQL and Indexing</h1>
+  <p class="lede">Picking a data store means matching three forces to your workload: how strong your consistency must be, what shape your reads and writes take, and how far you need to scale. A relational store gives you transactions and joins on a single node; a document or wide-column store trades those for horizontal partitioning. Indexes decide whether a query reads four pages or four million.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A request arrives at your service and asks for one user's last 20 orders. The store has two ways to answer: scan every row and keep the matches, or walk an index that points straight at the 20 rows. The same query runs in 4 milliseconds with the right index and in 900 milliseconds without it. Your choice of store fixes which guarantees you get for free and which you build yourself.</p>
+    <p data-example>An order service runs 12,000 reads per second and 800 writes per second against a 400 GB orders table. On Postgres a B-tree index on <code>(user_id, created_at)</code> turns the "last 20 orders" query from a 400 GB sequential scan into a lookup that touches about 4 index pages plus 20 heap pages, around 24 random reads. At 0.1 ms per cached page that is roughly 2.4 ms instead of seconds.</p>
+    <p data-metaphor>An index is the sorted card catalog at a warehouse loading dock. Without it a picker walks every aisle to find one SKU; with it the picker reads one card, gets a shelf coordinate, and walks straight there. The catalog costs shelf space and must be re-sorted on every new shipment, which is why each index slows writes.</p>
+    <p data-test>Drop the index on <code>(user_id, created_at)</code> and rerun the query plan. Watch the planner switch from an index scan to a sequential scan and the estimated cost jump from tens of pages to the full table. Then add a second index and watch write latency rise as every insert now maintains two sorted structures.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/05-databases.png" alt="A decision flow from a workload through consistency, query shape, and scale checks into either a relational store with B-tree indexes or a partitioned NoSQL store">
+    <figcaption>A store-selection flow: a workload's consistency need, query shape, and scale target route it to a relational engine with secondary indexes or a partitioned key-value or document store.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Which store prevents double charges and serves 10,000 reads/sec?</p>
+      <ul class="card-points">
+        <li>Postgres gives transactions; document store shards past one machine.</li>
+        <li>Every choice gives up a guarantee.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Consistency, query shape, and scale define the contract.</p>
+      <ul class="card-points">
+        <li>Cheap patterns: point lookups, range scans, joins.</li>
+        <li>Scale by bigger box or more boxes.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Indexes and transactions diverge once partitioning begins.</p>
+      <ul class="card-points">
+        <li>Primary key sorting speeds point queries; other columns scan.</li>
+        <li>Secondary indexes, transactions, then sharding make joins expensive.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">A 400 GB B-tree beats an N-row scan.</p>
+      <ul class="card-points">
+        <li>400M rows, fan-out 200: about 4 page reads.</li>
+        <li>ACID transactions; NoSQL quorums use <code>R + W > N</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">A 10 GB session store wants key-value lookups.</p>
+      <ul class="card-points">
+        <li>5M sessions x 2 KB; 8,000 reads/sec.</li>
+        <li><code>R=1, W=1</code>, replication factor 3, sub-millisecond latency.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">NoSQL fails when guarantees or indexes are missing.</p>
+      <ul class="card-points">
+        <li>Two-key transaction needed; stale balance under <code>R=1, W=1</code>.</li>
+        <li>No secondary index means full collection scan.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how consistency, query shape, and scale each push toward a different store. Describe how a B-tree turns a full scan into about 4 page reads. State what a transaction guarantees and why cross-partition transactions are costly. Show how <code>R + W > N</code> buys strong reads at the price of higher latency. Sentence five names one workload where the relational default wins and one where the partitioned store wins.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Name the dominant query, the consistency floor, and the data size before naming a store.</p>
+        <p><strong>Representation:</strong> Write the access pattern as "lookup by X, range on Y, join Z" plus a reads-per-second and writes-per-second pair so the query shape is explicit.</p>
+        <p><strong>Evidence check:</strong> For each candidate store, confirm the dominant query hits an index or a primary key, not a full scan, and that the consistency model meets the floor the feature requires.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: estimate data size and QPS, pick the store from query shape and consistency, then add the one index the dominant query needs and recheck write cost.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh feature, estimate its read and write rates within 2x, and justify the store and its indexes from the access pattern.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: the consistency model, the index, and the transaction. Read them as a chain. Fix the consistency floor the feature needs, choose indexes so the dominant query avoids a scan, then wrap multi-row writes in a transaction when correctness depends on it.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>consistency model</td><td>Decide whether readers must see the latest write, then map that to ACID on one node or <code>R + W &gt; N</code> across replicas.</td><td>Confirm the chosen quorum or isolation level actually meets the feature's correctness floor, such as no double charge.</td></tr>
+<tr><td>index</td><td>Add a B-tree or composite index so the dominant query reads a handful of pages instead of scanning the table.</td><td>Check the query plan uses the index and that each added index is paid for by a real query, since each one taxes every write.</td></tr>
+<tr><td>transaction</td><td>Group multi-row writes so they commit all-or-nothing under concurrent writers.</td><td>Verify the writes that must be atomic sit in one transaction, and that none of them spans partitions you cannot transact across.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A payments service stores 50 million transactions and must guarantee a charge debits the wallet and credits the ledger together or not at all. That is a two-row atomic write under concurrency, so it lives in Postgres with a transaction and a unique index on the idempotency key. The same product's activity feed, 200 million rows read by user with no cross-row invariant, lives in a partitioned wide-column store keyed by user ID where each node owns a slice and scales by adding nodes.</p>
+    <p data-boundary>The relational default holds only while one node's write throughput and disk fit the workload. A single Postgres primary tops out near 10,000 to 40,000 writes per second and a few terabytes before you shard, and once you shard, cross-shard transactions lose the cheap ACID that justified the choice. Reading "Postgres has transactions" as "Postgres scales transactions across shards for free" misleads, because distributed transactions add coordination latency on every commit.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A notifications feature reads a user's unread count on every page load and writes a row on each new notification. Expect 20,000 reads per second, 1,500 writes per second, 80 million stored rows at 300 bytes each, about 24 GB. Walk this case to make the store choice, index, and consistency concrete before deciding.</p>
+      <ol>
+        <li>Name the dominant query (count unread by user ID) and the write (insert one notification) and write the reads-per-second and writes-per-second pair.</li>
+        <li>Estimate data size: 80 million rows times 300 bytes is 24 GB, which fits one node, so scale does not force partitioning yet.</li>
+        <li>Add a composite index on <code>(user_id, read_at)</code> so the unread count reads a short index range instead of scanning 80 million rows.</li>
+        <li>Set the consistency floor: a slightly stale unread count is harmless, so a read replica with eventual consistency serves reads while the primary takes writes.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap reads "more indexes make the database faster" as a free win. Each index is a sorted structure the engine must update on every insert, update, and delete, so a table with six indexes can write 3x to 5x slower than the same table with one. Indexes speed reads and tax writes.</p>
+    <p><strong>Correction move:</strong> For each index, name the specific query that uses it and read the query plan to confirm the planner picks it. Drop any index no query selects, and on a write-heavy table count the indexes against your writes-per-second budget before adding one more.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define why a B-tree index turns a 400 million row scan into roughly 4 page reads, from memory, using fan-out and tree height.</li>
+      <li>Explain why <code>R=1, W=1</code> on replication factor 3 can return a stale read and when that is acceptable.</li>
+      <li>State what changes in your store choice when a single feature's writes exceed one node's throughput and you must partition.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Given a query and table size, pick the index and estimate the page reads with and without it.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why the payments path needs ACID and the feed path does not.</li>
+      <li><strong>Transfer:</strong> Original case: order history uses an index on user_id and created_at. Changed surface case: the same table becomes write-heavy with frequent status updates. Invariant: every index must justify itself against a named query. Broken assumption: a read-speed index is free on the write path.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page store-selection note for a feature you use this week. State the dominant query, the reads-per-second and writes-per-second estimate, the stored data size, and the consistency floor. Pick a store, name the indexes the dominant query needs, and say which guarantee you give up. A strong note lets a reader recompute your data-size estimate and see why a scan would miss your latency target.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Write a one-page design doc that picks a data store for one real feature, backs it with a capacity estimate, and names the bottleneck.</p>
+    <ol>
+      <li>Pick a feature you understand (a session store, an order history, an activity feed). Write its dominant read query and its dominant write, then estimate reads-per-second, writes-per-second, row count, and bytes per row.</li>
+      <li>Compute the capacity estimate: total stored bytes (rows times bytes per row), peak QPS, and whether the data fits one node's RAM or disk. State the single resource that runs out first, the bottleneck.</li>
+      <li>Choose SQL or NoSQL from consistency floor, query shape, and that scale estimate. Name the one or two indexes the dominant query needs, and state which guarantee you trade away.</li>
+      <li>Sanity-check a limiting case: 10x the write rate and confirm whether your chosen store and index still fit one node, or whether the bottleneck forces partitioning.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your QPS and storage estimates are within 2x of a worked back-of-envelope value, your doc names the single bottleneck resource, and your store choice follows from the consistency, query-shape, and scale numbers rather than preference.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a second feature with the opposite profile (one needs a cross-row transaction, one needs horizontal scale) and justify using two stores with a sync path between them.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Workload shape</td><td>Dominant read, dominant write, consistency floor, QPS, row count, and row size are stated.</td></tr>
+          <tr><td>Store fit</td><td>The SQL or NoSQL choice follows from query shape, scale, and required guarantees.</td></tr>
+          <tr><td>Index proof</td><td>One or two indexes are tied to the dominant query and the avoided scan is clear.</td></tr>
+          <tr><td>Bottleneck and tradeoff</td><td>The resource that runs out first and the guarantee given up are both named.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including workload shape and store fit.</p>
+      <p><strong>Weak answer:</strong> "Use Postgres because it is reliable and add indexes for speed."</p>
+      <p><strong>Repair:</strong> If the store choice reads as preference, recompute QPS and data size, then tie the index to one query plan.</p>
+    </div>
+  </section>
+</article>

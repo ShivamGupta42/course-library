@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="08-probability">
+  <h1>Probability and Counting</h1>
+  <p class="lede">This module teaches you to build sample spaces, count outcomes, and compute expected values you can act on.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A probability is a count of favorable outcomes divided by a count of equally likely outcomes. Expectation weights each outcome value by its probability and sums the products, giving the long-run average of a random variable.</p>
+    <p data-example>You enter a campus raffle that sells 200 tickets and awards one $50 prize. You buy 3 tickets. Your win probability is <code>3/200 = 0.015</code>, and the expected value of one ticket is <code>(1/200)(50) = $0.25</code> before subtracting its price.</p>
+    <p data-metaphor>A sample space is a fully labeled seating chart for every way an experiment can land. Probability measures the fraction of seats that satisfy your event, and expectation reads each seat's payoff and averages them by how often each seat fills.</p>
+    <p data-test>Add a second identical $50 prize to the raffle without selling more tickets. Recompute: your win probability rises toward <code>6/200</code> and each ticket's expected value doubles to <code>$0.50</code>, because expectation scales with the prize mass you spread across the same outcomes.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/08-probability.png" alt="A sample space of equally likely outcomes feeding a probability fraction and an expected-value sum that returns a single average payoff">
+    <figcaption>From a sample space of equally likely outcomes to a probability fraction <code>favorable/total</code> and an expectation <code>E[X] = Σ x·p(x)</code> that returns one average payoff.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">In a dorm of 30, how likely are both roommates rostered?</p>
+      <ul class="card-points">
+        <li>Count distinct 4-person rotas</li>
+        <li>Order matters before probability does</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Probability is the share of equally likely outcomes</p>
+      <ul class="card-points">
+        <li>An event covers favorable outcomes</li>
+        <li>Expectation weights payoffs by frequency</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Start with a sample space of equally likely outcomes</p>
+      <ul class="card-points">
+        <li>Use combinations <code>C(n,k)=n!/(k!(n-k)!)</code> for unordered rotas</li>
+        <li>Use probability ratio <code>P(A)=|A|/|S|</code> for favorable outcomes</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Use <code>P(A)=|A|/|S|</code> and <code>E[X]=Σ x·P(X=x)</code> as probability anchors</p>
+      <ul class="card-points">
+        <li><code>P=0</code> impossible; <code>P=1</code> certain</li>
+        <li>Linearity formula <code>E[X+Y]=E[X]+E[Y]</code> holds under dependence</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">One fair die has sample space <code>{1,2,3,4,5,6}</code></p>
+      <ul class="card-points">
+        <li>Even outcomes give <code>P(even)=3/6=0.5</code></li>
+        <li>Long-run average gives <code>E[X]=(1+2+3+4+5+6)/6=3.5</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Two-dice sums are not equally likely outcomes</p>
+      <ul class="card-points">
+        <li>Six pairs make <code>7</code></li>
+        <li>Only one pair makes <code>2</code></li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a sample space defines probability, how combinations count favorable outcomes, what <code>E[X] = Σ x·P(X=x)</code> measures, and why linearity of expectation holds without independence. Sentence five names a case where equally likely counting gives the wrong answer.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Define the sample space before counting anything, decide whether order matters to pick permutations or combinations, then compute expectation as the probability-weighted sum of the random variable.</p>
+        <p><strong>Representation:</strong> Build an outcome table, a tree diagram, or a symbolic <code>E[X] = Σ x·p(x)</code> derivation before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Confirm probabilities sum to 1, check that <code>0 ≤ P(A) ≤ 1</code>, and test a limiting case where the answer is known.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Keep one worked random variable like a single die in your head and recompute its distribution, its expectation 3.5, and one event probability from memory each day.</p>
+        <p><strong>Show you understand:</strong> You can set up a fresh counting problem, decide combinations versus permutations, and compute its expectation without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are combinatorics, random variable, and expectation. Learn them as a connected system: count the outcomes, assign values to them, then average those values by probability.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>combinatorics</td><td>Count total and favorable outcomes with the multiplication rule and <code>C(n,k)</code>, deciding first whether order matters.</td><td>Confirm permutations and combinations differ by the <code>k!</code> orderings you chose to ignore.</td></tr>
+<tr><td>random variable</td><td>Map each outcome to a number so you can ask for averages, not just chances.</td><td>Check that <code>P(X=x)</code> values are nonnegative and sum to 1 across the support.</td></tr>
+<tr><td>expectation</td><td>Compute the long-run average payoff as <code>E[X] = Σ x·P(X=x)</code> and use linearity to split hard sums.</td><td>Verify <code>E[X+Y] = E[X]+E[Y]</code> holds even when X and Y are dependent.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A dining hall runs a punch card: every 10th meal is free. Model your free-meal payoff as a random variable and its expectation is <code>(1/10)</code> of a meal's price per visit, so a $9 meal earns you $0.90 of value each time you swipe. Track 50 swipes and the realized average converges toward that $0.90.</p>
+    <p data-boundary>Equally likely counting only applies when the outcomes truly carry equal weight. A weighted die, a non-uniform shuffle, or a sum-of-dice variable breaks the <code>favorable/total</code> shortcut, so you must weight each outcome by its actual probability before averaging.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A study group of 5 students draws 2 names from a hat to present. Use this case to make combinations, the sample space, and a simple expectation visible before solving.</p>
+      <ol>
+        <li>Name the experiment, the outcomes, and what answer helps: which pair presents, and your chance of being one of the two presenters.</li>
+        <li>Count the sample space with combinations: <code>C(5,2) = 10</code> equally likely pairs, since the order of drawing two names does not matter.</li>
+        <li>Apply the model: pairs that include you number <code>C(4,1) = 4</code>, so <code>P(you present) = 4/10 = 0.4</code>, and the expected number of presenters from your two closest friends follows by linearity.</li>
+        <li>Audit the result: probabilities over all pairs sum to 1, and your <code>0.4</code> matches the direct count <code>2/5</code> of slots filled.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating outcomes as equally likely when they are not, such as calling the 11 possible dice sums equally probable.</p>
+    <p><strong>Correction move:</strong> Write the tempting uniform answer first, then list the underlying equally likely outcomes and recount, exposing which outcomes you double-counted or merged.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a sample space from memory and state when <code>P(A) = |A|/|S|</code> applies.</li>
+      <li>Explain how choosing combinations over permutations changes a count, and when each fits.</li>
+      <li>Describe a case where treating outcomes as equally likely makes expectation mislead you.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Compute the probability of drawing two aces from a standard deck and show the combination counts.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why <code>E[X]=3.5</code> for a die even though the die never shows 3.5.</li>
+      <li><strong>Transfer:</strong> Change a fair die to one weighted toward 6 and explain which probabilities shift and how the expectation moves.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Probability and Counting with four parts: the sample-space definition, a worked combination count, the expectation formula, and one trap where equal-likelihood fails. A strong artifact makes <code>E[X] = Σ x·P(X=x)</code> operational in College Maths rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a small expectation calculator and use it to decide whether a real campus game is worth playing.</p>
+    <ol>
+      <li>Pick a game you can sample, such as a raffle, a punch card, or a dorm dice bet. Record its outcomes, each outcome's payoff, and the cost to play.</li>
+      <li>Assign a probability to each outcome by counting equally likely cases or by tallying real trials, then compute <code>E[X] = Σ x·P(X=x)</code> by hand or with a three-line script.</li>
+      <li>Predict whether the expected payoff beats the cost, then play or simulate 50 rounds and compare the running average to your <code>E[X]</code>.</li>
+      <li>Sanity-check against a limiting case: a fair coin bet that pays its stake must return <code>E[X] = 0</code> net, and a guaranteed prize must return its full value.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your calculator returns 3.5 for a fair die, 0 net for a fair coin bet, and a 50-round simulation average lands within a few percent of your predicted <code>E[X]</code>.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add variance <code>Var(X) = E[X²] − (E[X])²</code> and report how far individual rounds spread around the average you predicted.</p>
+    <div class="self-check">
+        <h3>Self-check</h3>
+        <table class="rubric">
+          <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+          <tbody>
+            <tr><td>Outcomes weighted</td><td>The sample space lists equally likely primitive outcomes or gives explicit probabilities for weighted ones.</td></tr>
+            <tr><td>Expectation computed</td><td><code>E[X]</code> is shown as a sum of payoff times probability, not a typical single outcome.</td></tr>
+            <tr><td>Counting choice justified</td><td>Combinations, permutations, or dice pairs are chosen to match whether order matters.</td></tr>
+            <tr><td>Simulation compared</td><td>A repeated trial average is compared with the predicted expected value.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Pass:</strong> 3 of 4 rows met, including correct outcome weights.</p>
+        <p><strong>Weak answer:</strong> "There are 11 dice sums, so each sum has probability 1/11."</p>
+        <p><strong>Repair:</strong> If the weighting row fails, rebuild the sample space from equally likely pairs before computing probability.</p>
+      </div>
+  </section>
+</article>

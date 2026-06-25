@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="i2-fluids">
+  <h1>Fluid Mechanics</h1>
+  <p class="lede">This module teaches you to analyze pressure, buoyancy, continuity, and Bernoulli flow. It builds the topic as a usable expert habit that explains how fluids push, float, and speed up.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A fluid carries energy in three forms at once: pressure, height, and motion. Along a steady flow line with no friction, those three trade off so their sum stays fixed. Narrow the pipe and the fluid speeds up by continuity, so its pressure drops to pay for the extra kinetic energy.</p>
+    <p data-example>Squeeze the end of a garden hose in the dorm courtyard and the water shoots farther. The same volume per second now passes through a smaller opening, so by continuity <code>A1 v1 = A2 v2</code> the speed climbs. In a lab you see the same effect when a venturi tube narrows and the fast section reads a lower pressure on the manometer.</p>
+    <p data-metaphor>Bernoulli's relation is an energy budget for a fluid parcel. Pressure energy, gravitational energy, and kinetic energy share one fixed account, so spending on speed forces a withdrawal from pressure.</p>
+    <p data-test>Widen the downstream section of the pipe instead of narrowing it. Continuity now slows the fluid, so kinetic energy falls and the pressure there rises back up. Predict the manometer reading before you watch it move.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i2-fluids.png" alt="A streamline through a pipe that narrows then widens, with speed rising and pressure falling in the throat and the constant Bernoulli sum P plus half rho v squared plus rho g h labeled along the flow">
+    <figcaption>A streamline through a constriction: continuity raises the speed in the narrow throat while Bernoulli's constant sum forces the pressure there to drop.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Narrowing pipe: why speed up and pressure drop?</p>
+      <ul class="card-points">
+        <li>Connect flow amount to speed.</li>
+        <li>Connect speed to wall pressure.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Incompressible flow preserves volume per second.</p>
+      <ul class="card-points">
+        <li>Pressure, height, and kinetic energy trade.</li>
+        <li>Frictionless streamline total stays constant.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Mass conservation and energy conservation build fluid flow.</p>
+      <ul class="card-points">
+        <li>Continuity equation sets speeds: <code>A1 v1 = A2 v2</code>.</li>
+        <li>Pressure, height, speed sum per unit volume.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Bernoulli plus continuity links pressure, height, and speed.</p>
+      <ul class="card-points">
+        <li>Bernoulli sum along streamline: <code>P + (1/2) rho v^2 + rho g h = constant</code>.</li>
+        <li><code>A1 v1 = A2 v2</code>; rest pressure <code>P = P0 + rho g h</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Water flows 2 m/s from 4 cm^2 to 1 cm^2.</p>
+      <ul class="card-points">
+        <li>Throat speed: <code>v2 = (4/1)(2) = 8</code> m/s.</li>
+        <li>Pressure drop: <code>(1/2)(1000)(64 - 4) = 30000</code> Pa.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Viscosity, turbulence, or compression breaks Bernoulli's assumptions.</p>
+      <ul class="card-points">
+        <li>Long thin tube loses pressure to drag.</li>
+        <li>High-speed flow breaks constant-sum behavior.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain Fluid Mechanics using continuity, viscosity, and Bernoulli. Sentence five must say when the idea fails or needs a better model.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Model the system boundary, choose the conserved quantity or governing law, then validate the scale for fluid mechanics.</p>
+        <p><strong>Representation:</strong> Build a free-body diagram, graph, field sketch, or conservation ledger before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use dimensions, limiting cases, sign conventions, and agreement with measurable behavior.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach continuity through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are continuity, viscosity, Bernoulli. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>continuity</td><td>Use continuity to explain the campus example in plain language, then define it from memory.</td><td>dimensions, limiting cases, sign conventions, and agreement with measurable behavior</td></tr>
+<tr><td>viscosity</td><td>Connect viscosity to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if viscosity were absent, reversed, or measured differently.</td></tr>
+<tr><td>Bernoulli</td><td>Connect Bernoulli to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if Bernoulli were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A shower curtain pulls inward when you turn the water on full. The fast air the spray drags down the inside of the curtain has lower pressure than the still air in the room, so the higher outside pressure pushes the curtain toward you. The same pressure-from-speed effect explains why a roof can lift off in high wind and why a spinning ball curves.</p>
+    <p data-boundary>Bernoulli applies along a single streamline in steady, frictionless, incompressible flow. Use it on a viscous flow through a long pipe and it misleads, because drag bleeds pressure that the energy budget never accounts for. For those cases you need a viscosity term, and continuity still holds even when Bernoulli does not.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Model fluid mechanics with a backpack, bike, elevator, ball, circuit kit, lab cart, or cooling drink before touching a formal problem set. Use this small case to make continuity, viscosity, Bernoulli visible before solving.</p>
+      <ol>
+        <li>Name the everyday situation, what changes, what stays fixed, and what answer would actually help someone decide.</li>
+        <li>Choose the representation: free-body diagram, graph, field sketch, or conservation ledger, then label it with the real objects from the scenario.</li>
+        <li>Apply the model: model the system boundary, choose the conserved quantity or governing law, then validate the scale for fluid mechanics.</li>
+        <li>Audit the result using dimensions, limiting cases, sign conventions, and agreement with measurable behavior.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating continuity as a memorized keyword instead of using it to explain a new case.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate exactly which assumption, definition, or measurement invalidates it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define continuity from memory and give one example.</li>
+      <li>Explain how the idea of viscosity changes the solution strategy.</li>
+      <li>Describe a case where Bernoulli would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Solve a standard exercise on fluid mechanics and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Original case: water through a short narrowing nozzle. Changed surface case: water through a long thin viscous tube. Invariant: incompressible continuity still tracks volume flow. Broken assumption: Bernoulli flow is lossless.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Fluid Mechanics with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes continuity operational in College Physics rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a hose-and-bucket flow rig and use continuity plus Bernoulli to predict the jet speed out of a narrowed nozzle before you measure it.</p>
+    <ol>
+      <li>Gather real inputs: time how long the hose takes to fill a measured bucket to get the volume flow rate, and measure the wide-pipe diameter and the nozzle diameter with a ruler.</li>
+      <li>Apply the tool: compute the wide-section speed from <code>flow rate = A1 v1</code>, then use continuity <code>A1 v1 = A2 v2</code> to get the nozzle exit speed.</li>
+      <li>Predict then check: from the exit speed, predict the horizontal range of a level jet using projectile motion, then measure where the water lands and compare.</li>
+      <li>Sanity-check against a limiting case: open the nozzle fully so its area matches the pipe. Continuity then predicts equal speeds, and the jet should travel the short distance a slow stream gives.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your predicted nozzle speed and jet range land within about 20 percent of the measured values, and the wide-open case collapses to a slow jet as continuity requires.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a vertical height drop between the bucket and the nozzle and fold the <code>rho g h</code> term into Bernoulli to predict how much the gravitational head boosts the exit speed.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Flow inputs</td><td>Bucket volume rate, pipe area, and nozzle area are measured in consistent units.</td></tr>
+          <tr><td>Continuity step</td><td><code>A1 v1 = A2 v2</code> predicts the nozzle speed before the range test.</td></tr>
+          <tr><td>Projectile check</td><td>Jet range is predicted from exit speed and compared with the landing point.</td></tr>
+          <tr><td>Failure case</td><td>The wide-open or viscous-pipe case names which Bernoulli assumption changed.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The narrow nozzle made the water faster."</p>
+      <p><strong>Repair:</strong> If flow rate is not conserved across areas, redo the continuity calculation before adding Bernoulli.</p>
+    </div>
+  </section>
+</article>

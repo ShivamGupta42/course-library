@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="a4-ride-sharing">
+  <h1 id="main-heading">Design a Ride-Sharing System</h1>
+  <p class="lede">A ride-sharing backend takes a rider's pickup point and finds nearby drivers in under a second, then picks one match and quotes a price that climbs when demand outruns supply. The whole design rests on a geospatial index that answers "who is close to this point right now" fast enough to hold up at city scale.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A ride request flows through three jobs. A geo-index narrows millions of moving drivers down to a few dozen near the rider. A matching service ranks those candidates and offers the ride to one. A pricing service reads the local supply-demand ratio and sets a surge multiplier on the fare. Each job owns its own data and its own scaling story.</p>
+    <p data-example>A rider opens the app in downtown Chicago at 6 PM. Their phone sends one pickup coordinate to the dispatch API. The geo-index reads the cell that covers their block plus the eight neighbors, returns 40 drivers whose last GPS ping landed inside that ring within the last 4 seconds, and the matcher offers the trip to the closest free driver with a 15-second timeout before it falls to the next.</p>
+    <p data-metaphor>Think of the geo-index as a post office that sorts mail into pigeonholes by ZIP prefix. You never scan every letter in the country to find ones bound for one neighborhood; you walk to the pigeonhole for that prefix and read only what sits there. The grid cell is the pigeonhole, and a driver's location ping is a letter that gets re-sorted every few seconds.</p>
+    <p data-test>Shrink each grid cell from a 1 km square to a 150 m square and recount. Fewer drivers land in each cell, so a single-cell lookup may return zero candidates and you must widen the search ring, which costs extra reads. Watch how cell size trades index precision against the number of cells you scan per query.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a4-ride-sharing.png" alt="A rider request entering a dispatch API, fanning out to a geo-index that returns nearby drivers, a matching service that offers the trip, and a surge pricing service that sets the fare multiplier">
+    <figcaption>A ride request path: the dispatch API queries a geo-index for nearby drivers, the matcher offers the trip to one candidate, and the pricing service reads the local supply-demand ratio to set surge.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How do riders find nearby drivers without scanning 200,000?</p>
+      <ul class="card-points">
+        <li>Positions change every few seconds.</li>
+        <li>Answer nearest available driver within one second.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Grid buckets turn a fleet scan into neighbor reads.</p>
+      <ul class="card-points">
+        <li>Driver location writes to current cell bucket.</li>
+        <li>Rider reads own cell plus neighboring rings.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Cell function, ping updates, and neighbor expansion.</p>
+      <ul class="card-points">
+        <li>S2 or geohash prefixes cover blocks and regions.</li>
+        <li>Redis sorted sets expire silent drivers after 10 seconds.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Geohash precision and neighbor cells bound proximity reads.</p>
+      <ul class="card-points">
+        <li>6 chars: 1.2 km x 0.6 km; 7 chars: 150 m square.</li>
+        <li>Read query cell plus 8 neighbors; S2 uses 64-bit Hilbert ranges.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">200,000 drivers pinging every 4 seconds produce 50,000 writes/sec.</p>
+      <ul class="card-points">
+        <li>100 bytes/write gives 5 MB/s traffic.</li>
+        <li>Live index: 200,000 x 100 bytes = 20 MB.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Uniform grids fail at airports and stadium let-outs.</p>
+      <ul class="card-points">
+        <li>One cell holds thousands; neighboring cells hold zero.</li>
+        <li>Adaptive cells or quadtrees split dense regions.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a grid cell turns a global driver scan into a few bucket reads, how a geohash prefix sets cell size, and why a query reads neighbor cells too. Sentence four states the write rate from driver ping frequency. Sentence five names the hotspot case where a uniform grid breaks and what fixes it.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>State the read QPS, the write QPS, and the index size before you pick a data store.</p>
+        <p><strong>Representation:</strong> Write the request path as three hops (dispatch API to geo-index to matcher) with a latency budget on each, summing to the sub-second target.</p>
+        <p><strong>Evidence check:</strong> For the chosen cell size, confirm a typical query returns enough candidates to match without widening the ring more than once.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: size the write load from ping frequency, design the read path with cell plus neighbors, then change one constraint such as doubling driver count and recompute the index size.</p>
+        <p><strong>Show you understand:</strong> You can estimate the geo-index QPS within 2x of the worked value and name the bottleneck that caps a single shard.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: geo-index, matching, and surge. Read them as a pipeline. The geo-index narrows the fleet to nearby candidates, the matcher offers the trip to one, and surge sets the price from the local supply-demand ratio.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>geo-index</td><td>Map each driver to a grid cell and answer a proximity query by reading the cell plus its 8 neighbors.</td><td>Confirm the cell size returns a handful of candidates per query, not thousands or zero.</td></tr>
+<tr><td>matching</td><td>Rank nearby candidates by ETA, offer the trip to the top one with a timeout, and fall through on decline.</td><td>Check that a declined or timed-out offer reassigns within the latency budget without double-booking a driver.</td></tr>
+<tr><td>surge</td><td>Compute a multiplier from open requests over available drivers in a zone, then apply it to the base fare.</td><td>Verify the multiplier is bounded and updates on a short interval so price tracks real demand.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A food-delivery platform reuses the same geo-index to find couriers near a restaurant. When an order is placed, the dispatch service reads the geohash cell for the restaurant address plus neighbors, returns couriers whose last ping landed within 90 seconds, and offers the pickup to the closest free one. The grid, the ping write path, and the offer-with-timeout matcher carry over with no change to the core design.</p>
+    <p data-boundary>The grid-bucket approach holds only when driver positions update often enough that a cell read reflects reality. If pings arrive every 30 seconds instead of every 4, a driver listed in a cell may already be a kilometer away by query time, so the matcher offers trips to drivers who are no longer close and ETAs drift. Below a certain ping frequency the index returns stale candidates and you must shorten the expiry or raise the ping rate.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A mid-size city runs 50,000 active drivers and peaks at 5,000 ride requests per minute. Walk this case to size the geo-index read load and the matcher throughput before choosing a store.</p>
+      <ol>
+        <li>Convert the request peak to QPS: 5,000 requests / 60 seconds is about 83 ride requests per second hitting the matcher.</li>
+        <li>Each request triggers one geo-index read of 9 cells, so the index serves about 83 x 9 = 750 cell reads per second, well within one Redis shard.</li>
+        <li>Size the write load: 50,000 drivers pinging every 4 seconds is 12,500 location writes per second to the index.</li>
+        <li>Name the bottleneck: writes dominate reads here, so a single shard caps on write throughput first, and you partition by region once one city saturates a primary.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap stores driver locations in a relational table and runs a bounding-box <code>WHERE</code> query per request. At 12,500 writes per second and 750 reads per second over a moving fleet, every read scans rows that change constantly, and the disk-backed index thrashes. The query that looks fine on a laptop with 100 drivers collapses at city scale.</p>
+    <p><strong>Correction move:</strong> Hold the live positions in an in-memory cell index keyed by geohash and let the durable database hold only trip records and history. Size the index reads and writes separately and confirm the hot path never touches disk.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Explain from memory why a proximity query reads the 8 neighbor cells and not just the cell holding the rider.</li>
+      <li>State the geo-index write rate for 100,000 drivers pinging every 5 seconds and name whether reads or writes bound a single shard.</li>
+      <li>Describe what breaks when 3,000 drivers cluster in one airport cell and how an adaptive grid fixes it.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Size the geo-index read QPS, write QPS, and memory footprint for a stated driver count and ping interval.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why surge pricing rises in one zone while a neighboring zone stays at base fare.</li>
+      <li><strong>Transfer:</strong> Original case: 200,000 drivers ping every 4 seconds into a uniform cell grid. Changed surface case: airport let-out creates a dense hotspot with 1-second pings. Invariant: location writes equal drivers divided by ping interval. Broken assumption: density is uniform enough for fixed cells and the original write budget.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page design doc for a ride-sharing dispatch service in a city of your choice. State the active driver count and request peak, size the geo-index reads and writes, pick a cell size with a justification, and name the component that saturates first as the city grows. A strong artifact lets a reader recompute every number from your stated inputs.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Produce a short design doc for the dispatch and matching path of a ride-sharing system, with a capacity estimate that names the bottleneck.</p>
+    <ol>
+      <li>State your inputs: active drivers, ride requests at peak, and ping interval. Use a real city's scale, such as 200,000 drivers and 50,000 requests per minute.</li>
+      <li>Size the geo-index write load (drivers / ping interval) and the read load (requests per second x cells per query), then estimate the in-memory index size at about 100 bytes per driver.</li>
+      <li>Draw the request path as three hops (dispatch API to geo-index to matcher) and assign a latency budget to each that sums under your sub-second target.</li>
+      <li>Sanity-check a limiting case: cut the ping interval in half and confirm your write-load estimate doubles and your stated bottleneck still holds or shifts as you predict.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your geo-index write QPS estimate sits within 2x of the worked value (50,000 writes/s for 200,000 drivers at a 4-second interval), your doc names whether reads or writes bound a single shard, and your halved-ping-interval check doubles the write load.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a surge model that reads open requests over available drivers per zone every 30 seconds, bound the multiplier between 1.0 and 3.0, and estimate how many zones one pricing worker can recompute per cycle.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Geo load</td><td>Driver count, ping interval, and request rate produce separate write and read estimates.</td></tr>
+          <tr><td>Cell query</td><td>Own cell plus neighbor cells are searched, with widening behavior explained.</td></tr>
+          <tr><td>Index choice</td><td>The hot path uses an in-memory cell index and keeps durable history separate.</td></tr>
+          <tr><td>Skew test</td><td>An airport or event hotspot names the overloaded cell and the adaptive fix.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including geo load.</p>
+      <p><strong>Weak answer:</strong> "Store lat and lon in SQL and query nearby drivers."</p>
+      <p><strong>Repair:</strong> If the read path touches disk, recompute moving-location writes and move live positions to the cell index.</p>
+    </div>
+  </section>
+</article>

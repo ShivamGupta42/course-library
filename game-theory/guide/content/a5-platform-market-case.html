@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="a5-platform-market-case">
+  <h1>Platform and Market Design Case Study</h1>
+  <p class="lede">This module teaches you to analyze two-sided markets, matching, pricing, and governance. Every claim names the incentives, beliefs, deviations, and welfare effects behind it.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A platform connects two groups whose value to each other grows as more of the other side joins. The designer picks prices for each side, matching rules, and governance, then asks which join-and-stay decisions form an equilibrium and how that equilibrium scores on welfare.</p>
+    <p data-example>A campus ride-share board pairs students who drive with students who need rides. Each new driver makes the board more useful to riders, and each new rider makes it more useful to drivers. When too few drivers sign up, riders leave, then the remaining drivers leave too, and the board collapses to an empty market.</p>
+    <p data-metaphor>The two sides play a coordination game with cross-side externalities. A rider's payoff to joining rises with the number of drivers, so the board has a high-participation equilibrium and an empty-market equilibrium, and the designer's pricing and seeding choices select which one the players land in.</p>
+    <p data-test>Charge riders a join fee while keeping drivers free. Driver participation climbs because the subsidized side anchors the market, rider participation falls at the margin, and the welfare comparison turns on whether the thicker driver pool outweighs the priced-out riders.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a5-platform-market-case.png" alt="A two-sided platform linking riders and drivers, with cross-side network effects, a price set on each side, and matching plus governance rules feeding a welfare comparison">
+    <figcaption>A two-sided platform: cross-side network effects link riders and drivers, the designer sets a price on each side plus matching and governance rules, and the resulting participation equilibrium scores on welfare.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Why seed or subsidize one platform side first?</p>
+      <ul class="card-points">
+        <li>Campus ride-share needs drivers and riders.</li>
+        <li>Each side waits for the other.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Participation reinforces itself through cross-side value.</p>
+      <ul class="card-points">
+        <li>Join when other-side value beats outside option.</li>
+        <li>Thick markets pull users; thin markets repel.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Two groups, join actions, cross-side benefits, prices, matching.</p>
+      <ul class="card-points">
+        <li>Benefits and outside options stay fixed.</li>
+        <li>Participation and the two prices vary.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Participation equilibrium is a two-sided fixed point.</p>
+      <ul class="card-points">
+        <li>Rider: <code>v_R(n_D) - p_R ≥ 0</code>; driver: <code>v_D(n_R) - p_D ≥ 0</code>.</li>
+        <li>Prices <code>(p_R, p_D)</code> select fixed points.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Two riders and two drivers need one other side.</p>
+      <ul class="card-points">
+        <li>All-in and all-out are both equilibria.</li>
+        <li>Small driver subsidy selects all-in.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Single-price intuition fails across asymmetric sides.</p>
+      <ul class="card-points">
+        <li>Price sensitivity or externality strength differs.</li>
+        <li>Subsidize the side drawing everyone in.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain the platform using network effects, market thickness, and governance. Sentence five names a case where the model fails, such as a side with negative cross-side effects from congestion.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Name the two sides, each side's cross-side benefit, the price the platform sets on each side, and the governance rules that bound deviations.</p>
+        <p><strong>Representation:</strong> Write the two join conditions as a fixed point, list every participation equilibrium, then score each one on total surplus.</p>
+        <p><strong>Evidence check:</strong> Verify that each side's join decision is a best response to the other side's size and that no user or the platform gains from a unilateral deviation.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Work in three passes: model the two-sided market, solve for the participation equilibria and the welfare-maximizing prices, then change one cross-side benefit and predict which equilibrium survives.</p>
+        <p><strong>Show you understand:</strong> You can pick the subsidized side from the externality strengths and name a boundary case where the prediction flips.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The core concepts are network effect, market thickness, and governance. Learn them as a chain: model primitives, strategic reasoning, the equilibrium or design conclusion, and the welfare critique.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>network effect</td><td>Explain why a rider's value rises with the number of drivers, then define the cross-side externality from memory.</td><td>Verify each side's best response, the multiple equilibria it creates, and the payoff comparison that ranks them.</td></tr>
+<tr><td>market thickness</td><td>Connect thickness to the chance a user finds a good match, then name a case where adding users hurts through congestion.</td><td>Ask what changes if one side's participation is hidden, noisy, or strategically inflated.</td></tr>
+<tr><td>governance</td><td>Connect the platform's rules to the deviations they block, then name a rule that backfires when users coordinate around it.</td><td>Ask what changes if the rule is unenforceable, gamed, or applied unevenly across sides.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A campus food-delivery app needs restaurants and student couriers at once. The dean's office seeds the launch by paying couriers a flat shift rate for the first month, so restaurants see fast delivery and sign on, and once enough restaurants list, orders sustain the couriers without the subsidy. The subsidy buys the thick market that the chicken-and-egg start could not reach on its own.</p>
+    <p data-boundary>A strong network effect does not guarantee the platform reaches the full-participation equilibrium. With two equilibria present, beliefs decide the outcome: if each side expects the other to stay out, staying out is a best response, and the market sits empty even though everyone would gain by all joining. Pricing and seeding move beliefs, so reading network effects as automatic growth misleads.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A campus tutoring marketplace links tutors and students, where each tutor joins only if enough students join and each student joins only if enough tutors join. Use this case to make network effect, market thickness, and governance visible before solving.</p>
+      <ol>
+        <li>Name the two sides, each side's join-or-stay-out action, the cross-side benefit, and the price the platform sets per side.</li>
+        <li>Choose a representation: a join condition per side, a small payoff table, or a participation fixed-point diagram.</li>
+        <li>Find every participation equilibrium, then identify which price split moves the market from the empty equilibrium to the thick one.</li>
+        <li>Audit the answer by checking each side's best response, the beliefs that sustain the empty equilibrium, and the welfare ranking of the equilibria.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating a network effect as automatic growth instead of checking which equilibrium the beliefs and prices actually select.</p>
+    <p><strong>Correction move:</strong> Write the tempting claim that more users always arrive, then name the side whose belief about the other side keeps the empty equilibrium stable.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define the cross-side network effect from memory and give a campus example with two sides.</li>
+      <li>Explain how market thickness changes a user's incentive to join and where extra users start to hurt.</li>
+      <li>Describe a case where a governance rule misleads you once users coordinate around it.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Solve a two-side join-condition problem and show every best-response and deviation check.</li>
+      <li><strong>Conceptual:</strong> Explain to a product designer why subsidizing one side can raise total welfare.</li>
+      <li><strong>Transfer:</strong> Change one side's price sensitivity and predict how the welfare-maximizing price split shifts.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page analysis with four parts: the two-sided model primitives, the participation equilibria and price split, the misconception correction, and the welfare critique. A strong artifact makes the network effect operational by deriving which side gets subsidized.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Model a real two-sided campus platform and predict which pricing choice fills the market, using the participation fixed-point.</p>
+    <ol>
+      <li>Pick a real platform you can observe, such as a campus marketplace, tutoring app, or ride board, and gather rough counts of each side plus what each side pays to join.</li>
+      <li>Write the two join conditions, <code>v_R(n_D) - p_R ≥ 0</code> and <code>v_D(n_R) - p_D ≥ 0</code>, and list every participation equilibrium they allow.</li>
+      <li>Predict which side a subsidy should target to move the market to the thick equilibrium, then check it against how the real platform prices each side.</li>
+      <li>Sanity-check against the limiting case: set one side's cross-side benefit to zero and confirm the model collapses to a one-sided market with a single price.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your model names both equilibria, picks the side to subsidize from the externality strengths, and matches the direction of the real platform's price split.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a congestion term so one side's benefit falls past a threshold, then find the participation level that maximizes welfare instead of size.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Two-sided primitives</td><td>Riders/users and providers/sellers have separate prices, benefits, and cross-side effects.</td></tr>
+          <tr><td>Fixed points</td><td>All participation pairs that satisfy both join conditions are listed.</td></tr>
+          <tr><td>Subsidy logic</td><td>The subsidized side is chosen from externality strength and price sensitivity.</td></tr>
+          <tr><td>Congestion limit</td><td>The artifact shows where adding users stops raising welfare.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including Fixed points.</p>
+      <p><strong>Weak answer:</strong> "More riders help drivers, so the market will fill itself."</p>
+      <p><strong>Repair:</strong> If Fixed points are weak, solve each side's join condition at all-out and all-in before choosing a subsidy.</p>
+    </div>
+  </section>
+</article>

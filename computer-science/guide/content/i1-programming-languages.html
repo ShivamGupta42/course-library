@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="i1-programming-languages">
+  <h1>Programming Languages</h1>
+  <p class="lede">A programming language is a grammar paired with a meaning. Syntax says which strings are legal, semantics says what each legal program computes, and the type system rejects some programs before they ever run.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Source text moves through fixed stages: a lexer splits it into tokens, a parser builds a syntax tree, a type checker rules out ill-typed programs, and an evaluator or compiler turns the tree into behavior. Each stage trusts the one before it.</p>
+    <p data-example>Your registration script reads <code>credits = "12" + 3</code>. In Python that line raises a <code>TypeError</code> at runtime because <code>str</code> and <code>int</code> do not add. In JavaScript the same line runs and returns <code>"123"</code> because the language coerces the number to a string. Same syntax, different semantics, different type rules.</p>
+    <p data-metaphor>The pipeline works like grading a stack of exams. The lexer reads the handwriting into words, the parser checks the sentences are grammatical, the type checker confirms the answers are the right kind of thing for each question, and the evaluator computes the final score. A failure at any stage stops the ones after it.</p>
+    <p data-test>Change the source language from JavaScript to a statically typed one such as Rust. The <code>"12" + 3</code> mismatch now fails at compile time, before the program runs, so the error surfaces in the type checker instead of during evaluation.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i1-programming-languages.png" alt="A four-stage language pipeline: source text to tokens to a syntax tree to a type-checked tree to evaluated behavior">
+    <figcaption>How source text becomes behavior: lexer to tokens, parser to syntax tree, type checker to a verified tree, evaluator to a result. Each stage consumes the previous stage's output.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">What decides the meaning of <code>x + y</code>?</p>
+      <ul class="card-points">
+        <li>Could be number, string, or error</li>
+        <li>Meaning lives in the language</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Language means legal programs plus behavior rules</p>
+      <ul class="card-points">
+        <li>Syntax defines the legal boundary</li>
+        <li>Semantics and types assign behavior and reject programs</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Tokens, grammar, binding, evaluation, and types define language</p>
+      <ul class="card-points">
+        <li>Grammar builds a syntax tree</li>
+        <li>Type tags decide which expressions combine</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Typing judgment <code>Γ ⊢ e : τ</code> formalizes type checking</p>
+      <ul class="card-points">
+        <li>Two int operands imply <code>a + b : int</code></li>
+        <li>Soundness means well-typed programs never get stuck</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead"><code>let x = 5 in x + true</code> is ill-typed</p>
+      <ul class="card-points">
+        <li>Parser accepts the syntax tree</li>
+        <li><code>+</code> expects int; <code>true</code> is bool</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Scope and timing break naive reading</p>
+      <ul class="card-points">
+        <li>Closure can share one loop-counter binding</li>
+        <li>Dynamic typing moves <code>x + true</code> to runtime</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how source text becomes behavior through lexing, parsing, type checking, and evaluation, name what the typing judgment <code>Γ ⊢ e : τ</code> guarantees, and say why <code>"12" + 3</code> differs across languages. Sentence five names a case where a type checker rejects a program that would have run fine.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>For any line of code, separate three questions: does the grammar accept it (syntax), what does it compute (semantics), and does the type checker pass it before it runs (typing). A static checker trades flexibility for a guarantee that whole classes of errors cannot reach runtime.</p>
+        <p><strong>Representation:</strong> Write the syntax tree and a typing derivation <code>Γ ⊢ e : τ</code> before predicting behavior, so binding and types are explicit instead of guessed.</p>
+        <p><strong>Evidence check:</strong> Run the line in a static language and a dynamic one, compare where the error appears, and confirm scope by printing which binding each name resolves to.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Take one short expression each day, write its syntax tree, derive its type by hand, then evaluate it. Then change the language and predict whether the error moves from compile time to runtime.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh line such as <code>map(f, xs)</code> and state its type, its scope, and where it would fail in a dynamic language.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry this module: the type system, scope, and the runtime. Learn each as a rule you can apply to a fresh line of code.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>type system</td><td>Predict whether an expression passes the checker and what type it produces, using the rule for each operator.</td><td>Derive the type of <code>x + true</code> and explain which inference rule fails.</td></tr>
+<tr><td>scope</td><td>Resolve which binding a name refers to, including names captured by a closure or shadowed by an inner block.</td><td>Trace a loop that builds closures over the loop counter and state what each one returns.</td></tr>
+<tr><td>runtime</td><td>Decide whether an error surfaces at compile time or while the program executes, given the language's typing discipline.</td><td>Run the same mismatch in a static and a dynamic language and compare when it fails.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You write a course-registration scraper in Python and pull a seat count from a web page as the string <code>"40"</code>. You add it to a capacity counter and the program crashes with a <code>TypeError</code> on a line that only runs once the page format changes. A typed language would have flagged the <code>str</code> plus <code>int</code> mismatch the moment you compiled, before the scraper ever touched the network.</p>
+    <p data-boundary>A passing type check proves the program is not stuck on a type error. It does not prove the program is correct. A function typed as <code>int -> int</code> can still return the wrong number, loop forever, or delete the wrong record. Types bound one class of failure; logic, termination, and side effects stay your job.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A chat app stores each message as <code>{user, text, count}</code> and runs <code>total = msg.count + "1"</code> to bump a counter. Trace this line through the pipeline in a dynamic language and a static one.</p>
+      <ol>
+        <li>Tokenize and parse the line into a syntax tree: an assignment whose right side is <code>+</code> applied to <code>msg.count</code> and the string <code>"1"</code>.</li>
+        <li>Type it: give <code>msg.count</code> the type <code>int</code> and <code>"1"</code> the type <code>string</code>, then apply the rule for <code>+</code> and record whether the tags combine.</li>
+        <li>Predict the result in JavaScript, where <code>+</code> coerces and returns the string <code>"<count>1"</code>, then in Rust, where the checker rejects the line at compile time.</li>
+        <li>Check against the limiting case: replace <code>"1"</code> with <code>1</code> and confirm both languages now agree and return a number.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is believing a program that passes the type checker is correct. Type soundness only guarantees the program never gets stuck on a type error. A well-typed function can still return wrong answers, loop forever, or corrupt data.</p>
+    <p><strong>Correction move:</strong> Write a function with the right type signature and an obvious logic bug, confirm the checker accepts it, then state the property a test would need to catch the bug.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>State what the typing judgment <code>Γ ⊢ e : τ</code> claims, and what soundness adds on top of it.</li>
+      <li>Explain why <code>"12" + 3</code> runs in JavaScript but fails to compile in Rust.</li>
+      <li>Describe a closure over a loop counter and predict what each captured function returns.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Take three short expressions and derive the type of each by hand, naming the inference rule at every step.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why a static checker rejects some programs that would have run without error.</li>
+      <li><strong>Transfer:</strong> Take a working dynamically typed snippet, port it to a statically typed language, and explain which errors now appear at compile time.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Build a one-page reference for one language you use. List its lexer-to-evaluator pipeline, three of its typing rules, its scope discipline, and one program it accepts that a stricter language rejects. The reference works when you can use it to predict a fresh line's type and failure point.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a tiny type checker for arithmetic expressions and use it to predict, before running, which programs a real language accepts.</p>
+    <ol>
+      <li>Gather real inputs: collect ten short expressions from code you have written, such as <code>1 + 2</code>, <code>"a" + 1</code>, and <code>x + true</code>, and write each as a syntax tree of literals and <code>+</code>.</li>
+      <li>Apply the tool: implement the typing rule that <code>int + int</code> gives <code>int</code> and every other combination is a type error, then run each tree through it and record pass or fail.</li>
+      <li>Predict then check: for each expression, predict your checker's verdict, then run the same line in Python and in a typed language and compare where the error appears.</li>
+      <li>Sanity-check against a limiting case: feed in a single literal such as <code>5</code> with no operator and confirm the checker returns <code>int</code> and never reports an error.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your checker accepts <code>1 + 2</code>, rejects <code>"a" + 1</code> and <code>x + true</code>, and its verdicts match where Python and the typed language actually fail.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a <code>let</code> binding and a context Γ so the checker resolves <code>let x = 5 in x + 1</code> by looking up <code>x</code>'s type.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Type rules</td><td>Accepted and rejected expressions cite the rule that applies.</td></tr>
+          <tr><td>Stage separation</td><td>Lexer/parser success is distinguished from type-checker success.</td></tr>
+          <tr><td>Runtime caveat</td><td>You state what type checking does not guarantee, such as termination or correctness.</td></tr>
+          <tr><td>Language comparison</td><td>Dynamic and static failures are traced to when the check occurs.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "Rust is safer because it rejects bad code."</p>
+      <p><strong>Repair:</strong> If stage separation is weak, parse the expression first, then type-check it as a separate step.</p>
+    </div>
+  </section>
+</article>

@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="i7-numerical-methods">
+  <h1>Numerical Methods</h1>
+  <p class="lede">This module teaches you to compute approximations with error control. You learn to turn a problem you cannot solve exactly into a sequence of approximations and to bound how far each one sits from the truth.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A numerical method replaces an exact value you cannot reach with a sequence of approximations <code>x_0, x_1, x_2, ...</code> that you push toward the answer. Each step carries two errors: roundoff from finite-precision arithmetic and truncation from stopping the process early. Conditioning measures how much the answer moves when the input wobbles.</p>
+    <p data-example>You want the square root of 2 for a physics lab but your calculator battery died. Start with a guess <code>x_0 = 1.5</code> and apply Newton's update <code>x_1 = (x_0 + 2/x_0)/2 = 1.4167</code>, then <code>x_2 = 1.41422</code>. Three lines of arithmetic land within <code>0.00001</code> of the true value.</p>
+    <p data-metaphor>An iterative method is a tuning peg on a guitar string. Each turn moves the pitch closer to the target note, the change per turn shrinks as you near it, and you stop when the remaining gap falls below what your ear resolves. Truncation error is the gap you accept by stopping; roundoff is the limit of how finely the peg itself turns.</p>
+    <p data-test>Shrink the stopping tolerance from <code>0.01</code> to <code>0.000001</code>. Newton's method needs only one or two more steps because each step roughly squares the error, so a well-conditioned problem buys precision cheaply.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i7-numerical-methods.png" alt="An iteration starting from a guess x0, each step shrinking the error toward the true value, with roundoff and truncation error bands marked">
+    <figcaption>An iterative method drives a guess <code>x_0</code> toward the true value, with the truncation gap from early stopping and the roundoff floor from finite precision both marked.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How approximate <code>√2</code> with trusted digits?</p>
+      <ul class="card-points">
+        <li>Root of <code>x^2 - 2</code> has no finite decimal</li>
+        <li>Use only arithmetic operations</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Iterate guesses until corrections fall below tolerance</p>
+      <ul class="card-points">
+        <li>Measure the current error</li>
+        <li>Return the last guess plus error bound</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Use an iteration map and a stopping tolerance</p>
+      <ul class="card-points">
+        <li>Update and error: <code>x_{n+1}=g(x_n)</code>; <code>e_n=x_n-x*</code></li>
+        <li>Newton: <code>g(x)=x-f(x)/f'(x)</code>; track roundoff</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Near a simple root, Newton squares the error</p>
+      <ul class="card-points">
+        <li>Newton error follows <code>e_{n+1}≈C e_n^2</code></li>
+        <li>Condition number <code>κ</code> amplifies input perturbation <code>δ</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Newton from guess <code>x_0=1.5</code> solves <code>x^2-2=0</code></p>
+      <ul class="card-points">
+        <li>Steps: <code>1.41667</code>, then <code>1.41422</code></li>
+        <li>Error drops from <code>0.085</code> to <code>0.00001</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Double roots make Newton divide by near-zero slopes</p>
+      <ul class="card-points">
+        <li>Derivative zero <code>f'(x*)=0</code> slows convergence</li>
+        <li>Large <code>κ</code> amplifies roundoff beyond iteration fixes</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain Numerical Methods using roundoff, iteration, and conditioning. Sentence five must say when the idea fails or needs a better model.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>State the definition, test examples, prove the claim under stated assumptions, then look for failure cases for numerical methods.</p>
+        <p><strong>Representation:</strong> Build a definition ledger, proof outline, counterexample, graph, table, or symbolic derivation before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use clear hypotheses, valid inference steps, edge cases, counterexamples, and computational checks.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach roundoff through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are roundoff, iteration, conditioning. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>roundoff</td><td>Use roundoff to explain the campus example in plain language, then define it from memory.</td><td>clear hypotheses, valid inference steps, edge cases, counterexamples, and computational checks</td></tr>
+<tr><td>iteration</td><td>Connect iteration to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if iteration were absent, reversed, or measured differently.</td></tr>
+<tr><td>conditioning</td><td>Connect conditioning to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if conditioning were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Your phone computes <code>sqrt</code>, <code>cos</code>, and exponentials thousands of times a second using iterations like the ones here. When a GPS app fixes your location, it runs Newton steps to solve the nonlinear distance equations from each satellite, stopping once the position update falls below a meter.</p>
+    <p data-boundary>A small residual <code>f(x_n)</code> does not guarantee a small error <code>x_n - x*</code>. When the problem is ill-conditioned, the condition number <code>κ</code> inflates the input noise, so a guess that nearly zeroes the equation can still sit far from the true root. Reading residual size as error size misleads exactly when <code>κ</code> is large.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Use Newton's method on <code>cos(x)-x=0</code>, record each residual and correction, then repeat on a double-root example to see where convergence slows and roundoff starts to dominate.</p>
+      <ol>
+        <li>Name the everyday situation, what changes, what stays fixed, and what answer would actually help someone decide.</li>
+        <li>Choose the representation: definition ledger, proof outline, counterexample, graph, table, or symbolic derivation; then label it with the real objects from the scenario; then label it with the real objects from the scenario.</li>
+        <li>Apply the model: state the definition, test examples, prove the claim under stated assumptions, then look for failure cases for numerical methods.</li>
+        <li>Audit the result using clear hypotheses, valid inference steps, edge cases, counterexamples, and computational checks.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is trusting a tiny residual without checking conditioning. Diagnostic case: an ill-conditioned root can make <code>f(x_n)</code> nearly zero while <code>x_n</code> is still far from the true root because <code>κ</code> amplifies error.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate exactly which assumption, definition, or measurement invalidates it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define roundoff from memory and give one example.</li>
+      <li>Explain how the idea of iteration changes the solution strategy.</li>
+      <li>Describe a case where conditioning would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Prove or compute a standard exercise on numerical methods and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Start with Newton's method at a simple root of <code>cos(x)-x</code>, then change the surface case to a double root. The invariant is the tangent-line update; the broken assumption is nonzero slope that gives quadratic convergence.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Numerical Methods with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes roundoff operational in College Maths rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a Newton's-method solver and use it to measure how fast the error shrinks and where conditioning caps your accuracy.</p>
+    <ol>
+      <li>Pick a function you can root by hand for comparison, such as <code>f(x) = x^2 - 5</code>, and record the true root to 8 digits as your reference. Choose a starting guess <code>x_0</code> and a tolerance <code>0.000001</code>.</li>
+      <li>Apply the iteration <code>x_{n+1} = x_n - f(x_n)/f'(x_n)</code> by hand or in a five-line script, logging <code>x_n</code> and the error <code>|x_n - x*|</code> at every step.</li>
+      <li>Predict that the error roughly squares each step, then check: each logged error should be near the square of the previous one until roundoff stops the gain.</li>
+      <li>Sanity-check against a limiting case: feed a double-root function like <code>f(x) = (x-3)^2</code> and confirm convergence slows to one digit per step, since <code>f'(x*) = 0</code> breaks the squaring.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your solver hits 8 correct digits on the simple root in four or fewer steps, your error log shows the squaring pattern, and the double-root case visibly converges slower.</p>
+    <p class="project-stretch"><strong>Push further:</strong> estimate the condition number near your root and predict the digit count where roundoff overtakes truncation, then confirm the error stops dropping there.</p>
+    <div class="self-check">
+        <h3>Self-check</h3>
+        <table class="rubric">
+          <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+          <tbody>
+            <tr><td>Newton update logged</td><td>Each iteration records <code>x_n</code>, residual, derivative, and correction.</td></tr>
+            <tr><td>Convergence rate checked</td><td>The simple-root error log shows the expected digit-doubling pattern.</td></tr>
+            <tr><td>Slow case included</td><td>A double-root or near-zero derivative case visibly loses quadratic convergence.</td></tr>
+            <tr><td>Accuracy limit named</td><td>Roundoff or conditioning explains why more iterations stop helping.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Pass:</strong> 3 of 4 rows met, including the slow-case row.</p>
+        <p><strong>Weak answer:</strong> "I iterated until the residual was tiny."</p>
+        <p><strong>Repair:</strong> If the accuracy-limit row fails, compare residual size with actual root error on a conditioned test case.</p>
+      </div>
+  </section>
+</article>

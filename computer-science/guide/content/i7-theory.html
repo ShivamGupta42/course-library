@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="i7-theory">
+  <h1>Theory of Computation</h1>
+  <p class="lede">This module teaches you to classify problems by the machine that decides them: finite automata, Turing machines, and complexity classes. You learn to read a problem and place it on the map from regular to decidable to intractable.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Every computational problem sits in a nested hierarchy. Regular languages live inside context-free languages, which live inside decidable languages, which live inside the recognizable ones. A more powerful machine recognizes a wider set of problems, and the diagram shows which machine you need for which job.</p>
+    <p data-example>Your campus Wi-Fi login form validates that a password matches a fixed pattern of letters and digits. That check is a regular language, so a finite automaton with a handful of states accepts or rejects each keystroke. Now ask the registration system to verify that every opened parenthesis in a course-prerequisite expression closes. Counting nested brackets needs memory a finite automaton lacks, so the problem jumps up to context-free and needs a stack.</p>
+    <p data-metaphor>A finite automaton is a turnstile with a fixed set of positions and no memory of how many people passed. A pushdown automaton adds a single stack of tokens, like a coat-check that returns items in reverse order. A Turing machine adds an unbounded scratch tape you can read and rewrite anywhere, which is why it models any algorithm you can code.</p>
+    <p data-test>Give a finite automaton the job of accepting strings with equal counts of <code>0</code> and <code>1</code>. It fails, because tracking an unbounded count needs memory beyond its fixed states. Add a stack and the pushdown automaton succeeds. Changing one resource, memory, moves the problem across a class boundary.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i7-theory.png" alt="Nested rings showing regular languages inside context-free inside decidable inside recognizable, each labeled with the machine that decides it">
+    <figcaption>The language hierarchy: finite automata decide regular languages, pushdown automata add a stack for context-free, and Turing machines decide the broader class up to the recognizable boundary.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Which string checks need more than fixed memory?</p>
+      <ul class="card-points">
+        <li>Username format runs in fixed memory</li>
+        <li>Balanced parentheses need extra machine</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Machine resources determine which languages it recognizes</p>
+      <ul class="card-points">
+        <li>States, stack, or rewritable tape</li>
+        <li>Add a resource to widen the class</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Finite automaton starts with states, transitions, accepting states</p>
+      <ul class="card-points">
+        <li>Stack adds context-free languages</li>
+        <li>Unbounded tape adds Turing-machine power</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Turing-machine tuple defines an effective procedure model</p>
+      <ul class="card-points">
+        <li><code>M = (Q, Σ, Γ, δ, q0, q_accept, q_reject)</code></li>
+        <li>Decidable means halts correctly on every input</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">2-state automaton accepts binary strings ending in <code>0</code></p>
+      <ul class="card-points">
+        <li><code>110</code>: A to A to A to B, accept</li>
+        <li><code>101</code>: A to A to B to A, reject</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">The halting problem breaks universal algorithm intuition</p>
+      <ul class="card-points">
+        <li>No machine decides arbitrary program halting</li>
+        <li>Diagonalization forces the contradiction</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain Theory of Computation using finite automata, Turing machines, and NP-completeness. Say which resource separates each machine class. Sentence five names a problem the model proves no algorithm can decide.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Read a new problem and place it: does it need only fixed states, a stack, or a full tape? Then ask whether it is decidable, and if so, which complexity class holds its best algorithm.</p>
+        <p><strong>Representation:</strong> Write the language as a set of accepted strings, draw the state diagram or pumping argument, and name the reduction that proves hardness.</p>
+        <p><strong>Evidence check:</strong> Use the pumping lemma to rule out regularity, diagonalization for undecidability, and polynomial-time reductions to prove NP-completeness.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in short cycles: state a language, decide its class, then change one rule and re-place it. Move a problem across the regular and context-free boundary by adding a counting requirement.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh language like balanced brackets and prove it is not regular using the pumping lemma without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are finite automata, Turing machines, and NP-completeness. Learn them as a connected system: each names a machine or class, a way to represent problems, a mechanism that decides them, and a proof technique that pins their limits.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>Finite automaton</td><td>Recognize regular languages with fixed memory, such as input validation and lexical scanning.</td><td>Apply the pumping lemma to show a language needs more than a fixed number of states.</td></tr>
+<tr><td>Turing machine</td><td>Model any algorithm with an unbounded tape, and define what decidable and recognizable mean.</td><td>Use diagonalization to show the halting problem has no deciding machine.</td></tr>
+<tr><td>NP-completeness</td><td>Mark the hardest problems in NP, where a found solution checks fast but searching seems to need exponential time.</td><td>Give a polynomial-time reduction from a known NP-complete problem like SAT.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>The regex you write in a campus club's signup script is a finite automaton under the hood. When you validate that an email has one <code>@</code> and a domain, the regex engine compiles your pattern into states and transitions, then runs each character through them in one pass. Course-scheduling, where you assign rooms and times with no clashes, is graph coloring, an NP-complete problem, which is why the registrar's solver slows down as the catalog grows.</p>
+    <p data-boundary>A finite automaton runs in linear time, so a regular pattern stays cheap as input grows. Reading regex power as unlimited misleads: no regex matches balanced parentheses, because that needs a stack the automaton does not have. The boundary is memory, not pattern length.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A campus food-order kiosk accepts an order code only if it is a string of <code>a</code>s followed by an equal number of <code>b</code>s, like <code>aabb</code>. Decide which machine the kiosk needs.</p>
+      <ol>
+        <li>Name the language: <code>{ a^n b^n : n &gt;= 0 }</code>. The string changes by length, the structure stays fixed, and you want to know the minimum machine that accepts it.</li>
+        <li>Try a finite automaton. To match counts, it must remember how many <code>a</code>s it saw, but its states are fixed in number, so any automaton fails past some <code>n</code>. The pumping lemma proves this.</li>
+        <li>Add a stack. A pushdown automaton pushes one token per <code>a</code> and pops one per <code>b</code>, accepting when the stack empties as input ends. The language is context-free.</li>
+        <li>Audit the result: the jump from regular to context-free came from one added resource, memory in the form of a stack. Confirm the automaton still rejects <code>aab</code> and <code>abb</code>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is reading "NP" as "not polynomial" and concluding NP problems have no fast algorithm. NP means a proposed solution is checkable in polynomial time, and many NP problems are easy.</p>
+    <p><strong>Correction move:</strong> Write the tempting claim "NP-complete means unsolvable," then annotate that these problems are decidable, only their known algorithms scale poorly, and whether P equals NP stays open.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a regular language from memory and give one validation example a finite automaton handles.</li>
+      <li>Explain how adding a stack changes which languages a machine recognizes.</li>
+      <li>Describe why calling an NP-complete problem "impossible" misleads, and what NP-completeness actually claims.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Build a finite automaton that accepts binary strings divisible by 3, draw its states, and trace two inputs.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why the halting problem has no decider, using the self-reference argument without writing a proof.</li>
+      <li><strong>Transfer:</strong> Take 3-SAT, known NP-complete, and reduce it to graph coloring to argue coloring is NP-complete too.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page map for Theory of Computation with four parts: the machine hierarchy from finite automaton to Turing machine, a language that proves each boundary, the halting problem as the undecidability anchor, and one NP-complete problem with its reduction. A strong map lets you place a new problem in its class on sight.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a finite automaton simulator and use it to classify which campus-app string checks are regular and which need more machine.</p>
+    <ol>
+      <li>Collect five real string checks you can find in your own code or a campus tool: an email validator, a hex-color check, a check for balanced brackets, a password-strength rule, and a "starts and ends with the same letter" rule.</li>
+      <li>For each, define the language as a set of accepted strings, then encode it as states and transitions and run your simulator over sample inputs.</li>
+      <li>Predict before you code which checks your automaton handles and which it cannot. Balanced brackets should defeat it, because counting needs a stack.</li>
+      <li>Sanity-check against the limiting case: feed the balanced-bracket checker a string deeper than your state count and confirm it misclassifies, matching what the pumping lemma predicts.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your simulator correctly accepts and rejects every regular check, and you can point to the exact input where the bracket checker fails for lack of memory.</p>
+    <p class="project-stretch"><strong>Push further:</strong> extend the simulator with a stack to make a pushdown automaton, and show it now accepts the balanced-bracket language your finite automaton could not.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Machine choice</td><td>Each string check is classified by the memory the machine needs.</td></tr>
+          <tr><td>Simulator trace</td><td>Accepted and rejected examples are traced through states or stack actions.</td></tr>
+          <tr><td>Boundary proof</td><td>You name why finite states cannot handle the nonregular case.</td></tr>
+          <tr><td>Complexity wording</td><td>NP, decidable, and NP-complete are used with precise meanings.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "Balanced brackets are hard, so they are impossible."</p>
+      <p><strong>Repair:</strong> If the boundary row is weak, trace a deeper bracket string and show where finite memory loses the count.</p>
+    </div>
+  </section>
+</article>

@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="i6-matching-markets">
+  <h1>Matching Markets</h1>
+  <p class="lede">This module teaches you to assign agents to partners, schools, jobs, or organs under preferences. The emphasis is strategic discipline: every claim names incentives, beliefs, deviations, and welfare implications.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A matching market pairs two sides who each rank the other. A matching is <strong>stable</strong> when no student and college both prefer each other to their assigned partner. Deferred acceptance produces such a matching by letting one side propose down its preference list while the other holds its best offer so far and rejects the rest.</p>
+    <p data-example>Run housing assignment in a dorm. Students rank rooms and rooms have priority orders. A student applies to a top room, the room tentatively holds its highest-priority applicant and rejects others, and rejected students apply to their next choice. The process ends when no student wants to reapply, and the result has no student-room pair that would both rather defect from their assignment.</p>
+    <p data-metaphor>Deferred acceptance works like rolling admissions where every acceptance stays tentative until the deadline. A college never locks in an early applicant if a stronger one arrives later, so no applicant gains by hiding a true ranking. The hold-and-reject rule is what makes truthful proposing a dominant strategy for the proposing side.</p>
+    <p data-test>Switch which side proposes. When students propose, the stable matching is the best stable outcome for students and the worst stable one for colleges. Flip to colleges proposing and the advantage reverses, which shows that stability alone does not pin down a single matching.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i6-matching-markets.png" alt="Two ranked sides, students and colleges, linked by a deferred-acceptance round where proposals are tentatively held or rejected, yielding a stable matching with no blocking pair">
+    <figcaption>Two ranked sides run deferred acceptance: proposers apply down their lists, receivers hold their best offer and reject the rest, and the result is a stable matching with no blocking pair.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Which course assignment prevents student-course blocking pairs?</p>
+      <ul class="card-points">
+        <li>Applicants rank courses; courses rank applicants by priority.</li>
+        <li>Also ask whether students gain by misreporting.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Stable matching has no mutually preferred outside pair.</p>
+      <ul class="card-points">
+        <li>Two sides hold strict rankings.</li>
+        <li>Procedure choice shifts welfare between sides.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Agents, strict preferences, quotas, proposals, tentative holds.</p>
+      <ul class="card-points">
+        <li>Receiver holds or rejects offers in hand.</li>
+        <li>Track tentative matches and free agents.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Deferred acceptance repeats proposals until none remain.</p>
+      <ul class="card-points">
+        <li>Receivers hold up to quota, reject rest.</li>
+        <li>Output is stable and proposer-optimal.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Two students, two colleges, one seat each.</p>
+      <ul class="card-points">
+        <li>Both students rank c1 over c2.</li>
+        <li>Result pairs s1-c1 and s2-c2.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Stability need not pin a unique matching.</p>
+      <ul class="card-points">
+        <li>Proposer-optimal and receiver-optimal outcomes differ.</li>
+        <li>Couples or ties can break existence.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain matching markets using stable matching, deferred acceptance, and preference list. Define a blocking pair, state why deferred acceptance always returns a stable matching, and say which side proposing truthfully is safe for. Sentence five names a case where a stable matching fails to exist or strategy-proofness breaks.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Name the two sides, each side's strict preference list, and the quotas before running any procedure.</p>
+        <p><strong>Representation:</strong> Build a preference table for both sides and trace deferred acceptance round by round, recording each tentative hold and rejection.</p>
+        <p><strong>Evidence check:</strong> Confirm the output has no blocking pair, identify which side the matching favors, and check whether any agent gains by misreporting a ranking.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Work in three passes: write both preference lists, run deferred acceptance to the stable matching, then swap the proposing side and compare who wins.</p>
+        <p><strong>Show you understand:</strong> You can produce a fresh instance, find its stable matching, and exhibit a blocking pair in a deliberately unstable assignment.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The core concepts are stable matching, deferred acceptance, and preference list. Learn them as a chain: state the preference lists, run deferred acceptance, confirm stability, then critique which side the outcome favors.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>stable matching</td><td>Check an assignment for a blocking pair, the student-college pair who both prefer each other to their match.</td><td>Verify that no agent on either side can pair with someone who also prefers them.</td></tr>
+<tr><td>deferred acceptance</td><td>Run the propose-hold-reject rounds to construct a stable matching from any two preference profiles.</td><td>Confirm the output is proposer-optimal and that the proposing side has no profitable misreport.</td></tr>
+<tr><td>preference list</td><td>Encode each agent's strict ranking over the opposite side, the input the algorithm reads.</td><td>Ask whether ties, couples, or hidden priorities break existence or strategy-proofness.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Your university course-allocation system runs a matching market. Students submit ranked course preferences, departments hold priority orders by major and seniority, and the assignment engine runs deferred acceptance. Because the student side proposes, ranking courses by true preference is safe, so gaming the form by listing an easy-to-get course first only costs you a better seat.</p>
+    <p data-boundary>Stability does not mean fairness or a unique answer. The student-proposing matching is the best stable outcome students can get and the worst colleges can get, so the same preferences yield a different stable matching when colleges propose. Strategy-proofness covers the proposing side only, so the receiving side can sometimes gain by truncating or reordering its reported list.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Three students and three campus labs, one seat each, run deferred acceptance with students proposing. Make stable matching, deferred acceptance, and preference list visible before solving.</p>
+      <ol>
+        <li>Write each student's strict ranking over labs and each lab's priority order over students.</li>
+        <li>Run propose-hold-reject rounds: free students apply to their top remaining lab, each lab holds its highest-priority applicant and rejects the rest.</li>
+        <li>Stop when no rejected student has a lab left to ask, then read off the matching.</li>
+        <li>Audit for stability by scanning every student-lab pair for a blocking pair, and note which side the outcome favors.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is reading a stable matching as the fair or unique answer, when stability only rules out blocking pairs and several stable matchings can coexist.</p>
+    <p><strong>Correction move:</strong> Run deferred acceptance from both sides on the same preferences and show that the proposer-optimal matchings differ, which exposes the welfare conflict stability leaves open.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a blocking pair from memory and use it to state what makes a matching stable.</li>
+      <li>Explain why deferred acceptance always terminates and why its output has no blocking pair.</li>
+      <li>Describe a case where the receiving side gains by misreporting its preference list.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Solve a three-by-three matching instance with deferred acceptance and show every tentative hold and rejection.</li>
+      <li><strong>Conceptual:</strong> Explain to a registrar why student-proposing deferred acceptance makes honest ranking safe for students.</li>
+      <li><strong>Transfer:</strong> Add a tie in one lab's priority order and predict whether a stable matching still exists and whether strategy-proofness survives.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page analysis with four parts: both preference profiles, the deferred-acceptance trace to a stable matching, a worked blocking-pair check, and a welfare note on which side the outcome favors. A strong artifact makes stable matching operational rather than naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a deferred-acceptance solver and use it to measure how much the proposing side gains on a real preference profile you collect.</p>
+    <ol>
+      <li>Gather real inputs: survey six classmates for their ranked preferences over six study-group slots, and set a priority order for each slot.</li>
+      <li>Apply deferred acceptance: run propose-hold-reject rounds by hand or in a short script until no proposer has a slot left to ask.</li>
+      <li>Predict then check: before swapping sides, predict who wins, then rerun with the slots proposing and compare each person's assigned rank.</li>
+      <li>Sanity-check against a limiting case: when every person ranks the slots in the same order and all priorities agree, confirm the solver returns the one obvious stable matching.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your solver returns a matching with zero blocking pairs on every profile you test, and the proposer-optimal and receiver-optimal runs agree only when preferences leave no room for conflict.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add ties to one side's priorities and detect an instance where no stable matching exists.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Preference data</td><td>All proposers and receivers have ranked lists or stated priorities.</td></tr>
+          <tr><td>DA trace</td><td>Every proposal, tentative hold, and rejection is recorded until no proposal remains.</td></tr>
+          <tr><td>Blocking-pair scan</td><td>Every unmatched student-slot pair is checked for mutual preference.</td></tr>
+          <tr><td>Side comparison</td><td>Student-proposing and slot-proposing runs are compared by assigned rank.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including Blocking-pair scan.</p>
+      <p><strong>Weak answer:</strong> "Everyone got a slot, so the matching is stable."</p>
+      <p><strong>Repair:</strong> If DA trace is weak, restart the algorithm and write each rejected proposer's next choice before continuing.</p>
+    </div>
+  </section>
+</article>

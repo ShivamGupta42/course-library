@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="07-linear-algebra">
+  <h1>Vectors and Matrices</h1>
+  <p class="lede">This module teaches you to solve linear systems and read a matrix as a linear map. You work with vectors, a basis, rank, and eigenvalues as one connected toolkit.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A matrix <code>A</code> takes an input vector <code>x</code> and returns an output vector <code>Ax</code>. Stacking the equations <code>Ax = b</code> asks which input the map sends to a target <code>b</code>. The columns of <code>A</code> say where the basis vectors land, and every reachable output is a combination of those columns.</p>
+    <p data-example>Picture three roommates splitting a grocery bill across milk, bread, and eggs. The amounts each person owes form a vector, and the price-by-quantity table forms a matrix. Solving <code>Ax = b</code> recovers the per-item quantities that produce each roommate's total.</p>
+    <p data-metaphor>A matrix is a machine that bends and stretches the grid of space. Each basis vector lands on one column of the matrix, and every other vector follows by the same linear combination. The eigenvectors mark the directions the machine only scales, leaving their line fixed.</p>
+    <p data-test>Replace one column of <code>A</code> with a copy of another column. The columns no longer span the full output space, the rank drops, and some targets <code>b</code> become unreachable while others gain infinitely many solutions.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/07-linear-algebra.png" alt="A matrix transforming the basis vectors into its columns, with an eigenvector direction marked as the line the map only scales">
+    <figcaption>A matrix sends each basis vector to one of its columns, and the eigenvector marks the direction the map scales without rotating.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How do roommates recover item quantities from grocery totals?</p>
+      <ul class="card-points">
+        <li>Per-item prices form the table</li>
+        <li>Solving inverts totals back to quantities</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">A matrix sends a quantity vector to totals</p>
+      <ul class="card-points">
+        <li>Unknowns sit in a vector</li>
+        <li>Each constraint becomes one price row</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead"><code>Ax=b</code> asks which column weights reproduce <code>b</code></p>
+      <ul class="card-points">
+        <li><code>Ax</code> is a weighted column sum</li>
+        <li>Rank counts independent column directions</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Row-reduce <code>[A | b]</code> to read solution type</p>
+      <ul class="card-points">
+        <li>Pivot patterns: unique, infinite, or none</li>
+        <li><code>Av = λv</code> finds scaled directions <code>v</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead"><code>[[2,0],[0,3]]</code> stretches the two coordinate axes</p>
+      <ul class="card-points">
+        <li><code>x=(1,1)</code> maps to <code>(2,3)</code></li>
+        <li>Eigenvalues are <code>2</code> and <code>3</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Parallel columns collapse the map onto a line</p>
+      <ul class="card-points">
+        <li>Rank drops below unknowns</li>
+        <li>Some targets unreachable; others have infinitely many solutions</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how <code>Ax = b</code> reads as a combination of the columns of <code>A</code>, what the rank measures, and what an eigenvalue says about a direction. Sentence five names a case where the columns fail to span and the system loses a unique solution.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Interpret matrices as linear maps and connect rank, null space, basis, and eigenstructure.</p>
+        <p><strong>Representation:</strong> Build a definition ledger, proof outline, counterexample, graph, table, or symbolic derivation before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use clear hypotheses, valid inference steps, edge cases, counterexamples, and computational checks.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach matrix through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are matrix, basis, eigenvalue. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>matrix</td><td>Use matrix to explain the campus example in plain language, then define it from memory.</td><td>clear hypotheses, valid inference steps, edge cases, counterexamples, and computational checks</td></tr>
+<tr><td>basis</td><td>Connect basis to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if basis were absent, reversed, or measured differently.</td></tr>
+<tr><td>eigenvalue</td><td>Connect eigenvalue to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if eigenvalue were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Your degree audit reads as a matrix. Each row is a requirement, each column is a course, and an entry counts the credits a course contributes. Multiplying that matrix by the vector of courses you plan to take returns a vector of requirement totals, and solving <code>Ax = b</code> finds a schedule that hits every target.</p>
+    <p data-boundary>A solution to <code>Ax = b</code> exists only when <code>b</code> lies in the span of the columns of <code>A</code>. If two requirements demand the same set of courses, those rows are dependent, the rank drops, and a target combination that mixes them in a new ratio has no schedule that satisfies it.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Three cafeteria bundle totals combine prices for coffee, sandwich, and fruit. Build <code>Ax=b</code> from the bundles, solve for the hidden prices, then duplicate a column to see why rank controls uniqueness.</p>
+      <ol>
+        <li>Name the everyday situation, what changes, what stays fixed, and what answer would actually help someone decide.</li>
+        <li>Choose the representation: definition ledger, proof outline, counterexample, graph, table, or symbolic derivation; then label it with the real objects from the scenario; then label it with the real objects from the scenario.</li>
+        <li>Apply the model: interpret matrices as linear maps and connect rank, null space, basis, and eigenstructure.</li>
+        <li>Audit the result using clear hypotheses, valid inference steps, edge cases, counterexamples, and computational checks.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>Row operations solve systems, but the underlying linear map interpretation explains why rank and nullity matter.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate exactly which assumption, definition, or measurement invalidates it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define matrix from memory and give one example.</li>
+      <li>Explain how the idea of basis changes the solution strategy.</li>
+      <li>Describe a case where eigenvalue would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Prove or compute a standard exercise on vectors and matrices and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Start with the independent cafeteria bundle system <code>Ax=b</code>, then change the surface case by making the fruit column a copy of the sandwich column. The invariant is that <code>Ax</code> is a column combination; the broken assumption is column independence, so uniqueness fails.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Vectors and Matrices with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes matrix operational in College Maths rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a small linear model of your own spending and solve it as a system <code>Ax = b</code> to recover hidden per-item quantities.</p>
+    <ol>
+      <li>Collect three receipts that share the same items, for example coffee, sandwich, and juice. Record each total as an entry of the vector <code>b</code> and the unit prices as the rows of a matrix <code>A</code>.</li>
+      <li>Set up <code>Ax = b</code> with <code>x</code> as the unknown quantities, then row reduce the augmented matrix <code>[A | b]</code> to solve for <code>x</code>.</li>
+      <li>Predict whether your system has one solution, none, or infinitely many by counting pivots, then check by finishing the row reduction.</li>
+      <li>Make two price rows identical so the rank drops, and confirm the solver now reports no solution or a free variable instead of one answer.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your recovered quantities multiply back through <code>A</code> to reproduce every total in <code>b</code>, and the rank-deficient version loses its unique solution.</p>
+    <p class="project-stretch"><strong>Push further:</strong> compute the eigenvalues of a square <code>A</code> and verify that each eigenvector direction comes back scaled by its eigenvalue under <code>Ax</code>.</p>
+    <div class="self-check">
+        <h3>Self-check</h3>
+        <table class="rubric">
+          <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+          <tbody>
+            <tr><td>System encoded</td><td>The matrix <code>A</code>, unknown vector <code>x</code>, and totals <code>b</code> match the spending story row by row.</td></tr>
+            <tr><td>Rank checked</td><td>You identify pivot columns and state whether the columns span the target totals.</td></tr>
+            <tr><td>Solution verified</td><td>Your recovered quantities multiply back through <code>A</code> to reproduce every entry of <code>b</code>.</td></tr>
+            <tr><td>Failure case tested</td><td>A duplicated-column version is shown to lose uniqueness or consistency.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Pass:</strong> 3 of 4 rows met, including solution verification.</p>
+        <p><strong>Weak answer:</strong> "I row-reduced and wrote the numbers I got."</p>
+        <p><strong>Repair:</strong> If the rank row fails, mark pivot and free columns before interpreting any solution.</p>
+      </div>
+  </section>
+</article>

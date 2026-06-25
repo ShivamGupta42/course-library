@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="03-limits">
+  <h1>Limits and Continuity</h1>
+  <p class="lede">This module teaches you to reason about local behavior and rigorous approximation. The upgraded version treats the topic as a usable expert habit, not a vocabulary list.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A limit asks what value <code>f(x)</code> approaches as <code>x</code> heads toward a point <code>a</code>, regardless of what happens at <code>a</code> itself. The function is continuous at <code>a</code> when that approached value matches the actual value: <code>lim(x→a) f(x) = f(a)</code>.</p>
+    <p data-example>Track your running grade average as you enter assignment scores into the class portal. As you type more scores from the same study group, the average settles toward a number even before the final score posts. That settling number is the limit; the value the portal shows after the last entry is <code>f(a)</code>. They match when nothing strange happens on the final entry.</p>
+    <p data-metaphor>A limit is the destination a GPS route converges on as you zoom into one intersection. You can read the destination from how the road approaches the point, even if the intersection itself is closed for construction. Continuity means the road actually connects to the destination you read off.</p>
+    <p data-test>Punch a hole in the function at <code>a</code> by leaving <code>f(a)</code> undefined while the nearby values still close in on <code>L</code>. The limit stays <code>L</code> because limits ignore the single point, but continuity fails because <code>f(a)</code> no longer equals <code>L</code>.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/03-limits.png" alt="A curve approaching height L as x nears a from both sides, with an epsilon band around L and a delta band around a showing the formal definition">
+    <figcaption>As <code>x</code> falls inside the delta band around <code>a</code>, <code>f(x)</code> stays inside the epsilon band around the limit <code>L</code>; continuity adds the requirement that <code>f(a)</code> sits on that line.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">What number is approached when plugging in fails?</p>
+      <ul class="card-points">
+        <li>Instant speed needs nearby behavior</li>
+        <li>Approach matters, not the single value</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Both sides near <code>a</code> must home in on <code>L</code></p>
+      <ul class="card-points">
+        <li>Left and right outputs agree</li>
+        <li>Holes and jumps do not decide</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">For every <code>ε</code>, choose a matching input <code>δ</code></p>
+      <ul class="card-points">
+        <li><code>0 &lt; |x − a| &lt; δ</code> forces <code>|f(x) − L| &lt; ε</code></li>
+        <li><code>0 &lt;</code> excludes <code>a</code> itself</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead"><code>lim(x→a) f(x) = L</code> is the epsilon-delta tool</p>
+      <ul class="card-points">
+        <li><code>∀ε&gt;0 ∃δ&gt;0</code> controls every tolerance</li>
+        <li>Continuity adds <code>lim(x→a) f(x) = f(a)</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead"><code>(x² − 1)/(x − 1)</code> has a hole at <code>a = 1</code></p>
+      <ul class="card-points">
+        <li><code>f(1)</code> is undefined <code>0/0</code></li>
+        <li>Cancel to <code>x + 1</code>; limit <code>2</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead"><code>|x|/x</code> has mismatched one-sided limits at <code>0</code></p>
+      <ul class="card-points">
+        <li>Left side approaches <code>−1</code></li>
+        <li>Right side approaches <code>+1</code></li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain a limit using <code>f</code>, <code>a</code>, <code>L</code>, <code>ε</code>, and <code>δ</code>, then state what continuity adds on top of the limit. Sentence five names a function where the limit exists but continuity fails, or where the limit fails outright.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>For any point, check three numbers in order: does <code>f(a)</code> exist, does <code>lim(x→a) f(x)</code> exist as a single two-sided value, and do they match. Continuity needs all three; a removable hole fails only the third; a jump fails the second.</p>
+        <p><strong>Representation:</strong> Sketch the graph near <code>a</code> and mark the left limit, the right limit, and the plotted point <code>f(a)</code> before writing any algebra.</p>
+        <p><strong>Evidence check:</strong> Confirm both one-sided limits agree, then test the epsilon-delta bound on a sample tolerance to back the claim.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Keep one piecewise function in your head and recompute its left limit, right limit, and value at the seam from memory. Once those fall out fast, move the seam value and predict whether the function becomes continuous before checking.</p>
+        <p><strong>Show you understand:</strong> You can classify a discontinuity as removable, jump, or infinite from the three numbers without graphing software.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are limit, continuity, epsilon. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>limit</td><td>Read the value <code>f(x)</code> approaches as <code>x→a</code> from both sides, ignoring <code>f(a)</code> itself.</td><td>Confirm the left and right limits agree before claiming a two-sided limit exists.</td></tr>
+<tr><td>continuity</td><td>Verify <code>lim(x→a) f(x) = f(a)</code> so the graph connects with no hole or jump at <code>a</code>.</td><td>Test whether redefining <code>f(a)</code> to the limit value repairs the break; if it does, the discontinuity was removable.</td></tr>
+<tr><td>epsilon</td><td>Fix an output tolerance <code>ε</code> and find an input window <code>δ</code> that keeps <code>f(x)</code> within it.</td><td>Check that a smaller <code>ε</code> still yields some <code>δ</code>; if no <code>δ</code> works, the limit claim fails.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Your phone bill charges a flat rate up to a data cap, then a higher rate past it. As your usage approaches the cap from below, the cost approaches one value; just past the cap the cost jumps. The cost function has a jump discontinuity at the cap, so the two-sided limit there fails and you pay the higher slope from that point on.</p>
+    <p data-boundary>A two-sided limit existing does not make a function continuous. <code>(x² − 1)/(x − 1)</code> has limit <code>2</code> at <code>x = 1</code> yet is undefined there, so reading "the limit exists" as "the function is defined and connected" misleads. Continuity needs the limit, the value, and their agreement together.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A parking app charges $2 for the first hour and $5 flat for anything from one hour up to three. Model the cost as a function of time parked and inspect its behavior at the one-hour mark to make limit, continuity, epsilon visible before solving.</p>
+      <ol>
+        <li>Name the situation: cost depends on time, the rule switches at <code>t = 1</code> hour, and you want to know whether the price moves smoothly or jumps at that seam.</li>
+        <li>Choose the representation: a piecewise function with <code>cost = 2</code> just below one hour and <code>cost = 5</code> at and just above it, plotted on a time axis with the seam marked.</li>
+        <li>Apply the model: the left limit at <code>t = 1</code> is <code>2</code>, the right limit is <code>5</code>, and the value is <code>5</code>, so the one-sided limits disagree and no two-sided limit exists.</li>
+        <li>Audit the result: the function has a jump discontinuity at <code>t = 1</code>, and no choice of value at the seam can repair it because the gap is between the two sides, not a single missing point.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>A function value at the point does not determine the limit; nearby behavior does.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate exactly which assumption, definition, or measurement invalidates it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a limit from memory using <code>ε</code> and <code>δ</code>, and give one function whose limit exists where its value does not.</li>
+      <li>Explain how continuity adds a requirement that a bare limit does not, and name the discontinuity that violates only that requirement.</li>
+      <li>Describe a case where checking only one side of a point makes you claim a limit that does not exist.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Compute <code>lim(x→2) (x² − 4)/(x − 2)</code> by factoring and state whether the function is continuous at <code>2</code>.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer who has not seen epsilon-delta why a hole in a graph leaves the limit intact but breaks continuity.</li>
+      <li><strong>Transfer:</strong> Take a piecewise function with a jump, change the value at the seam, and explain why a jump stays broken while a removable hole heals.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Limits and Continuity with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes limit operational in College Maths rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a one-sided limit checker for a real piecewise pricing rule and use it to classify the discontinuity at the seam.</p>
+    <ol>
+      <li>Gather a real tiered rule you face: a parking app, a data plan, a shipping table, or a tax bracket. Write it as a function of one input with the threshold where the rule switches.</li>
+      <li>Apply the tool: compute the left limit and the right limit at the threshold by feeding inputs that crowd toward it from each side, and read the value the rule assigns at the threshold itself.</li>
+      <li>Predict then check: state whether the three numbers agree, then evaluate inputs at <code>±0.01</code> around the threshold to confirm the left and right values you predicted.</li>
+      <li>Sanity-check against a limiting case: a rule with no switch, like a flat constant price, must show equal left and right limits matching the value, so your checker should report it continuous everywhere.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your checker labels the seam continuous only when the left limit, right limit, and value all match, flags a jump when the two sides disagree, and flags a removable hole when the sides agree but the value differs.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add an epsilon-delta test that, given a tolerance <code>ε</code>, returns the largest <code>δ</code> window that keeps the output within <code>ε</code> of the limit, and watch <code>δ</code> shrink as <code>ε</code> tightens.</p>
+    <div class="self-check">
+        <h3>Self-check</h3>
+        <table class="rubric">
+          <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+          <tbody>
+            <tr><td>One-sided evidence</td><td>The checker records values approaching the seam from below and above, not just the value at the seam.</td></tr>
+            <tr><td>Value separated from limit</td><td>Your notes list left limit, right limit, and function value as three separate entries.</td></tr>
+            <tr><td>Discontinuity classified</td><td>The output says continuous, jump, or removable and cites the failed equality.</td></tr>
+            <tr><td>Repair rule stated</td><td>For a removable hole, the new seam value equals the common two-sided limit.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Pass:</strong> 3 of 4 rows met, with correct left-right comparison.</p>
+        <p><strong>Weak answer:</strong> "The limit is $5 because the price at one hour is $5."</p>
+        <p><strong>Repair:</strong> If classification fails, rebuild the three-entry table for left limit, right limit, and value before naming the discontinuity.</p>
+      </div>
+  </section>
+</article>

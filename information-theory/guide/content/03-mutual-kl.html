@@ -1,0 +1,237 @@
+<header class="module-header">
+  <p class="module-eyebrow">Module 3</p>
+  <h1 id="main-heading">Mutual Information, KL, and Cross-Entropy</h1>
+  <p class="module-lede">
+    Mutual information measures useful dependence. KL divergence and
+    cross-entropy measure the cost of believing or coding with the wrong
+    distribution.
+  </p>
+</header>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>The true label distribution <code>p</code> and your model's prediction <code>q</code> sit side by side. Cross-entropy charges you the unavoidable entropy <code>H(p)</code> plus a penalty for the gap, and that penalty is the KL divergence <code>D_KL(p||q)</code>.</p>
+    <p data-example>Predict which dining-hall entree a friend will order. The real frequencies are <code>p</code>, your guesses are <code>q</code>. When your guesses match the real frequencies you are never caught off guard. When you over-bet on pizza and they keep ordering salad, each surprise costs you, and the season's average extra surprise is <code>D_KL(p||q)</code>.</p>
+    <p data-metaphor>Cross-entropy is the cost of studying from a classmate's flashcards. <code>H(p)</code> is how hard the exam is no matter whose cards you use, and <code>D_KL(p||q)</code> is the wasted effort their deck adds by emphasizing the wrong topics.</p>
+    <p data-test>Slide <code>q</code> toward <code>p</code> and <code>D_KL</code> falls to zero while cross-entropy settles down to <code>H(p)</code>. Separately, make two variables share structure and <code>I(X;Y)</code> climbs from zero. Predict which quantity moves before you compute it.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/03-mutual-kl.png" alt="The true distribution p beside a model distribution q, with cross-entropy split into the unavoidable entropy of p and the KL gap between p and q, and mutual information linking two variables">
+    <figcaption>True distribution <code>p</code> against model <code>q</code>: cross-entropy equals the unavoidable entropy <code>H(p)</code> plus the avoidable mismatch penalty <code>D_KL(p||q)</code>, while mutual information measures shared structure between two variables.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Mutual information</h2>
+  <p>
+    <span class="term" data-term="mutual information">Mutual information</span>
+    is the reduction in uncertainty about one variable after observing another:
+  </p>
+  <pre><code>I(X;Y) = H(X) - H(X|Y)
+       = H(Y) - H(Y|X)
+       = H(X) + H(Y) - H(X,Y)</code></pre>
+  <p>
+    It is zero for <span class="term" data-term="independence">independence</span>
+    and positive when variables share structure.
+  </p>
+</section>
+
+<section>
+  <h2>KL divergence as extra code length</h2>
+  <p>
+    <span class="term" data-term="kl divergence">KL divergence</span> compares a
+    true distribution <code>p</code> to an assumed distribution <code>q</code>:
+  </p>
+  <pre><code>D_KL(p || q) = sum_x p(x) log2(p(x) / q(x))</code></pre>
+  <p>
+    The operational reading is precise: if data comes from <code>p</code> but
+    you use a code optimized for <code>q</code>, the expected extra length is
+    <code>D_KL(p||q)</code> bits.
+  </p>
+</section>
+
+<section>
+  <h2>Cross-entropy and log loss</h2>
+  <p>
+    <span class="term" data-term="cross-entropy">Cross-entropy</span> is:
+  </p>
+  <pre><code>H(p, q) = - sum_x p(x) log2 q(x)
+        = H(p) + D_KL(p || q)</code></pre>
+  <p>
+    This is why classification and language models often minimize negative log
+    likelihood. They are learning a distribution that makes observed data cheap
+    to encode.
+  </p>
+  <div class="quiz" data-quiz-id="m3-kl">
+    <p class="quiz-q">When is <code>D_KL(p||q)</code> equal to zero?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">When <code>q</code> is uniform.</li>
+      <li data-correct="true">When <code>p</code> and <code>q</code> match on all outcomes.</li>
+      <li data-correct="false">Whenever both distributions have the same entropy.</li>
+    </ul>
+    <div class="quiz-explain">KL divergence is non-negative and equals zero only when the two distributions are the same, up to zero-probability details.</div>
+  </div>
+</section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A dining-hall recommender learns which entree you pick from the day of the week. If knowing the day cuts your menu uncertainty in half, that reduction is the mutual information <code>I(meal; day)</code> the recommender exploits.</p>
+    <ul>
+      <li><strong>Model training:</strong> cross-entropy scores the extra code length a model pays on the true labels, and language-model <span class="term" data-term="perplexity">perplexity</span> is its exponentiated form.</li>
+      <li><strong>Leakage:</strong> feature leakage is unwanted mutual information between a model input and a target or sensitive variable it should not reveal.</li>
+      <li><strong>Variational inference:</strong> KL terms compare a tractable approximation with a hard posterior and charge the mismatch in expected bits.</li>
+    </ul>
+    <p data-boundary>The flashcard picture breaks because KL is asymmetric. <code>D_KL(p||q)</code> is not <code>D_KL(q||p)</code>, so treating it as a symmetric distance misleads, and the cost runs to infinity the moment <code>q</code> assigns zero probability to an outcome that <code>p</code> still allows.</p>
+  </section>
+
+<section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Why does <code>-log q(actual label)</code> push <code>q</code> toward <code>p</code>?</p>
+      <ul class="card-points"><li>True labels follow unknown <code>p</code></li><li>Mismatch cost is cross-entropy's question</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Coding with wrong <code>q(x)</code> wastes bits under true <code>p(x)</code></p>
+      <ul class="card-points"><li>Use <code>log2(1/q(x))</code> instead of ideal <code>log2(1/p(x))</code></li><li>Average waste is KL divergence</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Cross-entropy averages model code lengths under true <code>p</code></p>
+      <ul class="card-points"><li>Outcomes arrive at rates <code>p</code> dictates</li><li>Wasted bits equal <code>sum_x p(x) log2(p(x)/q(x))</code></li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead"><code>D_KL(p||q)</code> names the average extra-bit waste</p>
+      <ul class="card-points"><li>Cross-entropy splits as <code>H(p,q) = H(p) + D_KL(p||q)</code>, with <code>D_KL &ge; 0</code></li><li><code>I(X;Y)</code> is KL from joint to marginals</li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Fair <code>p</code>, skewed <code>q</code> wastes about 0.74 bits</p>
+      <ul class="card-points"><li>Compute <code>D_KL(p||q)</code> for <code>q=(0.9,0.1)</code></li><li>Cross-entropy becomes <code>H(p,q)=1+0.74=1.74</code> bits</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">KL's extra-bit story requires <code>q</code> never assigns zero</p>
+      <ul class="card-points"><li><code>D_KL(p||q)</code> punishes missing rare true events</li><li><code>D_KL(q||p)</code> punishes over-confidence differently</li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why <code>H(p,q)=H(p)+D_KL(p||q)</code>, why that makes minimizing cross-entropy the same as minimizing KL when <code>H(p)</code> is fixed, and how mutual information <code>I(X;Y)=H(X)-H(X|Y)</code> measures shared structure. Sentence five states when the "extra bits" reading breaks, such as when <code>q</code> puts zero mass on a possible outcome.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+  <h2>How to reason about this</h2>
+  <div class="callout callout-note">
+    <p class="callout-title">Expert Check</p>
+    <p>
+      For <strong>Mutual Information, KL, and Cross-Entropy</strong>, be able to derive
+      <code>H(p,q)=H(p)+D_KL(p||q)</code> from the definitions, explain why <code>D_KL&ge;0</code> (Gibbs' inequality), and say why
+      <code>I(X;Y)=0</code> exactly when <code>X</code> and <code>Y</code> are independent. If you cannot recover those three from the sums, you are reciting symbols, not reasoning.
+    </p>
+  </div>
+  <div class="callout callout-tip">
+    <p class="callout-title">Study Move</p>
+    <p>
+      Compute by hand once, then vary it. Pick a tiny <code>p</code> and <code>q</code>, work out <code>D_KL(p||q)</code> and <code>D_KL(q||p)</code> to feel the asymmetry,
+      then nudge <code>q</code> toward <code>p</code> and watch both cross-entropy and KL drop. Tomorrow, redo it from a blank page before checking your earlier numbers.
+    </p>
+  </div>
+  <h3>Check your understanding</h3>
+  <ul>
+    <li>Why does <code>H(p)</code> drop out of the optimization when you train a model to minimize cross-entropy?</li>
+    <li>What makes <code>D_KL(p||q)</code> and <code>D_KL(q||p)</code> pull a fit toward different shapes?</li>
+    <li>When does <code>I(X;Y)</code> fall to zero, and what does that say about the two variables?</li>
+  </ul>
+  <h3>Show you understand</h3>
+  <p>
+    Take <code>p=(0.5,0.5)</code> and <code>q=(0.9,0.1)</code>, compute <code>D_KL(p||q)</code> and cross-entropy <code>H(p,q)</code> in bits, then swap to <code>D_KL(q||p)</code> and explain why the two divergences differ. State the log base and read each number operationally.
+  </p>
+</section>
+
+<section class="build-project" data-build-project>
+  <h2>Build it yourself</h2>
+  <p class="project-goal">Build a KL meter that scores how badly your habit-prediction model misfits the real frequencies you generate, in extra bits per message.</p>
+  <ol>
+    <li>Log your last 50 text messages and tally the first emoji or first word in each one. Convert the counts into the true distribution <code>p(x)</code> over the four or five categories you use most.</li>
+    <li>Write down your guessed distribution <code>q(x)</code> before you look at the tally, then compute <code>D_KL(p||q) = Σ p(x) log2(p(x)/q(x))</code> and cross-entropy <code>H(p,q) = H(p) + D_KL(p||q)</code> with a short script.</li>
+    <li>Predict the wasted bits per message from coding with <code>q</code> instead of <code>p</code>, then test it: encode the 50 messages with code lengths <code>log2(1/q(x))</code>, measure the average length, and subtract <code>H(p)</code> to recover the same KL value.</li>
+    <li>Sanity-check against the anchor: set <code>q = p</code> and confirm the meter reads <code>D_KL = 0</code>, then push one <code>q(x)</code> to zero on a category you actually used and watch the cost run to infinity.</li>
+  </ol>
+  <p class="project-check"><strong>You have it when</strong> your measured wasted bits per message match <code>D_KL(p||q)</code> to within rounding, the meter reads 0 for <code>q = p</code>, and it diverges when <code>q</code> zeroes out a category <code>p</code> still allows.</p>
+  <p class="project-stretch"><strong>Push further:</strong> split your messages by day of week into <code>X</code> and category into <code>Y</code>, estimate <code>I(X;Y) = D_KL(p(x,y) || p(x)p(y))</code>, and report how many bits the day reveals about what you send.</p>
+  <div class="self-check">
+    <h3>Self-check</h3>
+    <table class="rubric">
+      <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+      <tbody>
+        <tr><td>True and guessed distributions</td><td><code>p(x)</code> comes from counts and <code>q(x)</code> is written before seeing them.</td></tr>
+        <tr><td>KL calculation</td><td>Wasted bits from code lengths match <code>D_KL(p||q)</code>.</td></tr>
+        <tr><td>Cross-entropy split</td><td><code>H(p,q)</code> is reported as entropy plus KL gap.</td></tr>
+        <tr><td>Failure anchor</td><td><code>q=p</code> gives 0 and <code>q(x)=0</code> on used categories gives infinite cost.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+    <p><strong>Weak answer:</strong> "My guess was close because the KL number is small."</p>
+    <p><strong>Repair:</strong> If the KL row fails, recompute average code length under <code>q</code> and subtract <code>H(p)</code> before interpreting the number.</p>
+  </div>
+</section>
+
+<section class="module-check-pack">
+  <h2>Module check</h2>
+  <p>Each question targets why a relation holds or what a computed quantity means operationally in this module.</p>
+  <div class="quiz" data-quiz-id="03-mutual-kl-q1">
+    <p class="quiz-q">Given <code>H(p,q)=H(p)+D_KL(p||q)</code>, why does training a model to minimize cross-entropy on a fixed dataset amount to minimizing KL divergence to the data distribution?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Because cross-entropy and KL divergence are always numerically equal.</li>
+      <li data-correct="true">Because <code>H(p)</code> depends only on the data, not the model, so it is a constant the optimizer cannot change.</li>
+      <li data-correct="false">Because minimizing entropy <code>H(p)</code> is the actual training objective.</li>
+    </ul>
+    <div class="quiz-explain">With <code>H(p)</code> fixed by the data, lowering <code>H(p,q)</code> can only come from shrinking <code>D_KL(p||q)</code>.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="03-mutual-kl-q2">
+    <p class="quiz-q">You compute <code>D_KL(p||q)=0.74</code> bits for a coding scheme. Operationally, what does that number mean?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Messages from <code>p</code> can be compressed to 0.74 bits each on average.</li>
+      <li data-correct="true">Coding data drawn from <code>p</code> with a code built for <code>q</code> wastes about 0.74 extra bits per symbol versus the optimal code for <code>p</code>.</li>
+      <li data-correct="false">The two distributions differ in entropy by 0.74 bits.</li>
+    </ul>
+    <div class="quiz-explain">KL divergence is exactly the expected number of excess bits from using <code>q</code>'s code on <code>p</code>'s data.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="03-mutual-kl-q3">
+    <p class="quiz-q">Two variables <code>X</code> and <code>Y</code> become statistically independent. What happens to <code>I(X;Y)=H(X)-H(X|Y)</code>, and why?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">It rises to <code>H(X)</code>, because independence maximizes shared information.</li>
+      <li data-correct="true">It drops to zero, because <code>H(X|Y)=H(X)</code> when knowing <code>Y</code> tells you nothing about <code>X</code>.</li>
+      <li data-correct="false">It becomes negative, since independent variables share negative information.</li>
+    </ul>
+    <div class="quiz-explain">Under independence the conditional entropy equals the marginal, so the reduction in uncertainty is zero.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="03-mutual-kl-q4">
+    <p class="quiz-q">A model assigns <code>q(x)=0</code> to an outcome that the true distribution gives <code>p(x)&gt;0</code>. What does <code>D_KL(p||q)</code> become, and what is the lesson?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">It stays finite, since one zero term cannot change a sum much.</li>
+      <li data-correct="true">It becomes infinite, so a model must keep some probability on every outcome the data can produce.</li>
+      <li data-correct="false">It becomes zero, because that outcome no longer contributes.</li>
+    </ul>
+    <div class="quiz-explain">The term <code>p(x) log2(p(x)/q(x))</code> diverges as <code>q(x)→0</code> while <code>p(x)&gt;0</code>, which is why smoothing matters.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="03-mutual-kl-q5">
+    <p class="quiz-q">Why is <code>D_KL(p||q)</code> generally not equal to <code>D_KL(q||p)</code>, and what does this asymmetry imply when fitting models?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">It is symmetric; any difference is a rounding artifact in the log base.</li>
+      <li data-correct="true">The averaging weights differ, so <code>D_KL(p||q)</code> penalizes missing real outcomes while <code>D_KL(q||p)</code> penalizes over-confidence, changing whether the fit is mass-covering or mode-seeking.</li>
+      <li data-correct="false">Swapping the arguments only flips the sign, so the magnitude is identical.</li>
+    </ul>
+    <div class="quiz-explain">KL averages the log-ratio under its first argument, so which distribution sets the weights changes both the value and the qualitative fit.</div>
+  </div>
+</section>

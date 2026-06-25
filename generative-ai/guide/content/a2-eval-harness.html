@@ -1,0 +1,182 @@
+<!doctype html>
+<article class="module-page" data-module="a2-eval-harness">
+  <h1 id="main-heading">Build an Eval Harness</h1>
+  <p class="lede">An eval harness runs your model against a fixed set of test cases, scores each output against a reference, and reports one number you can track over time. Wire it once and every prompt change, model swap, or temperature tweak gets graded the same way, so you catch a regression before it ships instead of after a user files a ticket.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>An eval harness chains three parts: a dataset of test cases, a runner that sends each prompt to the model, and a scorer that compares the output to a reference answer. Run all cases, average the scores, and the harness hands back a single quality number plus the cases that failed.</p>
+    <p data-example>You ship a support-reply bot. Take 40 saved tickets, each paired with the answer a senior agent approved. Feed ticket #17, "My invoice charged me twice this month," to the model. It returns "I have flagged your duplicate charge for refund and you will see it in 5 to 7 days." The scorer checks the reply against the reference for the refund promise and the timeline, marks it 1 out of 1, and logs the 412 tokens and $0.0008 it cost.</p>
+    <p data-metaphor>The harness is a continuous-integration test suite for prose. A unit test asserts <code>add(2,2)==4</code> and fails the build on a red; the scorer asserts the reply contains the refund promise and fails the eval on a drop in average score.</p>
+    <p data-test>Raise the model temperature from 0 to 1 and rerun the same 40 cases. Watch the average score and the cost per case both move. If the score falls on three cases that passed at temperature 0, the harness has caught a regression the eye would miss across 40 replies.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a2-eval-harness.png" alt="A pipeline from a test-case dataset through a model runner to a scorer, ending in an averaged score and a list of failed cases">
+    <figcaption>An eval harness pipeline: a dataset of prompt-and-reference test cases flows into a runner that calls the model, then into a scorer that compares each output to its reference and emits one averaged score plus the failing cases.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Did one prompt fix break nine other replies?</p>
+      <ul class="card-points">
+        <li>One bad reply now looks right</li>
+        <li>Hand-eyeballing 40 outputs will not scale</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Known-good cases turn regressions into one number.</p>
+      <ul class="card-points">
+        <li>Run every input through the model</li>
+        <li>Score fixed outputs; name fallen cases</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Cases, scorer, and run produce trusted scores.</p>
+      <ul class="card-points">
+        <li>Test case pairs input prompt and reference</li>
+        <li>Scorer returns number in [0, 1]</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Harness <code>(D, s, agg)</code> scores fixed cases.</p>
+      <ul class="card-points">
+        <li><code>D = {(x_i, r_i)}</code>; <code>y_i = model(x_i)</code></li>
+        <li><code>S = (1/n) * sum s(y_i, r_i)</code>; regression when <code>S' &lt; S</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Three yes/no cases with exact-match scoring.</p>
+      <ul class="card-points">
+        <li>Scores: yes/yes=1, no/no=1, yes/no=0</li>
+        <li>Mean 0.67; prompt rerun reaches 1.00</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Exact match fails on correct paraphrases.</p>
+      <ul class="card-points">
+        <li>"Refund issued" and processed refund mean same</li>
+        <li>Open replies need fact or model scorers</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a test case pairs an input with a reference, how a scorer turns one output into a number, and how the mean across cases becomes the tracked metric. Sentence four names a regression as a score drop on the fixed dataset. Sentence five names one case where exact-match scoring fails and what replaces it.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Pin the dataset and the scorer before you trust any score; a metric only means something against a fixed reference set.</p>
+        <p><strong>Representation:</strong> Write the harness as a table with one row per case holding the input, the reference, the output, and the score, so a reader can recompute the mean.</p>
+        <p><strong>Evidence check:</strong> For a claimed improvement, confirm the new score beats the old on the same dataset and that no individual case dropped from a pass to a fail.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: build the dataset and a single scorer, run it to get a baseline number, then change one variable such as the prompt or temperature and read which cases moved.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh model task, write five test cases with references, pick a scorer that fits the output shape, and report a baseline score with its failing cases.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: test case, scorer, and regression. Read them as a chain. Pair each input with a reference to make a test case, score each output against its reference, then watch the averaged score for a regression when you change anything.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>test case</td><td>Pair one input prompt with the reference answer it should produce, then collect enough pairs to cover the inputs you care about.</td><td>Confirm each case has a reference a human approved and that the set spans the real input variety, not just easy cases.</td></tr>
+<tr><td>scorer</td><td>Write a function that maps an output and its reference to a number in [0, 1], using exact match, fact-presence, or a model judge depending on the output shape.</td><td>Check that the scorer agrees with your own judgment on a handful of cases before you trust it across the dataset.</td></tr>
+<tr><td>regression</td><td>Compare the averaged score after a change to the score before it on the same fixed dataset, and flag any drop.</td><td>Verify the comparison uses the identical dataset and scorer, and list which specific cases fell from pass to fail.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You maintain a script that summarizes daily standup notes into a three-bullet status for your team lead. One morning you swap the model from the older version to a cheaper, faster one to cut cost. The summaries still read fine at a glance, so you ship it. Three days later your lead asks why blockers stopped showing up. A harness of 20 saved standups, each with a reference summary that lists the blocker, would have scored the new model at 0.6 against the old model's 0.95 and named the missing-blocker cases before the swap reached your lead.</p>
+    <p data-boundary>The harness only protects the behavior its dataset encodes. If none of your 20 cases contains a blocker, the scorer cannot catch a model that drops blockers, and the green score lies. A passing eval means the model handles the cases you wrote, and it says nothing about inputs you never tested, so a clean run is a floor on quality and not a ceiling.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> You build a harness for a bot that extracts the order ID from a customer email. You have four emails, each with the correct order ID written by hand. Walk this case to make the test cases, scorer, and regression check concrete before scaling up.</p>
+      <ol>
+        <li>Write the four test cases: each is an email body paired with the reference order ID, such as "Where is order A-4471?" paired with "A-4471."</li>
+        <li>Pick an exact-match scorer that returns 1 when the extracted ID equals the reference and 0 otherwise, since an order ID has one right answer.</li>
+        <li>Run the model on all four, record each output and score, and average them into a baseline number.</li>
+        <li>Change the prompt to add "return only the ID," rerun, and check whether the average rises and whether any case that passed now fails.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap reads a high average score as proof the model is good. An exact-match scorer can report 0.95 while marking three correct paraphrases as failures, so the model is better than the number says, and a future prompt that drops a real fact can still score 0.95 because the scorer never checked that fact.</p>
+    <p><strong>Correction move:</strong> Spot-check the failing cases by hand. If the scorer marks correct outputs wrong, the scorer is too strict and the metric is noise; fix the scorer before you trust any comparison built on it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a test case from memory and write one for a bot that classifies an email as urgent or not.</li>
+      <li>Explain why a rising average score is not enough to call a change an improvement, and name the extra check.</li>
+      <li>State what a regression means in terms of the fixed dataset and the averaged score.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Build a 10-case harness with an exact-match scorer for a classification task and report the baseline score.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why one tracked eval number lets the team change prompts without fear.</li>
+      <li><strong>Transfer:</strong> Original case: the harness exact-matches order IDs in emails. Changed case: it grades meeting-note summaries by required facts. Invariant: the same runner records outputs, tokens, cost, and scores. Broken assumption: an exact string scorer handles valid paraphrases.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page spec for a harness over a model task from your own work. State the dataset and where the references come from, name the scorer and why it fits the output shape, report a baseline score, and say which one change you would test next. A strong artifact lets a reader rerun your harness and reproduce your number.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a working eval harness for one real model task and use it to grade a prompt change against a reference dataset.</p>
+    <ol>
+      <li>Pick a task you actually run, such as summarizing a meeting note or extracting a field from an email. Collect 10 inputs and write the reference answer for each by hand.</li>
+      <li>Write a runner that loops over the 10 cases, calls the model on each input, and records the output, the token count, and the cost.</li>
+      <li>Write one scorer that returns a number in [0, 1] per case, then average the scores into a baseline metric and save the failing cases.</li>
+      <li>Change one variable, the prompt or the temperature, rerun the same 10 cases, and compare the new average to the baseline to grade the change as an improvement or a regression.</li>
+      <li>Sanity-bound the result: confirm the score lands between 0 and 1 and that a case you know is correct scores near 1, so a broken scorer cannot hide behind a plausible-looking average.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> rerunning the harness on the same dataset reproduces the baseline score, and your prompt change shows a measured score difference that names the specific cases that rose or fell.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a second scorer that uses a model as a judge for an open-ended case, then measure how often the judge disagrees with your own grade on 10 outputs.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Reference data</td><td>Ten real inputs have hand-written reference answers saved before running the model.</td></tr>
+          <tr><td>Runner records</td><td>Each case logs model output, token count, cost, and scorer result.</td></tr>
+          <tr><td>Scorer sanity</td><td>The scorer returns values in [0, 1] and a known-correct case scores near 1.</td></tr>
+          <tr><td>Regression report</td><td>The prompt or temperature change names which cases rose, fell, or stayed the same.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The new prompt got a higher average once."</p>
+      <p><strong>Repair:</strong> If the scorer is unchecked, run one known-correct and one known-wrong case through it before trusting the average.</p>
+    </div>
+  </section>
+</article>

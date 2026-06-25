@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="i5-evolutionary-games">
+  <h1>Evolutionary Game Theory</h1>
+  <p class="lede">This module studies strategies as population dynamics. Strategies that earn above-average fitness spread, the replicator equation tracks their changing shares, and an evolutionarily stable strategy holds against any rare mutant.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Evolutionary game theory tracks how the share of each strategy in a population grows or shrinks based on its payoff. A strategy that earns above-average fitness gains ground; one that earns below-average loses it. The replicator equation makes this precise, and a strategy that resists invasion by any rare mutant is an evolutionarily stable strategy (ESS).</p>
+    <p data-example>Two clubs hold meetings in the same slot every week. Some students go to chess, some to debate, and each week they drift toward whichever club gave them more value last time. If debate keeps paying off for the people who attend, its share of the population climbs week over week until the payoffs even out.</p>
+    <p data-metaphor>Fitness here means copies left in the next round, not a goal anyone aims at. Strategies spread the way a catchy study method spreads through a dorm: people copy what worked for the students around them, so the share of a method grows in proportion to how far above average it performed.</p>
+    <p data-test>Start the population at an even split and lower the payoff one strategy earns against itself. Its growth rate turns negative, its share shrinks each round, and the population settles on the rival strategy as the stable point.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i5-evolutionary-games.png" alt="A 2x2 fitness payoff matrix feeding a replicator update that raises the share of the above-average strategy and marks the ESS as the stable rest point">
+    <figcaption>A fitness payoff matrix drives the replicator update: strategies above average mean fitness grow their population share, and the ESS marks the rest point no rare mutant can invade.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Which copied strategy dominates a non-calculating population?</p>
+      <ul class="card-points">
+        <li>Large student population repeats a game.</li>
+        <li>Everyone copies last round's higher earner.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Strategy shares grow or shrink by fitness.</p>
+      <ul class="card-points">
+        <li>Shares sum to one.</li>
+        <li>Fitness comes from payoff against current mix.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Pure strategies, payoff matrix, and population state <code>x</code>.</p>
+      <ul class="card-points">
+        <li>Strategy <code>i</code> earns <code>f_i = (Ax)_i</code>.</li>
+        <li>Mean fitness is <code>x·Ax</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Replicator growth equals share times fitness gap.</p>
+      <ul class="card-points">
+        <li><code>dx_i/dt = x_i (f_i - x·Ax)</code>.</li>
+        <li>ESS: <code>E(s,s) &gt; E(t,s)</code>, or tie-break.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Hawk-Dove with value <code>V</code> and cost <code>C</code>.</p>
+      <ul class="card-points">
+        <li><code>V &lt; C</code>; pure Hawk is not ESS.</li>
+        <li>Stable Hawk share <code>V/C</code> equalizes fitness.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Replicator dynamics can cycle instead of settle.</p>
+      <ul class="card-points">
+        <li>Rock-Paper-Scissors orbits its center.</li>
+        <li>Finite random drift can fix rejected strategies.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain Evolutionary Game Theory using fitness, ESS, and replicator dynamics. Sentence five names when the idea fails or needs a better model.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Write the fitness payoff matrix, then read fitness as payoff against the current population mix, not a fixed score.</p>
+        <p><strong>Representation:</strong> For each candidate rest point, compute every strategy's fitness against the mix and confirm the high-fitness strategies are the ones gaining share.</p>
+        <p><strong>Evidence check:</strong> Test the ESS conditions <code>E(s,s) &gt; E(t,s)</code> against each rare mutant <code>t</code>, and confirm the replicator field points back toward the rest point.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Work in three passes: write the payoff matrix, find the replicator rest points, then perturb the mix by a small mutant share and check which way it drifts.</p>
+        <p><strong>Show you understand:</strong> You can take Hawk-Dove, locate the mixed ESS at Hawk share <code>V/C</code>, and show why pure Hawk fails the invasion test.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The core concepts are fitness, ESS, and replicator dynamics. They chain together: fitness sets who reproduces, replicator dynamics turns that into changing population shares, and an ESS is the rest point that survives invasion.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>What it means</th><th>How to check it</th></tr></thead>
+      <tbody><tr><td>fitness</td><td>The payoff a strategy earns against the current population mix, <code>f_i = (Ax)_i</code>, read as expected copies in the next round.</td><td>Recompute it whenever the mix <code>x</code> shifts; a strategy's fitness is not fixed.</td></tr>
+<tr><td>ESS</td><td>A strategy that, once common, earns more against itself than any rare mutant earns against it, so no mutant can spread.</td><td>Test <code>E(s,s) &gt; E(t,s)</code> for every mutant <code>t</code>, with the equality tie-breaker on <code>E(s,t)</code>.</td></tr>
+<tr><td>replicator dynamics</td><td>The update <code>dx_i/dt = x_i (f_i - x·Ax)</code> that grows above-average shares and shrinks below-average ones.</td><td>Confirm shares stay non-negative and sum to one, and check whether the field converges or cycles.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A campus club fair shows replicator dynamics in slow motion. New students join whichever clubs their friends found rewarding last year, so a club that delivers high value to members grows its share of the freshman class each cycle. A club whose value drops below the average across all clubs loses members until it either reforms or folds.</p>
+    <p data-boundary>An ESS describes a stable population mix, not a smart choice any individual made. Reading it as a deliberate plan misleads, because the dynamics also produce endless cycles, as in Rock-Paper-Scissors, where no strategy ever wins and the population orbits forever. A Nash equilibrium that fails the invasion test is not an ESS even though every player is best-responding.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Run Hawk-Dove with resource value <code>V = 2</code> and fight cost <code>C = 4</code>. Hawk versus Hawk splits the value minus the cost, <code>(V - C)/2 = -1</code>; Hawk versus Dove takes the whole value, <code>2</code>; Dove versus Hawk yields <code>0</code>; Dove versus Dove shares it, <code>V/2 = 1</code>.</p>
+      <ol>
+        <li>Write the payoff matrix with rows Hawk and Dove and read each entry as fitness against an opponent.</li>
+        <li>Test pure Hawk. A rare Dove earns <code>0</code> against Hawks while Hawks earn <code>-1</code> against each other, so Dove invades and pure Hawk is no ESS.</li>
+        <li>Set Hawk fitness equal to Dove fitness to find the mixed rest point at Hawk share <code>V/C = 0.5</code>.</li>
+        <li>Perturb the mix by a few percent and confirm the replicator field pushes it back to <code>0.5</code>, so the mix is the ESS.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating fitness as a fixed number attached to a strategy. Fitness depends on the current population mix, so a strategy that wins when rare can lose when common.</p>
+    <p><strong>Correction move:</strong> Before declaring a winner, recompute each strategy's fitness against the mix you are testing, then check whether a rare mutant of every other strategy earns less against that mix.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define fitness as it appears in the replicator equation and explain why it changes with the population mix.</li>
+      <li>State the ESS conditions and show why pure Hawk fails them when <code>V &lt; C</code>.</li>
+      <li>Give a payoff structure where replicator dynamics cycle forever instead of reaching a rest point.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Solve a 2x2 game for its ESS and show the invasion check for each pure strategy.</li>
+      <li><strong>Conceptual:</strong> Explain to a biologist why an ESS need not maximize the population's average fitness.</li>
+      <li><strong>Transfer:</strong> Raise the fight cost <code>C</code> in Hawk-Dove and predict how the Hawk share <code>V/C</code> at the ESS moves.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Build a one-page analysis of one 2x2 game: the fitness payoff matrix, the replicator rest points, the ESS test against each mutant, and a note on whether the dynamics converge or cycle. A strong artifact computes the ESS share rather than only naming the concept.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Simulate the replicator dynamics of Hawk-Dove and find the ESS share where the population stops moving.</p>
+    <ol>
+      <li>Pick real numbers for value and cost, for example <code>V = 2</code> and <code>C = 5</code>, and write the 2x2 fitness payoff matrix from them.</li>
+      <li>Start at an even split and apply the replicator update <code>dx_i/dt = x_i (f_i - x·Ax)</code> for many small steps, recomputing each strategy's fitness against the current mix every step.</li>
+      <li>Predict the rest point from the formula Hawk share <code>= V/C</code>, then run the simulation and confirm the Hawk share settles there.</li>
+      <li>Sanity-check the limit <code>C = V</code>: the formula gives Hawk share <code>1</code>, and the simulation should drive the population to pure Hawk.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> the simulation converges to Hawk share <code>V/C</code> from any interior start, and a few-percent mutant perturbation decays back to that share.</p>
+    <p class="project-stretch"><strong>Push further:</strong> swap in the Rock-Paper-Scissors payoff matrix and watch the trajectory orbit the center forever without converging.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Fitness matrix</td><td>The Hawk-Dove payoffs are written from V and C before the simulation starts.</td></tr>
+          <tr><td>Replicator update</td><td>Fitness is recomputed against the current mix at each step.</td></tr>
+          <tr><td>ESS target</td><td>The simulated Hawk share converges to V/C from several interior starts.</td></tr>
+          <tr><td>Mutant test</td><td>A small perturbation decays back when the claimed ESS is stable.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including Replicator update.</p>
+      <p><strong>Weak answer:</strong> "Hawk wins fights, so Hawk should take over."</p>
+      <p><strong>Repair:</strong> If Mutant test is missing, perturb the rest point by a few percent and rerun the update before declaring ESS.</p>
+    </div>
+  </section>
+</article>

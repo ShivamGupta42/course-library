@@ -1,0 +1,182 @@
+<!doctype html>
+<article class="module-page" data-module="07-load-balancing">
+  <h1 id="main-heading">Load Balancing and Reverse Proxies</h1>
+  <p class="lede">A load balancer sits in front of a pool of servers, hands each incoming request to one healthy server, and pulls failing servers out of rotation. A reverse proxy gives clients one stable address and hostname while the real servers stay hidden, swappable, and free to scale up or down.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>One entry point receives every request. It keeps a list of backend servers, tracks which ones answer health checks, and forwards each request to a chosen healthy member. Clients see a single IP and TLS certificate; the fleet behind it can grow from 3 to 30 servers without the client changing anything.</p>
+    <p data-example>A product API serves 12,000 requests per second at peak. One server handles 2,000 QPS at a 40 ms median before its CPU saturates. Put 8 servers behind one load balancer and round-robin spreads the 12,000 QPS so each takes 1,500 QPS, leaving headroom. When one server crashes, the balancer routes its share across the remaining 7, lifting each to about 1,715 QPS, still under the 2,000 ceiling.</p>
+    <p data-metaphor>The load balancer works like the dispatcher at a post office counter who watches every window and waves the next customer to the first free clerk. When a clerk steps away, the dispatcher stops sending people to that window and the line keeps moving across the others.</p>
+    <p data-test>Drop the per-server ceiling from 2,000 to 1,200 QPS and recompute. At 12,000 QPS total you now need at least 10 servers to stay under the ceiling, and losing one during peak pushes the survivors over 1,330 QPS. The point where headroom disappears is the capacity bound you size against.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/07-load-balancing.png" alt="Clients hitting one load balancer that forwards requests to a pool of backend servers, with health-check probes marking one server out of rotation">
+    <figcaption>One load balancer fronts a pool of backend servers: clients reach a single stable address, the balancer health-checks each backend, and forwards each request only to a healthy member.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How do 12,000 requests/sec share one stable address?</p>
+      <ul class="card-points">
+        <li>One server cannot take the load.</li>
+        <li>Crashed backends must stop receiving doomed requests.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">One front component owns routing and health.</p>
+      <ul class="card-points">
+        <li>Public address and certificate stay stable.</li>
+        <li>Each request goes to a healthy backend.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Pool, selection rule, and health check drive routing.</p>
+      <ul class="card-points">
+        <li>Round-robin, least-connections, or hashing pick backends.</li>
+        <li>Reverse proxy hides backend addresses and rewrites headers.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Server count follows peak load, capacity, and failures.</p>
+      <ul class="card-points">
+        <li>Even load: each server gets <code>L/n</code>; need <code>n &gt; L/c</code>.</li>
+        <li>Survive <code>k</code> failures: <code>n &gt; L/c + k</code>; detection: <code>m * t</code> seconds.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">A GET for order 88 routes through api-2.</p>
+      <ul class="card-points">
+        <li>Balancer terminates TLS and chooses least-connections.</li>
+        <li><code>api-2</code> reads database; 200 returns in 35 ms.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Unequal requests and in-memory sessions defeat even spreading.</p>
+      <ul class="card-points">
+        <li>800 ms report query ties up one server.</li>
+        <li>Round-robin loses sessions without stickiness or external storage.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a load balancer fronts a pool with one stable address, how a selection rule assigns each request to a backend, and how health checks pull failing servers out of rotation. Sentence four states the sizing rule <code>n &gt; L/c + k</code> for surviving k failures. Sentence five names one case where even spreading fails, such as long-running requests or in-memory sessions.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Before adding servers, write the peak arrival rate, the measured per-server capacity, and the number of failures you must survive.</p>
+        <p><strong>Representation:</strong> Draw the pool with arrival rate L splitting across n backends, mark each backend's capacity c, and label the health-check probe on each link.</p>
+        <p><strong>Evidence check:</strong> Confirm <code>L/(n-k) &lt; c</code> holds at peak, so the pool stays under capacity even after k servers fail.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: size the pool for steady peak, re-size to survive one failure, then change the selection rule and predict which server saturates first under uneven request cost.</p>
+        <p><strong>Show you understand:</strong> You can size a fresh service's pool from its QPS and per-server capacity and name one rule change that prevents a slow-request hotspot.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: load balancing, health checks, and reverse proxy. Read them as a chain. Spread arriving traffic across the pool, probe each backend to keep only healthy members in rotation, and front the whole pool with one stable proxy address.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>load balancing</td><td>Pick a selection rule and confirm each backend stays under capacity: with L = 12,000 QPS and c = 2,000, use n &gt; 6 servers.</td><td>Verify L/n is below c at peak, not just at average load.</td></tr>
+<tr><td>health checks</td><td>Set a probe interval t and fail threshold m so a dead backend leaves rotation within m*t seconds, for example 2 s interval and 3 fails gives 6 s detection.</td><td>Confirm the threshold tolerates one slow probe without ejecting a healthy server.</td></tr>
+<tr><td>reverse proxy</td><td>Terminate TLS and rewrite headers at the proxy so clients reach one address while backends stay private and swappable.</td><td>Check that no client config names a backend directly; only the proxy address is public.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A photo-sharing app routes 9,000 uploads per second through one load balancer to a pool of 6 upload servers, each good for 2,000 QPS. The balancer uses least-connections because uploads vary from 50 ms thumbnails to 1.2 s full-resolution writes, which keeps a single big upload from piling onto a busy server. Behind one hostname the team swaps the whole pool to a new server image during a deploy, draining connections from old servers before retiring them, and no client notices the address never changed.</p>
+    <p data-boundary>A reverse proxy hides backends only while the proxy itself stays reachable, so a single balancer is one failure away from total outage. Running two balancers in active-active with a shared virtual IP removes that point, but it adds the problem of keeping their pool and health state consistent, so treating the balancer as automatically highly available misleads when it runs as a lone instance.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A checkout service takes 7,500 requests per second at peak. Each server handles 1,500 QPS before its p99 latency crosses 200 ms. You must stay under capacity even if one server fails during a deploy. Walk this case to make the pool size, selection rule, and health check concrete before designing.</p>
+      <ol>
+        <li>Compute the minimum pool size for steady peak: n &gt; L/c = 7,500/1,500 = 5 servers.</li>
+        <li>Re-size to survive one failure: n &gt; L/c + k = 5 + 1, so provision 6 servers.</li>
+        <li>Pick a selection rule and justify it: round-robin is fine if requests cost about the same; switch to least-connections if some checkouts run slow.</li>
+        <li>Set the health check: probe <code>/healthz</code> every 2 s with a 3-fail threshold, so a crashed server leaves rotation within 6 s.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap sizes the pool for average traffic and forgets the failure case. With L = 7,500 and c = 1,500, five servers exactly cover peak, but when one dies the remaining four each absorb 1,875 QPS and blow past the 1,500 ceiling, so latency spikes right when you can least afford it.</p>
+    <p><strong>Correction move:</strong> Size for n &gt; L/c + k, where k is the failures you must survive. Re-check that L/(n-k) stays under c at peak, not at average, so a failure during a traffic surge still leaves headroom.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a health check from memory and state how probe interval and fail threshold set the time to eject a dead server.</li>
+      <li>Explain why a pool sized for exact peak fails when one server crashes, using the L/(n-k) bound.</li>
+      <li>State what changes in selection rule when request cost varies widely, and why round-robin creates a hotspot there.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Size a pool for a given QPS and per-server capacity, then re-size to survive one failure and show both bounds.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why one hostname can front a fleet that scales and deploys without client changes.</li>
+      <li><strong>Transfer:</strong> Original case: stateless product API sized for one server failure. Changed surface case: image uploads include 1.2-second writes and sessions live in memory. Invariant: survivors must stay under per-server capacity. Broken assumption: round-robin stateless routing is safe.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page capacity note for a service you use or run. State its peak QPS, a per-server capacity you measure or estimate, the pool size from n &gt; L/c + k, and the selection rule with a one-line reason. A strong note lets a reader recompute your pool size and name the bottleneck you would hit first.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Write a one-page design doc that puts a load balancer in front of a server pool for a real service, with a capacity estimate that names the bottleneck.</p>
+    <ol>
+      <li>Pick a service and state its peak arrival rate L in QPS. Use a real or estimated number, such as 12,000 QPS for a product API at peak.</li>
+      <li>Estimate one server's capacity c in QPS from a latency ceiling, such as 2,000 QPS before the median crosses 50 ms, and write down how you got it.</li>
+      <li>Compute the pool size to survive k = 1 failure: n &gt; L/c + k. Show the arithmetic and round up to a whole number of servers.</li>
+      <li>Pick a selection rule and a health check (interval t, fail threshold m), and name the first bottleneck you expect: server CPU, the shared database, or the balancer itself.</li>
+      <li>Sanity-check a limiting case: set k = 0 and confirm your pool size drops by one, and set L to double and confirm the pool size roughly doubles.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your QPS estimate is within 2x of the worked value for a comparable service, your pool size satisfies n &gt; L/c + k, and your doc names one concrete bottleneck the pool would hit first.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a second load balancer in active-active behind a shared virtual IP and write how the two stay consistent on pool membership and health state.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Pool sizing</td><td>Peak L, per-server c, failure count k, and rounded server count are shown.</td></tr>
+          <tr><td>Failure load</td><td>Per-server load after one failure stays under the stated ceiling.</td></tr>
+          <tr><td>Routing behavior</td><td>The selection rule and health check match request cost and session-state needs.</td></tr>
+          <tr><td>First bottleneck</td><td>CPU, database, or balancer capacity is named as the next limit.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including pool sizing and failure load.</p>
+      <p><strong>Weak answer:</strong> "Six servers handle 12,000 QPS because each can do 2,000."</p>
+      <p><strong>Repair:</strong> If the failure row fails, recompute survivor load before tuning the routing algorithm.</p>
+    </div>
+  </section>
+</article>

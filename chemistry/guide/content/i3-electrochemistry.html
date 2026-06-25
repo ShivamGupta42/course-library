@@ -1,0 +1,184 @@
+<!doctype html>
+<article class="module-page" data-module="i3-electrochemistry">
+  <h1>Electrochemistry</h1>
+  <p class="lede">This module teaches you to analyze redox reactions, galvanic cells, electrode potentials, and how the Nernst equation shifts a cell voltage away from standard conditions. You build the habit of tracking electrons and charge through a working cell.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A galvanic cell splits one redox reaction into two halves. Electrons leave the anode, where a species loses electrons, travel through the external wire, and arrive at the cathode, where another species gains them. The cell potential <code>E</code> measures how hard the reaction pushes those electrons.</p>
+    <p data-example>The phone in your pocket runs a galvanic cell. Lithium gives up electrons at one electrode and they flow through the circuit to power the screen. When the cell potential drops near zero, the reaction has reached equilibrium and the battery reads dead.</p>
+    <p data-metaphor>Cell potential is the electron pressure of the reaction. A large positive <code>E</code> is a steep hill that drives electrons downhill through the wire; at <code>E = 0</code> the hill flattens and the current stops.</p>
+    <p data-test>Dilute the cathode solution by a factor of ten. The Nernst equation predicts the cell potential drops, because removing product-side ions lowers the reaction quotient <code>Q</code> on the side that favors the forward reaction less.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i3-electrochemistry.png" alt="A galvanic cell: anode oxidation half-reaction on the left, cathode reduction half-reaction on the right, electrons flowing through the external wire, salt bridge between, with cell potential E labeled across the terminals">
+    <figcaption>A galvanic cell separates oxidation at the anode from reduction at the cathode; electrons flow through the wire and the cell potential <code>E</code> measures the driving force.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Separated zinc and copper: why does the bulb light?</p>
+      <ul class="card-points">
+        <li>Together, zinc dissolves and copper plates as heat.</li>
+        <li>Split beakers turn same chemistry into work.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Loose zinc electrons flow to copper ions.</p>
+      <ul class="card-points">
+        <li>Zinc 0 to +2 loses two electrons.</li>
+        <li>Copper +2 to 0 gains them.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Half-cells route electrons through the wire.</p>
+      <ul class="card-points">
+        <li>Anode oxidizes; cathode reduces.</li>
+        <li>Salt bridge keeps both beakers neutral.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Standard potentials plus Nernst give cell voltage.</p>
+      <ul class="card-points">
+        <li><code>E°cell = E°cathode - E°anode</code>.</li>
+        <li><code>E = E° - (RT/nF) ln Q</code>; <code>n</code> electrons, <code>Q</code> quotient.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Daniell zinc-copper cell gives 1.10 V.</p>
+      <ul class="card-points">
+        <li><code>E°cell = 0.34 - (-0.76) = 1.10</code> V.</li>
+        <li><code>n=2</code>, 298 K, 1 M: <code>Q=1</code>, <code>E=E°</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Concentration cells prove standard potential is incomplete.</p>
+      <ul class="card-points">
+        <li>Same metal half-cells can still produce voltage.</li>
+        <li>Dead battery: <code>E = 0</code> with <code>Q = K</code>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain a galvanic cell using oxidation state, cell potential, and the Nernst equation. Sentence five names when the standard potential alone fails and concentration matters.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Track particles and energy while separating structure, thermodynamics, kinetics, and measurement evidence for electrochemistry.</p>
+        <p><strong>Representation:</strong> Build a balanced equation, molecular structure, mechanism arrow-pushing, spectrum, or calibration curve before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use matter balance, charge balance, significant figures, spectra, controls, and yield or error estimates.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach oxidation state through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are oxidation state, cell potential, Nernst equation. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>oxidation state</td><td>Assign each atom a charge to track which species loses and which gains electrons.</td><td>Verify the total oxidation-state change balances the electrons transferred.</td></tr>
+<tr><td>cell potential</td><td>Compute <code>E°cell = E°cathode - E°anode</code> to predict whether a cell drives current.</td><td>Check that a spontaneous cell gives a positive <code>E°cell</code> and a negative <code>ΔG</code>.</td></tr>
+<tr><td>Nernst equation</td><td>Correct the standard potential for real concentrations with <code>E = E° - (RT/nF) ln Q</code>.</td><td>Confirm <code>E</code> approaches <code>E°</code> as <code>Q</code> approaches 1 and zero as <code>Q</code> approaches <code>K</code>.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>The lithium-ion battery in your laptop is a galvanic cell you recharge. While you work, lithium ions move from one electrode to the other and electrons drive the processor. A charger reverses the reaction, pushing electrons backward to restore the cell potential, which is why the voltage climbs back toward its standard value as it fills.</p>
+    <p data-boundary>A positive standard cell potential tells you a reaction can run, not how fast. A reaction with large positive <code>E°</code> can still stall when the electrode kinetics are slow, so reading <code>E°</code> as a rate rather than a thermodynamic driving force misleads you.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Start electrochemistry with a buffer in blood, caffeine extraction, antacid neutralization, a phone battery, or a color-change titration. Use this small case to make oxidation state, cell potential, Nernst equation visible before solving.</p>
+      <ol>
+        <li>Name the everyday situation, what changes, what stays fixed, and what answer would actually help someone decide.</li>
+        <li>Choose the representation: a balanced half-reaction pair, the salt-bridge diagram, or a Nernst calculation; then label it with the real objects from the scenario.</li>
+        <li>Apply the model: track particles and energy while separating structure, thermodynamics, kinetics, and measurement evidence for electrochemistry.</li>
+        <li>Audit the result using matter balance, charge balance, significant figures, spectra, controls, and yield or error estimates.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>A common mistake is treating oxidation state as voltage by itself. Diagnostic case: zinc oxidation and copper reduction must be paired to conserve electrons, and the measured cell potential then depends on both standard potentials and Q.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate exactly which assumption, definition, or measurement invalidates it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define oxidation state from memory and give one example.</li>
+      <li>Explain how the idea of cell potential changes the solution strategy.</li>
+      <li>Describe a case where Nernst equation would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Analyze a standard exercise on electrochemistry and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Original case: a zinc-copper Daniell cell runs at standard concentrations. Changed surface case: dilute the copper ion solution tenfold. Invariant: electron balance still fixes n. Broken assumption: standard potential alone predicts voltage when Q changes.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Electrochemistry with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes oxidation state operational in College Chemistry rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a working galvanic cell from two metals and measure its potential, then predict how the voltage shifts when you change concentration with the Nernst equation.</p>
+    <ol>
+      <li>Set up two half-cells, for example a zinc strip in zinc sulfate and a copper strip in copper sulfate, joined by a salt bridge of soaked filter paper. Connect a multimeter across the two metals.</li>
+      <li>Read the standard potentials, compute <code>E°cell = E°cathode - E°anode</code>, then apply the Nernst equation <code>E = E° - (RT/nF) ln Q</code> for your actual concentrations.</li>
+      <li>Predict the new voltage when you dilute the copper sulfate tenfold, then dilute it and read the meter to check.</li>
+      <li>Sanity-check against the limiting case: as the cell runs toward equilibrium, confirm the measured potential drifts toward zero as <code>Q</code> approaches <code>K</code>.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your measured potential lands near the Nernst prediction for both concentrations and the diluted cell reads a lower voltage in the direction the equation forecast.</p>
+    <p class="project-stretch"><strong>Push further:</strong> build a concentration cell with the same metal in both beakers at different concentrations, predict its small nonzero voltage from <code>Q</code> alone, and confirm it.</p>
+
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Half-reactions</td><td>Zinc oxidation and copper reduction are balanced with electrons conserved.</td></tr>
+          <tr><td>Standard voltage</td><td>E degrees cell is computed as cathode reduction potential minus anode reduction potential.</td></tr>
+          <tr><td>Nernst prediction</td><td>Changing ion concentration updates Q and predicts the direction of voltage shift.</td></tr>
+          <tr><td>Measurement check</td><td>Meter readings for both concentrations are compared with the predicted voltages.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "Dilution lowers voltage because there are fewer ions in the beaker."</p>
+      <p><strong>Repair:</strong> If the Nernst row misses, write Q for the balanced cell reaction and redo the sign of ln Q.</p>
+    </div>
+  </section>
+</article>

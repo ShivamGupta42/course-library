@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="i6-caching-batching">
+  <h1 id="main-heading">Caching and Batching for Throughput</h1>
+  <p class="lede">Caching stores the answer to a request you have seen before and serves it again without calling the model. Batching groups many pending requests into one call so the model processes them together. Both raise throughput and cut cost by removing or sharing the expensive part of the work.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A request to a language model costs tokens, money, and time. Caching skips the call when the same input arrives twice and returns the stored output in milliseconds. Batching takes many separate inputs that each need a call and sends them in one request so they share setup, network round trips, and GPU scheduling. Each technique attacks a different waste: caching removes repeat work, batching shares fixed overhead.</p>
+    <p data-example>A support bot answers "What is your refund window?" 4,000 times a day. The prompt and the model output are identical every time, and one call costs 320 input tokens plus 90 output tokens at roughly 1.1 seconds and $0.0006. Cache the exact prompt and the first call costs $0.0006 while the next 3,999 cost zero tokens and return in 8 milliseconds. The bill for that one question drops from $2.40 to $0.0006 a day.</p>
+    <p data-metaphor>Caching works like a content delivery network in front of a web server: the first visitor triggers the slow origin fetch, and everyone after reads the copy at the edge. Batching works like a delivery van that waits to fill up before leaving so one trip carries thirty packages instead of one.</p>
+    <p data-test>Take a workload where 30 percent of prompts are exact repeats and the rest are unique. Predict the cost cut from caching alone, then predict the latency cut from batching the unique 70 percent into groups of 20. A correct prediction names which technique each fraction of the traffic benefits from.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i6-caching-batching.png" alt="A pipeline where incoming requests hit a cache, hits return stored output, and misses flow into a batcher that groups requests before one model call returns results to all of them">
+    <figcaption>Requests enter a cache; hits return stored output for free, and misses collect in a batch queue that sends one grouped call to the model, splitting the fixed cost across every request in the batch.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How handle 50,000 hourly model calls cheaper?</p>
+      <ul class="card-points">
+        <li>Model speed and per-token price stay fixed</li>
+        <li>Change how requests reach the model</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Caching removes repeats; batching amortizes overhead.</p>
+      <ul class="card-points">
+        <li>Cache stores answers under keys</li>
+        <li>Batching packs many inputs into one call</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Key function, store, and queue drive savings.</p>
+      <ul class="card-points">
+        <li>Hash prompt, model name, and settings</li>
+        <li>Flush queue at size B or timer</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Hit rate and batch size set per-request cost.</p>
+      <ul class="card-points">
+        <li><code>(1 - h) * c_call</code>; 40 percent hits cost 60 percent</li>
+        <li><code>f + B*p</code>; per item <code>f/B + p</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Classify cache works; translate batching works.</p>
+      <ul class="card-points">
+        <li>0.94 hit rate drops classify cost to 6 percent</li>
+        <li>Batch 1,000 translations 25 at a time</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Exact keys, timers, and stale data break savings.</p>
+      <ul class="card-points">
+        <li>One-character difference creates cache miss</li>
+        <li>Batch timer adds latency; stale answers return</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain what a cache key is and how a hit avoids a model call, how hit rate <code>h</code> sets the cost multiplier <code>(1 - h)</code>, how batching spreads fixed overhead <code>f</code> across <code>B</code> items so per-item cost is <code>f/B + p</code>, and why batching trades a little latency for throughput. Sentence five names a case where one technique fails, such as near-duplicate prompts defeating an exact-match cache.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Measure the repeat rate and the per-call overhead before you choose a technique.</p>
+        <p><strong>Representation:</strong> Write the cost formula <code>(1 - h)*c_call</code> for caching and <code>f/B + p</code> for batching, then plug in measured numbers from a sample of real traffic.</p>
+        <p><strong>Evidence check:</strong> Confirm the cache key includes the model name and settings, and confirm the batch size respects the slowest acceptable latency for any single request.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: log a real workload and count exact repeats, apply a cache and read the hit rate, then add batching to the misses and read throughput against latency.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh workload, predict its hit rate and per-item cost, and name the one input change that would break the cache.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: cache, batching, and throughput. Read them as a chain. Cache the repeats to drop their cost to near zero, batch the remaining unique calls to share fixed overhead, then read throughput as the requests served per second across the whole pipeline.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>cache</td><td>Hash each prompt plus model and settings into a key, return the stored output on a hit, and write the result on a miss.</td><td>Confirm the key changes when the model or settings change so a hit never serves an output from a different configuration.</td></tr>
+<tr><td>batching</td><td>Collect pending misses into a group of size B and send one call so the fixed overhead splits across all B items.</td><td>Check that no single request waits past its latency budget while the batch fills.</td></tr>
+<tr><td>throughput</td><td>Count requests served per second after caching removes repeats and batching shares overhead.</td><td>Verify the measured rate rises as hit rate and batch size rise, and that latency stays inside budget.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You run a nightly script that summarizes 12,000 product reviews for a dashboard. Many reviews are short and repeat the same phrase ("works great, fast shipping"), so an exact-match cache on the summary prompt clears about 35 percent of calls for free. The other 8,000 unique reviews each need a real call, so you batch them 40 at a time; the run that took 38 minutes and cost $14 now finishes in 11 minutes for $9, and the dashboard refreshes before the team logs in.</p>
+    <p data-boundary>Caching helps only when the exact same input recurs and the correct answer does not change between calls. If the script summarizes live reviews where new text arrives every run, the exact-match hit rate falls toward zero and the cache adds lookup work for no benefit. Batching helps only when requests can wait for the group to fill; a live chat reply that must return in under a second cannot sit in a 40-item queue, so forcing it into a batch raises its latency instead of its throughput.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A pipeline answers 100 incoming questions. 30 are exact repeats of "What are your hours?" and 70 are unique. One call costs $0.0006 and 1.1 seconds; fixed overhead is 60 percent of a call. Walk this case to make hit rate, cost, and batching concrete before optimizing.</p>
+      <ol>
+        <li>Compute the cache hit rate over the 100 questions and the cost of serving the 30 repeats with and without a cache.</li>
+        <li>For the 70 unique questions, write the per-item cost with no batching and with batches of 10 using <code>f/B + p</code>.</li>
+        <li>Estimate total cost for all 100 with caching on the repeats and batching on the unique 70.</li>
+        <li>Name the one question type that would break the cache and explain why its key never matches.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap assumes a cache helps any workload that "looks repetitive." An exact-match cache keys on the full input, so prompts that differ by a name, a date, or a stray space miss every time and the hit rate stays near zero while you pay the lookup cost on top.</p>
+    <p><strong>Correction move:</strong> Sample real traffic and count exact-duplicate inputs before adding a cache. If exact repeats are rare but inputs are similar, normalize the input first (strip whitespace, lowercase, template out the variable parts) or reach for a semantic cache, then re-measure the hit rate.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define cache hit rate from memory and apply it to a workload with 30 repeats out of 100 requests.</li>
+      <li>Explain why batching cuts cost per item even when every input is unique, using <code>f/B + p</code>.</li>
+      <li>State what happens to a single urgent request's latency when you force it into a batch that waits to fill.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Compute cost and throughput for a workload at hit rates of 0, 0.4, and 0.8 and batch sizes of 1, 10, and 50, showing each formula step.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why caching and batching cut the bill without changing the model or the prompt quality.</li>
+      <li><strong>Transfer:</strong> Original case: 30 of 100 questions exactly repeat "What are your hours?" Changed case: near-duplicates include names, dates, and stray spaces. Invariant: a cache hit still requires a matching key or measured semantic match. Broken assumption: visible repetition creates exact-cache savings.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page analysis of a model-calling workload from your own work. State the request volume, sample the traffic for exact repeats, compute the cache hit rate and the cost cut, then pick a batch size and show the per-item cost with <code>f/B + p</code>. A strong artifact lets a reader reproduce your hit rate and cost numbers from your sampled traffic.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a small script or pipeline that wraps a model call with a cache and a batcher, then run an eval that measures the cost and throughput change against the same workload with neither.</p>
+    <ol>
+      <li>Collect or generate a workload of at least 200 prompts where you control the repeat rate, such as 40 percent exact duplicates and 60 percent unique.</li>
+      <li>Wrap the model call so each prompt hashes (with model name and settings) into a key, returns a stored output on a hit, and writes the result on a miss; log every hit and miss.</li>
+      <li>Send the misses through a batcher that groups them into batches of B and issues one call per batch, routing each output back to its prompt.</li>
+      <li>Run the eval twice, once with caching and batching off and once on, recording tokens, dollar cost, total wall-clock time, and the measured hit rate; sanity-bound the result by checking cost falls by about <code>(1 - h)</code> and per-item overhead falls by about <code>1/B</code>.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your eval scores the on-run against named criteria and shows measured cost down by roughly <code>(1 - h)</code> and throughput up as B grows, the cached outputs match the no-cache reference outputs for repeated prompts, and your sanity bound on overhead lands within a small margin of the measured numbers.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a semantic cache that keys on embedding similarity for near-duplicate prompts and measure how much the hit rate rises over exact match, plus the false-hit rate it introduces.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Workload shape</td><td>The 200-prompt workload has a known repeat rate and separates duplicates from unique prompts.</td></tr>
+          <tr><td>Cache correctness</td><td>Keys include model and settings, and hit outputs match the no-cache reference outputs.</td></tr>
+          <tr><td>Batch routing</td><td>Only cache misses enter batches and every batched output maps back to its original prompt.</td></tr>
+          <tr><td>Measured tradeoff</td><td>The on-run reports hit rate, cost drop, and throughput change against the no-cache baseline.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "Caching and batching should make it cheaper."</p>
+      <p><strong>Repair:</strong> If savings are unmeasured, log hits and misses first, then compare cost to the no-cache run before changing batch size.</p>
+    </div>
+  </section>
+</article>

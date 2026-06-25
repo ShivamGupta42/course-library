@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="06-series">
+  <h1>Sequences and Series</h1>
+  <p class="lede">Test whether an infinite sum settles to a finite value, and approximate functions with the series that converge. You will read convergence off the shape of the terms and pin down the limit when it exists.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A series adds the terms of a sequence one at a time. Track the partial sum <code>S_n = a_1 + a_2 + ... + a_n</code> as <code>n</code> grows. If <code>S_n</code> settles toward a fixed number, the series converges to that number. If it drifts or swings without settling, the series diverges.</p>
+    <p data-example>Split a 12-dollar pizza with friends where each person pays half of what the last person paid: 6, then 3, then 1.50, then 0.75. The running total climbs toward 12 but never passes it. This geometric series <code>6 + 3 + 1.5 + ...</code> with ratio <code>1/2</code> converges to <code>6/(1 - 1/2) = 12</code>.</p>
+    <p data-metaphor>A convergent series is a staircase whose steps shrink fast enough that the whole flight has finite height. Each term is one step; the sum is the height you reach. The harmonic series <code>1 + 1/2 + 1/3 + ...</code> has steps that shrink too slowly, so the staircase climbs forever.</p>
+    <p data-test>Raise the geometric ratio from <code>1/2</code> to <code>2</code>. Now each term doubles instead of halving, partial sums explode, and the series diverges. Convergence of a geometric series depends entirely on whether <code>|r| &lt; 1</code>.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/06-series.png" alt="Partial sums of a convergent geometric series climbing toward a horizontal limit line, beside a divergent series whose partial sums grow without bound">
+    <figcaption>Partial sums of a geometric series with ratio <code>r</code>: they approach a finite limit when <code>|r| &lt; 1</code> and grow without bound when <code>|r| &gt;= 1</code>.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Which infinite positive sums settle to a finite total?</p>
+      <ul class="card-points">
+        <li><code>1/2 + 1/4 + 1/8 + ...</code> reaches <code>1</code></li>
+        <li><code>1 + 1/2 + 1/3 + ...</code> diverges</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">An infinite series is a limit of partial sums</p>
+      <ul class="card-points">
+        <li>Stop after <code>n</code> terms: <code>S_n</code></li>
+        <li>Ask whether <code>S_n</code> has a limit</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Terms <code>a_n</code> build partial sums <code>S_n</code></p>
+      <ul class="card-points">
+        <li><code>a_n</code> not approaching <code>0</code> means divergence</li>
+        <li><code>sum r^n</code> converges to <code>1/(1-r)</code> when <code>|r|&lt;1</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Convergence tests read the shape of <code>a_n</code></p>
+      <ul class="card-points">
+        <li>Ratio test: <code>L = lim |a_{n+1}/a_n|</code></li>
+        <li>Power radius: <code>R = 1/limsup |c_n|^{1/n}</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead"><code>sum 1/2^n</code> converges; <code>sum 1/n</code> does not</p>
+      <ul class="card-points">
+        <li>Ratio <code>1/2 &lt; 1</code>; total <code>1</code></li>
+        <li>Harmonic terms approach <code>0</code> yet diverge</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">The term test only proves divergence</p>
+      <ul class="card-points">
+        <li><code>a_n -&gt; 0</code> says nothing</li>
+        <li>Rearranging conditional series can change the sum</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain Sequences and Series using convergence, power series, and Taylor. Sentence five must say when the idea fails or needs a better model.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Choose convergence tests based on term shape and justify approximation error.</p>
+        <p><strong>Representation:</strong> Build a definition ledger, proof outline, counterexample, graph, table, or symbolic derivation before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use clear hypotheses, valid inference steps, edge cases, counterexamples, and computational checks.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach convergence through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are convergence, power series, Taylor. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>convergence</td><td>Use convergence to explain the campus example in plain language, then define it from memory.</td><td>clear hypotheses, valid inference steps, edge cases, counterexamples, and computational checks</td></tr>
+<tr><td>power series</td><td>Connect power series to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if power series were absent, reversed, or measured differently.</td></tr>
+<tr><td>Taylor</td><td>Connect Taylor to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if Taylor were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A student loan or savings plan with a fixed monthly interest rate is a geometric series. Deposit 100 dollars a month at 0.5 percent monthly growth and the balance after many months is a partial sum of <code>100 (1.005)^n</code>. Engineers and economists read the closed form <code>a (1 - r^n)/(1 - r)</code> straight off the ratio to forecast a total without adding term by term.</p>
+    <p data-boundary>Terms shrinking to 0 does not guarantee a finite sum. The harmonic series <code>sum 1/n</code> has terms that vanish yet sums to infinity, so a slowly decaying signal can still carry unbounded total energy. A Taylor series also matches its function only inside its radius of convergence; outside that radius the polynomial approximation diverges from the true value.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Track the partial sums of <code>6 + 3 + 1.5 + ...</code>, the harmonic series, and a few Taylor terms for <code>e^1</code>. Use the comparison to make convergence, ratio, and approximation error visible.</p>
+      <ol>
+        <li>Name the everyday situation, what changes, what stays fixed, and what answer would actually help someone decide.</li>
+        <li>Choose the representation: definition ledger, proof outline, counterexample, graph, table, or symbolic derivation; then label it with the real objects from the scenario; then label it with the real objects from the scenario.</li>
+        <li>Apply the model: choose convergence tests based on term shape and justify approximation error.</li>
+        <li>Audit the result using clear hypotheses, valid inference steps, edge cases, counterexamples, and computational checks.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is thinking terms that approach zero force the whole series to converge. Diagnostic case: compare <code>6 + 3 + 1.5 + ...</code> with <code>1 + 1/2 + 1/3 + ...</code>; both terms shrink, but only the geometric partial sums settle.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate exactly which assumption, definition, or measurement invalidates it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define convergence from memory and give one example.</li>
+      <li>Explain how the idea of power series changes the solution strategy.</li>
+      <li>Describe a case where Taylor would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Prove or compute a standard exercise on sequences and series and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Start with the geometric series <code>6 + 3 + 1.5 + ...</code>, then change the surface case to the harmonic series. The invariant is that terms go to zero; the broken assumption is a fixed ratio <code>|r| &lt; 1</code> that makes partial sums settle.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Sequences and Series with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes convergence operational in College Maths rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a partial-sum tracker and use it to decide whether real series converge, then read off the limit when they do.</p>
+    <ol>
+      <li>Gather three series from your own life: a geometric repayment like a 6, 3, 1.5 split, the harmonic series <code>1 + 1/2 + 1/3 + ...</code>, and a Taylor partial sum for <code>e^x</code> at <code>x = 1</code>, which is <code>1 + 1 + 1/2 + 1/6 + ...</code>.</li>
+      <li>For each series, compute partial sums <code>S_1, S_2, ... S_20</code> by hand or with a short script, and apply the matching test: ratio test for the geometric and Taylor cases, comparison for the harmonic case.</li>
+      <li>Predict the behavior from the test before you tabulate, then check: the geometric sum should approach 12, the Taylor sum should approach <code>e = 2.718</code>, and the harmonic sum should keep climbing past 3.</li>
+      <li>Sanity-check the geometric tracker against the closed form <code>a/(1 - r)</code>, and push the ratio to <code>r = 1</code> to confirm your tracker reports divergence at the boundary.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your tracker drives the geometric sum to 12 and the <code>e^x</code> sum to 2.718 within 20 terms, flags the harmonic series as diverging, and switches the geometric verdict to divergent the moment <code>|r| &gt;= 1</code>.</p>
+    <p class="project-stretch"><strong>Push further:</strong> find the radius of convergence of a power series you build, then test a value just inside and just outside it to watch the Taylor approximation hold and then break.</p>
+    <div class="self-check">
+        <h3>Self-check</h3>
+        <table class="rubric">
+          <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+          <tbody>
+            <tr><td>Term rule explicit</td><td>The tracker records <code>a_n</code>, the partial sum <code>S_n</code>, and the test being used.</td></tr>
+            <tr><td>Convergence verdict justified</td><td>Geometric, harmonic, ratio, or radius evidence is named rather than guessed from early terms.</td></tr>
+            <tr><td>Numerical limit checked</td><td>Convergent examples show partial sums settling near the claimed value.</td></tr>
+            <tr><td>Divergent case included</td><td>The harmonic series or <code>|r| &gt;= 1</code> case is flagged without relying on terms merely shrinking.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Pass:</strong> 3 of 4 rows met, including a divergent test case.</p>
+        <p><strong>Weak answer:</strong> "The terms get small, so the series converges."</p>
+        <p><strong>Repair:</strong> If the verdict row fails, compare your series with the harmonic and geometric examples before naming convergence.</p>
+      </div>
+  </section>
+</article>

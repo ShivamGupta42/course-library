@@ -1,0 +1,241 @@
+<header class="module-header">
+  <p class="module-eyebrow">Module 8</p>
+  <h1 id="main-heading">Foundations Capstone</h1>
+  <p class="module-lede">
+    Pull the beginner track together by analyzing a source, designing a code,
+    reasoning about a noisy channel, and explaining the trade-offs.
+  </p>
+</header>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>The capstone chains three stages you already know. A six-symbol telemetry source has an entropy that fixes the bits-per-ping floor. A Huffman code presses the average codeword length down toward that floor. A channel that flips each bit with probability <code>p=0.04</code> caps the reliable rate at <code>C = 1 - H(0.04)</code>. Reliability holds only when your coded rate fits under that cap.</p>
+    <p data-example>The lab equipment in your building texts status pings: OK shows up four times as often as PANIC. You give OK a short codeword and PANIC a long one, which shrinks the average ping toward the source entropy. Then the campus Wi-Fi garbles roughly one bit in twenty-five, so you check whether your bit rate still clears capacity before declaring the link safe.</p>
+    <p data-metaphor>Run it like a relay race. The source entropy is the shortest honest baton pass, the bits per ping you cannot undercut. The Huffman code is a runner trimming wasted motion toward that pass. The noisy channel is a windy track, so you add redundancy to make sure a fumbled baton still reaches the line.</p>
+    <p data-test>Push the flip probability from 0.04 up toward 0.5 and watch capacity slide toward zero, so the channel becomes the binding limit before compression does. Or make PANIC more frequent and the source entropy climbs, raising the floor your code can reach.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/08-capstone.png" alt="A six-symbol telemetry source feeding a Huffman code, whose bits cross a p=0.04 bit-flip channel, with a check comparing coded rate against capacity 1 minus H of 0.04">
+    <figcaption>The capstone pipeline: a six-symbol telemetry source, its Huffman codewords, a <code>p=0.04</code> bit-flip channel, and the rate-versus-capacity check that decides reliability.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Scenario</h2>
+  <p>
+    You operate a tiny telemetry system. Every second it emits one of six
+    symbols:
+  </p>
+  <pre><code>OK, OK, OK, OK, WARN, WARN, SLOW, SLOW, DROP, RETRY, PANIC</code></pre>
+  <p>
+    Your job is to compress the messages and send them over a channel that flips
+    bits with probability <code>p=0.04</code>.
+  </p>
+</section>
+
+<section>
+  <h2>Step 1: measure the source</h2>
+  <div class="lab">
+    <p class="lab-title">Capstone lab A - Source entropy <span class="tag tag-lab">Browser lab</span></p>
+    <div class="entropy-lab" data-values="4,2,2,1,1,1"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Step 2: design a code</h2>
+  <div class="lab">
+    <p class="lab-title">Capstone lab B - Huffman code length <span class="tag tag-lab">Browser lab</span></p>
+    <div class="huffman-lab" data-values="OK:4&#10;WARN:2&#10;SLOW:2&#10;DROP:1&#10;RETRY:1&#10;PANIC:1"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Step 3: reason about the channel</h2>
+  <div class="lab">
+    <p class="lab-title">Capstone lab C - Channel capacity <span class="tag tag-lab">Browser lab</span></p>
+    <div class="channel-lab" data-p="0.04"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Deliverable</h2>
+  <p>Write a one-page report with these sections:</p>
+  <ol>
+    <li>Estimated entropy and what it means operationally.</li>
+    <li>Your prefix-code average length and overhead above entropy.</li>
+    <li>Whether the channel has enough capacity for your proposed rate.</li>
+    <li>What redundancy you would add if the alert stream is safety-critical.</li>
+  </ol>
+  <div class="quiz" data-quiz-id="m8-capstone">
+    <p class="quiz-q">Which sentence is the strongest capstone conclusion?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">The code is good because it feels short.</li>
+      <li data-correct="true">The average code length is close to entropy, but the noisy channel requires extra redundancy for reliability.</li>
+      <li data-correct="false">Compression and error correction are the same task.</li>
+    </ul>
+    <div class="quiz-explain">Good information-theory reasoning separates source compression from channel reliability, then connects them through rates.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Glossary</h2>
+  <div data-glossary></div>
+</section>
+
+
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A building-sensor team streams OK, WARN, SLOW, DROP, RETRY, and PANIC pings from lab equipment over flaky campus Wi-Fi. To size the link they measure the entropy of those pings, design a prefix code that lands near it, and confirm the link carries the alert rate at <code>p=0.04</code>. The same three steps you practiced in the labs.</p>
+    <p data-boundary>The reasoning stops when you treat low code length as proof of a working link. Once the channel matters, raising <code>p</code>, sending rare PANIC alerts more often, or demanding zero misreads moves the binding limit to capacity, and no amount of extra compression buys reliability there.</p>
+  </section>
+
+<section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How few bits per ping recover every alert?</p>
+      <ul class="card-points"><li>OK is far more common than PANIC</li><li>Link flips bits at <code>p=0.04</code></li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Entropy floors bits; capacity ceilings reliable throughput</p>
+      <ul class="card-points"><li>Short labels for frequent pings, longer for rare</li><li>Noisy link must carry the coded rate</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Source entropy, code length, and 0.04 flip link meet</p>
+      <ul class="card-points"><li><code>H = -Σ p(x) log2 p(x)</code> sets bits-per-ping floor</li><li>OK short, PANIC long; bit survives 0.96</li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Source floor and channel ceiling decide reliability</p>
+      <ul class="card-points"><li><code>H ≤ L &lt; H + 1</code>; overhead is <code>L-H</code></li><li><code>C = 1 - H(p)</code>; coded rate must stay under</li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Two-symbol OK/PANIC source shows both bounds biting</p>
+      <ul class="card-points"><li>OK 4/5, PANIC 1/5 gives <code>H≈0.72</code></li><li><code>p=0.04</code> capacity is about 0.76 bits/use</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Near-entropy compression still fails above channel capacity</p>
+      <ul class="card-points"><li>No Huffman tweak saves an over-rate link</li><li>Add channel redundancy or slow down</li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, walk a friend through the telemetry capstone: name the source entropy and what it bounds, the Huffman average length and its overhead above entropy, the channel capacity 1 - H(p) at p=0.04, and the rate comparison that decides reliability. Sentence five must state the condition (higher p or rarer alerts that matter more) under which compression alone is no longer enough.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+  <h2>How to reason about this</h2>
+  <div class="callout callout-note">
+    <p class="callout-title">Expert Check</p>
+    <p>
+      For <strong>Foundations Capstone</strong>, an expert keeps three numbers separate and then relates them: source entropy H (bits/symbol, the compression floor), the Huffman average length L (its gap above H is your coding overhead), and channel capacity 1 - H(p) at p=0.04 (the reliable rate ceiling). The link is reliable only when your coded bit-rate stays under capacity; if it does not, the fix is redundancy on the channel, not a better source code.
+    </p>
+  </div>
+  <div class="callout callout-tip">
+    <p class="callout-title">Study Move</p>
+    <p>
+      Run the labs as a checklist: today, compute H for the 4,2,2,1,1,1 source and read it as bits per ping; tomorrow, build the Huffman code and measure L minus H as wasted bits; then compute 1 - H(0.04) and write one sentence on whether your rate clears capacity. Re-derive any number you had to look up.
+    </p>
+  </div>
+  <h3>Check your understanding</h3>
+  <ul>
+    <li>What symbol stream <code>p(x)</code> are you measuring, and what Huffman code follows from it?</li>
+    <li>How do <code>H</code>, average length <code>L</code>, bit-flip rate, and channel capacity constrain the pipeline together?</li>
+    <li>What changes when the source collapses to one repeated symbol or the channel noise rises above the planned margin?</li>
+  </ul>
+  <h3>Show you understand</h3>
+  <p>
+    Use a four-symbol stream with probabilities <code>1/2, 1/4, 1/8, 1/8</code>, compute <code>H</code> and a Huffman <code>L</code>, then send the encoded bits through a BSC with <code>p=0.04</code>.
+    State the bit unit, the memoryless-channel assumption, and what breaks if the noise becomes bursty.
+  </p>
+</section>
+
+<section class="build-project" data-build-project>
+  <h2>Build it yourself</h2>
+  <p class="project-goal">Run your own message stream through the full pipeline: measure its entropy, build a Huffman code, then test the code against a noisy channel you simulate.</p>
+  <ol>
+    <li>Grab a real symbol stream you generate, for example your last 200 emoji reactions or the status labels your phone logs (sent, delivered, read, failed). Count each distinct symbol to get its probability <code>p(x)</code>.</li>
+    <li>Compute the source entropy <code>H = -Σ p(x) log2 p(x)</code>, build a Huffman code by hand or with a short script, and measure its average length <code>L = Σ p(x) · len(x)</code>. Record the overhead <code>L - H</code>.</li>
+    <li>Encode the stream, flip each bit independently with probability <code>p=0.04</code>, decode, and count corrupted symbols. Predict the corruption fraction before you run it, then compare your coded rate against capacity <code>C = 1 - H(0.04) ≈ 0.76</code>.</li>
+    <li>Check the result against the anchors: <code>L</code> must satisfy <code>H ≤ L &lt; H + 1</code>, and a stream of one repeated symbol must give <code>H = 0</code> with a 1-bit code.</li>
+  </ol>
+  <p class="project-check"><strong>You have it when</strong> your measured <code>L</code> lands in <code>[H, H+1)</code>, the simulated bit-flip run corrupts roughly the fraction you predicted, and your one-symbol stream reads <code>H = 0</code>.</p>
+  <p class="project-stretch"><strong>Push further:</strong> add a repetition code that sends each bit three times, rerun the channel simulation, and confirm the corrupted-symbol count drops while your effective rate falls below <code>C</code>.</p>
+  <div class="self-check">
+    <h3>Self-check</h3>
+    <table class="rubric">
+      <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+      <tbody>
+        <tr><td>Source model</td><td>The stream is counted into <code>p(x)</code> and entropy in bits per symbol.</td></tr>
+        <tr><td>Code design</td><td>Huffman average length lands in <code>[H,H+1)</code>.</td></tr>
+        <tr><td>Channel sim</td><td>Bit flips are independent at the stated <code>p</code> and corruption is measured after decoding.</td></tr>
+        <tr><td>Pipeline claim</td><td>The report connects compression rate, capacity, and observed errors.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+    <p><strong>Weak answer:</strong> "The code compressed the stream and the channel added some errors."</p>
+    <p><strong>Repair:</strong> If the pipeline claim fails, rebuild the table with <code>H</code>, <code>L</code>, channel rate, and observed error in one place.</p>
+  </div>
+</section>
+
+<section class="module-check-pack">
+  <h2>Module check</h2>
+  <p>These check whether you can reason about the telemetry source, its code, and the p=0.04 channel as three linked constraints.</p>
+  <div class="quiz" data-quiz-id="08-capstone-q1">
+    <p class="quiz-q">For the source with counts 4,2,2,1,1,1 (eleven symbols total), why can no prefix-free code beat an average length equal to the source entropy H?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Because every codeword must be exactly ceil(log2 6) = 3 bits long.</li>
+      <li data-correct="true">Because the source coding theorem makes H a hard lower bound on expected codeword length for any uniquely decodable code.</li>
+      <li data-correct="false">Because Huffman coding always reaches an average length below the entropy.</li>
+    </ul>
+    <div class="quiz-explain">Entropy is the information content per symbol, and no lossless code can compress below it on average.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="08-capstone-q2">
+    <p class="quiz-q">After designing the Huffman code, you find average length L = 2.4 bits while H = 2.28 bits. What does the 0.12-bit gap mean operationally?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">The code is invalid because L must equal H for a prefix code.</li>
+      <li data-correct="true">It is the coding overhead: about 0.12 wasted bits per symbol you pay because codeword lengths are forced to be whole numbers of bits.</li>
+      <li data-correct="false">It is the channel's bit-flip rate showing up in the code.</li>
+    </ul>
+    <div class="quiz-explain">Integer codeword lengths make Huffman land at or slightly above entropy, and L - H is that unavoidable rounding cost.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="08-capstone-q3">
+    <p class="quiz-q">The channel flips each bit independently with p=0.04, so capacity is C = 1 - H(0.04) about 0.76 bits per use. What does this capacity tell you?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">It is the maximum number of distinct telemetry symbols the channel can ever represent.</li>
+      <li data-correct="true">It is the highest rate, in bits per channel use, at which you can transmit with arbitrarily small error using a good error-correcting code.</li>
+      <li data-correct="false">It guarantees every bit arrives unflipped as long as you stay below 0.76.</li>
+    </ul>
+    <div class="quiz-explain">Capacity bounds the reliable rate; reaching it needs coding, and individual bits can still flip.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="08-capstone-q4">
+    <p class="quiz-q">Your Huffman code already sits near entropy, yet PANIC alerts are still occasionally misdecoded after the channel. What is the correct fix?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Re-run Huffman to shave more bits off PANIC's codeword.</li>
+      <li data-correct="true">Add channel redundancy (error-correcting coding) so the rate stays below capacity with protection against flips.</li>
+      <li data-correct="false">Increase the source entropy so PANIC carries more information.</li>
+    </ul>
+    <div class="quiz-explain">Source compression and channel reliability are separate problems; flips are cured by adding redundancy, not by compressing more.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="08-capstone-q5">
+    <p class="quiz-q">If the bit-flip probability rises from 0.04 toward 0.5, what happens to the channel capacity C = 1 - H(p)?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">It rises toward 1 because more flips carry more information.</li>
+      <li data-correct="true">It falls toward 0, because at p=0.5 the output is independent of the input and no information gets through.</li>
+      <li data-correct="false">It stays at 0.76 since capacity does not depend on p.</li>
+    </ul>
+    <div class="quiz-explain">H(p) peaks at p=0.5, driving 1 - H(p) to zero; a 50% flip channel transmits nothing reliably.</div>
+  </div>
+</section>

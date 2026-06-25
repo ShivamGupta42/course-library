@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="07-electricity-magnetism">
+  <h1>Electricity and Magnetism Basics</h1>
+  <p class="lede">This module trains you to reason about fields, circuits, and magnetic forces as a usable expert habit. You learn to read a charge, a field, and a potential as three linked numbers before you reach for an equation.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A charge <code>q</code> sets up an electric field <code>E</code> in the space around it. Another charge dropped into that field feels a force <code>F = qE</code>, and moving it through the field costs or releases energy measured by the potential <code>V</code>. Read those three quantities together and most of the module follows.</p>
+    <p data-example>Shuffle across a carpeted dorm room in winter and you strip electrons onto your body, building a charge of a few microcoulombs. Reach for a metal doorknob and the field between your finger and the knob grows until air breaks down near <code>3 x 10^6 V/m</code>, and the stored energy jumps the gap as a spark you feel.</p>
+    <p data-metaphor>An electric field is a height map for charge. A positive test charge rolls "downhill" from high potential to low, the way a ball rolls down a slope, and the field points in the steepest-descent direction with strength <code>E = -dV/dx</code>.</p>
+    <p data-test>Double the separation between two point charges. The force does not halve, it drops to a quarter, because the Coulomb force falls as <code>1/r^2</code> rather than <code>1/r</code>.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/07-electricity-magnetism.png" alt="A point charge sourcing a radial electric field, with a test charge feeling force F equals qE and the potential V falling off with distance">
+    <figcaption>A source charge sets up a field <code>E</code>; a test charge in that field feels <code>F = qE</code> and sits at a potential <code>V</code> that falls off with distance.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Two distant charges: how does one act through space?</p>
+      <ul class="card-points">
+        <li>No touching object sits between them.</li>
+        <li>The field carries the force.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Charge fills nearby space with a field messenger.</p>
+      <ul class="card-points">
+        <li>Other charges respond at their own location.</li>
+        <li>No direct action at a distance.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead"><code>q</code>, distance <code>r</code>, and <code>k</code> define point-charge force.</p>
+      <ul class="card-points">
+        <li>Coulomb force law: <code>F = k q1 q2 / r^2</code>.</li>
+        <li>Field strips the probe: <code>E = F/q = k Q / r^2</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Fields, potential, circuits, and magnetism share the same language.</p>
+      <ul class="card-points">
+        <li>Field-potential links: <code>E=F/q</code>, <code>V=kQ/r</code>, <code>E=-dV/dx</code>.</li>
+        <li><code>V = IR</code> and <code>F = qvB</code> cover currents and moving charge.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Two <code>+1 nC</code> charges sit <code>1 cm</code> apart.</p>
+      <ul class="card-points">
+        <li>With <code>k = 9 x 10^9</code>, force is <code>9 x 10^-5 N</code>.</li>
+        <li>Halve distance; force quadruples.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Moving charges break a static point-charge map.</p>
+      <ul class="card-points">
+        <li>Moving charge makes a magnetic field.</li>
+        <li>Changing magnetic fields invoke Faraday and Ampere.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a charge sources a field, how a second charge feels <code>F = qE</code>, why potential <code>V</code> measures energy per charge, and how <code>E = -dV/dx</code> links them. Sentence five names a case where the static field picture fails and motion matters.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Reason with fields and potentials before switching to circuit or force calculations.</p>
+        <p><strong>Representation:</strong> Build a free-body diagram, graph, field sketch, or conservation ledger before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use dimensions, limiting cases, sign conventions, and agreement with measurable behavior.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: compute the field of one point charge, then add a second charge and predict the force direction before you calculate it.</p>
+        <p><strong>Show you understand:</strong> You can sketch the field lines for two charges and read off where the force on a test charge points without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are charge, field, potential. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>charge</td><td>Use charge to explain the campus example in plain language, then define it from memory.</td><td>dimensions, limiting cases, sign conventions, and agreement with measurable behavior</td></tr>
+<tr><td>field</td><td>Connect field to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if field were absent, reversed, or measured differently.</td></tr>
+<tr><td>potential</td><td>Connect potential to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if potential were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A phone charger is this module made physical. The wall adapter holds a fixed potential difference of about <code>5 V</code> across its output, and your phone draws current <code>I</code> through that potential, so the power delivered is <code>P = VI</code>. A <code>5 V</code>, <code>2 A</code> charger pushes <code>10 W</code> into the battery, and Ohm's law <code>V = IR</code> sets how much current the cable and battery resistance allow.</p>
+    <p data-boundary>The field-and-potential map assumes charges that hold still or drift slowly. Near antennas, motors, and transformers the fields change fast enough that a moving electric field generates a magnetic field and back again, radiating energy as electromagnetic waves. Treat those systems with a static potential map and you miss the energy leaving as radiation.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Model electricity and magnetism basics with a backpack, bike, elevator, ball, circuit kit, lab cart, or cooling drink before touching a formal problem set. Use this small case to make charge, field, potential visible before solving.</p>
+      <ol>
+        <li>Name the everyday situation, what changes, what stays fixed, and what answer would actually help someone decide.</li>
+        <li>Choose the representation: free-body diagram, graph, field sketch, or conservation ledger; then label it with the real objects from the scenario; then label it with the real objects from the scenario.</li>
+        <li>Apply the model: reason with fields and potentials before switching to circuit or force calculations.</li>
+        <li>Audit the result using dimensions, limiting cases, sign conventions, and agreement with measurable behavior.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>Electric field, electric force, potential, and potential energy are related but not the same quantity.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate exactly which assumption, definition, or measurement invalidates it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define charge from memory and give one example.</li>
+      <li>Explain how the idea of field changes the solution strategy.</li>
+      <li>Describe a case where potential would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Solve a standard exercise on electricity and magnetism basics and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Original case: two static point charges. Changed surface case: an antenna with rapidly changing fields. Invariant: fields still carry force and energy information. Broken assumption: electric and magnetic fields can be treated as static and uncoupled.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Electricity and Magnetism Basics with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes charge, field, and potential operational in College Physics rather than merely naming them.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a tabletop electroscope and use it to measure the static charge you pick up walking across a room, then check the field that charge produces against Coulomb's law.</p>
+    <ol>
+      <li>Gather real inputs: tape two strips of aluminum foil to a paperclip inside a glass jar so the leaves hang free, then charge yourself by shuffling across carpet and touch the paperclip. Note how far the leaves spread, which scales with the charge you deposited.</li>
+      <li>Apply this module's tool: model the deposited charge <code>Q</code> as a point charge and compute the field it produces at the leaf, <code>E = k Q / r^2</code>, using <code>k = 9 x 10^9</code> and a measured leaf separation for <code>r</code>.</li>
+      <li>Predict then check: estimate <code>Q</code> from the leaf spread, predict the field at a finger held <code>1 cm</code> away, then test whether a second charged strip is repelled at the distance your field estimate implies.</li>
+      <li>Sanity-check against a limiting case: move the finger twice as far and confirm the repulsion drops to roughly a quarter, the <code>1/r^2</code> signature of the Coulomb field.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your estimated charge sits in the microcoulomb range, the leaves collapse when you ground the paperclip, and doubling the distance quarters the measured repulsion within your error bars.</p>
+    <p class="project-stretch"><strong>Push further:</strong> connect the charged jar to a known capacitor and use <code>Q = CV</code> to convert leaf spread into a voltage reading, turning your electroscope into a crude voltmeter.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Charge model</td><td>The electroscope charge, leaf distance, and point-charge assumption are stated.</td></tr>
+          <tr><td>Field estimate</td><td><code>E = kQ/r^2</code> is evaluated with meters, coulombs, and newtons per coulomb.</td></tr>
+          <tr><td>Grounding check</td><td>The leaves collapse when grounded, showing the effect depends on deposited charge.</td></tr>
+          <tr><td>Inverse-square check</td><td>Doubling distance gives about one-quarter repulsion within observation limits.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The foil moved, so the field was strong."</p>
+      <p><strong>Repair:</strong> If distance is not in the field estimate, redo the <code>1/r^2</code> comparison before moving on.</p>
+    </div>
+  </section>
+</article>

@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="a3-video-streaming">
+  <h1 id="main-heading">Design Video Streaming</h1>
+  <p class="lede">A video streaming system takes one uploaded file, fans it out into many encoded renditions, stores them near the viewer, and serves the right quality for each device and network. The hard parts sit at the edges: a transcode pipeline that scales with upload volume, and a delivery layer that keeps the first frame under two seconds for viewers far from your origin.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Three stages move a video from creator to viewer. Ingest accepts the raw upload and writes it to durable storage. Transcode reads that file and produces a ladder of renditions at different resolutions and bitrates, each cut into short segments. Delivery pushes those segments through a CDN so the player can request whichever quality matches the current network.</p>
+    <p data-example>A creator uploads a 10-minute 4K clip at 80 Mbps, about 6 GB. The transcoder fans it into five renditions (240p, 480p, 720p, 1080p, 4K), each split into 4-second segments. That single source now occupies roughly 9 GB across the ladder, and every segment carries a manifest entry the player reads to switch quality mid-stream.</p>
+    <p data-metaphor>The CDN works like a chain of regional warehouses for a retailer. The origin store holds every item once; each regional warehouse stocks only the items local customers keep asking for. A shopper picks up a popular item from the nearby warehouse in minutes instead of waiting days for a shipment from the central depot.</p>
+    <p data-test>Drop the segment length from 4 seconds to 1 second. Startup latency falls because the player buffers less before playing, but the number of HTTP requests and manifest entries quadruples. Trace which load rises and decide whether your CDN request budget absorbs four times the segment QPS.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a3-video-streaming.png" alt="A pipeline from creator upload through ingest service to object storage, into a transcode worker pool producing a bitrate ladder, then to origin and CDN edge nodes serving an adaptive-bitrate player">
+    <figcaption>The path of one video: ingest writes the source to object storage, a transcode pool builds the bitrate ladder, and the CDN caches segments at the edge for an adaptive-bitrate player.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How does one Berlin upload stream smoothly worldwide?</p>
+      <ul class="card-points">
+        <li>Viewers in Sao Paulo, Tokyo, and Lagos.</li>
+        <li>Networks range from 500 kbps to 100 Mbps.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Precomputed renditions and edge chunks adapt per viewer.</p>
+      <ul class="card-points">
+        <li>Store source once, convert into quality levels.</li>
+        <li>Player switches chunks as bandwidth changes.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Ingest, transcode queue, worker pool, CDN.</p>
+      <ul class="card-points">
+        <li>Object storage uses replication factor 3.</li>
+        <li>Each ladder rung writes segments and manifest.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Manifest renditions let bandwidth choose each segment.</p>
+      <ul class="card-points">
+        <li>HLS <code>.m3u8</code> or DASH <code>.mpd</code> lists segment URLs.</li>
+        <li>Bitrate: <code>r &lt;= B &times; safety</code>; startup buffer roughly <code>2d</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">500 upload hours/day need about 130 cores.</p>
+      <ul class="card-points">
+        <li>4K at 0.5x real time needs 2 core-hours/hour.</li>
+        <li>Five-rung ladder: 1500 core-hours/day; 2x burst sizing.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Live streams and cold videos break store-once serving.</p>
+      <ul class="card-points">
+        <li>Live transcode sits on hot path, adding latency.</li>
+        <li>Cold edge caches waste storage when hit rate collapses.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how ingest writes one durable source, how transcode fans it into a bitrate ladder of segmented renditions, how the CDN caches those segments near viewers, and how the player picks a rendition from measured bandwidth. Sentence five names a case where the design changes, such as live streaming forcing transcode onto the hot path.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Name the three stages and the bottleneck in each before you draw boxes: ingest is bound by write throughput, transcode by CPU core-hours, delivery by CDN cache hit rate.</p>
+        <p><strong>Representation:</strong> Sketch the request path for one segment fetch and label where it terminates on a cache hit versus an origin miss.</p>
+        <p><strong>Evidence check:</strong> State a target cache hit rate (say 95%) and confirm your origin egress estimate uses only the 5% miss traffic, not the full viewer load.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: trace one segment from player request to byte delivery, size the transcode pool from daily upload hours, then change one constraint such as switching to live and predict which stage becomes the bottleneck.</p>
+        <p><strong>Show you understand:</strong> You can estimate CDN egress for a given viewer count and name the assumption (cache hit rate) that the estimate hinges on.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: transcoding, CDN, and adaptive bitrate. Read them as a chain. Transcoding builds the quality ladder, the CDN places it near viewers, and adaptive bitrate lets the player walk the ladder as the network shifts.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>transcoding</td><td>Convert one source into a ladder of renditions, each a resolution and bitrate, cut into fixed-length segments with a manifest.</td><td>Confirm the ladder spans the device range and that segment length matches your startup-latency target.</td></tr>
+<tr><td>CDN</td><td>Cache segments at edge nodes so viewers fetch from a nearby point of presence and the origin serves only cache misses.</td><td>Check that your origin egress estimate counts only miss traffic at your assumed hit rate.</td></tr>
+<tr><td>adaptive bitrate</td><td>Let the player measure throughput and request the highest rendition it can sustain, switching segment by segment.</td><td>Verify the player can step down within one segment when bandwidth drops, so playback never stalls.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A university lecture-capture platform records 200 hours of class video each week and serves them to 30,000 students, with demand spiking the night before exams. Transcoding each lecture into 360p, 720p, and 1080p lets a student on dorm WiFi and another on a phone both watch the same recording. Putting segments behind a CDN means the exam-eve surge hits edge caches instead of the single campus origin server, which would otherwise saturate its uplink.</p>
+    <p data-boundary>The CDN earns its keep only when many viewers request the same content, so cache hit rates stay high. For a course where each lecture is watched by a handful of students at scattered times, hit rates fall below 50% and most requests pull from origin anyway. Below that threshold the CDN adds cost and a cache layer without cutting origin load, so a simpler origin-with-replicas design fits better.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Estimate monthly CDN egress for a platform with 1 million daily viewers, each watching 30 minutes of 720p video at 3 Mbps. Walk the numbers to see where the cost and the bottleneck sit.</p>
+      <ol>
+        <li>Compute bytes per viewer-session: 3 Mbps &times; 1800 seconds = 5400 Mbit = 675 MB per session.</li>
+        <li>Multiply by daily viewers: 675 MB &times; 1,000,000 = 675 TB delivered per day to players.</li>
+        <li>Apply a 95% cache hit rate to find origin egress: only 5% misses reach origin, so origin serves about 34 TB per day while the CDN edge serves 641 TB.</li>
+        <li>Scale to a month and name the bottleneck: roughly 20 PB of CDN egress per month, with origin egress as the cost lever you tune through cache hit rate.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap sizes origin bandwidth for the full viewer load. A designer sees 1 million viewers at 3 Mbps and provisions 3 Tbps at the origin, then concludes the system is impossibly expensive.</p>
+    <p><strong>Correction move:</strong> Separate edge egress from origin egress. At a 95% cache hit rate the origin serves only the 5% of requests that miss, so origin bandwidth scales with miss traffic and unique content, not with total viewers. The full load lands on CDN edge nodes built for exactly that volume.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define adaptive bitrate from memory and explain how the player decides which rendition to request next.</li>
+      <li>Explain why origin egress scales with cache miss rate rather than with total viewer count.</li>
+      <li>State what happens to glass-to-glass latency when the same design serves live video instead of on-demand.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Size the transcode worker pool for a stated daily upload volume and show every core-hour step.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why a CDN cuts cost for popular content but not for a long tail of rarely watched videos.</li>
+      <li><strong>Transfer:</strong> Original case: video on demand has a 95 percent CDN hit rate. Changed surface case: a live event or low-reuse lecture catalog has little edge reuse. Invariant: origin egress is miss traffic and segment QPS follows segment length. Broken assumption: store-once-serve-everywhere keeps origin off the hot path.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page design for a streaming feature you use this week, such as a course platform or a sports app. State the three stages with their numbers: daily upload hours feeding transcode, viewer count and average bitrate feeding delivery, and an assumed cache hit rate. Estimate origin egress and name the bottleneck. A strong artifact lets a reader recompute your egress figure from your stated assumptions.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Write a short design doc for an on-demand video service and back it with a capacity estimate that names the system's bottleneck.</p>
+    <ol>
+      <li>State the workload: pick daily upload hours, peak concurrent viewers, and an average viewing bitrate. Write the three stages (ingest, transcode, delivery) as boxes with one sentence each.</li>
+      <li>Estimate transcode cost: multiply daily upload hours by core-hours per source hour for your bitrate ladder, then divide by hours per day to size the worker pool, doubling for upload bursts.</li>
+      <li>Estimate delivery egress: compute bytes per viewer-session, multiply by peak viewers, then split into CDN edge egress and origin egress using an assumed cache hit rate.</li>
+      <li>Name the bottleneck and sanity-check a limiting case: set cache hit rate to 0% and confirm origin egress rises to the full viewer load, the failure mode a CDN exists to prevent.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your transcode-pool and egress estimates each land within 2x of the worked values in this module for the same workload, your doc names one bottleneck stage, and your zero-cache-hit check pushes origin egress up to total viewer load.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a live-streaming path to the doc and estimate how moving transcode onto the hot path changes glass-to-glass latency and worker-pool sizing.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Viewer load</td><td>Viewer count, bitrate, watched bytes, and delivered TB per day are computed.</td></tr>
+          <tr><td>CDN split</td><td>Cache hit rate separates edge egress from origin egress.</td></tr>
+          <tr><td>Segment and transcode plan</td><td>Segment length, rendition ladder, and worker cores are tied to latency or throughput.</td></tr>
+          <tr><td>Bottleneck shift</td><td>VOD, low-reuse content, or live streaming names the stage that now limits the design.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including CDN split.</p>
+      <p><strong>Weak answer:</strong> "Put videos on a CDN and transcode them after upload."</p>
+      <p><strong>Repair:</strong> If origin bandwidth equals total viewer bandwidth, apply the cache miss rate and recompute before sizing origin.</p>
+    </div>
+  </section>
+</article>

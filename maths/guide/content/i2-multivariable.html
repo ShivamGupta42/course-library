@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="i2-multivariable">
+  <h1>Multivariable Calculus</h1>
+  <p class="lede">This module teaches you to differentiate, integrate, and optimize functions of several variables. You will treat the gradient, the Jacobian, and the integral theorems as one connected toolkit for reasoning about change in many directions at once.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A function of several variables, like <code>f(x, y)</code>, has a slope that depends on which direction you walk. The <strong>gradient</strong> <code>∇f</code> packs every partial derivative into one vector that points where <code>f</code> climbs fastest, and its length tells you how steep that climb is.</p>
+    <p data-example>Picture your term GPA as <code>f(study_hours, sleep_hours)</code>. The partial <code>∂f/∂study</code> says how much GPA rises per extra study hour while sleep stays fixed; <code>∂f/∂sleep</code> says the same for sleep. The gradient <code>∇f = (∂f/∂study, ∂f/∂sleep)</code> tells you the single mix of more study and more sleep that lifts GPA the most for one unit of effort.</p>
+    <p data-metaphor>The gradient is a compass on a hillside. It always points straight uphill, perpendicular to the level curves where height stays constant. Walk along a level curve and altitude holds steady; turn to face the compass and you gain height fastest.</p>
+    <p data-test>Hold <code>y</code> fixed and the surface becomes a single-variable curve whose slope is <code>∂f/∂x</code>. Now let <code>y</code> vary too: the directional derivative in direction <code>u</code> becomes <code>∇f · u</code>, which is largest when <code>u</code> aligns with <code>∇f</code> and zero when <code>u</code> runs along a level curve.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i2-multivariable.png" alt="A surface with level curves, a gradient vector pointing uphill perpendicular to a level curve, and the chain gradient to Jacobian to Stokes theorem">
+    <figcaption>From partial derivatives to the gradient vector that points uphill, then up to the Jacobian for vector maps and the integral theorems that link a region to its boundary.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Which study-sleep direction raises GPA fastest?</p>
+      <ul class="card-points">
+        <li>Adding study while cutting sleep eventually stops helping</li>
+        <li>At optimum, no direction helps</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Partials collect into the gradient vector</p>
+      <ul class="card-points">
+        <li>Freeze all variables except one</li>
+        <li>Gradient direction gives steepest local ascent</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead"><code>∂f/∂x</code> freezes <code>y</code> while <code>x</code> moves</p>
+      <ul class="card-points">
+        <li>Gradient vector is <code>∇f=(∂f/∂x, ∂f/∂y)</code></li>
+        <li>Dot product peaks when <code>u</code> aligns; gradient perpendicular to levels</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">The Jacobian is the best local linear map</p>
+      <ul class="card-points">
+        <li><code>Jᵢⱼ = ∂Fᵢ/∂xⱼ</code>; <code>F(x+h)≈F(x)+Jh</code></li>
+        <li>Determinant scales volumes; Green, divergence, Stokes use boundaries</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead"><code>x² + y²</code> at <code>(1,2)</code> has gradient <code>(2,4)</code></p>
+      <ul class="card-points">
+        <li>Partials are <code>∂f/∂x=2</code>, <code>∂f/∂y=4</code></li>
+        <li>Level curve: <code>x² + y² = 5</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">A zero gradient can still be a saddle</p>
+      <ul class="card-points">
+        <li>Surface rises one way, falls another</li>
+        <li>Use Hessian or <code>∇f=λ∇g</code></li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why the gradient points uphill, why it is perpendicular to level curves, how the Jacobian generalizes it to vector maps, and how Stokes' theorem ties a region's interior to its boundary. Sentence five names a case where a zero gradient hides a saddle rather than a maximum.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Read three linked objects at every point: the gradient <code>∇f</code> as the steepest-ascent direction, the Jacobian <code>J</code> as the local linear map, and the Hessian as the curvature that classifies critical points.</p>
+        <p><strong>Representation:</strong> Sketch level curves with the gradient drawn perpendicular to them, write the Jacobian as a matrix of partials, and keep the second-derivative test ready before declaring an extremum.</p>
+        <p><strong>Evidence check:</strong> Confirm the gradient is perpendicular to the level set, that the Jacobian determinant matches the volume scaling you expect, and that an integral theorem balances boundary against interior.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in short cycles: compute one gradient by hand, draw it on the level curves, then change a constraint and predict how the optimum moves before solving.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh two-variable function, find its critical points, classify each with the Hessian, and explain the result without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are the gradient, the Jacobian, and Stokes' theorem. Learn them as one connected system: a local slope vector, its matrix generalization for vector maps, and the integral identities that link a region to its boundary.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>Gradient <code>∇f</code></td><td>Find the direction of steepest ascent and the perpendicular to every level curve, then locate critical points where <code>∇f = 0</code>.</td><td>The gradient is perpendicular to the level set, and the directional derivative <code>∇f · u</code> is largest along <code>∇f</code>.</td></tr>
+        <tr><td>Jacobian <code>J</code></td><td>Approximate a vector map <code>F</code> near a point by <code>F(x) + J h</code>, and rescale volumes by <code>|det J|</code> in a change of variables.</td><td>Each entry is <code>∂Fᵢ/∂xⱼ</code>, and the determinant matches the area or volume stretch you measure.</td></tr>
+        <tr><td>Stokes' theorem</td><td>Convert a surface integral of curl into a line integral around its boundary, and reuse the same pattern for Green's and the divergence theorem.</td><td>The boundary integral equals the interior integral, and orientation of the boundary matches the surface normal.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Gradient descent trains the recommender that picks your campus playlist. The loss depends on thousands of weights, and each training step computes the gradient of the loss, then steps in the direction <code>-∇f</code> to lower error fastest. The same steepest-descent logic that finds the best study-sleep mix scales to a model with millions of dimensions.</p>
+    <p data-boundary>A zero gradient does not mean you found the best answer. It only means the surface is flat in every direction at that point, which also describes a saddle and a local minimum that a higher peak beats. Reading <code>∇f = 0</code> as a global maximum skips the curvature check that the Hessian provides, so a constrained problem needs the Lagrange condition <code>∇f = λ∇g</code> instead.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> You model exam score as <code>f(x, y) = 6x + 8y - x² - y²</code>, where <code>x</code> is hours of practice problems and <code>y</code> is hours of review. Find the study mix that maximizes the predicted score.</p>
+      <ol>
+        <li>Name the situation: <code>x</code> and <code>y</code> are the choices, the score is the output, and the gradient gives the direction that raises the score.</li>
+        <li>Compute the gradient: <code>∂f/∂x = 6 - 2x</code> and <code>∂f/∂y = 8 - 2y</code>, so <code>∇f = (6 - 2x, 8 - 2y)</code>.</li>
+        <li>Set <code>∇f = 0</code>: solving gives <code>x = 3</code> and <code>y = 4</code>, the only critical point.</li>
+        <li>Audit with the Hessian: both second partials equal <code>-2</code> and the mixed partial is <code>0</code>, so the surface curves down in every direction, confirming <code>(3, 4)</code> is the maximum.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating any point where <code>∇f = 0</code> as a maximum. A zero gradient marks a flat spot, which can be a maximum, a minimum, or a saddle.</p>
+    <p><strong>Correction move:</strong> Write the critical point, then compute the Hessian and check its sign. A negative-definite Hessian confirms a maximum; a sign change across directions exposes a saddle.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Explain why the gradient is perpendicular to a level curve, using the directional derivative <code>∇f · u</code>.</li>
+      <li>Describe how the Jacobian determinant changes an area element under a change of variables.</li>
+      <li>Give a function whose gradient is zero at a point that is a saddle, not a maximum, and explain how the Hessian reveals it.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Compute the gradient of <code>f(x, y) = x²y + 3y</code> at <code>(2, 1)</code> and find the directional derivative in the direction <code>(3, 4)/5</code>.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why steepest ascent follows <code>∇f</code> and why a hiker tracing a contour line feels no change in altitude.</li>
+      <li><strong>Transfer:</strong> Add the constraint <code>x + y = 10</code> to a score function and use <code>∇f = λ∇g</code> to find the constrained optimum. State which conclusion from the unconstrained case still holds.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Multivariable Calculus with four parts: the gradient definition with a level-curve sketch, a worked critical-point case, the saddle-versus-maximum correction, and a constrained-optimization transfer using Lagrange multipliers. A strong artifact makes the gradient operational, so you can read direction, steepness, and curvature off any two-variable function.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a two-variable optimizer that climbs a real surface by following its gradient, then use it to find the best study mix for a score function you fit to your own data.</p>
+    <ol>
+      <li>Gather inputs: record your hours of practice and review against past quiz scores, then fit a simple surface <code>f(x, y) = a + bx + cy - dx² - ey²</code> to the points.</li>
+      <li>Apply the tool: compute the gradient <code>∇f = (∂f/∂x, ∂f/∂y)</code> symbolically, then run gradient ascent, stepping in the direction <code>+∇f</code> by a small rate until <code>∇f</code> shrinks to near zero.</li>
+      <li>Predict then check: predict the study mix the climb settles on, then solve <code>∇f = 0</code> by hand and confirm the climber lands at the same critical point.</li>
+      <li>Sanity-check a limiting case: set <code>d = e = 0</code> so the surface is a tilted plane with no peak. The gradient never vanishes, so the climber walks off to infinity, confirming the optimizer only halts when curvature bends the surface down.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your climber reaches the point where <code>∇f = 0</code>, the Hessian there is negative-definite, and the climb-found mix matches the hand-solved maximum within your step tolerance.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a budget constraint <code>x + y = T</code> and switch to projected gradient ascent or a Lagrange-multiplier solve, then compare the constrained optimum to the free one.</p>
+    <div class="self-check">
+        <h3>Self-check</h3>
+        <table class="rubric">
+          <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+          <tbody>
+            <tr><td>Gradient correct</td><td>Both partial derivatives are computed and used as the direction of steepest increase.</td></tr>
+            <tr><td>Critical point classified</td><td>The Hessian or curvature signs distinguish maximum, minimum, and saddle.</td></tr>
+            <tr><td>Constraint handled</td><td>When a constraint appears, <code>∇f = λ∇g</code> is solved with the constraint equation.</td></tr>
+            <tr><td>Numerical climb checked</td><td>The gradient-climb result is compared with a hand solution within the chosen step tolerance.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Pass:</strong> 3 of 4 rows met, including classification.</p>
+        <p><strong>Weak answer:</strong> "The gradient is zero, so this must be the maximum."</p>
+        <p><strong>Repair:</strong> If the classification row fails, compute the Hessian or test nearby points in two directions.</p>
+      </div>
+  </section>
+</article>

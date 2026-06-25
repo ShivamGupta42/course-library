@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="05-extensive-form">
+  <h1>Sequential Games and Backward Induction</h1>
+  <p class="lede">This module teaches you to model timing, information sets, and credible sequential reasoning. Every claim names incentives, beliefs, deviations, and welfare implications.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A sequential game draws moves on a tree. Each node belongs to one player choosing an action, and the leaves hold payoffs. Solve it by reading the tree backward: settle the last mover's best action, fold that payoff up, and repeat until the first move resolves. That fold-up procedure is backward induction, and it keeps only threats a player would actually carry out.</p>
+    <p data-example>Two roommates share a kitchen. Alex cooks first, then Sam decides whether to wash the dishes. Sam prefers leaving them dirty once the meal exists, so Alex predicts the dirty kitchen and may skip cooking. Fold Sam's choice up the tree and Alex's first move changes.</p>
+    <p data-metaphor>Backward induction reads a game tree the way you plan a road trip from the destination back to the driveway. You fix the final turn first, then choose each earlier turn knowing where every road ends.</p>
+    <p data-test>Give Sam a payoff that rewards a clean kitchen more than the effort it costs. Now washing becomes Sam's best last move, the threat to leave dishes vanishes, and Alex cooks. Change one leaf payoff and the whole induced path flips.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/05-extensive-form.png" alt="A game tree with one decision node per player, branches labeled by actions, and payoff pairs at the leaves, with the backward-induction path traced from the leaves up to the root">
+    <figcaption>A game tree solved by backward induction: pick each leaf's best action for the mover, fold the payoff up the branch, and trace the surviving path from root to leaf.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How does timing change the cook-clean prediction?</p>
+      <ul class="card-points">
+        <li>Roommates choose one after the other.</li>
+        <li>Simultaneous tables hide believable threats.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">A game tree makes order and payoffs visible.</p>
+      <ul class="card-points">
+        <li>First mover picks a branch.</li>
+        <li>Second mover sees it; leaves list payoffs.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Players, move order, nodes, information, and leaf payoffs.</p>
+      <ul class="card-points">
+        <li>Subgame: any node plus everything after.</li>
+        <li>Strategy assigns actions at every owned node.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Backward induction selects last movers first.</p>
+      <ul class="card-points">
+        <li>Replace each node with its resulting payoff.</li>
+        <li>Subgame perfection is Nash in every subgame.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Alex cooks or skips; Sam washes or leaves.</p>
+      <ul class="card-points">
+        <li>Payoffs: (2, 1), (-1, 2), or (0, 0).</li>
+        <li>Sam leaves; Alex skips; no meal.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Backward induction breaks with commitment, hidden moves, or reputation.</p>
+      <ul class="card-points">
+        <li>Future best responses assumed at every node.</li>
+        <li>Repeated games can reward costly threats.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain a sequential game using a game tree, a subgame, and backward induction. Sentence five names when backward induction fails, for example under commitment or repetition.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Solve from the end of the tree while checking whether threats are credible.</p>
+        <p><strong>Representation:</strong> Build a payoff table, game tree, belief table, mechanism rule, or welfare comparison before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Verify players, actions, information, timing, payoff comparisons, unilateral deviations, and incentive compatibility.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: model the game, solve the equilibrium or incentive claim, then change one assumption and predict the new behavior.</p>
+        <p><strong>Show you understand:</strong> You can explain game tree with a fresh strategic example and a failed-example boundary case.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The core concepts are game tree, subgame, backward induction. Learn them as a chain: model primitives, strategic reasoning, equilibrium or design conclusion, and welfare critique.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>game tree</td><td>Use game tree to explain the campus example in plain language, then define it from memory.</td><td>Verify players, beliefs, deviations, and payoff comparisons.</td></tr>
+<tr><td>subgame</td><td>Connect subgame to the example, then name one situation where the analogy stops working.</td><td>Ask what changes if subgame is hidden, noisy, repeated, or strategically manipulated.</td></tr>
+<tr><td>backward induction</td><td>Connect backward induction to the example, then name one situation where the analogy stops working.</td><td>Ask what changes if backward induction is hidden, noisy, repeated, or strategically manipulated.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A student group project runs as a sequential game. One teammate decides whether to draft the slides early, and the others decide whether to contribute after seeing the draft exists. If contributing late costs effort with little extra grade, latecomers free-ride, so the first teammate predicts that and stalls. Backward induction explains why the deck appears the night before the deadline.</p>
+    <p data-boundary>Backward induction predicts the dirty-kitchen or stalled-project outcome only when the game plays once with no memory. Roommates who share a kitchen all semester face a repeated game, where the threat to stop cooking becomes credible and can sustain cleaning. Read a one-shot prediction as a one-shot claim, not a law about people who interact every day.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Use two roommates deciding whether to clean, two teams splitting project work, or clubs bidding for the same room to model sequential games and backward induction. Use this small case to make game tree, subgame, backward induction visible before solving.</p>
+      <ol>
+        <li>Name the players, actions, information, timing, and payoff-relevant outcomes.</li>
+        <li>Choose a representation: payoff matrix, game tree, type table, matching instance, mechanism rule, or network diagram.</li>
+        <li>Apply the strategic model: solve from the end of the tree while checking whether threats are credible.</li>
+        <li>Audit the answer by checking deviations, beliefs, equilibrium stability, welfare, and distributional effects.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is believing a promised Wash or threatened Leave just because it appears on the tree. In the cook-then-clean game, Sam's future action must be best for Sam at that node, or Alex should not build a plan around it.</p>
+    <p><strong>Correction move:</strong> At each future node, compare the mover's continuation payoffs first, then fold only that chosen branch back to the earlier player.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define game tree from memory and give a strategic example.</li>
+      <li>Explain how the idea of subgame changes the incentive analysis.</li>
+      <li>Describe a case where backward induction would mislead you if payoffs or information changed.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Fold the cook-then-clean tree from Sam's final decision back to Alex's first move.</li>
+      <li><strong>Conceptual:</strong> Explain why a non-credible threat can support a Nash profile but fail subgame perfection.</li>
+      <li><strong>Transfer:</strong> Start from the one-night cook-then-clean tree, then add a binding pre-commitment to wash; the invariant is optimal choice at every reached node, while the broken assumption is that Sam can freely choose Leave later.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page game-tree solution: nodes, actions, leaf payoffs, backward-induction fold, and one credibility note about a rejected threat. A strong artifact shows the continuation payoff that makes each branch survive.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Model a real two-stage decision from your own week as a game tree and solve it by backward induction to predict what each person does.</p>
+    <ol>
+      <li>Pick a sequential choice you watched happen: who texts first to plan a hangout, whether a teammate uploads work before a deadline, or whether a roommate cleans after cooking. Write down the two players, the order of moves, and each action.</li>
+      <li>Assign a payoff number to each player at every leaf, then run backward induction: choose the second mover's best action at each branch, fold its payoff up, and pick the first mover's best action.</li>
+      <li>Predict the outcome the tree gives, then observe or ask what actually happened and compare.</li>
+      <li>Sanity-check against a limiting case: set the second mover's payoffs so one action dominates no matter what the first mover did. The predicted path must collapse to that dominant action regardless of the first move.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your folded-up tree names one action per player, the predicted path matches your hand calculation, and the dominant-action limiting case forces the path you expect.</p>
+    <p class="project-stretch"><strong>Push further:</strong> repeat the same game three times in a row and check whether a credible threat now sustains an outcome that backward induction ruled out in the one-shot version.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Tree structure</td><td>The order of moves, decision nodes, actions, and leaf payoffs are all visible.</td></tr>
+          <tr><td>Backward fold</td><td>Each final-node best action is selected before the first mover's choice is evaluated.</td></tr>
+          <tr><td>Credibility check</td><td>Any threat or promise is tested at the node where it would be carried out.</td></tr>
+          <tr><td>Changed case</td><td>Commitment or repetition is named as the assumption that can overturn the one-shot fold-up.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including Backward fold.</p>
+      <p><strong>Weak answer:</strong> "Alex should cook because Cook-Wash has the highest total payoff."</p>
+      <p><strong>Repair:</strong> If Credibility check is weak, go to the threatened player's future node and compare that player's two continuation payoffs.</p>
+    </div>
+  </section>
+</article>

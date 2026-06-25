@@ -1,0 +1,182 @@
+<!doctype html>
+<article class="module-page" data-module="a2-chat">
+  <h1 id="main-heading">Design a Chat System</h1>
+  <p class="lede">A chat system moves a message from one phone to another in under a second, keeps a live count of who is online, and shows every participant the same conversation in the same order. The hard part lives in the gap between a single durable write and millions of concurrent live connections, so the design splits into a stateful connection tier, a stateless API tier, and a partitioned message store.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A chat system holds three jobs at once: keep a persistent connection open to every online device, persist each message so it survives a crash, and fan that message out to the recipient's devices in order. The client opens a WebSocket to a chat server, the chat server writes the message to a partitioned store keyed by conversation, and a delivery path pushes the message to whichever server holds the recipient's connection.</p>
+    <p data-example>WhatsApp moves on the order of 100 billion messages a day, which averages near 1.2 million messages per second and peaks several times higher. A 100-byte text message written with a replication factor of 3 costs 300 bytes of durable storage, so 100 billion daily messages add roughly 30 TB of raw message body per day before indexes. The connection tier carries the load that matters: with 2 billion users and a quarter online at peak, a single chat server holding 65,000 sockets needs around 8,000 servers just to terminate connections.</p>
+    <p data-metaphor>The connection server works like a post office sorting window that already knows which mail slot belongs to each resident. The message store is the warehouse out back that stamps and shelves every parcel in arrival order. A message gets stamped at the window, shelved in the warehouse, then carried to the recipient's slot, and the stamp time decides the order on the shelf.</p>
+    <p data-test>Raise the average message size from 100 bytes to 4 KB because users start sending images inline. Recompute the daily storage: 100 billion times 4 KB times 3 replicas reaches 1.2 PB per day, which forces image bodies onto object storage with a reference in the message row. The estimate shows why media never travels through the same path as text.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a2-chat.png" alt="A sequence showing a sender client opening a WebSocket to chat server A, the message persisted to a partitioned store, a delivery service routing through a presence lookup, and the message pushed to chat server B holding the recipient connection">
+    <figcaption>A message flow: the sender pushes over a WebSocket to its chat server, the server persists to the conversation partition and consults presence, and the delivery path pushes to the chat server holding the recipient's live connection.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How does one message route, persist, and stay ordered?</p>
+      <ul class="card-points">
+        <li>Recipient may be offline or on another server.</li>
+        <li>All readers need the same conversation order.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Sockets, durable storage, and conversation order carry chat.</p>
+      <ul class="card-points">
+        <li>Online devices hold long-lived chat-server connections.</li>
+        <li>Offline devices pull missed messages after reconnect.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Connection registry, message store, and per-conversation sequence.</p>
+      <ul class="card-points">
+        <li>Registry maps user-and-device to server.</li>
+        <li>Conversation partition leader assigns order; no global clock.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">A per-conversation sequencer makes local total order.</p>
+      <ul class="card-points">
+        <li><code>C: (user, device) -&gt; server</code>; <code>M[conv_id]</code> is append-only log.</li>
+        <li>Append <code>(seq, sender, body, ts)</code>; delivery reads <code>C[recipient]</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Alice to Bob crosses three hops and one write.</p>
+      <ul class="card-points">
+        <li>Server A appends to <code>conv_42</code> with sequence 1001.</li>
+        <li>Presence says Bob is on server B.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Multiple devices, offline users, and races break simplicity.</p>
+      <ul class="card-points">
+        <li>Three devices turn delivery into fan-out.</li>
+        <li>Offline pull uses per-device cursor; sequence beats timestamps.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a WebSocket keeps a device reachable, how the connection registry routes a message to the recipient's server, how the conversation partition stores it durably, and how a per-conversation sequence number fixes order. Sentence five names a case the simple path fails, such as an offline recipient who must pull missed messages on reconnect.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Separate the three axes before you draw boxes: connection management, durability, and ordering. Each scales differently and fails differently.</p>
+        <p><strong>Representation:</strong> Draw the connection tier as stateful servers each owning a slice of sockets, the API tier as stateless replicas behind a load balancer, and the store as conversation-keyed partitions with a leader per partition.</p>
+        <p><strong>Evidence check:</strong> For a claimed delivery latency, add the hops: socket write, partition append with replication ack, presence lookup, cross-server forward, socket push. Confirm the sum fits the one-second budget under peak QPS.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: trace one message end to end, size the connection tier and storage with a back-of-envelope estimate, then change one constraint such as adding a second device per user and re-trace.</p>
+        <p><strong>Show you understand:</strong> You can name the bottleneck for a given scale and say whether it is sockets, write throughput, or fan-out, then defend the number.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: the persistent connection, durable delivery, and per-conversation ordering. Read them as a chain. Hold a socket open to every device, persist each message before acknowledging the sender, then assign it a sequence number so all readers agree on order.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>WebSocket connection</td><td>Keep a full-duplex channel open so the server can push a message without the client polling, and track which server owns each device's socket.</td><td>Confirm the connection tier is stateful and sized by concurrent sockets, not by request rate.</td></tr>
+<tr><td>durable delivery</td><td>Write the message to the conversation partition with a replication factor of 3 and acknowledge the sender only after the write commits, then push to online recipients or queue for offline ones.</td><td>Check that the sender's acknowledgment follows the durable write, so a crash never silently drops an accepted message.</td></tr>
+<tr><td>per-conversation ordering</td><td>Assign each message a strictly increasing sequence number from the partition leader so every device renders the conversation in one agreed order.</td><td>Verify order comes from the sequence number, not from client or server wall-clock timestamps that can skew.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A live class chat with 5,000 students hits the same three problems at small scale. Each laptop holds one WebSocket to a chat server, so 5,000 concurrent sockets fit on a single server with room to spare. When the professor posts, the message writes once to the class conversation partition and fans out to every online socket, and a student who closed their laptop pulls the missed messages from a per-device cursor on reconnect. The order students see comes from one sequence number per post, so nobody sees question 12 before question 11.</p>
+    <p data-boundary>The single-server picture holds only while concurrent sockets fit on one machine and one partition absorbs the write rate. A 5,000-student class works; a 50-million-viewer livestream chat does not, because one partition cannot take that write rate and one server cannot hold that many sockets. At that scale the design shards the conversation across partitions and accepts that order holds only within a shard, so a global total order across all viewers stops being a goal.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Estimate the connection tier for a chat app with 50 million daily active users where 20 percent are online at peak and each chat server holds 50,000 concurrent sockets. Walk this case to make the sizing concrete before sketching the architecture.</p>
+      <ol>
+        <li>Compute peak concurrent connections: 50 million times 0.20 equals 10 million online devices.</li>
+        <li>Divide by the per-server socket capacity: 10 million divided by 50,000 equals 200 chat servers to terminate connections.</li>
+        <li>Estimate message QPS: if each online user sends one message every 30 seconds, that is 10 million divided by 30, near 333,000 messages per second.</li>
+        <li>Name the bottleneck: with 200 servers for sockets and 333,000 writes per second, decide whether socket capacity or write throughput dominates, then add headroom for peak bursts of 2x to 3x.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap sizes the chat servers by request rate the way you would size a stateless API tier. Connections are not requests. A chat server's limit is the number of sockets it can hold open with their memory and file descriptors, often tens of thousands, and most of those sockets sit idle between messages.</p>
+    <p><strong>Correction move:</strong> Size the connection tier by peak concurrent connections divided by per-server socket capacity, and size the API and store tiers separately by message QPS. A server holding 65,000 idle sockets can be busy on memory while nearly idle on CPU.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Explain from memory why a chat server is stateful while the message-send API behind it can stay stateless.</li>
+      <li>Explain why the sender's acknowledgment must follow the durable write and not the in-memory receipt.</li>
+      <li>State what fixes message order within a conversation and why wall-clock timestamps cannot do that job across senders.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Size the connection tier and daily storage for a stated user count and message rate, showing every step of the estimate.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why media uploads bypass the message path and travel through object storage with a reference in the row.</li>
+      <li><strong>Transfer:</strong> Original case: one connected device per user sends durable conversation messages. Changed surface case: each user connects from phone and laptop, and read receipts are added. Invariant: sockets and message writes are sized separately. Broken assumption: message request rate alone sizes the chat tier.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page design doc for a chat feature you would use this week, such as a group chat for a club of 200 people. State the user count, the peak concurrent connections, the message QPS, and the daily storage with a replication factor of 3. Sketch the connection tier, the API tier, and the partitioned store, then name the bottleneck. A strong artifact lets a reader recompute every number from your stated assumptions.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Produce a one-page design doc for a real-time chat system at a scale you choose, with a capacity estimate and a named bottleneck.</p>
+    <ol>
+      <li>State your assumptions: daily active users, fraction online at peak, messages per user per day, and average message size. For example, 10 million DAU, 25 percent online at peak, 40 messages per user per day, 100 bytes each.</li>
+      <li>Estimate peak concurrent connections and the number of chat servers needed, dividing online devices by a stated per-server socket capacity such as 60,000.</li>
+      <li>Estimate write QPS and daily durable storage, multiplying message count by size and by a replication factor of 3, and decide whether media needs a separate object-storage path.</li>
+      <li>Sketch the three tiers (connection, API, partitioned store) and name the single bottleneck for your scale, whether it is socket capacity, write throughput, or fan-out.</li>
+      <li>Sanity-check a limiting case: cut the online fraction to zero and confirm your connection-tier count drops to its idle floor while durable storage keeps growing only with sends.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your peak-QPS and storage estimates land within 2x of the worked values for your stated assumptions, your doc names one bottleneck, and your limiting-case check moves the connection count and storage in the directions you predicted.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add multi-device fan-out and read receipts, then re-estimate how much extra write and delivery load they create per message.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Connection sizing</td><td>Peak connected devices and sockets per server produce a chat-server count.</td></tr>
+          <tr><td>Durable send path</td><td>Acknowledgment waits for the conversation partition write and sequence number.</td></tr>
+          <tr><td>Offline recovery</td><td>Per-device cursors or equivalent replay logic cover missed messages.</td></tr>
+          <tr><td>Storage pressure</td><td>Message size, daily volume, and replication show when bodies move to object storage.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including connection sizing and durable send path.</p>
+      <p><strong>Weak answer:</strong> "WebSockets handle chat, and the database stores messages."</p>
+      <p><strong>Repair:</strong> If messages can be acknowledged from memory, redraw the path so durability happens before the sender sees success.</p>
+    </div>
+  </section>
+</article>

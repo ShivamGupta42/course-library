@@ -1,0 +1,184 @@
+<!doctype html>
+<article class="module-page" data-module="05-thermochemistry">
+  <h1>Thermochemistry</h1>
+  <p class="lede">This module teaches you to track heat, enthalpy, and calorimetry measurements. You learn to read energy as a balance that the reaction must pay or release.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A reaction shifts chemical bonds, and the energy difference between the bonds you break and the bonds you form leaves the system as heat. Enthalpy <code>&Delta;H</code> is that heat measured at constant pressure, negative when the reaction warms its surroundings and positive when it cools them.</p>
+    <p data-example>Drop an antacid tablet into water in your dorm and the beaker turns cold against your hand. The dissolution pulls heat from the water, so <code>&Delta;H</code> is positive. Snap a hand warmer and it heats up instead, marking a reaction with negative <code>&Delta;H</code>.</p>
+    <p data-metaphor>Enthalpy works like a bank balance for bonds. Breaking bonds withdraws energy, forming bonds deposits it, and <code>&Delta;H</code> reports the net change after every transaction settles. A reaction running over several steps owes the same net amount as the direct route, which is Hess law.</p>
+    <p data-test>Run the same neutralization in twice the volume of water. The temperature rise shrinks because the same released heat spreads through more grams, yet <code>&Delta;H</code> per mole of reaction stays fixed.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/05-thermochemistry.png" alt="An energy-level diagram with reactants above products, the drop between them labeled delta H, and an alternate two-step path summing to the same total by Hess law">
+    <figcaption>Reactants sit at one energy level and products at another; the gap is <code>&Delta;H</code>, and any multi-step path between them sums to the same total.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Thermometer reading: how much heat did the reaction release?</p>
+      <ul class="card-points">
+        <li>You cannot watch bonds break.</li>
+        <li>Known water mass turns temperature shift into energy.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Bond breaking costs energy; bond forming returns it.</p>
+      <ul class="card-points">
+        <li>Reaction releases the difference as heat.</li>
+        <li>Measured water temperature captures that heat.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">System heat equals surroundings heat when insulated.</p>
+      <ul class="card-points">
+        <li>Bonds store energy; surroundings absorb released heat.</li>
+        <li>Mass and temperature change make conservation balance.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Calorimetry uses <code>q = m c &Delta;T</code>.</p>
+      <ul class="card-points">
+        <li><code>m</code> water mass, <code>c</code> specific heat, <code>&Delta;T</code> change.</li>
+        <li>Constant pressure: heat equals <code>&Delta;H</code>; Hess law adds steps.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Strong acid-base neutralization in a 100 g foam cup.</p>
+      <ul class="card-points">
+        <li>6.8 &deg;C rise gives <code>q = 100 &times; 4.18 &times; 6.8 = 2843</code> J.</li>
+        <li>Divide by moles reacted for <code>&Delta;H</code> per mole.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Missing heat breaks the water-temperature shortcut.</p>
+      <ul class="card-points">
+        <li>Calorimeter absorbs heat or reaction leaks warmth.</li>
+        <li>Phase change hides energy without changing temperature.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how breaking and forming bonds sets <code>&Delta;H</code>, how <code>q = m c &Delta;T</code> measures it, and how Hess law combines steps. Sentence five names a case where the measured heat misses the true reaction enthalpy.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Fix the system boundary, then read the sign of <code>&Delta;H</code> from the surroundings. If the water warms, the reaction released heat, so <code>&Delta;H</code> is negative. Keep enthalpy and temperature distinct: enthalpy measures energy per mole, temperature measures how hot the water got.</p>
+        <p><strong>Representation:</strong> Write the balanced thermochemical equation with its <code>&Delta;H</code> attached, then sketch the energy-level diagram so reactants and products sit at the right heights.</p>
+        <p><strong>Evidence check:</strong> Confirm units cancel in <code>q = m c &Delta;T</code>, carry significant figures, and check that combining steps by Hess law reproduces the directly measured <code>&Delta;H</code>.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Recompute one calorimetry problem each day from the raw mass and temperature change, then flip the reaction direction and predict how the sign of <code>&Delta;H</code> moves before checking.</p>
+        <p><strong>Show you understand:</strong> You can derive a reaction's <code>&Delta;H</code> by adding two other reactions through Hess law without rereading the steps.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are enthalpy, calorimetry, and Hess law. Learn them as a connected system: a definition, a measurement, and a rule for combining results.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>enthalpy</td><td>Read the sign and size of <code>&Delta;H</code> to say how much heat a reaction releases or absorbs per mole at constant pressure.</td><td>Confirm a negative <code>&Delta;H</code> matches a temperature rise in the surroundings.</td></tr>
+<tr><td>calorimetry</td><td>Turn a measured mass and temperature change into released heat through <code>q = m c &Delta;T</code>.</td><td>Verify the units cancel and the calorimeter loses no heat to the room.</td></tr>
+<tr><td>Hess law</td><td>Add the <code>&Delta;H</code> of intermediate steps to find the <code>&Delta;H</code> of a reaction you cannot measure directly.</td><td>Reverse a step and flip the sign of its <code>&Delta;H</code> before summing.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>The nutrition label on your energy bar reports Calories, which a food lab measures by burning the bar in a bomb calorimeter and reading the temperature rise of the surrounding water. One food Calorie equals 1000 of the calories in <code>q = m c &Delta;T</code>, so the same equation that grades your lab also sets the number on the wrapper.</p>
+    <p data-boundary>A negative <code>&Delta;H</code> tells you a reaction releases heat, yet it does not promise the reaction runs on its own. Entropy and temperature also decide spontaneity through free energy, so a heat-releasing reaction can still stall, and a heat-absorbing one like dissolving an antacid can proceed.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> You mix 50 mL of acid with 50 mL of base in a foam-cup calorimeter and the temperature climbs from 21.0 &deg;C to 27.8 &deg;C. Find <code>&Delta;H</code> per mole of water formed.</p>
+      <ol>
+        <li>Set the system as the reacting ions and the surroundings as the 100 g of solution. The released heat warms the solution, so <code>&Delta;H</code> will be negative.</li>
+        <li>Compute the heat: <code>q = m c &Delta;T = 100 &times; 4.18 &times; 6.8 = 2843</code> J gained by the solution, so the reaction released 2843 J.</li>
+        <li>Divide by the moles reacted. If 0.050 mol of water formed, <code>&Delta;H = -2843 / 0.050 = -56.9</code> kJ/mol.</li>
+        <li>Check the result against the known strong-acid neutralization value near -57 kJ/mol, and confirm the units cancel.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is reading a larger temperature change as a larger <code>&Delta;H</code>. Doubling the water mass while releasing the same heat halves the temperature rise, yet the reaction enthalpy per mole has not moved.</p>
+    <p><strong>Correction move:</strong> Always carry the heat back to <code>q = m c &Delta;T</code> and divide by moles. The temperature change is one factor in that product, so it tells you the enthalpy only after you account for mass.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Why does a negative <code>&Delta;H</code> correspond to a warmer beaker?</li>
+      <li>Why does enthalpy per mole stay fixed when you change the volume of water in the calorimeter?</li>
+      <li>Why must you flip the sign of <code>&Delta;H</code> when you reverse a step in a Hess law sum?</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Given a mass, specific heat, and temperature change, compute <code>q</code> and report <code>&Delta;H</code> per mole with the correct sign.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why the same neutralization gives the same <code>&Delta;H</code> in a small cup and a large cup.</li>
+      <li><strong>Transfer:</strong> Combine two tabulated reactions through Hess law to find the <code>&Delta;H</code> of a third reaction you cannot run directly.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Build a one-page artifact for Thermochemistry with four parts: the definition of <code>&Delta;H</code> with its sign convention, one worked calorimetry calculation, the mass-versus-temperature trap with its correction, and a Hess law sum that combines two reactions into a third. A strong artifact lets you compute a reaction enthalpy from raw data without rereading the module.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Measure the enthalpy of a reaction with a foam-cup calorimeter you build from kitchen materials, then confirm it through Hess law.</p>
+    <ol>
+      <li>Build a calorimeter from two nested foam cups and a thermometer, then weigh a known mass of water and record its starting temperature.</li>
+      <li>Run a measurable reaction such as dissolving baking soda in vinegar or sodium hydroxide in water, and apply <code>q = m c &Delta;T</code> to the temperature change.</li>
+      <li>Divide the heat by the moles reacted to predict <code>&Delta;H</code> per mole, then look up the tabulated value and compare.</li>
+      <li>Run the reaction in double the water and confirm <code>&Delta;H</code> per mole holds even though the temperature change shrinks.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your measured <code>&Delta;H</code> lands within 15 percent of the tabulated value and stays the same in both the small and large water volumes.</p>
+    <p class="project-stretch"><strong>Push further:</strong> measure two reactions that add to a third you cannot run safely, and predict the third reaction's <code>&Delta;H</code> by Hess law before checking it against a table.</p>
+
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Calorimeter data</td><td>Water mass, starting temperature, ending temperature, and reaction moles are recorded.</td></tr>
+          <tr><td>Heat calculation</td><td>q = m c delta T uses the solution mass and converts sign correctly for the reaction.</td></tr>
+          <tr><td>Molar enthalpy</td><td>Heat is divided by moles reacted and compared with a tabulated value within 15 percent.</td></tr>
+          <tr><td>Hess check</td><td>Changing water volume changes delta T but not the reported delta H per mole.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The reaction is positive delta H because the cup got warmer."</p>
+      <p><strong>Repair:</strong> If the sign or molar enthalpy row misses, redo the surroundings-to-system sign step and normalize by moles.</p>
+    </div>
+  </section>
+</article>

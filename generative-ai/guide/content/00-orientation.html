@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="00-orientation">
+  <h1 id="main-heading">Think in Systems, Not Prompts</h1>
+  <p class="lede">An AI feature is a pipeline of components, and the model is one box inside it. Draw the boundary, name each component, and you can see where a prompt change, a retry, or a validator actually moves cost, latency, and output quality.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>An AI engineering workflow is a pipeline: input enters, passes through a prompt builder, then the model, then a parser and a validator, and a result leaves. The model is one component. Everything around it shapes what you send and what you trust coming back.</p>
+    <p data-example>You ask a support bot to tag an email as billing, bug, or other. The prompt builder injects the email text into a template, the model returns the JSON <code>{"tag":"billing"}</code> using 180 input tokens and 6 output tokens, the run costs $0.0009 and returns in 480 ms, and a validator confirms the tag is one of the three allowed values. The model only produced six tokens; four components produced the working feature.</p>
+    <p data-metaphor>Treat the workflow like a web request hitting a server: a router, a handler, a database call, a response serializer. You would never debug a slow page by staring only at the database. You trace the whole request. The model is the database call, and the prompt builder, parser, and validator are the rest of the stack.</p>
+    <p data-test>Move the validator from after the model to before it and have it reject empty emails. Re-run the same 100 emails and watch the cost line: blank inputs never reach the model, so token spend drops and the model handles fewer junk calls. The boundary you draw decides which component pays for bad input.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/00-orientation.png" alt="A left-to-right pipeline: input, prompt builder, model, parser, validator, output, with the model marked as one component among five inside a system boundary">
+    <figcaption>An AI feature as a pipeline: input flows through a prompt builder, the model, a parser, and a validator before output leaves, with the model marked as one component inside the system boundary.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Where does one malformed production tag really fail?</p>
+      <ul class="card-points">
+        <li>Notebook tag works; one call in twenty breaks</li>
+        <li>Prompt looks fine; prompt-only debugging misses cause</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">An AI feature is a measurable chain of steps.</p>
+      <ul class="card-points">
+        <li>Each step takes input and emits output</li>
+        <li>Prompt build, model, parse, check, retry</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Three primitives: component, pipeline, and boundary.</p>
+      <ul class="card-points">
+        <li>Four components: build, model, parse, validate</li>
+        <li>Measure tokens, cost, latency per component</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Write the pipeline as composed typed functions.</p>
+      <ul class="card-points">
+        <li>Function composition: <code>output = validate(parse(model(build(input))))</code> across controlled stages</li>
+        <li><code>cost = sum(c_i)</code>; <code>latency = sum(l_i)</code> on critical path</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Three-step build-model-parse pipeline on one prompt.</p>
+      <ul class="card-points">
+        <li>40 template tokens plus 140 email tokens</li>
+        <li><code>{"tag":"bug"}</code> costs $0.0009 and 480 ms</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Prompt thinking fails when failure lives elsewhere.</p>
+      <ul class="card-points">
+        <li>Trailing comma means parser problem</li>
+        <li>Blank-email wrong tag needs input validation</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a pipeline chains components, how each component has its own input, output, and cost, and how the model is one component among several. Sentence four names the system boundary and what crosses it. Sentence five names one failure that looks like a prompt problem but is really a parser or validator problem.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>List every component, the data on each arrow, and the boundary before you touch the prompt.</p>
+        <p><strong>Representation:</strong> Draw the pipeline as labeled boxes with arrows so each component shows its input, its output, and its measured cost and latency.</p>
+        <p><strong>Evidence check:</strong> For a failing run, point to the single component that produced the bad output and confirm the components before it handed it clean input.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: draw the pipeline, attach a token, cost, and latency number to each component, then change one component and predict which number moves.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh AI feature, split it into components with a boundary, and name which component owns a given symptom.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: system boundary, component, and pipeline. Read them as a chain. Draw the boundary, name each component inside it, then wire the components into a pipeline you can measure end to end.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>system boundary</td><td>Mark which components you own and write the contract for what data enters and leaves the feature.</td><td>Confirm every input and output crossing the line has a named type and a check.</td></tr>
+<tr><td>component</td><td>Name each step that takes one input and returns one output, such as the prompt builder, the model, or the validator.</td><td>Check that each component does one job and exposes its own tokens, cost, and latency.</td></tr>
+<tr><td>pipeline</td><td>Wire the components in order so the output of one is the input of the next, and read the end-to-end metric off the chain.</td><td>Verify the cost and latency on the critical path equal the sum across the wired components.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You ship a feature that turns a customer message into a structured ticket. In your first week the model sometimes returns a tag your database rejects, and on-call pings you at 11pm. You open the logs and see the model output is fine: it returned <code>billing</code> with a trailing space. The bug lives in the parser, which never trimmed the string. Because you had drawn the pipeline, you fixed the parser in ten minutes instead of rewriting the prompt all night.</p>
+    <p data-boundary>The pipeline view holds only while each component has one clear job and a measured input and output. When a single function builds the prompt, calls the model, parses, validates, and retries inside one untyped blob, the boundary blurs and you can no longer say which step burned the tokens or returned the bad tag. At that point you are back to guessing, which is the prompt-thinking trap the system view was meant to escape.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A feature summarizes a product review into one sentence and a 1-to-5 score. Walk this case to make the boundary, components, and pipeline concrete before you optimize anything.</p>
+      <ol>
+        <li>Draw the boundary: the input is one review string, the output is <code>{"summary":..., "score":...}</code>, and you own everything between.</li>
+        <li>Name the components in order: prompt builder, model call, JSON parser, score validator that rejects anything outside 1 to 5.</li>
+        <li>Attach a number to each component: template tokens, model tokens and dollars and milliseconds, parser pass-or-fail, validator pass-or-fail.</li>
+        <li>Pick a symptom, such as a score of 7 reaching the database, and name the single component that should have caught it.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap treats every failure as a prompt failure. The output came back malformed, so you reach for the prompt. But a trailing comma, a 4-second latency, or a blank input slipping through are parser, model-call, and validator failures, and no prompt wording fixes them.</p>
+    <p><strong>Correction move:</strong> For the bad run, walk the pipeline and ask which component produced the symptom. If the model output was correct and a later step mangled it, the prompt is innocent and the fix lives downstream.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a component from memory and apply it to the prompt builder in the review-summarizer pipeline.</li>
+      <li>Explain why a trailing-comma failure is a parser problem and not a prompt problem, even though the model produced the text.</li>
+      <li>State what happens to end-to-end cost when you move the input validator before the model call instead of after it.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Take a given AI feature and split it into components, draw the boundary, and label each arrow with its data type.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why measuring per-component cost beats staring at one total bill.</li>
+      <li><strong>Transfer:</strong> Original case: the product-review summarizer has prompt, model, and parser boxes. Changed case: add a retry box after parser failure. Invariant: each metric still belongs to one component. Broken assumption: every request reaches the model exactly once.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page map of an AI feature you use or want to build. Draw the boundary, name every component in order, and put a token, cost, and latency estimate on each. Then name one symptom and the single component that owns it. A strong artifact lets a reader trace any failure to one box without rerunning the code.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a working three-step pipeline that classifies a short text, then score it against named criteria with a small eval.</p>
+    <ol>
+      <li>Wire three components in order: a prompt builder that injects the text into a template, a model call that returns a single label, and a parser that extracts the label and rejects anything outside your allowed set. Draw the boundary and label each arrow.</li>
+      <li>Record the per-component numbers on one run: template tokens, model input and output tokens, dollar cost, and latency in milliseconds. Confirm the model is one box and the other two boxes own the format and the input.</li>
+      <li>Assemble a 10-line labeled eval set and define three named criteria: label is in the allowed set, label matches the gold answer, and latency stays under 1 second. Run all 10 and score each criterion as a fraction.</li>
+      <li>Sanity-bound the cost: multiply the single-run dollar cost by 10 and check the measured total for the eval lands within a small factor of that estimate, confirming the model component drives the spend.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your eval reports a score for all three named criteria across the 10 cases, you can point to the one component responsible for any failed case, and the measured cost matches your per-component estimate within your sanity bound.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a retry component that re-calls the model on a parser failure, then re-run the eval and report how the format-pass criterion and the total latency change.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Pipeline boundaries</td><td>The prompt builder, model call, and parser are separate boxes with labeled inputs and outputs.</td></tr>
+          <tr><td>Component metrics</td><td>Tokens, cost, and latency are recorded per run and tied to the component that produced them.</td></tr>
+          <tr><td>Eval criteria</td><td>All 10 labeled cases score label-in-set, gold-label match, and latency-under-1s separately.</td></tr>
+          <tr><td>Failure attribution</td><td>Any failed case names the responsible component before proposing a fix.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "I made a prompt and the labels looked right."</p>
+      <p><strong>Repair:</strong> If attribution is missing, redraw the three boxes and rescore one failed eval row by component before moving on.</p>
+    </div>
+  </section>
+</article>

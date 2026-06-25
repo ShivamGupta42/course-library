@@ -1,0 +1,261 @@
+<header class="module-header">
+  <p class="module-eyebrow">Intermediate 1</p>
+  <h1 id="main-heading">Entropy Inequalities</h1>
+  <p class="module-lede">
+    A handful of inequalities set the limits that no algorithm, representation,
+    or channel can beat, and most of them fall out of one root fact.
+  </p>
+</header>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Draw <code>H(X)</code> as a full bar of uncertainty. Once you observe Y, it shrinks to <code>H(X|Y)</code>, and the slice removed is the mutual information <code>I(X;Y) &gt;= 0</code>. Every inequality in this module is a claim about which bar is taller.</p>
+    <p data-example>You have not picked a course section yet, so <code>H(X)</code> is your uncertainty over every open seat. Reading the timetable (Y) can only narrow that uncertainty or leave it unchanged. The bits it removes are <code>I(X;Y)</code>, and that number stays at or above zero, which is what <code>H(X|Y) &lt;= H(X)</code> says.</p>
+    <p data-metaphor>Side information works like a study-group hint sheet. On average each honest hint can only shrink the set of plausible answers or leave it the same, so conditioning lowers expected uncertainty. The hint is Y, the answer is X, and the average bits saved are <code>I(X;Y)</code>.</p>
+    <p data-test>Make X and Y independent and the conditioning gap collapses to zero, since a hint about nothing saves nothing. Then chain a processing step <code>X -&gt; Y -&gt; Z</code> and watch <code>I(X;Z)</code> stay at or below <code>I(X;Y)</code>, because reprocessing Y cannot recover signal Y already lost.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i1-entropy-inequalities.png" alt="A tall entropy bar H(X) shrinking to a shorter bar H(X|Y), with the removed slice labeled mutual information I(X;Y), and an X to Y to Z arrow showing I(X;Z) no taller than I(X;Y)">
+    <figcaption>The inequality chain as bar heights: <code>H(X)</code> shrinks to <code>H(X|Y)</code>, the removed slice is <code>I(X;Y) &gt;= 0</code>, and the <code>X -&gt; Y -&gt; Z</code> arrow shows <code>I(X;Z)</code> cannot exceed <code>I(X;Y)</code>.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>KL non-negativity</h2>
+  <p>
+    Gibbs' inequality gives <code>D_KL(p||q) >= 0</code>. This single fact
+    implies many others: cross-entropy is at least entropy, mutual information
+    is non-negative, and maximum likelihood prefers distributions closer to the
+    empirical source.
+  </p>
+  <p>
+    The proof is one line once you know that <code>log</code> is concave. Apply
+    Jensen to <code>log(q(x)/p(x))</code> under <code>p</code>. Equality
+    requires <code>p=q</code> on the support. This equality condition matters as
+    much as the inequality, since it tells you when a model has stopped
+    wasting code length.
+  </p>
+</section>
+
+<section>
+  <h2>Conditioning reduces entropy</h2>
+  <pre><code>H(X|Y) <= H(X)</code></pre>
+  <p>
+    Observing data cannot make the true variable more uncertain on average. It
+    may surprise you in one case, but averaged over possible observations, extra
+    information helps.
+  </p>
+</section>
+
+<section>
+  <h2>Proof map</h2>
+  <table>
+    <thead><tr><th>Result</th><th>Proof tool</th><th>Operational reading</th></tr></thead>
+    <tbody>
+      <tr><td><code>D_KL(p||q) >= 0</code></td><td>Jensen / log-sum inequality</td><td>Wrong models waste expected bits.</td></tr>
+      <tr><td><code>I(X;Y) >= 0</code></td><td>KL on joint vs product marginals</td><td>Observation cannot hurt on average.</td></tr>
+      <tr><td><code>H(X|Y) <= H(X)</code></td><td>Mutual information non-negativity</td><td>Side information reduces uncertainty.</td></tr>
+      <tr><td><code>I(X;Z) <= I(X;Y)</code></td><td>Chain rule + Markov condition</td><td>Processing cannot create signal about the source.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Exercises</h2>
+  <ol>
+    <li>Write <code>I(X;Y)</code> as <code>D_KL(p(x,y) || p(x)p(y))</code> and explain why this proves non-negativity.</li>
+    <li>Give an example where <code>H(X|Y)=H(X)</code>. What independence assumption makes it true?</li>
+    <li>For a feature pipeline <code>raw -> cleaned -> embedding</code>, identify which data processing inequality applies.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Data processing inequality</h2>
+  <p>
+    For <code>X -> Y -> Z</code>:
+  </p>
+  <pre><code>I(X;Z) <= I(X;Y)</code></pre>
+  <p>
+    Processing can discard, hide, or transform information, but it cannot create
+    new information about the original source. This matters for feature
+    pipelines, embeddings, privacy filters, and lossy compression.
+  </p>
+  <div class="quiz" data-quiz-id="i1-dpi">
+    <p class="quiz-q">Which claim matches the data processing inequality?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Any processing always preserves all information.</li>
+      <li data-correct="true">A processed representation cannot contain more information about the source than its input did.</li>
+      <li data-correct="false">Adding a neural network layer always increases mutual information.</li>
+    </ul>
+    <div class="quiz-explain">The inequality is a formal no-free-information statement.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Fano-style limits</h2>
+  <p>
+    <span class="term" data-term="fano inequality">Fano inequality</span>
+    connects classification error to remaining uncertainty. If many labels are
+    still plausible after observing features, no classifier can be reliably
+    correct.
+  </p>
+</section>
+
+
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>An advising chatbot predicts your major (X) from your transcript (Y) and feeds that transcript through an internal embedding (Z), forming <code>X -&gt; Y -&gt; Z</code>. The data processing inequality guarantees the embedding can never reveal more about your true major than the transcript already did. No layer added downstream manufactures signal that was not in Y.</p>
+    <p data-boundary>The example breaks the moment Z stops being a function of Y alone. If the embedding secretly reads the raw transcript again, the Markov chain fails and <code>I(X;Z) &lt;= I(X;Y)</code> no longer applies. The conditioning bound has its own limit: <code>H(X|Y) &lt;= H(X)</code> holds on average, so on one unlucky transcript a clue can still raise your surprise.</p>
+  </section>
+
+<section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Why can wrong <code>q</code> never beat true <code>p</code>?</p>
+      <ul class="card-points"><li>Why does a clue not raise uncertainty?</li><li>Both questions feel exception-prone</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Honest extra information cannot hurt on average</p>
+      <ul class="card-points"><li>Wrong distributions pay KL</li><li>Ignoring clues or reprocessing signals cannot beat truth</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">KL non-negativity roots the whole inequality family</p>
+      <ul class="card-points"><li><code>D_KL(p||q)</code> is extra bits coding <code>p</code> as <code>q</code></li><li>Product marginals give <code>I(X;Y)&gt;=0</code>; Markov chains give DPI</li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Choose <code>p</code> and <code>q</code> correctly to get each bound</p>
+      <ul class="card-points"><li><code>D_KL(p||q) &gt;= 0</code>, equality when <code>p=q</code></li><li>Joint/product, chain rule, Markov choices recover MI, conditioning, DPI</li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Noisy copy of a fair coin shows conditioning help</p>
+      <ul class="card-points"><li>Flip probability 0.1 gives <code>H(X|Y)&lt;1</code></li><li>At 0.5, independence makes the gap zero</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Conditioning and DPI break outside their assumptions</p>
+      <ul class="card-points"><li>Some <code>H(X|Y=y)</code> can exceed <code>H(X)</code></li><li>DPI needs Markov <code>X -> Y -> Z</code></li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why <code>D_KL(p||q) &gt;= 0</code> is the root fact, how it forces <code>I(X;Y) &gt;= 0</code> and then <code>H(X|Y) &lt;= H(X)</code>, and where the data processing inequality fits. State the single equality condition (p=q, or independence) for each. Sentence five must name the averaging-or-Markov assumption that, once dropped, breaks the bound.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+  <h2>How to reason about this</h2>
+  <div class="callout callout-note">
+    <p class="callout-title">Expert Check</p>
+    <p>
+      For each of the four inequalities, recover it from Gibbs' inequality <code>D_KL(p||q) &gt;= 0</code>: write I(X;Y) as the KL divergence between the joint and the product of marginals, then read off conditioning and the DPI as corollaries. If you can name the equality case for each (p=q, independence, or a degenerate Markov chain), you understand the chain rather than memorizing four facts.
+    </p>
+  </div>
+  <div class="callout callout-tip">
+    <p class="callout-title">Study Move</p>
+    <p>
+      Keep a worked binary-channel example on a card: compute H(X), H(X|Y), and I(X;Y) for one crossover probability today, redo it tomorrow with the channel set to independence so the gap collapses, and add a note distinguishing the per-outcome surprise H(X|Y=y) from the averaged H(X|Y) before marking the module complete.
+    </p>
+  </div>
+  <h3>Check your understanding</h3>
+  <ul>
+    <li>Which linked variables <code>X</code> and <code>Y</code> did you count, and what joint table supports <code>H(X|Y)</code>?</li>
+    <li>How do <code>H(X)-H(X|Y)</code> and <code>D_KL(p(x,y)||p(x)p(y))</code> agree on <code>I(X;Y)</code>?</li>
+    <li>What changes when you shuffle <code>Y</code> or coarsen it into <code>Z</code>?</li>
+  </ul>
+  <h3>Show you understand</h3>
+  <p>
+    Work a fair-bit case where <code>Y=X</code>, then shuffle <code>Y</code> to make it independent and compute <code>H(X|Y)</code> and <code>I(X;Y)</code> in bits.
+    State which assumption makes data processing apply when <code>Z</code> is a coarsened version of <code>Y</code>.
+  </p>
+</section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Measure conditioning-reduces-entropy on your own data by computing <code>H(X)</code>, <code>H(X|Y)</code>, and <code>I(X;Y)</code> for a real X and Y you collect.</p>
+    <ol>
+      <li>Pick two linked variables you can log 50 times, for example X = whether you went to the gym that day and Y = whether it rained, or X = the genre of the song you played and Y = the hour of day. Tally counts into a small joint table of <code>(x,y)</code> pairs.</li>
+      <li>From the table compute <code>H(X) = -Σ p(x) log2 p(x)</code>, the conditional <code>H(X|Y) = Σ p(y) H(X|Y=y)</code>, and <code>I(X;Y) = H(X) - H(X|Y)</code>, by hand or with a short script over your counts.</li>
+      <li>Predict whether knowing Y cuts your uncertainty about X, then check: confirm <code>H(X|Y) <= H(X)</code> holds and that <code>I(X;Y)</code> matches the same number you get from <code>D_KL(p(x,y) || p(x)p(y))</code>.</li>
+      <li>Sanity-check against the limiting case: shuffle your Y column to break any link, recompute, and watch <code>I(X;Y)</code> fall toward 0 and <code>H(X|Y)</code> rise back toward <code>H(X)</code>.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your measured <code>H(X|Y)</code> is at or below <code>H(X)</code> on the real data, <code>I(X;Y)</code> computed two ways agrees to within rounding, and the shuffled control drives <code>I(X;Y)</code> to roughly 0.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a processed variable Z = Y rounded into coarse buckets to form <code>X -> Y -> Z</code>, then verify <code>I(X;Z) <= I(X;Y)</code> and watch the data processing inequality hold as you discard detail.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Joint counts</td><td>The <code>(X,Y)</code> table supports both marginal and conditional entropies.</td></tr>
+          <tr><td>Conditioning</td><td><code>H(X|Y) &le; H(X)</code> holds on real and toy data.</td></tr>
+          <tr><td>MI agreement</td><td><code>H(X)-H(X|Y)</code> matches the KL form of <code>I(X;Y)</code>.</td></tr>
+          <tr><td>DPI control</td><td>Shuffling or coarsening lowers the measured information as predicted.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "Conditioning should reduce uncertainty."</p>
+      <p><strong>Repair:</strong> If MI agreement fails, recompute marginals from the joint table and verify the shuffled-control value is near zero.</p>
+    </div>
+  </section>
+
+<section class="module-check-pack">
+  <h2>Module check</h2>
+  <p>These questions probe why each inequality holds, what its quantities mean operationally, and what changes when an assumption is dropped.</p>
+
+  <div class="quiz" data-quiz-id="i1-entropy-inequalities-q1">
+    <p class="quiz-q">Writing <code>I(X;Y) = D_KL(p(x,y) || p(x)p(y))</code> proves <code>I(X;Y) &gt;= 0</code> because of which fact?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Mutual information is defined as a difference of entropies, which is always positive.</li>
+      <li data-correct="true">Any KL divergence is non-negative by Gibbs' inequality, so this particular one is too.</li>
+      <li data-correct="false">The joint distribution always has more mass than the product of marginals.</li>
+    </ul>
+    <div class="quiz-explain">I(X;Y) is the KL divergence between the joint and the product of marginals, so D_KL &gt;= 0 hands you the result directly.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i1-entropy-inequalities-q2">
+    <p class="quiz-q">A student computes <code>H(X|Y=y0) &gt; H(X)</code> for one specific observation y0 and concludes the inequality <code>H(X|Y) &lt;= H(X)</code> is false. What is the actual error?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">H(X|Y=y0) can never exceed H(X), so the computation must be wrong.</li>
+      <li data-correct="true">The inequality holds for the average over y, not for every individual outcome; a single y can raise uncertainty.</li>
+      <li data-correct="false">Conditioning only reduces entropy when X and Y are independent.</li>
+    </ul>
+    <div class="quiz-explain">H(X|Y) is the expectation of H(X|Y=y) over y, so individual outcomes may increase surprise while the average still drops.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i1-entropy-inequalities-q3">
+    <p class="quiz-q">In the Markov chain <code>X -&gt; Y -&gt; Z</code>, the data processing inequality says <code>I(X;Z) &lt;= I(X;Y)</code>. Operationally, what does this rule out?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Any loss of information when Z is computed from Y.</li>
+      <li data-correct="true">Building a function of Y that reveals more about X than Y itself did.</li>
+      <li data-correct="false">Using Z to reconstruct Y exactly.</li>
+    </ul>
+    <div class="quiz-explain">Post-processing Y into Z can discard signal about X but can never manufacture new signal that was not in Y.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i1-entropy-inequalities-q4">
+    <p class="quiz-q">For <code>D_KL(p||q) &gt;= 0</code>, when does equality hold, and why does that matter for fitting a model q to data from p?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">When q is uniform, meaning the model assumes no structure.</li>
+      <li data-correct="true">When p = q on the support, meaning the model stops wasting expected code length on the source.</li>
+      <li data-correct="false">When q has larger entropy than p, giving the model more flexibility.</li>
+    </ul>
+    <div class="quiz-explain">Equality requires p=q everywhere on the support, which is exactly when the model no longer pays extra bits to describe p.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i1-entropy-inequalities-q5">
+    <p class="quiz-q">Fano's inequality links classification error to remaining uncertainty. What does a large <code>H(X|Y)</code> after observing features Y imply for any classifier?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">A sufficiently deep network can still drive the error rate to zero.</li>
+      <li data-correct="true">Many labels remain plausible, so a lower bound on error rate is forced regardless of the classifier.</li>
+      <li data-correct="false">The features Y must be discarded because they carry no information.</li>
+    </ul>
+    <div class="quiz-explain">Fano turns leftover conditional entropy into a floor on error probability that no classifier can beat.</div>
+  </div>
+</section>

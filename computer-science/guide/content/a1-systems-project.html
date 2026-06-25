@@ -1,0 +1,184 @@
+<!doctype html>
+<article class="module-page" data-module="a1-systems-project">
+  <p class="module-eyebrow">Capstones</p>
+  <h1>Systems Project Studio</h1>
+  <p class="lede">This module teaches you to design, implement, and benchmark a service or runtime component. You learn to find the bottleneck, measure latency and throughput under load, and predict where the design breaks.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A systems project moves a request through a pipeline: it enters the service, touches shared state, consumes CPU and memory, and either returns a correct result or hits a failure mode. You design the abstraction boundary, then you measure latency and throughput under load to learn where the design holds and where it breaks.</p>
+    <p data-example>You build the dining-hall food-order queue. Each order enters, waits for a worker, and leaves with a confirmation. At 10 orders a minute the queue stays short, so latency is the cook time. Push it to 200 orders a minute and the queue length grows without bound because arrivals outrun service, so wait time dominates and the design fails its latency target.</p>
+    <p data-metaphor>The service is a fixed-rate server in a queueing system. When the arrival rate stays below the service rate, the queue empties and latency tracks service time. When arrival rate crosses service rate, the queue grows unboundedly, the same threshold a thread pool or connection pool hits when requests arrive faster than workers free up.</p>
+    <p data-test>Double the worker count in your order queue and predict the new throughput ceiling before you run the benchmark. If service time per order is fixed, two workers roughly double the sustainable arrival rate, so the saturation point moves from 100 to 200 orders a minute.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a1-systems-project.png" alt="A request flowing through a service pipeline: enter, queue, process against shared state, then return a result or hit a failure mode, with a benchmark reading latency and throughput">
+    <figcaption>A request enters the service, queues for a worker, processes against shared state, and returns a result or fails. The benchmark reads latency and throughput as load rises toward the saturation point.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How many requests per second before latency spikes?</p>
+      <ul class="card-points">
+        <li>Define load and measure it</li>
+        <li>Find which resource runs out first</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Slowest shared resource sets service work budget</p>
+      <ul class="card-points">
+        <li>CPU, memory bandwidth, lock, connection pool</li>
+        <li>Saturation makes queues and latency grow</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Request, shared state, workers, invariant, and arrival rate</p>
+      <ul class="card-points">
+        <li>Vary arrival rate under fixed workload</li>
+        <li>Bottleneck hits utilization one first</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Little's Law connects in-flight requests, throughput, and latency</p>
+      <ul class="card-points">
+        <li><code>L = λ × W</code>; stable while <code>λ &lt; μ</code></li>
+        <li><code>ρ = λ/μ</code> near 1 makes queues explode</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Order queue at <code>λ = 50</code> and <code>W = 0.1</code></p>
+      <ul class="card-points">
+        <li><code>L = 50 × 0.1 = 5</code> in flight</li>
+        <li>Throughput flattens at <code>μ</code> as <code>W</code> climbs</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Changed input, concurrency, memory, attacker, or workload breaks design</p>
+      <ul class="card-points">
+        <li>Compare original case with broken case</li>
+        <li>Identify the changed assumption</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain Systems Project Studio using benchmark, profile, and failure mode. Sentence five must say when the idea fails or needs a better model.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Define the abstraction boundary, reason about correctness and cost, then test edge cases and failure modes for systems project studio.</p>
+        <p><strong>Representation:</strong> Build an interface contract, invariant, data layout, trace table, complexity proof, or threat model before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use tests, asymptotic analysis, profiling, invariants, failure cases, and clear tradeoff documentation.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach benchmark through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are benchmark, profile, failure mode. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>benchmark</td><td>Use benchmark to explain the campus example in plain language, then define it from memory.</td><td>tests, asymptotic analysis, profiling, invariants, failure cases, and clear tradeoff documentation</td></tr>
+<tr><td>profile</td><td>Connect profile to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if profile were absent, reversed, or measured differently.</td></tr>
+<tr><td>failure mode</td><td>Connect failure mode to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if failure mode were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Course registration opens and 8,000 students hit the enrollment server in the same minute. The server handles 200 requests a second comfortably, but the spike offers 2,000 a second, so utilization pins at 1, the queue overflows, and timeouts cascade. The fix is to cap concurrent requests, shed excess load, and measure the real service rate instead of guessing.</p>
+    <p data-boundary>A benchmark on your laptop measures one machine under one workload. It does not predict behavior under a different request mix, a cold cache, or network latency between services. A service that hits 10,000 requests a second on synthetic uniform traffic can collapse under a bursty real workload that targets one hot key, so a single throughput number reported without its workload misleads.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Use a small API service with one worker, a measured service time, and an increasing request arrival rate. Make the benchmark, the profile, and the failure mode visible before solving.</p>
+      <ol>
+        <li>Name <code>λ</code>, <code>μ</code>, and the request mix, including whether traffic is uniform or concentrated on one hot key.</li>
+        <li>Represent each load level with throughput, mean latency, queue length, and Little's Law <code>L = λW</code>.</li>
+        <li>Apply the model by increasing offered load until throughput plateaus and waiting time dominates response time.</li>
+        <li>Audit the result by rerunning with bursty or hot-key traffic and checking whether the reported saturation point still transfers.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is reading one benchmark number as a property of the service. Diagnostic case: 10,000 requests per second on uniform keys can collapse at a lower rate when real traffic hammers one hot key, because the bottleneck moved.</p>
+    <p><strong>Correction move:</strong> Attach every benchmark to workload, cache state, and concurrency, then rerun the case that stresses the suspected bottleneck.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define benchmark from memory and give one example.</li>
+      <li>Explain how the idea of profile changes the solution strategy.</li>
+      <li>Describe a case where failure mode would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Design and test a standard exercise on systems project studio and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Start with the uniform-load service benchmark, change the surface case to a hot-key workload, keep the invariant <code>L = λW</code>, and name the broken assumption that one throughput number transfers across request mixes.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Systems Project Studio with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes benchmark operational in College Computer Science rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a small concurrent service, load-test it, and find the arrival rate where latency breaks, then verify the numbers against Little's Law.</p>
+    <ol>
+      <li>Write a service with a fixed worker pool that handles one request type, for example an in-memory key lookup with a 5 millisecond processing delay. Record its single-request latency and worker count.</li>
+      <li>Drive it with a load generator at rising arrival rates and measure throughput <code>λ</code> and mean latency <code>W</code> at each level. Compute the in-flight count <code>L = λ × W</code> at every step.</li>
+      <li>Predict the saturation rate from the worker count and service time, then run past it and check that throughput flattens at the service rate <code>μ</code> while latency climbs.</li>
+      <li>Sanity-check against the limiting case: at very low load the queue stays empty, so measured latency equals service time and <code>L</code> stays near zero.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your measured <code>L</code> matches <code>λ × W</code> within a few percent at every load level, and throughput plateaus at the predicted service rate instead of rising forever.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a second shared resource such as a database connection pool and find which resource saturates first as you scale the worker count.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Load table</td><td>Each run records offered load, throughput, latency, and queue length.</td></tr>
+          <tr><td>Little's Law check</td><td>Measured <code>L</code> matches <code>λ × W</code> within a stated tolerance.</td></tr>
+          <tr><td>Saturation point</td><td>You identify where throughput plateaus while latency keeps climbing.</td></tr>
+          <tr><td>Workload caveat</td><td>Uniform, bursty, or hot-key traffic is named before transferring the result.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The server handled 10,000 requests per second."</p>
+      <p><strong>Repair:</strong> If the workload row is weak, rerun one load level with a skewed request mix and compare saturation.</p>
+    </div>
+  </section>
+</article>

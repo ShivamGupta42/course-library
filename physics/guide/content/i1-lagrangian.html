@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="i1-lagrangian">
+  <h1>Lagrangian Mechanics</h1>
+  <p class="lede">This module teaches you to derive motion from energy and constraints. You treat the topic as a usable expert habit instead of a vocabulary list.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Write the kinetic energy <code>T</code> minus the potential energy <code>V</code> to get the Lagrangian <code>L = T - V</code>. The path a system actually follows makes the action <code>S = ∫ L dt</code> stationary, and the Euler-Lagrange equation <code>d/dt(∂L/∂q̇) - ∂L/∂q = 0</code> turns that condition into the equation of motion for each coordinate <code>q</code>.</p>
+    <p data-example>Time a pendulum from the physics lab stand. Measure its length <code>ℓ</code> and the bob mass <code>m</code>, then write <code>T = ½ m ℓ² θ̇²</code> and <code>V = -m g ℓ cos θ</code>. The Euler-Lagrange equation hands you <code>ℓ θ̈ = -g sin θ</code> with no free-body diagram and no tension to resolve.</p>
+    <p data-metaphor>Action is the bill the motion pays. Of every path the bob could take between two instants, nature settles on the one whose running total of <code>T - V</code> neither overshoots nor undershoots when you nudge the path. The Euler-Lagrange equation is the receipt that marks that stationary path.</p>
+    <p data-test>Swap the single coordinate <code>θ</code> for a bead sliding on a spinning hoop, adding a driven coordinate. The kinetic term gains a centrifugal piece, and the Euler-Lagrange equation now predicts an equilibrium angle that grows with spin rate.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i1-lagrangian.png" alt="Many candidate paths between two points in time, with the stationary-action path that satisfies the Euler-Lagrange equation highlighted">
+    <figcaption>From candidate paths to the one that makes the action <code>S = ∫(T - V) dt</code> stationary, which the Euler-Lagrange equation selects as the true motion.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Curved wire bead and string pendulum: skip constraint forces?</p>
+      <ul class="card-points">
+        <li>Newton tracks normal push and tension.</li>
+        <li>Energies plus constraint shape give motion.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Choose coordinates that already obey the constraints.</p>
+      <ul class="card-points">
+        <li>Use <code>θ</code> or distance along wire.</li>
+        <li>Energy balance follows potential slope.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead"><code>T</code>, <code>V</code>, <code>q</code>, <code>q̇</code>, and <code>t</code> form the action.</p>
+      <ul class="card-points">
+        <li>Build the Lagrangian <code>L = T - V</code>.</li>
+        <li>Demand stationary <code>S = ∫ L dt</code> for endpoint-fixed wiggles.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Stationary action yields the Euler-Lagrange motion equation.</p>
+      <ul class="card-points">
+        <li>Euler-Lagrange equation: <code>d/dt(∂L/∂q̇) - ∂L/∂q = 0</code> sets motion.</li>
+        <li>Missing coordinate in <code>L</code> conserves generalized momentum.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Mass on a spring along one axis.</p>
+      <ul class="card-points">
+        <li>Spring energies: <code>T = ½ m ẋ²</code>, <code>V = ½ k x²</code>.</li>
+        <li>Lagrangian gives oscillator: <code>L=½mẋ²-½kx²</code>; <code>mẍ=-kx</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Friction and velocity-dependent forces need repairs.</p>
+      <ul class="card-points">
+        <li>Sliding friction breaks potential-force assumptions.</li>
+        <li>Magnetism needs a generalized potential.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why <code>L = T - V</code>, how the action <code>∫ L dt</code> becomes stationary on the true path, what the Euler-Lagrange equation computes, and why a missing coordinate signals a conserved momentum. Sentence five names a case, such as friction, where the energy-only recipe fails.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Count the degrees of freedom, pick coordinates that already satisfy the constraints, then write <code>T</code> and <code>V</code> in those coordinates before forming <code>L = T - V</code>.</p>
+        <p><strong>Representation:</strong> Build an energy ledger and list which coordinates are absent from <code>L</code>, since each one names a conserved momentum.</p>
+        <p><strong>Evidence check:</strong> Confirm the equation of motion reduces to <code>F = ma</code> in Cartesian coordinates and matches the small-angle or low-energy limit.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: write the Lagrangian for one system from memory, run the Euler-Lagrange equation, then change one coordinate or potential and redo it.</p>
+        <p><strong>Show you understand:</strong> You can derive the equation of motion for a fresh system, like a double pendulum's first coordinate, without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are action, generalized coordinates, and the Euler-Lagrange equation. Learn them as a connected system: definition, representation, calculation, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>action <code>S = ∫ L dt</code></td><td>State the path integral of <code>T - V</code> and explain that the true motion makes it stationary.</td><td>Dimensions read energy times time; the stationary path matches Newton's solution.</td></tr>
+<tr><td>generalized coordinates</td><td>Choose coordinates that absorb the constraints so constraint forces drop out of the equations.</td><td>The count of coordinates equals the degrees of freedom; each absent coordinate gives a conserved momentum.</td></tr>
+<tr><td>Euler-Lagrange equation</td><td>Turn <code>L</code> into one equation of motion per coordinate via <code>d/dt(∂L/∂q̇) - ∂L/∂q = 0</code>.</td><td>In Cartesian coordinates it returns <code>F = ma</code>; check the small-oscillation limit.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A lab pendulum or a mass bobbing on a spring becomes one line of algebra once you write <code>L = T - V</code> in the swing angle or the displacement. You get the period and the equation of motion without resolving string tension or the spring's reaction, which is why orbital mechanics and robot-arm controllers both run on Lagrangians.</p>
+    <p data-boundary>Stationary action selects a path where the action is stationary, not always a minimum, so calling it least action misleads near focal points where the true path is a saddle. The recipe also assumes constraints do no work and forces derive from a potential, so adding kinetic friction sends you back to force balance or a dissipation function.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A simple pendulum of length <code>ℓ</code> and bob mass <code>m</code> swings in a vertical plane. Use the single coordinate <code>θ</code> to make action, generalized coordinates, and the Euler-Lagrange equation visible before solving.</p>
+      <ol>
+        <li>Name the one degree of freedom, the angle <code>θ</code>, which already satisfies the fixed-length constraint, so the string tension never enters.</li>
+        <li>Write the energies: <code>T = ½ m ℓ² θ̇²</code> and <code>V = -m g ℓ cos θ</code>, giving <code>L = ½ m ℓ² θ̇² + m g ℓ cos θ</code>.</li>
+        <li>Apply the Euler-Lagrange equation: <code>d/dt(m ℓ² θ̇) + m g ℓ sin θ = 0</code>, which simplifies to <code>ℓ θ̈ = -g sin θ</code>.</li>
+        <li>Audit the result: for small <code>θ</code>, <code>sin θ ≈ θ</code> gives <code>θ̈ = -(g/ℓ) θ</code>, the harmonic oscillator with period <code>2π√(ℓ/g)</code>, which a stopwatch confirms.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is reading "least action" as a literal minimum and assuming the Lagrangian must be minimized. The action is stationary, which can be a minimum or a saddle, and the Euler-Lagrange equation only enforces the stationary condition.</p>
+    <p><strong>Correction move:</strong> Write the stationary condition <code>δS = 0</code> first, then check whether a nearby path raises or lowers the action to see that both behaviors are allowed.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>State the action and explain why the true path makes it stationary rather than maximal.</li>
+      <li>Explain how choosing generalized coordinates lets you skip the constraint forces.</li>
+      <li>Describe a case, such as kinetic friction, where the Euler-Lagrange recipe misleads if used without a dissipation term.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Derive the equation of motion for a mass on a spring from <code>L = ½ m ẋ² - ½ k x²</code> and show the Cartesian-limit check.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why a coordinate missing from <code>L</code> implies a conserved momentum, using the planar pendulum's angle as the example.</li>
+      <li><strong>Transfer:</strong> Add a second link to the pendulum, write the two-coordinate Lagrangian, and explain which conservation law survives and which breaks.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Lagrangian Mechanics with four parts: the definition of action, the pendulum small case, the least-action misconception correction, and a transfer variant such as the spinning-hoop bead. A strong artifact makes the Euler-Lagrange equation operational in College Physics instead of merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Predict a real pendulum's swing period from a Lagrangian and confirm it with a stopwatch.</p>
+    <ol>
+      <li>Hang a bob on a string, measure the length <code>ℓ</code> with a ruler and the mass <code>m</code> with a scale, and pick the angle <code>θ</code> as your single coordinate.</li>
+      <li>Write <code>L = ½ m ℓ² θ̇² + m g ℓ cos θ</code> and run the Euler-Lagrange equation to get <code>ℓ θ̈ = -g sin θ</code>.</li>
+      <li>Predict the small-angle period <code>T = 2π√(ℓ/g)</code>, then release from a small angle and time 10 swings with a phone stopwatch.</li>
+      <li>Sanity-check against the limiting case: shorten the string to a quarter of its length and confirm the measured period halves, as <code>√ℓ</code> demands.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your predicted period lands within a few percent of the timed period for small swings, and the quarter-length string halves it.</p>
+    <p class="project-stretch"><strong>Push further:</strong> release from a large angle, watch the measured period drift above <code>2π√(ℓ/g)</code>, and explain why the small-angle approximation in the Euler-Lagrange equation broke.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Coordinate choice</td><td><code>theta</code>, length, mass, kinetic energy, and potential energy are defined.</td></tr>
+          <tr><td>Equation check</td><td>Euler-Lagrange gives <code>l theta_ddot = -g sin theta</code>.</td></tr>
+          <tr><td>Period test</td><td>The small-angle period is predicted and compared with timed swings.</td></tr>
+          <tr><td>Scope check</td><td>Quarter length halves the period, while large angle is named as the broken approximation.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The Lagrangian gave the pendulum formula."</p>
+      <p><strong>Repair:</strong> If tension appears in your coordinate equation, redo the constraint setup before moving on.</p>
+    </div>
+  </section>
+</article>

@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="a4-advanced-em">
+  <h1>Advanced Electromagnetism Case Study</h1>
+  <p class="lede">This module shows you how to read Maxwell's equations as one working system: how changing fields generate each other, how boundary conditions fix the solution at an interface, and how the Poynting vector tracks the energy a wave carries.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A changing electric field sources a magnetic field, and a changing magnetic field sources an electric field. Lock those two together with Faraday's law and the Ampere-Maxwell law and the pair propagates as a wave at speed <code>c = 1/sqrt(mu0 eps0)</code>, carrying energy along its direction of travel.</p>
+    <p data-example>Point your phone's Wi-Fi antenna at the router across the dorm. The antenna drives charges back and forth, those oscillating currents launch coupled <code>E</code> and <code>B</code> fields, and the wave delivers power to the receiver. Measure the received signal and it falls with distance the way an outward-radiating field must.</p>
+    <p data-metaphor>The coupled <code>E</code> and <code>B</code> fields work like two runners in a relay who can only run by handing the baton back and forth: each field's change creates the other, so neither stops, and the handoff itself moves down the track at speed <code>c</code>.</p>
+    <p data-test>Replace the vacuum between router and phone with water, which raises the permittivity <code>eps</code>. Predict the result: the wave slows to <code>c/sqrt(eps_r)</code> and bends at the air-water boundary, because the same Maxwell equations now run with a larger <code>eps</code>.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a4-advanced-em.png" alt="An oscillating electric field feeding a magnetic field through the Ampere-Maxwell law and feeding back through Faraday's law, producing a wave that carries a Poynting energy flux">
+    <figcaption>Faraday's law and the Ampere-Maxwell law lock the electric and magnetic fields into a self-sustaining wave, and the Poynting vector <code>S = (1/mu0) E x B</code> points along the energy it carries.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Light speed fixed in vacuum, changed in glass or water.</p>
+      <ul class="card-points">
+        <li>Electric and magnetic fields feed each other.</li>
+        <li>Neither field alone explains it.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">A growing electric field creates a magnetic field.</p>
+      <ul class="card-points">
+        <li>Changing magnetic field creates electric field.</li>
+        <li>The disturbance propagates outward.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Maxwell's four facts combine into a wave equation.</p>
+      <ul class="card-points">
+        <li>Gauss, no magnetic charge, Faraday, Ampere-Maxwell.</li>
+        <li>Wave speed follows <code>1/sqrt(mu0 eps0)</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Source-free Maxwell equations give electromagnetic waves.</p>
+      <ul class="card-points">
+        <li><code>nabla^2 E = mu0 eps0 (d^2 E / dt^2)</code>; same for <code>B</code>.</li>
+        <li>Speed and flux: <code>c=1/sqrt(mu0 eps0)=3e8 m/s</code>; <code>S=(1/mu0)ExB</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Vacuum plane wave with peak <code>E0 = 100 V/m</code>.</p>
+      <ul class="card-points">
+        <li>Vacuum values: <code>B0 = E0/c = 3.3e-7 T</code>; <code>I = 13 W/m^2</code>.</li>
+        <li>Glass with <code>eps_r = 2.25</code> slows to <code>2e8 m/s</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Conductors and dispersive media break the simple picture.</p>
+      <ul class="card-points">
+        <li>Conductors make currents and skin-depth decay.</li>
+        <li>Dispersive pulses spread by frequency.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how Faraday's law and the Ampere-Maxwell law couple <code>E</code> and <code>B</code> into a wave, why its speed is <code>1/sqrt(mu0 eps0)</code>, what boundary conditions fix at an interface, and what the Poynting vector measures. Sentence five names a medium where this plane-wave model fails and says why.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Identify the medium and its <code>eps</code> and <code>mu</code>, write the relevant Maxwell equation in the form that matches the geometry, then apply the boundary conditions to connect fields across the interface.</p>
+        <p><strong>Representation:</strong> Sketch the field directions, the propagation direction, and the Poynting vector as a right-handed triad before computing magnitudes.</p>
+        <p><strong>Evidence check:</strong> Confirm dimensions, check the vacuum limit gives <code>c</code>, verify the tangential <code>E</code> and normal <code>B</code> stay continuous across the boundary.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Work in short cycles: state one Maxwell equation, solve a one-interface reflection or transmission case, then change the medium's permittivity and predict how speed, wavelength, and intensity shift.</p>
+        <p><strong>Show you understand:</strong> You can derive the wave speed from the curl of Faraday's law without copying the module, and you can say which field component the boundary condition constrains.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are Maxwell's equations, boundary conditions, and the Poynting vector. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>Maxwell's equations</td><td>Combine Faraday's law and the Ampere-Maxwell law to show that <code>E</code> and <code>B</code> satisfy a wave equation with speed <code>1/sqrt(mu0 eps0)</code>.</td><td>Confirm the vacuum solution gives <code>c = 3e8 m/s</code> and that <code>E</code>, <code>B</code>, and the propagation direction form a right-handed triad.</td></tr>
+<tr><td>boundary conditions</td><td>Match tangential <code>E</code> and normal <code>B</code> across an interface to find the reflected and transmitted waves at a dielectric boundary.</td><td>Check that tangential <code>E</code> stays continuous and that the transmitted angle obeys Snell's law from the speed ratio.</td></tr>
+<tr><td>Poynting vector</td><td>Compute <code>S = (1/mu0) E x B</code> to find the direction and magnitude of energy flow in the wave.</td><td>Verify <code>S</code> points along propagation and that its time average equals the wave intensity <code>E0^2 / (2 mu0 c)</code>.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A microwave oven drives a 2.45 GHz standing wave inside a metal box. The metal walls force tangential <code>E</code> to zero, which sets the node spacing, and the Poynting vector tells you where energy concentrates. The hot and cold spots on a slowly rotating plate map directly onto the antinodes and nodes those boundary conditions create.</p>
+    <p data-boundary>The plane-wave speed <code>c/sqrt(eps_r)</code> holds only for a transparent, non-dispersive medium. In a conductor the wave decays within a skin depth instead of propagating cleanly, and in a dispersive medium each frequency travels at its own speed, so treating a real pulse as a single plane wave gives the wrong arrival time.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A plane electromagnetic wave in vacuum has peak electric field <code>E0 = 100 V/m</code>. Use this case to make Maxwell's equations, the field relation, and the Poynting vector visible before solving anything larger.</p>
+      <ol>
+        <li>Name what changes and what stays fixed: the medium is vacuum, so <code>eps0</code> and <code>mu0</code> are constants and the speed is <code>c</code>.</li>
+        <li>Choose the representation: draw <code>E</code>, <code>B</code>, and the propagation direction as a right-handed triad and label <code>B0 = E0/c</code>.</li>
+        <li>Apply the model: compute the magnetic peak <code>B0 = 100 / 3e8 = 3.3e-7 T</code> and the intensity <code>I = E0^2 / (2 mu0 c) = 13 W/m^2</code>.</li>
+        <li>Audit the result: check dimensions give <code>W/m^2</code>, and confirm sending the wave into glass with <code>eps_r = 2.25</code> drops the speed to <code>2e8 m/s</code>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating the electric and magnetic fields as separate, independent things that happen to travel together, rather than two halves of one object that each create the other.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong claim first ("the <code>E</code> field carries the wave and <code>B</code> just tags along"), then derive the wave equation from the curl of Faraday's law and watch <code>B</code> appear as the necessary partner that sets the speed.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>State the Ampere-Maxwell law and explain which added term lets a wave propagate through empty space.</li>
+      <li>Explain how the boundary condition on tangential <code>E</code> at a conductor forces a node and fixes the standing-wave spacing.</li>
+      <li>Describe a case where reading the Poynting vector as steady energy flow would mislead you, such as a standing wave or a reactive near field.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Given <code>E0</code> in vacuum, compute <code>B0</code>, the intensity, and the radiation pressure, and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain in words, for a peer who has not seen the math, why a changing magnetic field is what lets the wave keep moving.</li>
+      <li><strong>Transfer:</strong> Move the wave from vacuum into a dielectric and explain which quantities stay fixed (frequency) and which change (speed, wavelength, intensity), and why.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Advanced Electromagnetism Case Study with four parts: the wave equation derived from Maxwell's equations, a worked boundary-matching case, the standing-wave misconception correction, and a transfer variant in a dielectric. A strong artifact makes the field-coupling mechanism operational rather than naming Maxwell's equations and stopping there.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Measure the speed of light inside your own kitchen by mapping the standing-wave pattern a microwave oven creates, using the boundary conditions that fix the node spacing.</p>
+    <ol>
+      <li>Gather real inputs: read the frequency off the microwave's label (near 2.45 GHz), and place a flat tray of marshmallows or chocolate across the turntable with the rotation stopped.</li>
+      <li>Apply this module's tool: heat for a few seconds until melt spots appear, then measure the distance between adjacent melt spots, which equals half a wavelength because the metal walls force tangential <code>E</code> to zero at the boundary.</li>
+      <li>Predict then check: compute <code>c = f * lambda</code> from your measured spacing and the labeled frequency, and compare it to <code>3e8 m/s</code>.</li>
+      <li>Sanity-check against a limiting case: confirm your half-wavelength spacing lands near 6 cm, since <code>lambda = c/f = 12.2 cm</code> in air where <code>eps_r</code> is close to 1.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your computed speed lands within about 10 percent of <code>3e8 m/s</code> and your melt-spot spacing matches half the wavelength predicted from the labeled frequency.</p>
+    <p class="project-stretch"><strong>Push further:</strong> repeat the estimate after placing a shallow dish of water in the oven and explain, using the larger permittivity of water, why it absorbs energy and distorts the clean standing-wave pattern.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Wave inputs</td><td>Microwave frequency and adjacent melt-spot spacing are recorded with units.</td></tr>
+          <tr><td>Boundary condition</td><td>The half-wavelength relation is tied to electric-field nodes at metal walls.</td></tr>
+          <tr><td>Speed estimate</td><td><code>c = f lambda</code> lands within about 10 percent of <code>3e8 m/s</code>.</td></tr>
+          <tr><td>Medium check</td><td>The water-dish stretch explains absorption or distortion with permittivity and loss.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The hot spots showed microwaves are waves."</p>
+      <p><strong>Repair:</strong> If spacing is not linked to half a wavelength, redraw the standing-wave nodes before computing <code>c</code>.</p>
+    </div>
+  </section>
+</article>

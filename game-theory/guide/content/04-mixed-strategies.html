@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="04-mixed-strategies">
+  <h1>Mixed Strategies</h1>
+  <p class="lede">A mixed strategy randomizes over actions, and in equilibrium each player picks probabilities that make the opponent indifferent across the actions the opponent actually uses.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A pure strategy commits to one action. A <strong>mixed strategy</strong> assigns probabilities to several actions, and the player draws an action from that lottery. In a mixed equilibrium each player sets those probabilities so the opponent earns the same expected payoff from every action in its support, which leaves the opponent willing to randomize.</p>
+    <p data-example>Two roommates split a shared kitchen and both want to skip cleaning. If one always skips, the other gains by always cleaning, so no fixed pair of choices is stable. Each instead cleans with some probability. You solve for that probability by asking what cleaning odds for one roommate make the other genuinely indifferent between cleaning and skipping.</p>
+    <p data-metaphor>A mixed strategy works like a penalty kicker who must keep the goalkeeper guessing. The kicker chooses left-right frequencies not to maximize a single kick but to hold the keeper indifferent, since any frequency the keeper could exploit invites a profitable dive to one side.</p>
+    <p data-test>Raise the payoff one roommate gets when both skip. That roommate now skips more often in equilibrium, which forces the other to clean more to restore indifference. The mixing probability that shifts belongs to the opponent, not to the player whose payoff changed.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/04-mixed-strategies.png" alt="A two-by-two payoff matrix with each player's mixing probability on its axis and the indifference point where both players are willing to randomize">
+    <figcaption>A 2x2 game where each player's mixing probability sets the opponent's expected payoffs equal, marking the mixed equilibrium where both stay willing to randomize.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Can cleaning predictions stabilize when best replies chase?</p>
+      <ul class="card-points">
+        <li>Each roommate prefers the other clean.</li>
+        <li>No fixed pair of choices holds.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Players choose odds, not one fixed action.</p>
+      <ul class="card-points">
+        <li>Mixed actions must tie in expected payoff.</li>
+        <li>Any gap sends probability to the better action.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Two players mix with probabilities <code>p</code> and <code>q</code>.</p>
+      <ul class="card-points">
+        <li>Expected payoffs depend on opponent probability.</li>
+        <li>Each probability makes the opponent indifferent.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Indifference pins the opponent's mixing probability.</p>
+      <ul class="card-points">
+        <li><code>EU_2(action) = EU_2(other action)</code> fixes <code>p</code>.</li>
+        <li>Symmetric equation fixes <code>q</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Matching Pennies with Heads probability <code>q</code>.</p>
+      <ul class="card-points">
+        <li>Heads: <code>q - (1-q)</code>; Tails: <code>(1-q) - q</code>.</li>
+        <li><code>q = 0.5</code>, <code>p = 0.5</code>, expected payoff 0.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Payoff changes move the opponent's mix, not yours.</p>
+      <ul class="card-points">
+        <li>Raise player 1's action payoff.</li>
+        <li>Player 1's mix stays; player 2's shifts.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain a mixed strategy, why a player mixes only over actions of equal expected payoff, how the indifference condition pins down each probability, and why your payoffs set your opponent's mix. Sentence five names a game where pure-strategy reasoning fails and mixing is the only equilibrium.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Set each player's mixing probability so every action in the opponent's support yields equal expected payoff. Then confirm no pure action gives the opponent a strictly higher payoff than the mix.</p>
+        <p><strong>Representation:</strong> Write the 2x2 payoff matrix, then write the two indifference equations, one per player, before solving for the probabilities.</p>
+        <p><strong>Evidence check:</strong> Verify the support, the expected payoff of each action, the indifference equation, and that no profitable unilateral deviation exists.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Work in three passes: write the payoff matrix, solve the indifference condition for each mixing probability, then change one payoff entry and predict which player's mix moves.</p>
+        <p><strong>Show you understand:</strong> You can explain why raising your own payoff leaves your equilibrium mix unchanged and shifts your opponent's instead.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The core concepts are mixed strategy, expected payoff, and support. Learn them as a chain: a player randomizes over a support, expected payoff measures each action against the opponent's mix, and the indifference condition fixes the probabilities.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>mixed strategy</td><td>Assign probabilities to a player's actions and treat the action as a draw from that lottery.</td><td>Verify the probabilities sum to 1 and that every action with positive weight earns equal expected payoff.</td></tr>
+<tr><td>expected payoff</td><td>Average a player's action payoffs against the opponent's mixing probabilities to rank actions.</td><td>Check that the two expected payoffs are equal exactly on the actions the player mixes over.</td></tr>
+<tr><td>support</td><td>List the actions a player uses with positive probability in the mix.</td><td>Confirm no action outside the support yields a strictly higher expected payoff than the support actions.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Two campus food trucks each decide which lunch spot to park at. If both pick the busier corner they split the crowd, so each gains by moving when the other commits. Neither location is a stable pure choice, and each truck parks at the busy corner with a probability that leaves the other indifferent between the two spots, which is a mixed equilibrium you can solve from the crowd-split payoffs.</p>
+    <p data-boundary>A mixed equilibrium predicts long-run frequencies, not the next single play. Reading a 0.5 mixing probability as a forecast that this round will be Heads misuses it, since any one draw is still Heads or Tails. The probability describes the randomization that holds the opponent indifferent, and it constrains the average over many plays.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Two roommates choose Clean or Skip. Both prefer to skip, but a dirty kitchen costs both, so each prefers the other to clean. Use this case to make mixed strategy, expected payoff, and support visible before solving.</p>
+      <ol>
+        <li>Name the players, their two actions each, and the payoff for every action pair.</li>
+        <li>Write each roommate's mixing probability and the resulting expected payoff from Clean and from Skip.</li>
+        <li>Set the two expected payoffs equal and solve the indifference condition for each probability.</li>
+        <li>Check that no roommate gains by switching to a pure action, then confirm the probabilities sit between 0 and 1.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>A player does not mix because that player feels indifferent for its own sake. The player chooses probabilities that make the opponent indifferent, and the opponent's resulting willingness to randomize is what holds the equilibrium together.</p>
+    <p><strong>Correction move:</strong> Write the tempting claim that a player raises its own action's probability when that action's payoff rises, then trace the indifference equation to show the opponent's mix is what moves.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a mixed strategy from memory and give a game where it is the only equilibrium.</li>
+      <li>Explain why a player mixes only over actions that share the same expected payoff.</li>
+      <li>Describe what happens to each player's equilibrium mix when one player's payoff from a single action rises.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Solve Matching Pennies for both mixing probabilities and show the indifference equation for each player.</li>
+      <li><strong>Conceptual:</strong> Explain to a non-specialist why a goalkeeper and kicker both randomize and what each player's mix protects against.</li>
+      <li><strong>Transfer:</strong> Change one payoff in a 2x2 game and predict which player's equilibrium mix shifts and in which direction.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Build a one-page analysis of a 2x2 game with four parts: the payoff matrix, the two indifference equations, the solved mixing probabilities, and a deviation check that no pure action beats the mix. A strong artifact shows the equilibrium probabilities falling out of the opponent's indifference rather than asserting them.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a solver for a 2x2 mixed equilibrium and use it to predict play in a real recurring standoff you can observe.</p>
+    <ol>
+      <li>Pick a recurring two-choice standoff you can watch, for example which checkout line you and a friend each take or who reaches for the last shared chore. Estimate the four payoffs for each action pair from how each outcome feels to each person.</li>
+      <li>Write the two indifference equations and solve them for each player's mixing probability <code>p</code> and <code>q</code>.</li>
+      <li>Predict the long-run frequency each person should pick each action, then tally many real rounds and compare the observed frequencies to your solved probabilities.</li>
+      <li>Sanity-check against Matching Pennies: feed it the symmetric win-lose payoffs and confirm your solver returns <code>p = q = 0.5</code> with expected payoff 0.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your solver returns probabilities strictly between 0 and 1 for a mixed game, reproduces <code>0.5, 0.5</code> for Matching Pennies, and your predicted frequencies track the tallied real rounds within sampling noise.</p>
+    <p class="project-stretch"><strong>Push further:</strong> raise one payoff entry, re-solve, and confirm the opponent's mix moves while the player whose payoff you changed keeps the same equilibrium probability.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Indifference equations</td><td>Both equations set the opponent's expected payoffs equal, with variables labeled correctly.</td></tr>
+          <tr><td>Valid probabilities</td><td>Solved probabilities lie in [0, 1] and the intended support uses positive probability.</td></tr>
+          <tr><td>Empirical comparison</td><td>Observed frequencies are compared as long-run rates rather than one-round predictions.</td></tr>
+          <tr><td>Matching Pennies check</td><td>The symmetric test returns p = q = 0.5 and no pure profitable deviation.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including Indifference equations.</p>
+      <p><strong>Weak answer:</strong> "The player likes Top more, so I set Top to 0.8."</p>
+      <p><strong>Repair:</strong> If Valid probabilities fails, try a smaller support and check whether an outside pure action beats the proposed mix.</p>
+    </div>
+  </section>
+</article>

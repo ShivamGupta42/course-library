@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="05-rag-basics">
+  <h1 id="main-heading">Retrieval-Augmented Generation Basics</h1>
+  <p class="lede">Retrieval-augmented generation fetches relevant documents before the model writes, then pastes them into the prompt so the answer rests on real text instead of the model's memory. The model reads the retrieved passages and quotes them, which cuts the made-up facts that a bare prompt produces.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A RAG pipeline runs three stages in order: it embeds the question and searches a document store for the closest passages, it pastes those passages into the prompt above the question, and it sends that combined prompt to the model. The model answers from the passages it can see rather than from training-time recall.</p>
+    <p data-example>A support bot gets the prompt "How many seats does the Team plan include?" With no retrieval the model guesses "10 seats" because the number sounds plausible. The RAG version first searches the pricing docs, pulls the line "Team plan: up to 25 seats," pastes it above the question, and the model answers "25 seats." Same question, different ground, correct number.</p>
+    <p data-metaphor>Retrieval works like a cache lookup in front of a slow service. The vector store holds indexed documents keyed by meaning, the query hits that index first, and only the matching records flow downstream into the prompt. The model becomes a formatter over fetched records rather than the source of the facts.</p>
+    <p data-test>Ask the same pricing question twice, once with the retrieved passage present and once with it stripped out. Compare the two answers against the real docs. The grounded run names "25 seats" with a citation; the bare run invents a number. The gap measures how much the retrieval step is carrying.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/05-rag-basics.png" alt="A three-stage pipeline showing a question entering a retriever that searches a vector store, the top passages joining the prompt, and the language model emitting a grounded answer with a citation">
+    <figcaption>A RAG pipeline: the question drives a retrieval step over a document store, the top passages get injected into the prompt, and the model emits an answer grounded in that retrieved text.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How update pricing answers without retraining every document change?</p>
+      <ul class="card-points">
+        <li>Training months old gives confident wrong number</li>
+        <li>Needed fact lives in unseen document</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Retrieve passages, paste them, answer only from them.</p>
+      <ul class="card-points">
+        <li>Searchable store holds your documents</li>
+        <li>Prompt context beats training recall</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Document store, retriever, and generator form RAG.</p>
+      <ul class="card-points">
+        <li>Chunks are a few hundred tokens</li>
+        <li>Embed question; pull top-k nearest chunks</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">RAG is retrieval score plus grounded generation.</p>
+      <ul class="card-points">
+        <li><code>C = top_k(sim)</code>; <code>P = instruction + C + q</code></li>
+        <li>300-token chunks with 3000 tokens cap <code>k</code> near 10</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">One Team-plan chunk grounds a seat-count answer.</p>
+      <ul class="card-points">
+        <li>"Team plan: up to 25 seats, billed annually"</li>
+        <li>Delete chunk; model falls back to guess</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">RAG fails silently when the store lacks the answer.</p>
+      <ul class="card-points">
+        <li>Top-k chunks still look on-topic</li>
+        <li>Confident citation can point to irrelevant passage</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a document store gets chunked and embedded, how a question retrieves the top-k nearest chunks, how those chunks get injected into the prompt, and how the model answers from them. Sentence five names a case where RAG still produces a wrong answer, such as a question whose answer is missing from the store.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Inspect the retrieved chunks before you judge the answer, because a wrong answer often traces to a bad retrieval rather than a bad model.</p>
+        <p><strong>Representation:</strong> Log the question, the top-k chunks with their similarity scores, the assembled prompt, and the final answer so you can see what the model actually read.</p>
+        <p><strong>Evidence check:</strong> For each claim in the answer, find the supporting span in a retrieved chunk. A claim with no supporting span is ungrounded even when it sounds right.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: build a two-chunk store and retrieve by hand, add the injection step and read the assembled prompt, then break it by asking a question the store cannot answer.</p>
+        <p><strong>Show you understand:</strong> You can trace a wrong answer to either a missing chunk, a wrong-chunk retrieval, or a model that ignored the chunk it was given.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: retrieval, grounding, and context injection. Read them as a chain. Retrieve the passages closest to the question, inject them into the prompt, then check that the answer is grounded in what was injected.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>retrieval</td><td>Embed the question and pull the top-k chunks from the store ranked by similarity.</td><td>Confirm the top chunks actually contain the answer and are not just topically near it.</td></tr>
+<tr><td>grounding</td><td>Require every claim in the answer to trace to a span in a retrieved chunk.</td><td>Spot-check one answer and locate the source span for each fact it states.</td></tr>
+<tr><td>context injection</td><td>Concatenate the retrieved chunks above the question with an instruction to answer from them.</td><td>Read the assembled prompt and confirm the chunks fit the token budget without truncation.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Your team ships a docs chatbot. A user asks "Does the Free plan support SSO?" Without retrieval the model answers "Yes" because most plans it saw in training had SSO, and a customer files a complaint. You add a retrieval step over your own help center, the bot pulls the line "SSO is available on Business and above," and it now answers "No, SSO starts on the Business plan." The fix is a retrieval pipeline, and the per-question cost rises by the tokens of the injected passages plus one embedding call.</p>
+    <p data-boundary>RAG lowers hallucination only when the answer lives in the store and the retriever finds it. If your help center never documented SSO for the Free plan, retrieval returns the closest adjacent passage, the model grounds on it, and you ship a wrong answer with a citation that looks authoritative. Treating "RAG is on" as "answers are correct" misleads; the store coverage and retrieval quality set the ceiling.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A store holds two chunks. Chunk A: "Pro plan includes 100 GB storage." Chunk B: "Pro plan supports up to 5 custom domains." A user asks "How much storage does Pro include?" Walk this case to make retrieval, injection, and grounding concrete before trusting the answer.</p>
+      <ol>
+        <li>Embed the question and score each chunk; chunk A about storage should outrank chunk B about domains.</li>
+        <li>Retrieve the top chunk and paste it above the question with the instruction "Answer using only the passage."</li>
+        <li>Generate the answer and confirm it reads "100 GB" rather than a number from training.</li>
+        <li>Find the exact span "100 GB storage" in chunk A that grounds the answer, then confirm chunk B contributed nothing.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap reads a fluent, cited answer as a correct answer. The retriever always returns its top-k chunks, so the prompt always has something to ground on even when nothing relevant exists, and the model writes a confident answer over the wrong passage.</p>
+    <p><strong>Correction move:</strong> For each answered claim, locate the supporting span in a retrieved chunk. If no chunk contains the span, the answer is ungrounded and the pipeline should say "not in the documents" instead of inventing one.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define grounding from memory and apply it to one claim in a RAG answer about the Pro plan storage.</li>
+      <li>Explain why a confident, cited answer can still be wrong when the store lacks the fact the question needs.</li>
+      <li>State what happens to the answer when you raise k from 1 to 10 chunks and the extra chunks are off-topic.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Build a two-chunk RAG pipeline and show the retrieved chunk, the injected prompt, and the grounded answer for one question.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why retrieval reduces hallucination and where it still fails.</li>
+      <li><strong>Transfer:</strong> Original case: the Pro storage answer sits in Chunk A. Changed case: the store lacks Chunk A and only returns a domains chunk. Invariant: every answer claim still needs a retrieved supporting span. Broken assumption: top-k always contains the fact.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page analysis of a RAG pipeline for a document set from your own work. State the store contents, the chunk size, the top-k, and the injection instruction, run three real questions through it, and report which answers grounded cleanly and which retrieved the wrong chunk. A strong artifact lets a reader rerun your three questions and see the same chunks.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a working RAG script over a small document set and run an eval that scores grounded answers against missing-answer behavior.</p>
+    <ol>
+      <li>Collect five short documents you know well, such as your own product's pricing and feature pages. Split them into chunks of roughly 300 tokens and embed each chunk into a vector store.</li>
+      <li>Write the retrieval step: embed an incoming question, pull the top-3 chunks by cosine similarity, and concatenate them above the question with the instruction "Answer using only the passages; if the answer is absent, say it is not in the documents."</li>
+      <li>Send the assembled prompt to the model, log the question, the retrieved chunks with scores, the prompt, the answer, and the token count for one full run.</li>
+      <li>Write an eval set of ten questions: seven whose answers sit in your documents and three whose answers do not. Score each answer against named criteria: correct fact present, claim traceable to a retrieved span, and a refusal on the three missing-answer questions.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your eval scores at least nine of ten by the rubric: every grounded answer's claim traces to a retrieved span, and all three missing-answer questions return a refusal instead of an invented fact.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a reranker that reorders the top-10 retrieved chunks down to top-3 before injection, then rerun the eval and measure whether the grounded-span score rises.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Document store</td><td>Five known documents are chunked, embedded, and retrievable with source identifiers.</td></tr>
+          <tr><td>Grounded prompt</td><td>The top 3 chunks are injected with an instruction to answer only from passages or refuse.</td></tr>
+          <tr><td>Run log</td><td>One full run logs question, chunks, scores, prompt, answer, and token count.</td></tr>
+          <tr><td>Missing-answer eval</td><td>Seven answerable and three absent questions score facts, supporting spans, and refusals.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The bot answered my docs questions with citations."</p>
+      <p><strong>Repair:</strong> If missing-answer behavior fails, add the absent cases back into the eval and require a refusal before increasing k.</p>
+    </div>
+  </section>
+</article>

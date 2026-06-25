@@ -1,0 +1,165 @@
+<!doctype html>
+<article class="module-page" data-module="i2-population-genetics">
+  <h1>Population Genetics</h1>
+  <p class="lede">This module teaches you to model how allele frequencies change across generations and when they hold steady. You learn to read a population as a pool of alleles and predict the genotype counts that follow.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Track two numbers across a population: the allele frequencies <code>p</code> and <code>q</code>, where <code>p + q = 1</code>. Hardy-Weinberg predicts the genotype frequencies that follow when nothing pushes those alleles around: <code>p²</code> homozygotes, <code>2pq</code> heterozygotes, and <code>q²</code> homozygotes. Drift, migration, selection, and mutation are the forces that move <code>p</code> away from that resting prediction.</p>
+    <p data-example>Sample 200 students for a recessive trait like the inability to taste PTC paper. Count the non-tasters and you have measured <code>q²</code> directly. Take the square root to get <code>q</code>, the allele frequency, then predict how many tasters in the class should be carriers. The genotype count you cannot see follows from the phenotype count you can.</p>
+    <p data-metaphor>Allele frequencies behave like the color ratio of marbles in a jar that the whole population draws from each generation. When every marble has an equal chance of passing on, the ratio holds steady. A small jar lets a few lucky draws swing the ratio, which is genetic drift.</p>
+    <p data-test>Shrink the population from 10,000 to 20 breeding individuals and predict the allele frequencies a few generations later. With few individuals, sampling error dominates, so <code>q</code> wanders far from its starting value and can hit 0 or 1 by chance alone.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i2-population-genetics.png" alt="Allele frequencies p and q feeding the Hardy-Weinberg expansion into genotype frequencies p-squared, 2pq, and q-squared, with drift, migration, selection, and mutation marked as forces that shift p">
+    <figcaption>Allele frequencies <code>p</code> and <code>q</code> expand to genotype frequencies <code>p²</code>, <code>2pq</code>, <code>q²</code>; drift, migration, selection, and mutation are the forces that push <code>p</code> off that equilibrium.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How many tasters carry hidden PTC recessive alleles?</p>
+      <ul class="card-points"><li>200-student class has 36 non-tasters</li><li>Visible phenotype hides the genotype wanted</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Random mating draws alleles like marbles from a pool.</p>
+      <ul class="card-points"><li>Two recessive marbles happen with frequency squared</li><li>That fraction is observed recessive homozygotes</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Allele frequencies <code>p</code> and <code>q</code> sum to 1.</p>
+      <ul class="card-points"><li>Random gametes expand as <code>(p + q)²</code></li><li><code>p²</code>, <code>2pq</code>, <code>q²</code> give genotype frequencies</li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Hardy-Weinberg gives the no-force genotype baseline.</p>
+      <ul class="card-points"><li><code>p + q = 1</code>; <code>p² + 2pq + q² = 1</code></li><li>No selection, mutation, migration; random mating, infinite size</li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">PTC non-tasters set <code>q²</code> directly from phenotype.</p>
+      <ul class="card-points"><li>36 of 200 gives <code>q² = 0.18</code></li><li><code>2pq = 0.49</code>: near 98 carriers</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Small populations break the infinite-pool prediction.</p>
+      <ul class="card-points"><li>Twenty breeders let lucky draws dominate</li><li>Drift can swing <code>q</code> toward 0 or 1</li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how allele frequencies <code>p</code> and <code>q</code> expand into genotype frequencies, why random mating gives <code>p²</code>, <code>2pq</code>, and <code>q²</code>, and what each Hardy-Weinberg condition assumes. Sentence five names a population where drift breaks the prediction.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Read a population through three linked numbers: the allele frequencies <code>p</code> and <code>q</code>, the predicted genotype frequencies <code>p²</code>, <code>2pq</code>, <code>q²</code>, and the gap between predicted and observed counts that signals a force at work.</p>
+        <p><strong>Representation:</strong> Sketch the allele pool and expand <code>(p + q)²</code> into genotype boxes before you trust a number.</p>
+        <p><strong>Evidence check:</strong> Confirm the sample size is large, mating looks random, and no migration or selection acted before you call a population at equilibrium.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Keep one worked population in your head. Recompute <code>q</code> from a recessive count, expand to genotype frequencies, then shrink the population and predict how far drift pushes <code>q</code>.</p>
+        <p><strong>Show you understand:</strong> You teach the Hardy-Weinberg prediction through a fresh recessive trait without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are Hardy-Weinberg, drift, migration. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>Hardy-Weinberg</td><td>Use Hardy-Weinberg to explain the campus example in plain language, then define it from memory.</td><td>controls, replicates, scale, mechanism, uncertainty, and alternative explanations</td></tr>
+<tr><td>drift</td><td>Connect drift to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if drift were absent, reversed, or measured differently.</td></tr>
+<tr><td>migration</td><td>Connect migration to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if migration were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A genetics lab counts the students in a 200-person lecture who cannot taste PTC paper. That recessive count gives <code>q²</code> directly, so the class measures an allele frequency in one afternoon and predicts how many tasters carry the hidden allele they will never see on a tongue test.</p>
+    <p data-boundary>Hardy-Weinberg predicts genotype frequencies only when mating is random and the population is large. A campus club that pairs by shared traits breaks random mating, and a founding group of 20 students lets drift swing <code>q</code> by chance, so the <code>p²</code>, <code>2pq</code>, <code>q²</code> prediction stops matching the counts.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A class finds 36 PTC non-tasters among 200 students and wants the hidden carrier frequency. Use this case to make Hardy-Weinberg, drift, migration, and recessive phenotypes visible before solving.</p>
+      <ol>
+        <li>Name the everyday situation, what changes, what stays fixed, and what answer would actually help someone decide.</li>
+        <li>Choose the representation: make a p, q, p squared, 2pq, q squared table and label non-tasters, carriers, and dominant homozygotes.</li>
+        <li>Apply the model: connect structure to function, mechanism to evidence, and individual observations to population or system context for population genetics.</li>
+        <li>Audit the result using controls, replicates, scale, mechanism, uncertainty, and alternative explanations.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating the recessive phenotype fraction as q. Non-tasters are q squared because they must inherit two recessive alleles, so carriers stay hidden in 2pq.</p>
+    <p><strong>Correction move:</strong> Start from the visible genotype class, not the allele. Take the square root only after you have identified the phenotype as recessive homozygote.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define Hardy-Weinberg from memory and give one example.</li>
+      <li>Explain how the idea of drift changes the solution strategy.</li>
+      <li>Describe a case where migration would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Interpret a standard exercise on population genetics and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Start with the PTC non-taster class sample, then change the surface case to a 20-breeder island founder group. The invariant is p plus q equals 1; the broken assumption is a large randomly mating population.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Population Genetics with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes Hardy-Weinberg operational in College Biology rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Measure an allele frequency in a real group and use Hardy-Weinberg to predict the carriers you cannot see.</p>
+    <ol>
+      <li>Pick a clear recessive trait you can score by sight, such as the inability to taste PTC paper or attached earlobes, and tally it across 50 or more classmates.</li>
+      <li>Divide the recessive count by the total to get <code>q²</code>, take the square root for <code>q</code>, set <code>p = 1 - q</code>, then compute <code>p²</code>, <code>2pq</code>, and <code>q²</code>.</li>
+      <li>Predict the number of heterozygous carriers as <code>2pq</code> times your sample size, then check whether the dominant and recessive counts you observed match <code>p² + 2pq</code> and <code>q²</code>.</li>
+      <li>Sanity-check against a limiting case: set <code>q = 0</code> and confirm the model predicts zero recessive homozygotes and zero carriers, the result a population with no recessive allele must give.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your three genotype frequencies sum to 1 and your predicted dominant-plus-recessive phenotype counts land within sampling error of the counts you tallied.</p>
+    <p class="project-stretch"><strong>Push further:</strong> resample a group of 15 students, recompute <code>q</code>, and show how far the small sample drifts from the large-class value to feel genetic drift in your own data.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+        <tr><td>Phenotype to allele</td><td>the recessive phenotype count is converted to q squared before solving for q.</td></tr>
+        <tr><td>Genotype frequencies</td><td>p squared, 2pq, and q squared are computed and sum to 1.</td></tr>
+        <tr><td>Assumption check</td><td>random mating, large population, no migration, no mutation, and no selection are addressed.</td></tr>
+        <tr><td>Changed force</td><td>drift, migration, or selection is used to predict how p and q would move.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including phenotype to allele.</p>
+      <p><strong>Weak answer:</strong> "Thirty-six non-tasters means q equals 36 out of 200."</p>
+      <p><strong>Repair:</strong> If the first row is weak, identify the recessive homozygote class, take the square root, then recompute carriers.</p>
+    </div>
+  </section>
+</article>

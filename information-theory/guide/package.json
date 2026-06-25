@@ -1,0 +1,14 @@
+{
+  "name": "information-theory-guide",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static interactive information theory learning guide.",
+  "scripts": {
+    "test:static": "node tests/static-check.js",
+    "test:e2e": "playwright test",
+    "test": "npm run test:static && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0"
+  }
+}

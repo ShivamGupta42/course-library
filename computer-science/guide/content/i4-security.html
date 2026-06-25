@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="i4-security">
+  <h1>Computer Security</h1>
+  <p class="lede">This module teaches you to model threats and defend software systems. You write down who can attack, what they want, and which trust boundary stops them, then check whether your code honors that boundary.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A system has a <strong>trust boundary</strong>: code and data you control sit inside, attacker-controlled input sits outside. Security holds when every input that crosses the boundary gets validated, authenticated, and confined before it touches your state. A breach is one input that crossed without a check.</p>
+    <p data-example>The campus Wi-Fi login page takes a username and password and runs a query like <code>SELECT * FROM users WHERE name='$input'</code>. A student types <code>' OR '1'='1</code> as the username. The string crosses the trust boundary unchecked, the database reads it as SQL instead of data, and the query returns every row. That single unvalidated input is the whole attack.</p>
+    <p data-metaphor>A trust boundary works like input validation in a parser: bytes outside are untrusted tokens, and the parser refuses to act on them until they match a grammar. SQL injection happens when the data path and the code path share one channel, so attacker bytes get parsed as instructions.</p>
+    <p data-test>Add a prepared statement that binds <code>$input</code> as a literal parameter. Now <code>' OR '1'='1</code> stays data and matches no username, so the login fails instead of dumping the table. Predict the new failure mode: the attacker shifts from injection to guessing real passwords, which authentication rate-limits handle.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i4-security.png" alt="A trust boundary separating untrusted input from trusted state, with authentication, input validation, and a prepared-statement check guarding each crossing point">
+    <figcaption>Untrusted input crosses a trust boundary; authentication, input validation, and parameterized queries each guard one crossing so attacker bytes never get parsed as instructions.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Can <code>' OR '1'='1</code> read every Wi-Fi account?</p>
+      <ul class="card-points">
+        <li>Login query uses typed user input</li>
+        <li>Data must never become code</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Trust boundaries treat every crossing input as hostile</p>
+      <ul class="card-points">
+        <li>Authentication proves who sent it</li>
+        <li>Validation shapes input; confinement keeps data path</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Boundary, input, invariant, and failure mode define threat</p>
+      <ul class="card-points">
+        <li>Defend: authenticated users read own rows</li>
+        <li>Failure: input parsed as instructions</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Threat model lists assets, boundaries, capabilities, mitigations</p>
+      <ul class="card-points">
+        <li>STRIDE covers spoofing through elevation</li>
+        <li>Parameterized query binds user bytes as literals</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Three login inputs include the attack string <code>' OR '1'='1</code></p>
+      <ul class="card-points">
+        <li>Concatenated query returns all rows</li>
+        <li>Prepared statement returns zero</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">SQL injection fix does not cover every sink</p>
+      <ul class="card-points">
+        <li>Attacker shifts to cross-site scripting</li>
+        <li>HTML context needs its own escaping</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain Computer Security using trust boundary, authentication, and injection. Say why mixing the data path and the code path causes injection, how a prepared statement separates them, and what authentication proves that validation does not. Sentence five names a case where the threat model misses a new attacker channel.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Name the trust boundary first, list what an attacker controls on the far side, then trace each crossing to the check that defends it. A crossing with no check is the vulnerability.</p>
+        <p><strong>Representation:</strong> Write a threat model with assets, boundaries, STRIDE attacker capabilities, and one mitigation per boundary before calling the system secure.</p>
+        <p><strong>Evidence check:</strong> Confirm mitigations with input-fuzzing tests, a prepared-statement audit, authentication and rate-limit logs, and a written list of what the model assumes the attacker cannot do.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Take one app you use, mark its trust boundary, and pick a single input crossing. Name the check that guards it, then remove the check on paper and state which attacker capability now succeeds.</p>
+        <p><strong>Show you understand:</strong> You can trace an injection through a fresh app to the exact line where data became code, without reusing the login example.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are threat model, authentication, and injection. Learn them as one chain: a threat model names the boundaries, authentication proves who crosses, and injection is what happens when an unchecked crossing turns data into code.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>threat model</td><td>List assets, trust boundaries, and attacker capabilities for the login flow, then point at the one boundary a missing check would break.</td><td>Confirm every boundary has a named mitigation and a written assumption about what the attacker cannot do.</td></tr>
+<tr><td>authentication</td><td>Prove who sent a request before trusting it; bind the campus login to a verified identity and rate-limit guesses.</td><td>Ask what an attacker reads or changes if authentication is absent, replayable, or checked after the sensitive action.</td></tr>
+<tr><td>injection</td><td>Trace how unvalidated input crosses into the SQL or HTML code path, then close it with a parameterized query or context-aware escaping.</td><td>Ask whether attacker bytes can ever bind as instructions instead of data at this sink.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>The course-registration site builds its seat-lookup query from a class number you type in the URL. Change the number to <code>101 OR 1=1</code> and a string-concatenated query returns every section in the catalog, including hidden ones. The same site, rebuilt with a prepared statement that binds the class number as an integer, rejects the injected text and returns nothing, so the trust boundary holds.</p>
+    <p data-boundary>A passed authentication check proves who you are, not what you may do. A logged-in student who edits the URL from <code>grades?id=5500</code> to <code>grades?id=5501</code> reads another student's record unless the server also checks authorization on every row. Reading authentication as if it covered access control leaves that boundary open.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A chat app stores messages and renders them back into a page. Mark the trust boundary, then make the injection path visible before patching it.</p>
+      <ol>
+        <li>Name the attacker, the asset, and the boundary: an outside user controls the message text, the asset is every reader's session, and the boundary is the line where stored text becomes page HTML.</li>
+        <li>Choose the representation: a threat model listing the message input, the HTML output sink, and the STRIDE capability at risk (information disclosure of session cookies via cross-site scripting).</li>
+        <li>Apply the model: send <code>&lt;script&gt;steal(cookie)&lt;/script&gt;</code> as a message and trace it to the unescaped render, where the browser runs it as code for every reader.</li>
+        <li>Audit the fix: escape the message for the HTML context, then confirm with a test that the literal tag text shows on the page and no script runs.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating input validation as a blocklist of bad strings instead of confining input to the data path. A blocklist that strips <code>'</code> still misses encoded payloads and the next attacker channel.</p>
+    <p><strong>Correction move:</strong> Write the blocklist fix first, then show one encoded or alternate-sink input it lets through, and replace it with a parameterized query that makes the bytes bind as data by construction.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a trust boundary from memory and name one crossing in an app you use.</li>
+      <li>Explain how a prepared statement stops SQL injection that string concatenation allows.</li>
+      <li>Describe a case where a valid authentication check still leaves data exposed.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Take a string-concatenated login query, rewrite it as a prepared statement, and test that <code>' OR '1'='1</code> now fails to authenticate.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why injection is a data-versus-code confusion, without writing any query syntax.</li>
+      <li><strong>Transfer:</strong> Move from SQL injection to cross-site scripting and state which mitigation transfers, which changes with the output context, and why escaping must match the sink.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Build a one-page threat model for an app you use, with four parts: the trust boundary and assets, one traced injection or auth-bypass case, the mitigation that closes it, and one transfer to a second attacker channel. A strong artifact points at the exact crossing where a missing check breaks the invariant.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a tiny login backed by a real database and measure which query construction lets an injection string read every account.</p>
+    <ol>
+      <li>Gather real inputs: a users table with three rows, plus three login attempts (a valid pair, a wrong password, and <code>' OR '1'='1</code> as the username).</li>
+      <li>Apply the tool: write the login two ways, once with a string-concatenated query and once with a prepared statement that binds the username as a parameter.</li>
+      <li>Predict then check: state which version returns rows for the injection string, run all three inputs through both, and compare row counts against your prediction.</li>
+      <li>Sanity-check against a limiting case: empty the users table. A secure login must return zero rows for every input, including the injection string, so any version that still returns rows is leaking the query structure itself.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> the concatenated version authenticates on <code>' OR '1'='1</code> while the prepared-statement version rejects it, and both accept only the one valid pair.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a second sink by rendering the username back into an HTML page, send <code>&lt;script&gt;</code> as the name, and show that fixing SQL injection did nothing for cross-site scripting until you escape the HTML context too.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Trust boundary</td><td>User-controlled input and protected assets are marked before coding.</td></tr>
+          <tr><td>Injection contrast</td><td>The concatenated query and prepared statement are tested with the same malicious input.</td></tr>
+          <tr><td>Empty-table check</td><td>Every input returns zero rows when no valid user exists.</td></tr>
+          <tr><td>Second sink</td><td>You explain why SQL fixes do not automatically fix HTML output.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "I removed quotes from the login input."</p>
+      <p><strong>Repair:</strong> If the contrast row is weak, run <code>' OR '1'='1</code> through both query versions and compare row counts.</p>
+    </div>
+  </section>
+</article>

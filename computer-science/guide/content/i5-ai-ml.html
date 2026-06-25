@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="i5-ai-ml">
+  <h1>AI and Machine Learning</h1>
+  <p class="lede">This module teaches you to train predictive systems, score them with a loss, and judge them by how well they generalize to data they never saw.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A model turns raw inputs into <strong>features</strong>, a <strong>loss</strong> function scores how wrong each prediction is, and training nudges parameters to shrink that loss. The test that matters is <strong>generalization</strong>: low loss on data the model never saw.</p>
+    <p data-example>You build a classifier that flags which dining-hall reviews are positive. It scores 99% on the 200 reviews you trained it on, then scores 61% on next week's reviews. The model memorized your training set instead of learning the pattern, so training loss dropped while test loss stayed high.</p>
+    <p data-metaphor>Training loss is like your score on a practice exam whose answer key you already saw. Test loss is your score on the real exam. A model that aces practice and fails the real test overfit, the same way cramming exact past answers leaves you stranded on new questions.</p>
+    <p data-test>Cut the training set from 200 reviews to 20. Training accuracy climbs toward 100% because fewer examples are easier to memorize, and test accuracy falls, because 20 examples cover fewer of the patterns the model meets at test time.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i5-ai-ml.png" alt="Training and test loss curves over training time: training loss falls steadily while test loss falls then rises, with the gap between them marking overfitting">
+    <figcaption>Training loss falls as the model fits the data, while test loss falls then rises once the model starts memorizing. The widening gap is overfitting.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How can spam labels generalize beyond seen emails?</p>
+      <ul class="card-points">
+        <li>Rules by hand cannot track spammers</li>
+        <li>Infer labels from training examples</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Features feed a fitted label function</p>
+      <ul class="card-points">
+        <li>Tune to labeled examples</li>
+        <li>Judge on held-out examples</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Dataset, model parameters, loss, and held-out test set</p>
+      <ul class="card-points">
+        <li>Gradient descent lowers average training loss</li>
+        <li>Test set is the honest measure</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Empirical risk minimizes average loss over training examples</p>
+      <ul class="card-points">
+        <li><code>(1/n) Σ L(f(x_i; θ), y_i)</code></li>
+        <li>Memorization drives training loss zero while test loss climbs</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Fit a line and degree-4 polynomial to 5 points</p>
+      <ul class="card-points">
+        <li>Polynomial gets zero training loss</li>
+        <li>Sixth held-out point exposes overfitting</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Low training loss says nothing about new data</p>
+      <ul class="card-points">
+        <li>Distribution shift, leakage, or high capacity break it</li>
+        <li>Read the train-test gap</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain AI and Machine Learning using features, loss, and generalization. Sentence five must say when the idea fails or needs a better model.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Define the abstraction boundary, reason about correctness and cost, then test edge cases and failure modes for ai and machine learning.</p>
+        <p><strong>Representation:</strong> Build an interface contract, invariant, data layout, trace table, complexity proof, or threat model before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use tests, asymptotic analysis, profiling, invariants, failure cases, and clear tradeoff documentation.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach features through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are features, loss, generalization. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>features</td><td>Use features to explain the campus example in plain language, then define it from memory.</td><td>tests, asymptotic analysis, profiling, invariants, failure cases, and clear tradeoff documentation</td></tr>
+<tr><td>loss</td><td>Connect loss to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if loss were absent, reversed, or measured differently.</td></tr>
+<tr><td>generalization</td><td>Connect generalization to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if generalization were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Your phone's photo app groups faces into albums. It learned from labeled face examples, extracted features like distances between eyes and nose, and now generalizes to photos you took today. When it tags a stranger as your roommate, the model met a face outside the patterns its training data covered.</p>
+    <p data-boundary>High accuracy on a benchmark does not promise accuracy in deployment. A medical model trained on one hospital's scans can read a different scanner's images and fail, because the test data no longer matches the training distribution. Read the gap between training and real-world performance before trusting the headline number.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Use a tiny text classifier that labels your messages as "to a friend" or "to a professor" from features such as length and greeting. Make features, loss, and generalization visible before solving.</p>
+      <ol>
+        <li>Name the labeled examples, the feature columns, and the held-out messages the model cannot see during training.</li>
+        <li>Represent training as minimizing average loss on the training split, then record a separate test accuracy on held-out messages.</li>
+        <li>Apply the model by comparing a high-capacity rule that memorizes training messages with a smaller rule that must generalize.</li>
+        <li>Audit the result by shrinking the training set to five examples and checking that training accuracy rises while test accuracy falls.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating a feature as any column you can compute. Diagnostic case: adding the answer label itself as a feature gives perfect training accuracy through leakage, but it cannot generalize when that label is absent at prediction time.</p>
+    <p><strong>Correction move:</strong> For each feature, state whether it is available before prediction and whether it carries leaked target information.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define features from memory and give one example.</li>
+      <li>Explain how the idea of loss changes the solution strategy.</li>
+      <li>Describe a case where generalization would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Design and test a standard exercise on ai and machine learning and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Start with the friend-versus-professor message classifier, change the surface case to dining-hall review sentiment, keep the invariant that held-out loss measures generalization, and name the broken assumption when the new reviews come from a different distribution.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for AI and Machine Learning with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes features operational in College Computer Science rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Train a tiny classifier on real data you collect, then measure its generalization by comparing training accuracy against test accuracy.</p>
+    <ol>
+      <li>Collect 60 labeled examples you can gather yourself, for example 60 of your texts labeled "to a friend" or "to a professor", and split them into 40 training and 20 test.</li>
+      <li>Pick two or three features (message length, count of "haha", presence of "Dear"), fit a simple classifier on the 40 training messages, and record its training accuracy.</li>
+      <li>Predict the test accuracy before you run it, then evaluate on the 20 held-out messages and compare the gap to your prediction.</li>
+      <li>Sanity-check against a limiting case: shrink training to 5 messages and confirm training accuracy rises toward 100% while test accuracy drops, the signature of overfitting.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> you can state both numbers, training accuracy and test accuracy, and explain the gap as the cost of fitting noise instead of signal.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a regularization knob or more training data and show the train-test gap narrows.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Data split</td><td>Training and held-out examples are separated before fitting.</td></tr>
+          <tr><td>Feature audit</td><td>Each feature is available at prediction time and does not leak the label.</td></tr>
+          <tr><td>Gap reading</td><td>Training and test accuracy are both reported and the gap is explained.</td></tr>
+          <tr><td>Generalization repair</td><td>More data or regularization is tested against the train-test gap.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The model got all training examples right."</p>
+      <p><strong>Repair:</strong> If the gap row is weak, evaluate on held-out examples before changing the model.</p>
+    </div>
+  </section>
+</article>

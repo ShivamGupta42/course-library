@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="a1-tool-using-agent">
+  <h1 id="main-heading">Build a Tool-Using Agent</h1>
+  <p class="lede">A tool-using agent reads a goal, picks one tool, runs it, reads the result, and decides what to do next. The loop repeats until the goal is met or a stop rule fires. Get the loop right and a single prompt can finish a multi-step task that no one-shot call could.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>An agent is a loop wrapped around a model. Each turn the model sees the goal, the tools it may call, and the results of every call so far. It returns one of two things: a tool call with arguments, or a final answer. Your code runs the tool, appends the result to the message history, and calls the model again. The loop ends when the model stops requesting tools or a budget runs out.</p>
+    <p data-example>Goal: "What was the total of invoice 4471 plus a 8.25% tax?" The prompt lists two tools: <code>lookup_invoice(id)</code> and <code>calculator(expr)</code>. Turn 1 the model returns <code>lookup_invoice("4471")</code>; your code runs it and appends <code>{"subtotal": 1200.00}</code>. Turn 2 the model returns <code>calculator("1200.00 * 1.0825")</code>; you append <code>1299.00</code>. Turn 3 the model returns the final text "The total is $1,299.00." Three model calls, two tool calls, about 900 prompt tokens by the last turn.</p>
+    <p data-metaphor>The agent loop is a request router with retries. The model is the dispatcher that reads the incoming job and forwards it to the right backend service; each tool is a service endpoint; the message history is the request log that the dispatcher re-reads before every forward. Nothing executes until the dispatcher names a route and arguments.</p>
+    <p data-test>Drop the calculator tool from the prompt and rerun the invoice goal. The model now either does the arithmetic in its own text (often wrong on the last cent) or asks for a tool it does not have. Watching which failure appears tells you whether the model was leaning on the tool or faking the step.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a1-tool-using-agent.png" alt="A loop diagram: the model reads goal plus history, emits either a tool call routed to one of several tools or a final answer, and tool results feed back into history">
+    <figcaption>The agent loop: the model reads the goal and history, emits one tool call or a final answer, the chosen tool runs, its result is appended to history, and the loop repeats until a final answer or a stop rule ends it.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How total invoice 4471 plus tax reliably?</p>
+      <ul class="card-points">
+        <li>Needs live lookup and exact multiply</li>
+        <li>Single model call cannot read invoice</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Model chooses tools; runtime executes them.</p>
+      <ul class="card-points">
+        <li>Each turn: tool arguments or final answer</li>
+        <li>Tool result grounds the next step</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Registry, history, loop, and cap make an agent.</p>
+      <ul class="card-points">
+        <li>Tools map names to functions and JSON schemas</li>
+        <li>Max-turn cap prevents forever tool requests</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Agent state advances by appending tool results.</p>
+      <ul class="card-points">
+        <li><code>M(h) -> (tool, args)</code> or <code>M(h) -> answer</code></li>
+        <li><code>h' = h + [tool, args, f_tool(args)]</code>; cap <code>T</code>; score <code>E(answer, goal) in [0,1]</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Invoice 4471 subtotal plus 8.25% tax.</p>
+      <ul class="card-points">
+        <li><code>lookup_invoice("4471")</code> returns <code>{"subtotal": 1200.00}</code></li>
+        <li><code>calculator("1200.00 * 1.0825")</code> -> <code>1299.00</code>; final "$1,299.00"</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Wrong tool choices show up as low eval scores.</p>
+      <ul class="card-points">
+        <li>Error string can be treated as data</li>
+        <li>Memory answers skip required tool calls</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how the message history carries state across turns, how the model chooses between a tool call and a final answer, why the result of each tool gets appended before the next model call, and how a max-turn cap stops a runaway loop. Sentence five names one failure the loop cannot catch on its own, such as the model picking a wrong-but-valid tool, and says why an eval is needed to see it.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Before you debug behavior, read the full message history for one failing run from the system prompt down to the last tool result.</p>
+        <p><strong>Representation:</strong> Lay the run out as a sequence: goal, then each turn's tool call, arguments, and returned result, ending in the final answer. One line per turn makes a wrong tool choice visible.</p>
+        <p><strong>Evidence check:</strong> For the first turn that went wrong, confirm whether the model had the right tool available and enough prior results to choose it. If yes, the prompt or tool description is the fault; if no, the loop fed it too little.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: trace one good run turn by turn, then remove a tool and trace the failure, then add a misleading second tool and watch the selection break.</p>
+        <p><strong>Show you understand:</strong> You can predict which tool a model will call next from the current history, and name one tool-description change that would flip a wrong selection to the right one.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: tool selection, agent loop, and task completion. Read them as a chain. The model selects a tool, the loop runs it and feeds the result back, and completion is the moment the model returns an answer that an eval scores as correct.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>tool selection</td><td>Given the goal and history, predict which registered tool the model should call and what arguments it should fill.</td><td>Confirm the chosen tool's description and schema make it the obvious fit for the current step over every other registered tool.</td></tr>
+<tr><td>agent loop</td><td>Append each tool result to the history and re-call the model until it returns a final answer or hits the turn cap.</td><td>Check that state lives only in the history and that the cap stops a model that never stops requesting tools.</td></tr>
+<tr><td>task completion</td><td>Score the final answer against named criteria for the goal, not against whether the code ran without error.</td><td>Verify the eval rewards both the right end value and the right sequence of tool calls that produced it.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You wire an agent into your team's support inbox to draft refund replies. It has three tools: <code>get_order(id)</code>, <code>refund_policy_lookup(reason)</code>, and <code>issue_refund(id, amount)</code>. A ticket says "order 88120 arrived broken, want my money back." A good run calls <code>get_order</code>, then <code>refund_policy_lookup("damaged")</code>, then drafts a reply and stops before <code>issue_refund</code> because the policy needs a human approval. You read the run's tool sequence in the log and see it stopped at the right turn, so you ship it behind a one-click approve button.</p>
+    <p data-boundary>The loop trusts every tool result as ground truth. When <code>get_order</code> returns <code>{"error": "order not found"}</code> as a plain string, the model often treats that text as a fact and drafts a reply citing a missing order instead of retrying or escalating. Reading the one-shot happy path as the whole behavior misleads, because the failure modes live in how the model reacts to bad or empty tool results, and only an eval over messy inputs surfaces them.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A goal asks "How many business days until invoice 4471 is overdue, and what is the late fee?" Tools available: <code>lookup_invoice(id)</code> returning a due date and amount, <code>date_diff(start, end)</code> in business days, and <code>calculator(expr)</code>. Walk this case to make tool selection, the loop, and the completion check concrete before coding.</p>
+      <ol>
+        <li>Write the goal as the first message and list the three tools with their argument schemas.</li>
+        <li>Predict turn 1: the model needs the due date and amount, so it should call <code>lookup_invoice("4471")</code>. Append a result with a due date and a 2% late-fee rule.</li>
+        <li>Predict turn 2 and 3: <code>date_diff</code> for the day count, then <code>calculator</code> for the fee. Append each result before re-calling.</li>
+        <li>Name two completion criteria: the final answer states a day count from the right two dates, and the fee equals 2% of the looked-up amount. Score the run against both.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap reads a run that produced output as a run that succeeded. An agent can call tools, return fluent text, and still be wrong because it skipped the lookup and answered from memory, or because it picked a tool that returned plausible-but-irrelevant data.</p>
+    <p><strong>Correction move:</strong> Score every run against named criteria that include the tool sequence, not just the final string. If the eval rewards a correct number but the trace shows the model never called <code>lookup_invoice</code>, the criteria are too weak and a future input will expose the gap.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define the agent loop from memory and apply it to the invoice-plus-tax goal, naming what gets appended after each turn.</li>
+      <li>Explain why a max-turn cap is needed even when every tool works correctly.</li>
+      <li>State what an eval must check beyond the final answer to catch a model that answered from memory instead of calling the lookup tool.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Build a two-tool agent for the invoice-plus-tax goal and show the turn-by-turn trace of tool calls and results.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why the agent stops before <code>issue_refund</code> and how the loop decides a task is done.</li>
+      <li><strong>Transfer:</strong> Original case: the overdue-invoice agent needs lookup, date difference, and calculator tools. Changed case: add <code>lookup_invoice_status</code> with an overlapping description. Invariant: the eval still checks the exact tool sequence. Broken assumption: a correct final number proves the agent selected tools safely.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page trace of an agent built for a real multi-step task from your own work, such as drafting a reply that needs a database lookup and a calculation. State the goal, list the tools with schemas, show the turn-by-turn history, and end with an eval that scores both the final answer and the tool sequence. A strong artifact lets a reader replay each turn and recompute the score.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a working tool-using agent that completes a three-step task and an eval that scores its runs against named criteria.</p>
+    <ol>
+      <li>Pick a real multi-step goal that needs a lookup and a computation, such as "total invoice 4471 plus 8.25% tax." Register two or three tools with names, argument schemas, and one-line descriptions.</li>
+      <li>Write the loop: call the model with the goal and history, branch on tool-call versus final-answer, run the tool, append its result, and re-call. Add a max-turn cap of five.</li>
+      <li>Run the goal and log the full turn-by-turn trace: each tool name, its arguments, and the returned result, ending in the final answer.</li>
+      <li>Write an eval with at least three named criteria: the right tool sequence, the correct final value, and a stop within the turn cap. Run it on the happy path and on one messy input where a tool returns an error string.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your eval scores the happy-path run at or near 1.0 across all three named criteria, and the messy-input run scores lower on the sequence or completion criterion in the way you predicted before running it.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a fourth tool whose description overlaps an existing one, rerun the eval, and measure how much the tool-selection criterion drops, then tighten the descriptions until it recovers.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Tool schemas</td><td>Two or three tools have clear names, argument schemas, and non-overlapping descriptions.</td></tr>
+          <tr><td>Loop trace</td><td>The run logs every tool name, argument object, returned result, and final answer.</td></tr>
+          <tr><td>Happy-path eval</td><td>The expected tool sequence, final value, and stop-within-cap criteria score near 1.0.</td></tr>
+          <tr><td>Messy input</td><td>A tool error string lowers the predicted criterion instead of producing an invented answer.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The agent got the final number once."</p>
+      <p><strong>Repair:</strong> If the sequence is unscored, add the expected trace to the eval and rerun both happy and error cases.</p>
+    </div>
+  </section>
+</article>

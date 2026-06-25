@@ -1,0 +1,249 @@
+<header class="module-header">
+  <p class="module-eyebrow">Advanced 4</p>
+  <h1 id="main-heading">Representation Learning Audit</h1>
+  <p class="module-lede">
+    Use information theory to inspect what a learned representation keeps,
+    compresses, and discards.
+  </p>
+</header>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>The input X passes through a learned embedding Z. A good Z keeps the information the task target Y needs and drops the nuisance N. The audit reads two numbers off the picture: <code>I(Z;Y)</code>, which you want high, and <code>I(Z;N)</code>, which you want near zero.</p>
+    <p data-example>The career center embeds student resumes to rank internship fit, so Y is the fit score. You want Z to keep what makes a strong candidate while forgetting the applicant's home zip code, which is the nuisance N. If a probe recovers the zip code from Z, the model is ranking fit on a clue it should have thrown away.</p>
+    <p data-metaphor>Z is the one-line note a TA writes at the top of your exam. A good note keeps every clue the grader needs, the part that maps to Y, while saying nothing about your handwriting or the coffee stain, the part that maps to N. Auditing means checking what survived that squeeze.</p>
+    <p data-test>Train a probe to predict the nuisance N from Z and watch its accuracy. Hand the model more data or a larger probe, and if the nuisance accuracy climbs while the task accuracy holds flat, Z is leaking information it was supposed to discard.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a4-representation-audit.png" alt="Input X feeds a learned embedding Z, which branches to the task target Y with high mutual information and to the nuisance N with mutual information driven toward zero">
+    <figcaption>An audit map for a learned representation: input X feeds embedding Z, which should keep <code>I(Z;Y)</code> high for the target while driving <code>I(Z;N)</code> toward zero for the nuisance.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Variables</h2>
+  <p>
+    A representation audit starts by naming variables:
+  </p>
+  <table>
+    <thead><tr><th>Variable</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><code>X</code></td><td>Input data.</td></tr>
+      <tr><td><code>Z</code></td><td>Learned representation or embedding.</td></tr>
+      <tr><td><code>Y</code></td><td>Task-relevant target.</td></tr>
+      <tr><td><code>N</code></td><td>Nuisance factor that should be ignored.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Audit questions</h2>
+  <ul>
+    <li>Does <code>Z</code> preserve information about <code>Y</code>?</li>
+    <li>Does <code>Z</code> discard irrelevant information about <code>X</code>?</li>
+    <li>Does <code>Z</code> accidentally preserve sensitive or nuisance information?</li>
+    <li>Which invariances are desired, and which are harmful?</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Practical proxy tests</h2>
+  <p>
+    Exact mutual information is hard in high dimensions. Use proxy tasks:
+    predict <code>Y</code> from <code>Z</code>, predict nuisance variables from
+    <code>Z</code>, compress <code>Z</code>, and compare performance under
+    perturbations.
+  </p>
+</section>
+
+<section>
+  <h2>Worked audit example</h2>
+  <p>
+    For a support-ticket embedding, <code>Y</code> might be routing category and
+    <code>N</code> might be customer region. If the embedding predicts region
+    extremely well but region should not affect routing, the representation may
+    encode a shortcut. That shortcut can produce brittle behavior when traffic
+    shifts.
+  </p>
+</section>
+
+<section>
+  <h2>Audit output</h2>
+  <ul>
+    <li>A variable map for <code>X</code>, <code>Z</code>, <code>Y</code>, and nuisance variables.</li>
+    <li>Two probe tasks: one for target preservation and one for unwanted leakage.</li>
+    <li>A perturbation test showing whether irrelevant changes move the embedding too much.</li>
+    <li>A recommendation: compress more, change training data, add invariance, or accept the trade-off.</li>
+  </ul>
+</section>
+
+
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>The career center trains an embedding of student resumes to rank internship fit, which is the target Y. Audit it by probing whether that same Z can recover an applicant's home zip code, which is the nuisance N. If the probe succeeds, the model is ranking on a shortcut that collapses the year the applicant pool shifts toward new neighborhoods.</p>
+    <p data-boundary>The metaphor stops where Y and N stop being independent. If well-resourced zip codes also tend to produce stronger resumes, a probe can recover the zip code from any embedding that captures real fit, and the leakage you measure is partly the signal you wanted to keep. At that point a single nuisance probe no longer tells you whether Z learned a shortcut or learned the task.</p>
+  </section>
+
+<section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">What did embedding <code>Z</code> keep about target <code>Y</code> and nuisance <code>N</code>?</p>
+      <ul class="card-points"><li>Two embeddings can score identically today</li><li>One secretly encodes future-breaking nuisance <code>N</code></li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Good <code>Z</code> keeps <code>Y</code> and forgets <code>N</code></p>
+      <ul class="card-points"><li>Sufficient note for the task</li><li>Forgetful note about irrelevant detail</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Audit <code>Z</code> with two mutual-information scores</p>
+      <ul class="card-points"><li><code>I(Z;Y)</code> measures target information</li><li><code>I(Z;N)</code> measures nuisance leakage</li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead"><code>I(A;B)</code> tracks uncertainty reduction in bits</p>
+      <ul class="card-points"><li>Push <code>I(Z;Y)</code> toward <code>H(Y)</code></li><li>Push <code>I(Z;N)</code> toward zero</li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Two-bit <code>X</code> separates target and nuisance cleanly</p>
+      <ul class="card-points"><li>Full copy: <code>I(Z;Y)=1</code> and <code>I(Z;N)=1</code></li><li>Keep first bit: <code>I(Z;Y)=1</code>, <code>I(Z;N)=0</code></li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Correlated <code>Y</code> and <code>N</code> break clean invariance</p>
+      <ul class="card-points"><li>Discarding <code>N</code> may erase part of <code>Y</code></li><li>Weak probes can miss leakage</li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain a representation audit using I(Z;Y) as the sufficiency you want kept and I(Z;N) as the leakage you want removed. Name the two probe tasks that estimate them and the perturbation test that checks invariance. Sentence five must say why a single passing probe is not proof that the nuisance was truly discarded.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+  <h2>How to reason about this</h2>
+  <div class="callout callout-note">
+    <p class="callout-title">Expert Check</p>
+    <p>
+      For <strong>Representation Learning Audit</strong>, name the two mutual-information quantities I(Z;Y) and I(Z;N),
+      the probe task that estimates each, and one condition (such as Y and N being correlated) under which a clean
+      nuisance probe still fails to guarantee the leakage is gone.
+    </p>
+  </div>
+  <div class="callout callout-tip">
+    <p class="callout-title">Study Move</p>
+    <p>
+      Build the audit worksheet once: list X, Z, Y, and N for a model you know, write the target probe and the
+      leakage probe, then run a perturbation test and predict whether the embedding moves more than it should before
+      you look at the result.
+    </p>
+  </div>
+  <h3>Check your understanding</h3>
+  <ul>
+    <li>Which mutual-information quantity should an audit drive up, and which should it drive down?</li>
+    <li>Why does a leakage probe failing to recover N count as evidence rather than proof?</li>
+    <li>What happens to the goal "keep <code>I(Z;Y)</code> high, push <code>I(Z;N)</code> to zero" once Y and N become correlated?</li>
+  </ul>
+  <h3>Show you understand</h3>
+  <p>
+    Pick a model you know, name its X, Z, Y, and N, then write the target probe and the leakage probe you would run on Z. State what <code>I(Z;Y)</code> and <code>I(Z;N)</code> would read in the ideal case, and give one perturbation whose effect on the embedding would reveal a missing invariance.
+  </p>
+</section>
+
+<section class="build-project" data-build-project>
+  <h2>Build it yourself</h2>
+  <p class="project-goal">Audit a representation you can compute by hand: measure how much an embedding keeps about the target and how much it leaks about a nuisance.</p>
+  <ol>
+    <li>Collect 30 of your own playlists tracks as rows. For each track record the target Y you care about, say skip-or-keep, and a nuisance N you want ignored, say the hour you added it bucketed into morning or night. Build a one-feature embedding Z, for example genre coarsened to pop or not-pop.</li>
+    <li>Estimate <code>I(Z;Y) = H(Y) - H(Y|Z)</code> and <code>I(Z;N) = H(N) - H(N|Z)</code> from the counts. Tally the joint table, turn counts into probabilities, and plug into the entropy sums for each term.</li>
+    <li>Predict which probe wins before you compute: write down whether genre tells you more about skip-or-keep or about time-of-day, then check the two mutual-information numbers against that guess.</li>
+    <li>Sanity-check against the two-bit anchor: build a tiny Z that copies your target column exactly and confirm <code>I(Z;Y)</code> equals <code>H(Y)</code> and a Z that ignores it reads <code>I(Z;Y) = 0</code>.</li>
+  </ol>
+  <p class="project-check"><strong>You have it when</strong> a target-copying Z reads <code>I(Z;Y) = H(Y)</code> and <code>I(Z;N)</code> near zero for an independent nuisance, and your real one-feature Z reports a higher mutual information with whichever variable your guess named.</p>
+  <p class="project-stretch"><strong>Push further:</strong> replace the hand count with a logistic-regression probe on a real embedding and confirm probe accuracy rises when measured <code>I(Z;N)</code> rises.</p>
+  <div class="self-check">
+    <h3>Self-check</h3>
+    <table class="rubric">
+      <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+      <tbody>
+        <tr><td>Variables</td><td><code>Z</code>, target <code>Y</code>, and nuisance <code>N</code> are defined from the same rows.</td></tr>
+        <tr><td>Target retention</td><td><code>I(Z;Y)</code> rises when <code>Z</code> copies target-relevant structure.</td></tr>
+        <tr><td>Leakage measure</td><td><code>I(Z;N)</code> is reported and interpreted as nuisance recoverability.</td></tr>
+        <tr><td>Invariant check</td><td>A perturbation is named that should leave <code>Z</code> stable.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+    <p><strong>Weak answer:</strong> "The embedding keeps useful information."</p>
+    <p><strong>Repair:</strong> If retention or leakage is vague, rebuild the two joint tables <code>(Z,Y)</code> and <code>(Z,N)</code> and state the probe each one supports.</p>
+  </div>
+</section>
+
+<section class="module-check-pack">
+  <h2>Module check</h2>
+  <p>These questions test why the audit quantities behave as they do and what changes when the assumptions shift.</p>
+  <div class="quiz" data-quiz-id="a4-representation-audit-q1">
+    <p class="quiz-q">An embedding Z predicts the routing category Y perfectly but also predicts customer region N nearly perfectly, even though region should not drive routing. What does this most likely indicate?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Z is optimally compressed because it captures everything about X.</li>
+      <li data-correct="true">Z has learned a shortcut on N that will likely break when regional traffic shifts.</li>
+      <li data-correct="false">High I(Z;N) is harmless as long as I(Z;Y) is also high.</li>
+    </ul>
+    <div class="quiz-explain">High leakage of a nuisance the task should ignore signals a shortcut that fails under distribution shift.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a4-representation-audit-q2">
+    <p class="quiz-q">For X = two independent bits with Y = the first bit and N = the second bit, a representation Z that keeps only the first bit gives which mutual-information pair?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">I(Z;Y)=1 and I(Z;N)=1, since Z is derived from X.</li>
+      <li data-correct="true">I(Z;Y)=1 and I(Z;N)=0, since Z carries the target bit and none of the nuisance bit.</li>
+      <li data-correct="false">I(Z;Y)=0 and I(Z;N)=1, since dropping a bit destroys target information.</li>
+    </ul>
+    <div class="quiz-explain">Keeping exactly the target bit preserves one bit about Y and reveals nothing about the independent nuisance bit.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a4-representation-audit-q3">
+    <p class="quiz-q">A leakage probe trained to predict nuisance N from Z achieves no better than chance. Why is this not proof that Z has discarded N?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">A stronger probe, more data, or correlated features could still recover N, so the result is a lower bound on what is hidden, not a guarantee.</li>
+      <li data-correct="false">Probes measure I(Z;Y) directly, so they say nothing about N at all.</li>
+      <li data-correct="false">Chance-level accuracy proves I(Z;N) is exactly zero by definition.</li>
+    </ul>
+    <div class="quiz-explain">A single weak probe failing is evidence about that probe, not a proof that the information is absent from Z.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a4-representation-audit-q4">
+    <p class="quiz-q">When the target Y and nuisance N are strongly correlated in the data, what goes wrong with the goal "keep I(Z;Y) high while pushing I(Z;N) to zero"?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">The two goals become identical, so optimizing one optimizes the other.</li>
+      <li data-correct="true">Removing all of N can also erase shared information about Y, forcing a trade-off rather than a clean separation.</li>
+      <li data-correct="false">Correlation makes mutual information undefined, so the audit cannot be run.</li>
+    </ul>
+    <div class="quiz-explain">Shared information between Y and N means you cannot fully discard N without sacrificing some of Y.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a4-representation-audit-q5">
+    <p class="quiz-q">In the audit, what is the perturbation test specifically designed to reveal?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Whether Z can be compressed to fewer dimensions without retraining.</li>
+      <li data-correct="true">Whether irrelevant changes to the input move the embedding more than they should, exposing missing invariance.</li>
+      <li data-correct="false">Whether the target probe and leakage probe use the same architecture.</li>
+    </ul>
+    <div class="quiz-explain">Perturbing nuisance factors and watching Z move tests whether the representation is invariant to changes it should ignore.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a4-representation-audit-q6">
+    <p class="quiz-q">An audit finds I(Z;Y) is high but the target probe accuracy drops sharply under a perturbation that should be irrelevant. Which recommendation best matches this finding?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">Add invariance to that perturbation (or change training data), because Z is keeping a fragile, nuisance-sensitive feature.</li>
+      <li data-correct="false">Compress Z further, since high I(Z;Y) means it already has too much capacity.</li>
+      <li data-correct="false">Accept the trade-off, because a high I(Z;Y) score makes perturbation behavior irrelevant.</li>
+    </ul>
+    <div class="quiz-explain">Sensitivity to an irrelevant perturbation points to a missing invariance, which targeted training or data changes can fix.</div>
+  </div>
+</section>

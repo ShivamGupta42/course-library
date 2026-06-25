@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="a5-modern-physics">
+  <h1>Condensed, Nuclear, and Particle Survey</h1>
+  <p class="lede">This module teaches you to map modern physics questions to scales, probes, and conservation laws, so you can predict what an experiment reveals at each scale.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Modern physics works across three length scales. Condensed matter studies how electrons fill energy bands in a solid, nuclear physics studies how protons and neutrons bind under the strong force at the femtometer scale, and particle physics probes the constituents that conservation laws and symmetries constrain. Pick the scale, name the probe, and the conserved quantity tells you what the experiment can and cannot reveal.</p>
+    <p data-example>Shine light of varying photon energy on a silicon solar cell on the engineering quad. Below the band gap near <code>1.1 eV</code> the photons pass through and generate no current, because no filled-band electron can absorb that energy and reach the empty conduction band. Raise the photon energy past the gap and current appears. The same gap that sets the cell's threshold also sets why silicon looks opaque to visible light but transparent to infrared.</p>
+    <p data-metaphor>An energy band gap acts like a step between two crowded staircases. Electrons fill the lower flight to the brim, and the gap is the empty riser they must clear to reach the upper flight where they move freely and carry current.</p>
+    <p data-test>Replace silicon with a metal, where the conduction band is partly filled and the gap vanishes. Predict the result: electrons sit at the top of the filled states with empty states immediately above, so even tiny energies move them and the material conducts at any photon energy.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a5-modern-physics.png" alt="Three length scales of modern physics: electron energy bands in a solid at the nanometer scale, a bound nucleus of protons and neutrons at the femtometer scale, and quarks inside particles probed by scattering">
+    <figcaption>The three scales of this survey: electron energy bands set conduction in solids, the strong force binds nucleons in the nucleus, and conservation laws constrain particle interactions.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Conductor, insulator, semiconductor: what decides the difference?</p>
+      <ul class="card-points">
+        <li>Same atoms can share a lattice.</li>
+        <li>Allowed electron energies decide behavior.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Periodic lattices broaden atomic levels into bands and gaps.</p>
+      <ul class="card-points">
+        <li>Electrons fill bands from bottom up.</li>
+        <li>Partly filled bands conduct; wide gaps insulate.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Periodic potential, Pauli exclusion, and electron count set bands.</p>
+      <ul class="card-points">
+        <li>Fill states until electrons run out.</li>
+        <li>Fermi level position decides conduction.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Band gap <code>E_g</code> competes with excitation energy.</p>
+      <ul class="card-points">
+        <li>Photons need <code>hf ≥ E_g</code>; carriers follow <code>exp(-E_g / 2kT)</code>.</li>
+        <li>Metals: <code>0</code>; semiconductors: <code>0.1</code>-<code>3 eV</code>; insulators: above <code>4 eV</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Silicon has <code>E_g = 1.1 eV</code> at room temperature.</p>
+      <ul class="card-points">
+        <li>Room-temperature factor: <code>kT = 0.025 eV</code>; <code>exp(-22) ≈ 3 × 10⁻¹⁰</code>.</li>
+        <li><code>1100 nm</code> photon marks the absorption edge.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Pairing or strong correlations break independent-electron bands.</p>
+      <ul class="card-points">
+        <li>Superconductors pair through lattice vibrations.</li>
+        <li>Electron repulsion opens missed gaps.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why band structure decides conduction, how the band gap sets the absorption edge, what the Fermi level marks, and how doping shifts carrier density. Sentence five names a case, such as superconductivity, where the independent-electron band picture fails.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Fix the length scale first, then the probe, then the conserved quantity. A solid asks about band filling at the electron-volt scale, a nucleus asks about binding energy per nucleon at the mega-electron-volt scale, and a particle reaction asks which of charge, baryon number, and lepton number the interaction conserves.</p>
+        <p><strong>Representation:</strong> Sketch a band diagram for solids, a binding-energy curve for nuclei, or a conservation ledger for particle reactions before computing.</p>
+        <p><strong>Evidence check:</strong> Confirm units, check a limiting case such as a metal at zero gap, and verify each conserved quantity balances on both sides of a reaction.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in short cycles: state the band gap of one material from memory, compute one absorption edge, then change the material and predict whether it conducts.</p>
+        <p><strong>Show you understand:</strong> You can predict whether a proposed particle reaction is allowed by checking conservation laws, without looking up the answer.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>This survey rests on three ideas, one per scale: band structure in solids, nuclear binding in the nucleus, and conservation laws in particle reactions. Learn each as a connected system of definition, representation, calculation, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>band structure</td><td>Predict whether a solid conducts by locating the Fermi level relative to the band gap, then read the absorption edge from <code>E_g</code>.</td><td>Confirm a metal has zero gap, a semiconductor a small gap, and that the absorption edge matches <code>hf = E_g</code>.</td></tr>
+<tr><td>nuclear binding</td><td>Compare binding energy per nucleon across nuclei to predict whether fusion or fission releases energy.</td><td>Check that the binding curve peaks near iron-56 and that mass defect times <code>c²</code> matches the released energy.</td></tr>
+<tr><td>conservation laws</td><td>Test whether a particle reaction is allowed by balancing charge, baryon number, and lepton number on both sides.</td><td>Confirm every conserved quantity balances and that energy and momentum can be satisfied at once.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>The smoke detector in your dorm hallway uses americium-241, a nuclear alpha emitter. Its alpha particles ionize the air in a small chamber so a steady current flows, and smoke particles disrupt that current to trigger the alarm. The source lasts for years because americium-241 has a half-life near 432 years, so its activity barely changes over the detector's lifetime. The same nuclear decay law that sets carbon-dating timescales sets why this source stays reliable.</p>
+    <p data-boundary>Band gap and decay rate describe different scales, and borrowing intuition across them misleads. A small nuclear binding energy per nucleon does not mean a nucleus decays fast, because decay rate depends on barrier tunneling and available decay channels, not on binding energy alone. Iron-56 has the highest binding energy per nucleon yet many less-bound nuclei are stable, so reading stability straight off the binding curve gives wrong answers.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A red laser pointer emits light at <code>650 nm</code>. You want to know whether a photodiode made of a material with band gap <code>1.4 eV</code> can detect it. Work the case to make band structure operational before reaching for a formula sheet.</p>
+      <ol>
+        <li>Name the system and the conserved quantity: a photon carries energy <code>hf</code>, and detection requires that energy to lift an electron across the gap, so energy conservation governs the threshold.</li>
+        <li>Choose the representation: draw a band diagram with the filled valence band, the empty conduction band, and the <code>1.4 eV</code> gap between them.</li>
+        <li>Apply the model: compute the photon energy <code>E = hc/λ = 1240 eV·nm / 650 nm ≈ 1.9 eV</code>, which exceeds the gap.</li>
+        <li>Audit the result: since <code>1.9 eV > 1.4 eV</code>, the photodiode detects the red light. Check the limiting case where a longer infrared wavelength drops below <code>1.4 eV</code> and detection stops.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is assuming a photon with more total energy than the band gap always gets absorbed. A semiconductor absorbs a photon only when a single photon carries at least <code>E_g</code>. Two infrared photons that together exceed the gap do not add up to free an electron in ordinary absorption, because each photon interacts with one electron at a time.</p>
+    <p><strong>Correction move:</strong> Write the per-photon energy <code>hf</code> first and compare it to <code>E_g</code> directly, rather than summing the energy of many photons in the beam.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Explain why a metal conducts at any temperature while a wide-gap insulator does not, using the position of the Fermi level.</li>
+      <li>Describe how binding energy per nucleon decides whether fusing two light nuclei releases energy.</li>
+      <li>Give a particle reaction that conserves charge but violates baryon number, and explain why it cannot occur.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Compute the longest wavelength a semiconductor with <code>E_g = 0.7 eV</code> can absorb, using <code>λ = hc/E_g</code>, and show the unit check.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why iron-56 sits at the peak of the binding-energy curve and what that means for stellar fusion.</li>
+      <li><strong>Transfer:</strong> Change the gap from <code>1.1 eV</code> to <code>3 eV</code> and explain how the absorption edge, the material's color, and its use as a solar cell shift.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact that spans the three scales: a band diagram with one material's gap and absorption edge, a binding-energy point near iron-56, and one allowed and one forbidden particle reaction with conservation laws checked. A strong artifact lets you predict a new case at each scale without re-deriving the setup.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Measure the band gap of a light-emitting diode by finding the turn-on voltage where it first begins to glow, then compare your result to the photon energy of its color.</p>
+    <ol>
+      <li>Gather LEDs of different colors, a variable voltage source, a resistor, and a voltmeter. Record the emitted color, which fixes the dominant wavelength.</li>
+      <li>Raise the voltage slowly across each LED and read the voltage at which it first emits visible light. That turn-on voltage <code>V_on</code> estimates the band gap through <code>E_g ≈ eV_on</code>.</li>
+      <li>Predict the photon energy from the color using <code>E = hc/λ = 1240 eV·nm / λ</code>, then check it against your measured <code>eV_on</code> for each LED.</li>
+      <li>Sanity-check against the limiting case: a red LED near <code>650 nm</code> should give about <code>1.9 eV</code> and a blue LED near <code>470 nm</code> about <code>2.6 eV</code>, so blue must turn on at a higher voltage than red.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your measured turn-on voltages rank the LEDs in the same order as their photon energies, with blue highest and red lowest, and each <code>eV_on</code> lands within a few tenths of an electron-volt of <code>hc/λ</code>.</p>
+    <p class="project-stretch"><strong>Push further:</strong> cool one LED with ice and remeasure the turn-on voltage, then explain the small shift using how the band gap changes with temperature.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>LED data</td><td>Color, estimated wavelength, turn-on voltage, and resistor value are recorded.</td></tr>
+          <tr><td>Energy comparison</td><td><code>eV_on</code> is compared with <code>hc/lambda</code> in electron volts.</td></tr>
+          <tr><td>Ranking</td><td>Blue LEDs require higher voltage than red LEDs and the result explains why.</td></tr>
+          <tr><td>Temperature check</td><td>The cooled-LED stretch names band-gap shift as the changed quantity.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "Blue needs more voltage because it looks brighter."</p>
+      <p><strong>Repair:</strong> If color is not converted to photon energy, compute <code>1240 eV nm / lambda</code> before comparing LEDs.</p>
+    </div>
+  </section>
+</article>

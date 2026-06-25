@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="06-repeated-games">
+  <h1>Repeated Games</h1>
+  <p class="lede">When the same game repeats, a player weighs a one-shot gain against the future a deviation destroys. The discount factor <code>&delta;</code> sets that weight, and it decides whether cooperation survives.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>In a one-shot game, a player grabs the best move and walks away. Repeat the game and each player carries a threat into the future: cheat once and the partner switches to punishment forever. The grab pays off only if today's extra beats every future round it costs you, weighted by <code>&delta;</code>.</p>
+    <p data-example>Two roommates split cleaning every week. Each could skip and let the other carry the load, but the partner can refuse to clean for the rest of the term. If both expect the arrangement to last, the threat of months of mess keeps them both scrubbing.</p>
+    <p data-metaphor>The discount factor <code>&delta;</code> is the exchange rate between a payoff today and the same payoff next round. A patient player with <code>&delta;</code> near 1 values next week almost as much as now, so the punishment threat carries real weight. An impatient player with <code>&delta;</code> near 0 cashes out today.</p>
+    <p data-test>Drop <code>&delta;</code> below the cooperation threshold and watch the prediction flip: the one-shot temptation now outweighs the discounted stream of future losses, so the trigger strategy stops holding and both players defect.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/06-repeated-games.png" alt="A payoff matrix comparing the one-shot defection gain against the discounted stream of future cooperation payoffs lost to a trigger strategy, with the critical discount factor marked">
+    <figcaption>Cooperate forever or grab once and face punishment forever: the trigger strategy holds when the discounted future <code>&delta;/(1-&delta;)</code> outweighs the one-shot gain.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">When does repeated Prisoner's Dilemma sustain cooperation?</p>
+      <ul class="card-points">
+        <li>One-shot dominance makes both players defect.</li>
+        <li>Real partners still cooperate for years.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Today's defection gain competes with future punishment losses.</p>
+      <ul class="card-points">
+        <li>Grab now, partner punishes from then on.</li>
+        <li>Compare one gain with a loss stream.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Stage payoffs, <code>&delta;</code>, strategy, and deviation drive repetition.</p>
+      <ul class="card-points">
+        <li><code>&delta;</code> converts future payoffs to present value.</li>
+        <li>Trigger strategy: cooperate until defection, then defect forever.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Cooperation holds when punishment value beats one-shot gain.</p>
+      <ul class="card-points">
+        <li><code>g &le; &delta;L/(1-&delta;)</code> gives critical <code>&delta;*</code>.</li>
+        <li>Above <code>&delta;*</code>, trigger strategy is subgame-perfect.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Prisoner's Dilemma: 3 cooperate, 1 defect, 5 exploit.</p>
+      <ul class="card-points">
+        <li>Gain <code>5-3=2</code>; punishment loss <code>3-1=2</code>.</li>
+        <li><code>2 &le; 2&delta;/(1-&delta;)</code>, so <code>&delta; &ge; 0.5</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Known final rounds unravel cooperation backward.</p>
+      <ul class="card-points">
+        <li>Last round is one-shot, so both defect.</li>
+        <li>Folk theorem needs infinite or uncertain horizon.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why an infinitely repeated game supports cooperation that the one-shot game cannot, using the discount factor, the trigger strategy, and the critical <code>&delta;*</code>. Sentence five names a case where backward induction breaks the result.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Compare one-shot temptation with discounted future punishment or reputation value.</p>
+        <p><strong>Representation:</strong> Build a payoff table, game tree, belief table, mechanism rule, or welfare comparison before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Verify players, actions, information, timing, payoff comparisons, unilateral deviations, and incentive compatibility.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: model the game, solve the equilibrium or incentive claim, then change one assumption and predict the new behavior.</p>
+        <p><strong>Show you understand:</strong> You can explain discount factor with a fresh strategic example and a failed-example boundary case.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The core concepts are discount factor, trigger strategy, folk theorem. Learn them as a chain: model primitives, strategic reasoning, equilibrium or design conclusion, and welfare critique.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>discount factor</td><td>Use discount factor to explain the campus example in plain language, then define it from memory.</td><td>Verify players, beliefs, deviations, and payoff comparisons.</td></tr>
+<tr><td>trigger strategy</td><td>Connect trigger strategy to the example, then name one situation where the analogy stops working.</td><td>Ask what changes if trigger strategy is hidden, noisy, repeated, or strategically manipulated.</td></tr>
+<tr><td>folk theorem</td><td>Connect folk theorem to the example, then name one situation where the analogy stops working.</td><td>Ask what changes if folk theorem is hidden, noisy, repeated, or strategically manipulated.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A study group shares notes before every exam all semester. Any member could free-ride on others' notes while sharing nothing, but the group can cut off a free-rider for every future exam. Because the semester holds many more exams, the discounted value of staying in the group exceeds the one-time gain from hoarding, so members keep sharing.</p>
+    <p data-boundary>The cooperation result rests on an open-ended horizon. Once the last exam is in sight, the future punishment shrinks to nothing and backward induction predicts defection on the final round, which can cascade backward. Reading repeated-game cooperation as automatic ignores that the threat only binds while enough valuable rounds remain.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Use two roommates deciding whether to clean, two teams splitting project work, or clubs bidding for the same room to model repeated games. Use this small case to make discount factor, trigger strategy, folk theorem visible before solving.</p>
+      <ol>
+        <li>Name the players, actions, information, timing, and payoff-relevant outcomes.</li>
+        <li>Choose a representation: payoff matrix, game tree, type table, matching instance, mechanism rule, or network diagram.</li>
+        <li>Apply the strategic model: compare one-shot temptation with discounted future punishment or reputation value.</li>
+        <li>Audit the answer by checking deviations, beliefs, equilibrium stability, welfare, and distributional effects.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is saying repetition creates cooperation without pricing the future punishment. A patient player may cooperate, but an impatient player defects when the one-shot gain is larger than the discounted loss from punishment.</p>
+    <p><strong>Correction move:</strong> Write the inequality comparing the one-shot gain to the discounted punishment stream, then test one delta below the cutoff.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define discount factor from memory and give a strategic example.</li>
+      <li>Explain how the idea of trigger strategy changes the incentive analysis.</li>
+      <li>Describe a case where folk theorem would mislead you if payoffs or information changed.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Compute the critical discount factor for a trigger strategy in the Prisoner's Dilemma stage game.</li>
+      <li><strong>Conceptual:</strong> Explain why an uncertain future can make a costly punishment credible today.</li>
+      <li><strong>Transfer:</strong> Start from infinite trigger-strategy cooperation, then announce a known final round; the invariant is best response in each remaining subgame, while the broken assumption is that punishment can always continue into the future.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page repeated-game analysis: stage-game payoffs, trigger strategy, incentive inequality, and the delta cutoff where cooperation fails. A strong artifact shows how one lower continuation value breaks the cooperative equilibrium.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Find the critical discount factor for a repeated cooperation you actually take part in, and predict whether cooperation should hold.</p>
+    <ol>
+      <li>Pick a recurring two-party arrangement you can observe, such as splitting chores with a roommate or trading shifts with a coworker. Estimate the per-round payoffs: what each side gains from cooperating, from defecting on a cooperator, and from mutual defection.</li>
+      <li>Compute the one-shot defection gain <code>g</code> and the per-round punishment loss <code>L</code>, then solve <code>g = &delta;L/(1-&delta;)</code> for the critical <code>&delta;* = g/(g+L)</code>.</li>
+      <li>Estimate the real <code>&delta;</code> from how long the arrangement is likely to last and how much the participants value the future, then predict cooperation if <code>&delta; &gt; &delta;*</code> and breakdown otherwise.</li>
+      <li>Check the limiting case: set <code>&delta; = 0</code> and confirm your formula predicts the one-shot outcome where defection dominates.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your <code>&delta;*</code> lands between 0 and 1, the <code>&delta; = 0</code> case reduces to one-shot defection, and your predicted outcome matches what the two parties actually do.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a small probability that each round is the last and show how the effective discount factor becomes <code>&delta;p</code>, raising the bar cooperation must clear.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Stage game</td><td>The one-shot cooperation, defection, temptation, and punishment payoffs are stated.</td></tr>
+          <tr><td>Incentive inequality</td><td>The one-shot gain is compared with the discounted future punishment loss.</td></tr>
+          <tr><td>Horizon logic</td><td>The artifact explains why an infinite or uncertain horizon differs from a known final round.</td></tr>
+          <tr><td>Threshold test</td><td>A lower discount factor or continuation probability breaks cooperation at the predicted cutoff.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including Incentive inequality.</p>
+      <p><strong>Weak answer:</strong> "People cooperate because they will see each other again."</p>
+      <p><strong>Repair:</strong> If Threshold test is missing, compute the minimum delta and redo the conclusion for one value below it.</p>
+    </div>
+  </section>
+</article>

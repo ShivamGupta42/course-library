@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="a6-final-project">
+  <h1>Computer Science Final Project</h1>
+  <p class="lede">This module teaches you to deliver software, a paper, or a rigorous engineering case study. You treat the capstone as a contract: a scoped claim, evidence that the claim holds, and a defense that survives questioning.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A final project is a claim plus its proof. The <strong>proposal</strong> states what you will build and how you will know it works. The <strong>evidence</strong> shows it works against that bar. The <strong>defense</strong> answers why the evidence is enough. The diagram traces that path from proposal to defense.</p>
+    <p data-example>You propose a course-registration tool that loads 5,000 sections in under two seconds. Your proposal fixes that number as the acceptance bar. During the term you collect timing logs as evidence. At the defense you explain why 2,000 measured runs averaging 1.6 seconds settle the claim, and why the one 3-second outlier came from a cold cache.</p>
+    <p data-metaphor>A final project works like a unit test for a whole semester of work. The proposal writes the assertion, the build supplies the code under test, and the defense is the test run that either passes or fails in front of a grader who can read the trace.</p>
+    <p data-test>Drop the measurable bar from your proposal and keep only "make it fast." Now no run can pass or fail, the evidence proves nothing, and the defense turns into opinion. A claim you cannot falsify is a claim you cannot defend.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a6-final-project.png" alt="A capstone pipeline carrying a scoped proposal through a build, into collected evidence, and out to a defense that confirms the original claim">
+    <figcaption>A capstone moves a scoped, measurable claim through the build and the evidence into a defense that confirms it.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How do you prove semester work met its claim?</p>
+      <ul class="card-points">
+        <li>"Build a chat app" is vague</li>
+        <li>Evidence must be reproducible</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">One falsifiable numeric claim drives the defense</p>
+      <ul class="card-points">
+        <li>Build the smallest thing that can meet it</li>
+        <li>Measurements show met or missed bar</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Scope contract, milestones, evidence log, and failure analysis</p>
+      <ul class="card-points">
+        <li>Name inputs, outputs, acceptance bar</li>
+        <li>Measure tests, benchmarks, or proof</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Acceptance contract fixes pass/fail before the build</p>
+      <ul class="card-points">
+        <li><code>pass(result) = true or false</code></li>
+        <li>Grader runs predicates against evidence</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Playlist search over 10,000 tracks under 100 ms</p>
+      <ul class="card-points">
+        <li>Run 500 measured queries</li>
+        <li>95th percentile: 80 ms passes; 140 ms fails</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Measured scale limits the defended claim</p>
+      <ul class="card-points">
+        <li>10,000-track pass may fail at 10 million</li>
+        <li>Input shape, concurrency, or data scale can shift</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain a final project using proposal, evidence, and defense. State the falsifiable claim, the acceptance bar, the measurement that tests it, and how the defense reads that measurement. Sentence five names a scale or input change that would void your evidence.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Read three linked artifacts at once: the scope contract with its acceptance bar, the evidence log that tests that bar, and the failure analysis that marks where the claim stops holding. A defensible project keeps all three pointing at the same predicate.</p>
+        <p><strong>Representation:</strong> Build an acceptance contract, a milestone plan, and an evidence log before you write the report.</p>
+        <p><strong>Evidence check:</strong> Use tests, benchmarks, profiling, invariants, and documented failure cases tied to the bar you set in the proposal.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Keep one project claim in your head and recompute its acceptance predicate from memory. State the bar, the measurement, and the pass condition fast, then change one input scale and predict whether the evidence still defends the claim.</p>
+        <p><strong>Show you understand:</strong> You can turn a fresh feature idea into a falsifiable claim and an acceptance bar without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are proposal, evidence, defense. Learn them as a connected system: a scoped claim, the measurements that test it, and the argument that the measurements suffice.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>proposal</td><td>State one falsifiable claim with an acceptance bar a grader can run.</td><td>Ask whether a single failing measurement could disprove the claim. If not, the bar is too vague.</td></tr>
+<tr><td>evidence</td><td>Collect tests, benchmarks, or a proof that evaluate the acceptance predicate.</td><td>Ask whether someone else could reproduce the measurement from your logs and reach the same verdict.</td></tr>
+<tr><td>defense</td><td>Read the evidence back against the bar and account for every miss.</td><td>Ask what changes to input scale or concurrency would void the evidence and whether you tested near those limits.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A senior team ships a course-registration scraper and claims it pulls a full catalog in under 30 seconds. They log 50 runs averaging 22 seconds and present that table at the demo. The number turns a vague "it's fast" into a claim the grader checks live.</p>
+    <p data-boundary>Evidence holds only at the scale you measured. A scraper that clears its bar on one term's catalog can miss it when a registrar doubles the section count, so a passing demo does not certify the claim outside the tested range. Reading one good run as proof of general performance overstates what the evidence shows.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> You ground a final project in a food-order queue for a campus cafe. Make proposal, evidence, and defense visible before you build.</p>
+      <ol>
+        <li>Name the claim: the queue serves 200 orders an hour with no order waiting more than five minutes. State what stays fixed and what a grader needs to see to accept it.</li>
+        <li>Choose the representation: a queue model with arrival rate, service rate, and a wait-time invariant, labeled with the cafe's real numbers.</li>
+        <li>Apply the model: simulate or load-test 200 orders, log each wait time, and evaluate the five-minute predicate against the run.</li>
+        <li>Audit the result with the worst-case wait, a profile of the bottleneck stage, and one failure case where a lunch rush breaks the bar.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating the proposal as a topic list instead of a set of falsifiable claims. "Build a chat app" names a subject; it states no bar a grader can fail.</p>
+    <p><strong>Correction move:</strong> Write the vague goal first, then rewrite it as a predicate with a number and a measurement that tells pass from fail.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>State a final-project claim as a falsifiable predicate and name the measurement that tests it.</li>
+      <li>Explain how missing the acceptance bar changes what you present at the defense.</li>
+      <li>Describe a scale change that would void evidence you collected and force a new measurement.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Write a scope contract for one feature with inputs, outputs, and a measurable acceptance bar, then list the evidence that tests it.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why a claim without a falsifiable bar cannot be defended.</li>
+      <li><strong>Transfer:</strong> Start with the scraper claim that passed on 10,000 catalog rows, change the surface case to 10 million rows, keep the invariant that the acceptance bar decides pass or fail, and name the broken assumption that evidence transfers beyond measured scale.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page capstone contract with four parts: the falsifiable claim and its acceptance bar, the milestone plan, the evidence log, and the failure analysis. A strong artifact lets a grader run your acceptance predicate against your evidence and reach your verdict.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Turn one feature idea into a defensible capstone slice: a falsifiable claim, an acceptance contract, and the evidence that tests it.</p>
+    <ol>
+      <li>Gather real inputs: pick a feature you can build and sample its real data, for example 10,000 catalog rows or 500 chat messages, and record the actual sizes and shapes.</li>
+      <li>Apply the tool: write the acceptance predicate <code>pass(result)</code> with a number in it, such as 95th-percentile latency under 100 ms, fixed before you build.</li>
+      <li>Predict then check: state whether your build will clear the bar, then run the measurement and read the verdict against your prediction.</li>
+      <li>Sanity-check against a limiting case: shrink the input to one item and confirm the predicate is trivially decidable, then scale it up tenfold and predict where the claim first fails.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> a peer can read your contract, run your measurement, and reach the same pass-or-fail verdict you did without asking you to explain it.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a second acceptance bar that trades against the first, such as memory against latency, and defend the point you chose on that tradeoff curve.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Falsifiable claim</td><td>The proposal includes a number and a pass/fail predicate fixed before building.</td></tr>
+          <tr><td>Evidence log</td><td>Measurements, tests, or proof steps are recorded so a peer can reproduce the verdict.</td></tr>
+          <tr><td>Scope boundary</td><td>Input size, workload, or user assumptions are named with the claim.</td></tr>
+          <tr><td>Failure analysis</td><td>You state the first scale or condition where the evidence may stop holding.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "I will build a chat app and show it works."</p>
+      <p><strong>Repair:</strong> If the claim row is weak, replace the topic with a measurable predicate before collecting evidence.</p>
+    </div>
+  </section>
+</article>

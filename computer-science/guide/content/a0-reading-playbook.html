@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="a0-reading-playbook">
+  <h1>CS Paper Reading Playbook</h1>
+  <p class="lede">This module teaches you to extract claims, algorithms, baselines, and limitations from systems papers. You learn to read a paper as a structured argument, so you can judge whether its result holds and where it would break.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A paper makes a <strong>claim</strong>, supports it with a <strong>method</strong>, and proves it by beating a <strong>baseline</strong> on a benchmark. Reading well means separating those three and asking whether the comparison is fair. The diagram traces that path from the headline claim down to the threats that could undo it.</p>
+    <p data-example>You read a paper claiming a new caching scheme cuts page-load time 40%. Before believing it, you find what it compares against. If the baseline is a cache with no eviction policy while the new system uses a tuned one, the 40% measures the policy, not the scheme. The claim and the evidence point at different things.</p>
+    <p data-metaphor>Reading a paper works like reviewing a pull request. You check what changed against a known-good main branch, you run the same test suite on both, and you flag the diff that the author did not isolate. The baseline is main, the method is the diff, and the ablation is reverting one file to see if the gain survives.</p>
+    <p data-test>Swap the baseline for a stronger one and predict the result. If the reported speedup came from an unfair comparison, the margin shrinks or vanishes against a tuned baseline. A claim that survives a strong baseline is the one worth trusting.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a0-reading-playbook.png" alt="A reading path from a paper's headline claim down through its method and baseline comparison to the ablation and threats to validity that test whether the result holds">
+    <figcaption>From a paper's headline claim through its method and baseline to the ablations and threats to validity that decide whether the result holds.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Should you believe the paper's faster or smaller result?</p>
+      <ul class="card-points">
+        <li>Check baseline and benchmark</li>
+        <li>Trace which design parts produced the gain</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Claim, method, and evidence form the paper contract</p>
+      <ul class="card-points">
+        <li>Evidence compares baseline on benchmark</li>
+        <li>Baseline must be real prior art</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Claim, baseline, workload, and metric are the primitives</p>
+      <ul class="card-points">
+        <li>Mark fixed versus varied factors</li>
+        <li>Vary design alone; hold others constant</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Ablation plus threats-to-validity bounds a result</p>
+      <ul class="card-points">
+        <li>Remove one component and remeasure</li>
+        <li>Name workloads, scales, assumptions where claim stops</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">One-page paper claims 2x speedup from a new index</p>
+      <ul class="card-points">
+        <li>Read baseline index, dataset, query mix</li>
+        <li>Ablation drop to 1.1x pins real gain</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Weak baseline, hand-picked benchmark, or hidden workload breaks transfer</p>
+      <ul class="card-points">
+        <li>Compare claimed setting with realistic setting</li>
+        <li>Find the unstated assumption</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how to read a systems paper using baseline, ablation, and threats to validity. Say what a baseline must be to make a comparison fair, what an ablation isolates, and what a threat to validity bounds. Sentence five names a case where a reported speedup looks real but fails to transfer.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>For any paper, read three linked things at once: the exact claim, the baseline it beats, and the ablation that attributes the gain. A claim with no stated baseline or no ablation gives you a number you cannot trust.</p>
+        <p><strong>Representation:</strong> Write a four-line summary before judging: claim, baseline, workload, metric. Each line forces you to find a specific sentence or table in the paper.</p>
+        <p><strong>Evidence check:</strong> Check that the baseline is current prior art, the workload matches the claim, the metric measures what the claim asserts, and an ablation isolates the new component.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Read one paper a week and fill the four-line summary from memory before rereading. Then pick the single ablation that most threatens the headline claim and predict its result before checking the table.</p>
+        <p><strong>Show you understand:</strong> You can state a paper's claim, its baseline, and the one ablation that would change your verdict, without copying the abstract.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are baseline, ablation, and threats to validity. Learn them as a connected system: what each one is, how it appears in a paper, what it lets you measure, and what evidence confirms it.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>baseline</td><td>Find the system a paper compares against and judge whether it is current prior art or a weak strawman.</td><td>Ask whether a stronger, tuned baseline would shrink the reported margin.</td></tr>
+<tr><td>ablation</td><td>Read which component a paper removes to prove that component caused the gain.</td><td>Ask what the headline number becomes when the new component is turned off.</td></tr>
+<tr><td>threats to validity</td><td>Name the workloads, scales, and assumptions under which the claim stops holding.</td><td>Ask which unstated assumption would make the result fail to transfer.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You evaluate two databases for a class project that logs campus event signups. One vendor's benchmark shows 10x throughput over the other. You read the fine print and find they ran writes on SSD and ran the competitor on a spinning disk. The 10x measures the hardware, so you rerun both on the same machine and the gap drops to 1.3x.</p>
+    <p data-boundary>A paper beating a baseline by 40% does not mean your system gains 40%. The number holds only for the paper's workload and scale. A result measured on read-heavy traffic at one server can reverse on write-heavy traffic across ten, so reading the speedup as a guarantee for your case misleads.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A paper claims a new scheduler cuts tail latency in half for a web service. Use this small case to make the baseline, the ablation, and the threats to validity visible before you accept the claim.</p>
+      <ol>
+        <li>Name the claim, the baseline scheduler it beats, the workload it ran, and the metric it reports. Note which the authors held fixed across both systems.</li>
+        <li>Pick the representation: a four-line summary listing claim, baseline, workload, and metric, each tied to a specific figure or table in the paper.</li>
+        <li>Apply the model: find the ablation that disables the scheduler's new feature and read what tail latency becomes, so you attribute the gain to the feature rather than the setup.</li>
+        <li>Audit the result by naming one threat to validity: a workload or scale where the halved latency would not hold, and check whether the paper tested it.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is reading the abstract's headline number as the result, instead of pinning it to a baseline and an ablation.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong reading first, then annotate which baseline weakness or missing ablation makes the headline number smaller than it looks.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define baseline from memory and explain why a weak baseline inflates a reported speedup.</li>
+      <li>Explain how an ablation attributes a gain to a specific component.</li>
+      <li>Describe a case where threats to validity would change your verdict on a paper that looks convincing.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Read one systems paper and fill the four-line summary of claim, baseline, workload, and metric, then name its main ablation.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why the paper's baseline choice makes its headline number fair or unfair, without using the paper's wording.</li>
+      <li><strong>Transfer:</strong> Start with the scheduler paper whose speedup holds on read-heavy single-server traffic, change the surface case to write-heavy traffic across ten servers, keep the invariant that claims are bounded by baseline and metric, and name the broken assumption when the workload no longer matches.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page reading template for systems papers with four parts: the four-line claim summary, the key ablation to check, the strongest threat to validity, and a transfer note for your own use case. A strong template makes baseline and ablation operational when you read a real paper, rather than merely naming them.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Read three systems papers on one topic and rank how much you trust each headline claim using its baseline and ablations.</p>
+    <ol>
+      <li>Pick three recent papers that claim a speedup or scaling result on the same problem, for example three key-value store designs, and download them.</li>
+      <li>For each paper, fill a four-line summary: the exact claim, the baseline it beats, the workload, and the metric. Then find the ablation that isolates the new component.</li>
+      <li>Predict which paper's gain shrinks most under a stronger baseline, then check by reading whether any of them compares against the others.</li>
+      <li>Sanity-check against a limiting case: a paper that reports a gain but states no baseline and runs no ablation cannot be ranked above one that does both.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> you can order the three papers by trust and justify each rank with its specific baseline and the ablation result that attributes its gain.</p>
+    <p class="project-stretch"><strong>Push further:</strong> reproduce one ablation from the most-trusted paper on a small dataset and check whether the gain you measure matches the table.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Claim extraction</td><td>Each paper has a named headline claim, metric, and baseline.</td></tr>
+          <tr><td>Ablation evidence</td><td>You identify which component the ablation actually credits.</td></tr>
+          <tr><td>Validity boundary</td><td>Workload, scale, and hardware limits are listed for each result.</td></tr>
+          <tr><td>Trust ranking</td><td>The final order follows the evidence, not the largest headline number.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "Paper B is best because it reports 2x."</p>
+      <p><strong>Repair:</strong> If the ranking row is weak, rewrite each rank with the baseline and ablation that justify it.</p>
+    </div>
+  </section>
+</article>

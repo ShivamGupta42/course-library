@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="i4-mechanism-design">
+  <h1>Mechanism Design</h1>
+  <p class="lede">This module teaches you to design rules that align private incentives with social goals. Every claim names incentives, beliefs, deviations, and welfare implications.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A mechanism is a rule that turns players' private information into an outcome. You choose the rule before anyone reports, knowing each player reports whatever serves their own payoff. The design problem is to pick rules where reporting the truth is each player's best move, so the outcome you want survives everyone optimizing.</p>
+    <p data-example>Your dorm allocates one single room among four roommates by sealed bid, and the winner pays a price set by the rule. Under a second-price rule the winner pays the second-highest bid, so overstating how much you want the room only risks overpaying and understating only risks losing it at a price you would have happily paid. Each roommate bids their true value, and the room goes to whoever values it most.</p>
+    <p data-metaphor>A mechanism works like the cut-and-choose rule for splitting a cake: one person cuts, the other picks first. The rule itself makes honesty the selfish move, so the designer never has to trust anyone's reported preferences.</p>
+    <p data-test>Switch the auction from second-price to first-price, where the winner pays their own bid. Now truthful bidding stops being optimal, because a roommate who bids their full value wins but captures no surplus, so everyone shades their bid below their true value and the rule no longer reads preferences straight.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i4-mechanism-design.png" alt="A reporting game where each player's private type passes through a mechanism rule that maps reports to an outcome and payments, with the incentive-compatibility and participation constraints marked">
+    <figcaption>A mechanism maps reported types to an outcome and payments. Incentive compatibility makes truthful reporting a best response, and participation keeps each type willing to play.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">What reporting rule makes honesty pay for dorm singles?</p>
+      <ul class="card-points">
+        <li>One dorm single goes to highest value.</li>
+        <li>Roommates can lie to get it cheaper.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Mechanism maps private reports to outcomes and payments.</p>
+      <ul class="card-points">
+        <li>Type is a value only they know.</li>
+        <li>Truth beats every false report.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Players, types, messages, outcome rule, payment rule.</p>
+      <ul class="card-points">
+        <li>Add honesty and participation constraints.</li>
+        <li>Choose rules before types are revealed.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Workable mechanisms need incentive compatibility and participation.</p>
+      <ul class="card-points">
+        <li><code>u_i(t_i, t_i) &ge; u_i(r_i, t_i)</code>; <code>u_i(t_i, t_i) &ge; 0</code>.</li>
+        <li>Revelation principle lets you search truthful rules.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Two roommates bid for one private-value room.</p>
+      <ul class="card-points">
+        <li>Values come from {low, high}.</li>
+        <li>Second-price truth weakly dominates up/down deviations.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Efficiency, budget balance, and participation can conflict.</p>
+      <ul class="card-points">
+        <li>Myerson-Satterthwaite: buyer and seller private values.</li>
+        <li>Honest voluntary trade can leave surplus unused.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a mechanism maps reports to outcomes, what incentive compatibility demands, why individual rationality matters, and how the revelation principle lets you study only truthful rules. Sentence five names a case where no mechanism delivers efficiency, budget balance, and participation together.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Identify players, information, timing, payoffs, and incentive constraints for mechanism design.</p>
+        <p><strong>Representation:</strong> Build a payoff table, game tree, belief table, mechanism rule, or welfare comparison before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Verify players, actions, information, timing, payoff comparisons, unilateral deviations, and incentive compatibility.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: model the game, solve the equilibrium or incentive claim, then change one assumption and predict the new behavior.</p>
+        <p><strong>Show you understand:</strong> You can explain incentive compatibility with a fresh strategic example and a failed-example boundary case.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The core concepts are incentive compatibility, truthfulness, participation. Learn them as a chain: model primitives, strategic reasoning, equilibrium or design conclusion, and welfare critique.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>incentive compatibility</td><td>Use incentive compatibility to explain the campus example in plain language, then define it from memory.</td><td>Verify players, beliefs, deviations, and payoff comparisons.</td></tr>
+<tr><td>truthfulness</td><td>Connect truthfulness to the example, then name one situation where the analogy stops working.</td><td>Ask what changes if truthfulness is hidden, noisy, repeated, or strategically manipulated.</td></tr>
+<tr><td>participation</td><td>Connect participation to the example, then name one situation where the analogy stops working.</td><td>Ask what changes if participation is hidden, noisy, repeated, or strategically manipulated.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Your student government assigns shared club rooms by asking each club to report how badly it needs the prime Friday slot. If the rule simply gives the slot to whoever claims the highest need, every club inflates its claim and the report tells you nothing. A mechanism that charges the winning club a price tied to the runner-up's claim, like a second-price rule, makes honest reporting the safe move and routes the room to the club that values it most.</p>
+    <p data-boundary>Incentive compatibility holds only while the rule commits in advance and players cannot collude. If two clubs agree to take turns bidding high and low, the second-price logic breaks and the cartel captures the slot below its true value. A mechanism that ignores collusion or lets the designer renege after seeing reports loses its truth-telling guarantee.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Use two roommates deciding whether to clean, two teams splitting project work, or clubs bidding for the same room to model mechanism design. Use this small case to make incentive compatibility, truthfulness, participation visible before solving.</p>
+      <ol>
+        <li>Name the players, actions, information, timing, and payoff-relevant outcomes.</li>
+        <li>Choose a representation: payoff matrix, game tree, type table, matching instance, mechanism rule, or network diagram.</li>
+        <li>Apply the strategic model: identify players, information, timing, payoffs, and incentive constraints for mechanism design.</li>
+        <li>Audit the answer by checking deviations, beliefs, equilibrium stability, welfare, and distributional effects.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is calling a mechanism truthful because the allocation sounds fair. Incentive compatibility requires every type to prefer reporting its true value or cost, not merely that the final assignment looks reasonable.</p>
+    <p><strong>Correction move:</strong> Pick one type, compare truthful reporting with one misreport while others stay fixed, and record the transfer that makes truth-telling win.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define incentive compatibility from memory and give a strategic example.</li>
+      <li>Explain how the idea of truthfulness changes the incentive analysis.</li>
+      <li>Describe a case where participation would mislead you if payoffs or information changed.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Verify truth-telling in a second-price auction by checking overbids and underbids for one private value.</li>
+      <li><strong>Conceptual:</strong> Explain why the payment rule, not moral honesty, makes truthful reporting a best response.</li>
+      <li><strong>Transfer:</strong> Start from a second-price auction with independent bidders, then let two bidders collude; the invariant is the payment rule, while the broken assumption is that each report is an independent best response.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page mechanism design check: type space, allocation rule, payment rule, incentive constraints, and participation constraints. A strong artifact shows one truthful-report inequality for each type.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Run a real second-price auction among friends and measure whether truthful bidding actually wins out under the incentive-compatibility constraint.</p>
+    <ol>
+      <li>Gather four friends and one item worth different amounts to each, like a coffee voucher. Privately ask each person to write down their true value before any bidding starts.</li>
+      <li>Run a sealed second-price auction: collect bids, award the item to the highest bidder, and charge them the second-highest bid. Record each bid next to the private true value you collected.</li>
+      <li>Predict before revealing: under the second-price rule each person should bid close to their written value, since shading up risks overpaying and shading down risks losing a good deal. Check the recorded bids against that prediction.</li>
+      <li>Sanity-check against a limiting case: rerun the same group under a first-price rule where the winner pays their own bid. Confirm bids now drop below true values, because winning at your full value leaves no surplus.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> the second-price round shows bids clustered near each person's written true value while the first-price round shows systematic shading below it.</p>
+    <p class="project-stretch"><strong>Push further:</strong> let two bidders secretly collude before a second-price round and measure how far below true value the cartel drives the winning price.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Rule and reports</td><td>The mechanism's allocation and payment rule are stated before behavior is judged.</td></tr>
+          <tr><td>Truthfulness check</td><td>For each type, truthful reporting beats misreporting while others are fixed.</td></tr>
+          <tr><td>Participation</td><td>Every type earns at least its outside option by joining.</td></tr>
+          <tr><td>Rule comparison</td><td>The first-price variation shows why the same bidders now shade below value.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including Truthfulness check.</p>
+      <p><strong>Weak answer:</strong> "Second-price auctions are fair, so people tell the truth."</p>
+      <p><strong>Repair:</strong> If Participation is weak, compute each type's payoff from joining and compare it with opting out.</p>
+    </div>
+  </section>
+</article>

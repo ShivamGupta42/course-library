@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="a0-reading-playbook">
+  <h1>Game Theory Paper Reading Playbook</h1>
+  <p class="lede">Reading a game theory paper means recovering four things the authors compressed into notation: the players and their strategies, the equilibrium concept that pins down behavior, the comparative statics that say how the equilibrium moves when a parameter shifts, and the welfare claim about who gains. Each claim names incentives, beliefs, profitable deviations, and welfare.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Reading a paper runs one pipeline. You move from the model primitives the authors set up, to the equilibrium concept they solve with, to the comparative static they prove, to the welfare verdict they draw. Each stage feeds the next, so a buried assumption about information or timing changes every box downstream.</p>
+    <p data-example>A paper on study-group formation lists the players (students), their actions (join a group or work alone), and a payoff that rises with strong partners. The equilibrium is the partner choice no student wants to break alone. The comparative static asks how that choice shifts when the grading curve gets steeper. The welfare claim asks whether the resulting groups raise the class average.</p>
+    <p data-metaphor>The four stages work like a proof's load-bearing beams. The equilibrium concept is the joint that holds players in place, since a Nash equilibrium is exactly the strategy profile where no single player gains by deviating alone. Pull out that beam and the comparative static and welfare claims above it collapse.</p>
+    <p data-test>Change the equilibrium concept from Nash to subgame perfect and re-read. Threats that were credible under Nash now have to survive backward induction, so predictions that relied on a non-credible threat disappear and the welfare claim shifts.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a0-reading-playbook.png" alt="A four-stage pipeline reading a game theory paper: model primitives feed the equilibrium concept, which feeds comparative statics, which feed the welfare claim">
+    <figcaption>The reading pipeline: model primitives set the players and payoffs, the equilibrium concept solves for behavior, comparative statics track how it moves, and the welfare claim says who gains.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Why believe "raising the reserve price raises seller revenue"?</p>
+      <ul class="card-points">
+        <li>Find the players and equilibrium solved.</li>
+        <li>Name the assumption making the claim hold.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">State the paper's game before reading equations.</p>
+      <ul class="card-points">
+        <li>These players choose these actions.</li>
+        <li>No one wants to move alone.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Five primitives rebuild the paper's assumed game.</p>
+      <ul class="card-points">
+        <li>Players, actions, information, move order, payoffs.</li>
+        <li>Mark which primitive varies or stays fixed.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Use the equilibrium definition the paper invokes.</p>
+      <ul class="card-points">
+        <li><code>u_i(s_i, s_-i) &ge; u_i(s_i', s_-i)</code>.</li>
+        <li>Subgame perfection rules out non-credible threats.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Reduce the paper to a 2x2 payoff table.</p>
+      <ul class="card-points">
+        <li>Two players, two actions each.</li>
+        <li>Find the cell with no unilateral gain.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Results break when their primitive changes.</p>
+      <ul class="card-points">
+        <li>Private payoffs, sequence, or repetition can erase equilibrium.</li>
+        <li>Name the changed primitive.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, summarize a paper by naming its players and payoffs, its equilibrium concept, its main comparative static, and its welfare claim. Sentence five names the assumption that, if dropped, breaks the result.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>On each paper, name the players, their information, the move order, the payoffs, and the equilibrium concept before you read the proof.</p>
+        <p><strong>Representation:</strong> Draw the game as a payoff table or a game tree, whichever matches the paper's timing, then mark the equilibrium cell or path.</p>
+        <p><strong>Evidence check:</strong> Confirm the result by finding the profitable deviation it rules out. A claimed equilibrium must leave no player a unilateral move that pays more.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Read in three passes: rebuild the model, solve for the equilibrium the paper names, then change one primitive and predict the new equilibrium before reading the authors' robustness section.</p>
+        <p><strong>Show you understand:</strong> You restate the paper's result with a fresh example and name one assumption whose removal breaks it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry a paper: model primitives, equilibrium concept, and welfare. Read them as a chain. The primitives set the game, the equilibrium concept solves it, and the welfare claim judges the outcome.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>model primitives</td><td>Use model primitives to explain the campus example in plain language, then define it from memory.</td><td>Verify players, beliefs, deviations, and payoff comparisons.</td></tr>
+<tr><td>equilibrium concept</td><td>Connect equilibrium concept to the example, then name one situation where the analogy stops working.</td><td>Ask what changes if equilibrium concept is hidden, noisy, repeated, or strategically manipulated.</td></tr>
+<tr><td>welfare</td><td>Connect welfare to the example, then name one situation where the analogy stops working.</td><td>Ask what changes if welfare is hidden, noisy, repeated, or strategically manipulated.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Read a paper on course-registration mechanisms the way the playbook prescribes. The players are students, their actions are ranked course lists, the payoff is the schedule they receive, and the equilibrium concept is whether truthful ranking is a dominant strategy. The welfare claim asks whether the assigned schedules beat a first-come queue. Naming those four parts tells you in minutes whether the paper's result applies to your registrar.</p>
+    <p data-boundary>The pipeline misleads when you accept the equilibrium concept without checking its assumption. A paper that proves a result under Nash equilibrium may rely on a threat that backward induction rejects, so its prediction fails once players move in sequence. Read the equilibrium concept as a load-bearing assumption, and the welfare claim collapses with it when that assumption breaks.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Take a short paper on two clubs bidding for one room. Run the playbook on it to make the model primitives, equilibrium concept, and welfare claim visible before you trust the result.</p>
+      <ol>
+        <li>Name the players, actions, information, timing, and payoff-relevant outcomes.</li>
+        <li>Choose a representation: payoff matrix, game tree, type table, matching instance, mechanism rule, or network diagram.</li>
+        <li>Apply the strategic model: identify players, information, timing, payoffs, and incentive constraints for game theory paper reading playbook.</li>
+        <li>Audit the answer by checking deviations, beliefs, equilibrium stability, welfare, and distributional effects.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is summarizing a paper's theorem before identifying the players, actions, information, and payoff objects that make the theorem true. A comparative static has no meaning until the varied primitive and the held-fixed primitives are visible.</p>
+    <p><strong>Correction move:</strong> Rewrite one result as "when X rises, equilibrium Y moves because Z stays fixed," then check the deviation the equilibrium concept rules out.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define model primitives from memory and give a strategic example.</li>
+      <li>Explain how the idea of equilibrium concept changes the incentive analysis.</li>
+      <li>Describe a case where welfare would mislead you if payoffs or information changed.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Extract one paper's players, actions, information, payoffs, equilibrium concept, and ruled-out deviation into a card.</li>
+      <li><strong>Conceptual:</strong> Explain how switching from Nash to subgame perfection changes which threats a paper may use.</li>
+      <li><strong>Transfer:</strong> Start from a registration-mechanism paper with truthful ranking, then allow student coalitions; the invariant is the deviation check, while the broken assumption is independent individual reporting.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page paper card with four parts: primitives, equilibrium concept, comparative static, and welfare claim. A strong artifact quotes the assumption that does the work and tests one two-by-two limiting case.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Take one real game theory paper and produce a one-page card that names its players, equilibrium concept, comparative static, and welfare claim, then test whether the result survives a changed assumption.</p>
+    <ol>
+      <li>Pick a short published paper with a clear strategic result, and copy out its exact statement of players, action sets, information, and payoffs.</li>
+      <li>Apply the playbook: name the equilibrium concept the paper uses, then locate the cell or path it selects and the deviation it rules out.</li>
+      <li>Write the paper's main comparative static as a prediction ("raise parameter X, equilibrium Y moves this way"), then change one primitive and predict the new equilibrium before reading the authors' robustness section.</li>
+      <li>Sanity-check against a limiting case: shrink the game to two players with two actions and confirm your named equilibrium is the cell where neither player gains from a unilateral switch.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your card states the equilibrium concept, the deviation it forbids, and one assumption whose removal changes the welfare claim, and your two-player limiting case reproduces the paper's logic.</p>
+    <p class="project-stretch"><strong>Push further:</strong> swap Nash for subgame perfection on the same paper and report which of its predictions rely on a threat that backward induction rejects.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Primitives card</td><td>Players, actions, information, payoffs, and timing are copied from the paper in operational terms.</td></tr>
+          <tr><td>Equilibrium concept</td><td>The card states which deviations the paper rules out and why that concept fits the timing.</td></tr>
+          <tr><td>Comparative static</td><td>One varied primitive and the fixed primitives are named before the result is summarized.</td></tr>
+          <tr><td>Robustness check</td><td>A two-by-two or changed-assumption case shows whether the welfare claim survives.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including Equilibrium concept.</p>
+      <p><strong>Weak answer:</strong> "The paper uses Nash, so I summarized the conclusion."</p>
+      <p><strong>Repair:</strong> If Comparative static is weak, rewrite the claim as raise X, equilibrium Y moves, while Z stays fixed.</p>
+    </div>
+  </section>
+</article>

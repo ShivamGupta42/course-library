@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="a4-behavioral-experimental">
+  <h1>Behavioral and Experimental Game Theory</h1>
+  <p class="lede">This module teaches you to compare equilibrium predictions with how people actually play in the lab. You model bounded rationality with level-k reasoning and quantal response, then test which model fits the data. Every claim names incentives, beliefs, deviations, and welfare.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Nash equilibrium assumes everyone best-responds to correct beliefs about everyone else. Behavioral game theory keeps the payoffs but relaxes that assumption. Level-k models say a player thinks a fixed number of steps ahead. Level-0 picks randomly, level-1 best-responds to level-0, level-2 best-responds to level-1, and most people stop after one or two steps.</p>
+    <p data-example>Run a guess-two-thirds-of-the-average game in your dorm: everyone picks a number from 0 to 100, and whoever lands closest to two-thirds of the group average wins. Nash equilibrium is 0, since each step of reasoning shrinks the target. Real players cluster around 22 and 33, the answers a level-2 and level-1 thinker give. The gap between 0 and 33 is the bounded-rationality story you measure.</p>
+    <p data-metaphor>Level-k reasoning works like a stack of mirrors facing each other. A perfect equilibrium reflects to infinity, but each real player can only see a few reflections deep before the image blurs. The depth of the stack a player can hold is their level k.</p>
+    <p data-test>Tell players the game repeats ten rounds with feedback. Predict the winning guess each round. Average choices fall toward 0 as players learn opponents reason past level 1, so the data drifts from the level-1 cluster toward the Nash prediction.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a4-behavioral-experimental.png" alt="A payoff comparison showing the Nash equilibrium prediction against clustered experimental choices, with level-1 and level-2 best-response steps marked between them">
+    <figcaption>Equilibrium predicts one point; lab choices cluster at the level-1 and level-2 best responses, and the distance between them measures bounded rationality.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Why does beauty-contest Nash 0 meet guesses near 33?</p>
+      <ul class="card-points">
+        <li>Payoffs are common knowledge.</li>
+        <li>Rules are clear, yet gap is 33 points.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Reasoning depths create spread that equilibrium collapses.</p>
+      <ul class="card-points">
+        <li>Some pick at random.</li>
+        <li>Others best-respond to random pickers.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Add reasoning depth to players, actions, beliefs, payoffs.</p>
+      <ul class="card-points">
+        <li>Level-0: often uniform random play.</li>
+        <li>Level-k best-responds to level-(k-1); population mixes k.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Level-k and quantal response fit experimental choices.</p>
+      <ul class="card-points">
+        <li>Softmax probability proportional to <code>exp(λ · u(a))</code>.</li>
+        <li><code>λ = 0</code> is uniform; large <code>λ</code> recovers Nash.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Guess-two-thirds game starts with target 50.</p>
+      <ul class="card-points">
+        <li>Level-1: <code>2/3 · 50 = 33</code>; level-2: <code>2/3 · 33 = 22</code>.</li>
+        <li>Nash goes to 0; experiments land near 25.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Static level-k breaks under repeated feedback.</p>
+      <ul class="card-points">
+        <li>Players revise depth upward after rounds.</li>
+        <li>Choices drift toward Nash; precision must rise.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how level-k reasoning and quantal response equilibrium each account for lab deviations from Nash. Say what level-0 means, how depth builds on it, and what the precision parameter <code>λ</code> controls. Sentence five names when repetition makes both static models fail.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>For any experimental game, read off three things at once: the Nash prediction, the level-1 best response to nonstrategic play, and the quantal response precision <code>λ</code> that fits the spread of observed choices.</p>
+        <p><strong>Representation:</strong> Build the payoff table, mark the Nash point, then overlay the level-1 and level-2 best responses and the empirical choice histogram on the same axis.</p>
+        <p><strong>Evidence check:</strong> Verify that the model is fit out of sample, that level-0 is specified before fitting, and that the deviation is a reasoning effect rather than confusion about payoffs.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Work in three passes: compute the Nash prediction, compute the level-1 and level-2 best responses by hand, then estimate which <code>λ</code> would concentrate quantal response play near the observed cluster.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh game, predict the experimental choice distribution from a level-k mix, and name the one design change that would move data toward Nash.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The core concepts are bounded rationality, level-k reasoning, and the controlled experiment. Learn them as a chain: an equilibrium prediction, a behavioral model that relaxes one assumption, lab data that discriminates between them, and the welfare reading.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>bounded rationality</td><td>Explain why observed play sits between random and Nash, then define it as a limit on reasoning depth or response precision.</td><td>Verify the deviation tracks reasoning cost, not a payoff or comprehension error.</td></tr>
+<tr><td>level-k reasoning</td><td>Compute each depth as a best response to the level below, then map a population to a choice distribution.</td><td>Check that level-0 is fixed before fitting, since a free level-0 fits anything.</td></tr>
+<tr><td>controlled experiment</td><td>Design an incentivized game that separates two models by their predicted choices.</td><td>Confirm payoffs are salient, choices are anonymous, and predictions are registered before the data arrive.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Your student government holds a sealed-bid vote where the closest guess to two-thirds of the average turnout wins a prize. The equilibrium guess is the lowest allowed number, but first-time players bid near a third of the range because they best-respond to a random crowd. By the third repeat with posted results, bids slide downward as players credit each other with deeper reasoning.</p>
+    <p data-boundary>A deviation from Nash is evidence of bounded rationality only when payoffs are salient and the rules are understood. If the prize is trivial or the instructions are confusing, the same scattered choices appear for reasons that have nothing to do with reasoning depth. Reading every off-equilibrium result as level-k reasoning overclaims, so a clean experiment controls incentives and comprehension first.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Eight classmates each pick a number from 0 to 100, and the winner is closest to two-thirds of the average. Use this case to make bounded rationality, level-k reasoning, and the experimental comparison visible before solving.</p>
+      <ol>
+        <li>Name the players, the action set, the payoff rule, and the information each player holds at choice time.</li>
+        <li>Choose a representation: a number line marked with the Nash point at 0 and the level-1 and level-2 best responses at 33 and 22.</li>
+        <li>Predict the winning guess from a level-k population, then collect eight real guesses and compare the histogram to the prediction.</li>
+        <li>Audit the result by checking whether deviations from 0 match reasoning depth, and whether a second round with feedback moves choices toward Nash.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is reading any deviation from Nash as proof that people are irrational, instead of fitting a model that predicts the specific deviation.</p>
+    <p><strong>Correction move:</strong> Write the Nash prediction and the observed choice, then name the reasoning depth or the precision <code>λ</code> that turns the gap into a quantitative model rather than a verdict.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define level-k reasoning from memory and compute the level-2 guess in a two-thirds game.</li>
+      <li>Explain how the precision parameter <code>λ</code> in quantal response equilibrium changes the predicted choice distribution.</li>
+      <li>Describe a case where repetition with feedback makes a static level-k fit mislead you.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Compute the Nash prediction and the level-1 and level-2 best responses for a guess-two-thirds game and show each step.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why first-time users of a new auction bid above the equilibrium and converge over repeated exposure.</li>
+      <li><strong>Transfer:</strong> Take an ultimatum game, predict offers from a level-k mix, then change the stake size and predict how the offer distribution shifts.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page analysis with four parts: the equilibrium prediction, the behavioral model that relaxes one assumption, the experimental design that separates them, and the welfare reading. A strong artifact fits the model out of sample rather than naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Run a guess-two-thirds-of-the-average experiment and measure the reasoning depth of your group against the Nash prediction.</p>
+    <ol>
+      <li>Collect at least ten real guesses from classmates, each a number from 0 to 100, with a small prize for the closest to two-thirds of the average.</li>
+      <li>Compute the Nash prediction, the level-1 best response to a uniform crowd, and the level-2 best response, then plot the choices as a histogram against those marks.</li>
+      <li>Predict the average reasoning depth from where the cluster sits, then run a second round with the first round's result posted and predict the shift.</li>
+      <li>Sanity-check against the limiting case: as rounds repeat with feedback, the winning guess must trend toward 0, since deeper reasoning approaches the Nash point.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your first-round cluster lands near the level-1 and level-2 best responses and the second-round average drops toward 0 in the direction your model predicted.</p>
+    <p class="project-stretch"><strong>Push further:</strong> fit a quantal response precision <code>λ</code> to your two histograms and check whether the same rising <code>λ</code> explains the round-to-round shift.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Experimental data</td><td>The guesses, average, target, and winning guess are recorded for each round.</td></tr>
+          <tr><td>Model markers</td><td>Nash, level-1, level-2, and any QRE fit are plotted or listed.</td></tr>
+          <tr><td>Interpretation</td><td>Observed deviations are tied to reasoning depth, precision, or confusion controls.</td></tr>
+          <tr><td>Feedback shift</td><td>A second-round prediction is compared with the actual movement toward zero.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including Interpretation.</p>
+      <p><strong>Weak answer:</strong> "People did not pick zero, so Nash is useless."</p>
+      <p><strong>Repair:</strong> If Interpretation is weak, calculate the level-k benchmarks and check which one the cluster is near.</p>
+    </div>
+  </section>
+</article>

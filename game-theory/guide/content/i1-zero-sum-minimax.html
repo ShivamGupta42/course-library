@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="i1-zero-sum-minimax">
+  <h1>Zero-Sum Games and Minimax</h1>
+  <p class="lede">In a zero-sum game one player's gain is the other's loss. Minimax finds the strategy that secures the best payoff a player can guarantee, and that guaranteed value is the value of the game.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Lay the payoffs in a matrix where rows are your actions and columns are your opponent's. You pick a row to maximize the worst column the opponent could answer with. The opponent picks a column to minimize the best row you could play. When those two numbers meet, that shared number is the value of the game.</p>
+    <p data-example>You and a hallmate split a shared pizza by the cut-and-choose rule: one cuts, the other picks first. The cutter assumes the chooser grabs the larger piece, so the cutter cuts evenly to make the worst outcome as good as possible. Both lock into a half-and-half split, and neither gains by changing alone.</p>
+    <p data-metaphor>Minimax is a guarantee floor. You play as if a perfect opponent reads your plan and answers with your worst case, then you choose the plan whose worst case is highest. The opponent runs the mirror image, and in a zero-sum game both floors meet at one value.</p>
+    <p data-test>Change the chooser into a careless roommate who picks at random. The cutter no longer faces a worst-case opponent, so cutting evenly stops being forced and the cutter can shave a slice. The minimax solution holds only while each player answers the other's worst case.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i1-zero-sum-minimax.png" alt="A two-by-two payoff matrix with row-player and column-player actions, the row minimums and column maximums marked, and the saddle point where maximin equals minimax circled as the value of the game">
+    <figcaption>A zero-sum payoff matrix: the row player's maximin and the column player's minimax meet at the saddle point, and that shared payoff is the value of the game.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">What room strategy survives a clever rival?</p>
+      <ul class="card-points">
+        <li>Two clubs want the same Friday room.</li>
+        <li>One club's win is the other's loss.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Zero-sum planning maximizes your guaranteed worst case.</p>
+      <ul class="card-points">
+        <li>Opponent's ranking reverses yours.</li>
+        <li>Pick the best among worst cases.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Actions and one payoff matrix define zero-sum play.</p>
+      <ul class="card-points">
+        <li>Row player wins; column player loses.</li>
+        <li>Maximin row has largest row minimum.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Pure value sits between maximin and minimax.</p>
+      <ul class="card-points">
+        <li><code>max_i min_j A(i,j) ≤ min_j max_i A(i,j)</code>.</li>
+        <li>No saddle point means minimax needs mixed strategies.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Matrix with rows (3, 1) and (0, 2).</p>
+      <ul class="card-points">
+        <li>Row minima 1 and 0; maximin row 1.</li>
+        <li>Column maxima 3 and 2; no pure saddle.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Minimax breaks outside perfectly adversarial zero-sum play.</p>
+      <ul class="card-points">
+        <li>Suboptimal opponent or first move can waste value.</li>
+        <li>Then use best-response reasoning.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain zero-sum, minimax, and the value of the game using a payoff matrix. Show how the row player's maximin and the column player's minimax bound the value, and why a saddle point makes them equal. Sentence five names a case where minimax fails because the game is not zero-sum or the opponent is not adversarial.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Read the matrix from both sides at once. Compute every row minimum and take the largest for the row player's guarantee. Compute every column maximum and take the smallest for the column player's guarantee.</p>
+        <p><strong>Representation:</strong> Mark each row minimum and each column maximum on the payoff table, then check whether any cell is both, which signals a pure saddle point.</p>
+        <p><strong>Evidence check:</strong> Confirm the payoffs sum to a constant across every cell, verify no player gains by deviating from the candidate value, and test that the proposed mix makes the opponent indifferent.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Work in three passes: write the payoff matrix, find maximin and minimax, then perturb one payoff and predict whether the value rises, falls, or forces a switch from a pure to a mixed strategy.</p>
+        <p><strong>Show you understand:</strong> You can build a fresh 2x2 zero-sum game, solve its value, and name one change to the payoffs or the opponent that breaks the minimax guarantee.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The core concepts are zero-sum, minimax, and the value of the game. Learn them as a chain: model the payoff matrix, reason about each player's worst case, locate the saddle point or mixed solution, then check what the guaranteed value means.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>zero-sum</td><td>Confirm that every cell's payoffs sum to a constant, so one player's gain equals the other's loss, then write the single payoff per cell.</td><td>Verify the payoffs oppose exactly; if they do not, minimax no longer gives a guarantee.</td></tr>
+<tr><td>minimax</td><td>Pick the action whose worst-case payoff beats every other action's worst case, assuming the opponent answers with your worst column.</td><td>Ask whether the opponent is truly adversarial; against random play the maximin choice can be beaten.</td></tr>
+<tr><td>value of the game</td><td>Read the payoff both players can guarantee where maximin meets minimax, in pure strategies at a saddle point or in mixed strategies otherwise.</td><td>Confirm both bounds meet; if they differ, the value lives in a mixed strategy, not a single cell.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A debate club captain assigns speakers before seeing the rival team's lineup. Each matchup either wins or loses the round, so the points one team takes the other surrenders. The captain plays the maximin lineup that secures the most rounds against the rival's sharpest counter, and a mixed assignment that randomizes matchups stops the rival from preparing a fixed counter.</p>
+    <p data-boundary>Minimax describes the guaranteed value only while the game stays strictly zero-sum and the opponent plays to hurt you. A study group dividing tasks is not zero-sum, since both can gain together, so forcing a minimax frame there predicts needless conflict and misses the cooperative outcome. Check that payoffs oppose exactly before trusting the guarantee.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Two clubs compete for one popular room across two time slots. Each club commits to a slot before seeing the other's choice, and the club that gets the room wins the slot's value while the other loses it. Use this case to make zero-sum, minimax, and the value of the game visible before solving.</p>
+      <ol>
+        <li>Name the players, their action sets (the slots each can request), and the payoff each cell gives the row club.</li>
+        <li>Write the payoffs as a matrix, with one number per cell that the row club wins and the column club loses.</li>
+        <li>Compute each row minimum and take the maximin, then compute each column maximum and take the minimax.</li>
+        <li>Check whether the two bounds meet at a saddle point; if not, find the mix that makes each club indifferent and read off the value.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is calling a game zero-sum because the players compete, without checking that one player's gain equals the other's loss in every cell.</p>
+    <p><strong>Correction move:</strong> Add the two players' payoffs in each cell. If the sum stays constant, the game is zero-sum and minimax gives a guarantee. If the sum varies, joint gains exist and you need best-response reasoning.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define zero-sum from memory and give a campus example where one player's gain is exactly the other's loss.</li>
+      <li>Explain why the maximin payoff never exceeds the minimax payoff, and what it means when they are equal.</li>
+      <li>Describe a case where the minimax value would mislead you because the opponent plays randomly or the game is not zero-sum.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Solve a 3x3 zero-sum game by finding maximin and minimax, and show every row minimum and column maximum.</li>
+      <li><strong>Conceptual:</strong> Explain to a teammate why randomizing your strategy can raise the value you guarantee when no saddle point exists.</li>
+      <li><strong>Transfer:</strong> Change one payoff so a pure saddle point appears or disappears, and predict how the value of the game moves.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page analysis with four parts: the payoff matrix, the maximin and minimax computation, the saddle point or mixed solution, and one change that breaks the zero-sum assumption. A strong artifact makes the value of the game a number you can defend, not a label you attach.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a payoff matrix for a real two-player campus conflict and compute the value each side can guarantee with minimax.</p>
+    <ol>
+      <li>Find a strictly competitive situation you can observe, such as two intramural captains picking matchups or two vendors choosing the same event slot, and list each player's actions.</li>
+      <li>Fill one payoff per cell from the row player's view, then confirm the game is zero-sum by checking that both players' payoffs sum to a constant in every cell.</li>
+      <li>Compute maximin and minimax, predict whether they meet at a saddle point, then solve to check; if they differ, find the mixed strategy that equalizes the opponent's payoffs.</li>
+      <li>Sanity-check against a limiting case: make one action dominate every other, and confirm the value collapses to that action's payoff with no randomization needed.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your maximin equals your minimax at the value, deviating from the solution by either player never improves that player's payoff, and the dominated-action case returns the dominant payoff.</p>
+    <p class="project-stretch"><strong>Push further:</strong> solve a game with no pure saddle point by hand, compute the mixing probabilities that make each player indifferent, and verify both players earn the same guaranteed value.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Zero-sum test</td><td>Every cell's two payoffs sum to the same constant.</td></tr>
+          <tr><td>Bounds</td><td>Row minima, column maxima, maximin, and minimax are all shown.</td></tr>
+          <tr><td>Solution type</td><td>The artifact names a saddle point or solves the mixed strategy when bounds differ.</td></tr>
+          <tr><td>Guarantee meaning</td><td>The value is described as a secured payoff against an adversarial opponent.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including Zero-sum test.</p>
+      <p><strong>Weak answer:</strong> "The teams compete, so I treated the game as zero-sum."</p>
+      <p><strong>Repair:</strong> If Bounds is weak, write the worst row payoff and worst column response beside each action before solving.</p>
+    </div>
+  </section>
+</article>

@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="i3-orchestration-pipelines">
+  <h1 id="main-heading">Multi-Step Orchestration and Pipelines</h1>
+  <p class="lede">A pipeline chains several model and tool calls so the output of one step becomes the input of the next. Name each step, define the data that flows between steps, and add a check at the seams, and a single prompt grows into a system that handles work no one call can finish alone.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>An orchestration pipeline is an ordered list of steps where each step takes a typed input, runs a model call or a tool call, and returns a typed output that the next step reads. The orchestrator passes data between steps, retries a step that fails its check, and stops the chain when a step returns something the next step cannot use.</p>
+    <p data-example>You feed a support email into a three-step pipeline. Step 1 sends the prompt "Classify this email as billing, bug, or other" and the model returns <code>"billing"</code> using 180 input tokens and 3 output tokens in 240 ms. Step 2 routes on that label and runs a tool call that pulls the customer's last invoice from the database. Step 3 prompts "Draft a reply using this invoice" and returns a 90-token answer in 1.1 s. The three steps together cost more tokens and latency than any one call, and they finish a task no single prompt could.</p>
+    <p data-metaphor>A pipeline works like a Unix shell chain where <code>cat file | grep error | sort</code> passes text from one program to the next. Each program reads stdin and writes stdout, and a broken pipe in the middle stops the whole line. The orchestrator is the shell that wires the steps and decides what happens when one program exits non-zero.</p>
+    <p data-test>Drop step 2's database call and feed step 1's label straight into step 3. The draft reply now invents an invoice number because the real data never arrived. Restore the tool call and the reply cites the correct amount, which shows that the data flowing between steps, not any single prompt, carries the result.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i3-orchestration-pipelines.png" alt="A three-stage pipeline where a classify model call feeds a tool call that fetches data, which feeds a draft model call, with a checked seam between each stage and a retry arrow looping back on failure">
+    <figcaption>A support-email pipeline: a classify step, a tool-call fetch step, and a draft step, with a validation check at each seam and a retry loop when a step fails its check.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How wire support calls without confident wrong answers?</p>
+      <ul class="card-points">
+        <li>Email, invoice lookup, grounded reply need sequence</li>
+        <li>Midway failure must stop or retry</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Pipeline steps pass checked outputs forward.</p>
+      <ul class="card-points">
+        <li>Each step reads and writes defined data</li>
+        <li>Orchestrator retries, skips, or stops</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Step, data flow, and orchestrator create reliability.</p>
+      <ul class="card-points">
+        <li><code>classify(email) -> label</code>; <code>fetch(label, customer_id) -> invoice</code></li>
+        <li><code>draft(invoice) -> reply</code>; inspect before next step</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Composed steps succeed only when every seam passes.</p>
+      <ul class="card-points">
+        <li><code>s_i: X_i -> Y_i</code>; contract <code>Y_i = X_{i+1}</code></li>
+        <li><code>output = s_n(...s_2(s_1(input)))</code>; <code>c_i(Y_i)</code>; retry <code>k</code>; success <code>c_1 AND ... AND c_n</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Three-step support pipeline produces one grounded reply.</p>
+      <ul class="card-points">
+        <li><code>"billing"</code> passes label check; invoice has amount</li>
+        <li>Reply cites amount; about 270 tokens, 1.6 s</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Wrong plausible seams spread errors downstream.</p>
+      <ul class="card-points">
+        <li>Parallel steps chained anyway double latency</li>
+        <li>Non-deterministic retries change outputs</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a step maps one input to one output, how the data flow connects each step's output to the next step's input, and how a check at the seam catches a bad value before it spreads. Sentence four states why end-to-end success depends on the weakest seam. Sentence five names a case where chaining two steps is wrong, such as two independent lookups that could run in parallel.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>List every step, the input and output of each, and the check at each seam before you run the pipeline once.</p>
+        <p><strong>Representation:</strong> Draw the steps as boxes with arrows, and label each arrow with the data type that flows across it so each seam shows what the next step expects.</p>
+        <p><strong>Evidence check:</strong> For each seam, confirm the upstream step's output type matches what the downstream step reads, and that a check rejects a malformed value before it passes.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: wire the steps and run the happy path, add a check at each seam and force one step to fail, then measure tokens and latency per step to find the costly link.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh task, split it into steps with named data flow, and point to the seam where a failure would do the most damage.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: orchestration, step, and data flow. Read them as a chain. Split the task into steps, name the data flow between them, then let the orchestration run the steps in order and handle the failures.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>step</td><td>Define one model call or tool call that maps a single named input to a single named output, such as classify(email) returning a label.</td><td>Confirm the step does one job and that its input and output each have a clear type.</td></tr>
+<tr><td>data flow</td><td>Name what passes across each seam so the upstream output matches the downstream input, such as a label flowing into the router.</td><td>Check that every arrow's type is the type the next step reads, with no silent reshaping.</td></tr>
+<tr><td>orchestration</td><td>Run the steps in order, check each output at the seam, and decide whether to retry, skip, or halt on failure.</td><td>Verify a failed check stops the bad value from reaching the next step instead of passing it through.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You build a script that turns a folder of meeting recordings into action items. Step 1 transcribes each audio file with a speech tool. Step 2 prompts the model to summarize the transcript. Step 3 prompts it to extract a list of tasks with owners. When you run it on Monday's standup the transcript step returns garbled text for one noisy recording, and because no check sat at that seam, the summary and the task list both came out wrong while the script reported success. Adding a check on transcript length and word confidence at the first seam stops that recording before it poisons the rest of the run.</p>
+    <p data-boundary>A pipeline helps only when the task truly splits into steps with data passing between them. When a single prompt already returns a correct grounded answer, wrapping it in three steps adds latency and token cost for nothing and gives three places to break instead of one. Reach for orchestration when one call cannot see the data it needs or cannot hold the whole task, not as a default shape for every request.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> You want a pipeline that takes a product review and returns a one-line response for the support queue. Build it as classify then draft. Walk this case to make the steps, the data flow, and the seam checks concrete before you run it.</p>
+      <ol>
+        <li>Name step 1: classify(review) returns one of positive, negative, or question. Write the prompt and the input it reads.</li>
+        <li>Name the data flow across the seam: the label string passes from step 1 into step 2's router.</li>
+        <li>Name step 2: draft(label, review) returns a one-line reply. Write the check "reply is under 200 characters and not empty."</li>
+        <li>Run one review end to end, record tokens and latency for each step, then force step 1 to return an invalid label and confirm the seam check catches it before step 2 runs.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap treats a longer chain as a more reliable one. Each added step multiplies the chances of a bad output, so a five-step pipeline with no seam checks fails more often than a clean two-step one, because the model returns a plausible wrong value somewhere and every later step accepts it.</p>
+    <p><strong>Correction move:</strong> For each seam, write the check that the downstream step needs and confirm a failed check halts or retries. If a step has no check at its output, that seam will pass bad data forward, so add the check before you add another step.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a step from memory and apply it to the classify call in the support-email pipeline, naming its input and output.</li>
+      <li>Explain why end-to-end pipeline success depends on the weakest seam even when every prompt is well written.</li>
+      <li>State what happens to reliability when you add a third step with no check at its output seam.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Build a two-step classify-then-draft pipeline and show the input, output, and check at each seam.</li>
+      <li><strong>Conceptual:</strong> Explain to a teammate why a seam check matters more than a cleverer prompt when steps chain together.</li>
+      <li><strong>Transfer:</strong> Original case: classify then draft runs in sequence for a product review. Changed case: invoice and plan-tier lookups run in parallel before drafting. Invariant: every downstream step still needs checked inputs. Broken assumption: all steps have a data dependency and must stay sequential.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page design of a pipeline for a real task from your own week, such as turning your inbox into a daily digest. Name each step with its input and output, name the data that flows across each seam, write the check at each seam, and estimate the tokens and latency per step. A strong artifact lets a reader trace any final value back to the step that produced it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a working three-step pipeline that takes a real input, chains a classify call, a tool or lookup call, and a draft call, and add an eval that scores the final output against named criteria.</p>
+    <ol>
+      <li>Pick a real task with data the model cannot see by itself, such as drafting a reply that must cite a record from a file. Write each of the three steps as a function with one named input and one named output.</li>
+      <li>Wire the orchestrator to run the steps in order, and add a check at each seam that rejects a malformed output before the next step reads it.</li>
+      <li>Run the pipeline on five real inputs and record tokens and latency for each step so you can name the costliest link.</li>
+      <li>Write an eval: score each final output against three named criteria such as "cites the correct record," "stays on the routed topic," and "under the length limit," and sanity-bound the run by checking total cost stays under a number you set in advance.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your eval scores at least four of five outputs as passing all three named criteria, a forced failure at any seam halts or retries instead of passing bad data forward, and the measured total cost lands under your sanity bound.</p>
+    <p class="project-stretch"><strong>Push further:</strong> split one step into two independent lookups that run in parallel, then measure how much latency you save against the chained version.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Step contracts</td><td>Classify, lookup, and draft functions each have one named input and one named output.</td></tr>
+          <tr><td>Seam checks</td><td>Malformed labels, missing lookup results, or bad drafts halt or retry before the next step.</td></tr>
+          <tr><td>Per-step metrics</td><td>Tokens and latency are logged for each step across five real inputs.</td></tr>
+          <tr><td>End eval</td><td>Final outputs score correct record, routed topic, and length, with a forced seam failure tested.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "I chained three calls and the final draft looked okay."</p>
+      <p><strong>Repair:</strong> If seam checks are weak, inject one bad label and add the check that prevents it reaching the lookup step.</p>
+    </div>
+  </section>
+</article>

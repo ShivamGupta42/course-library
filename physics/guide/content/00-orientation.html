@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="00-orientation">
+  <h1>Physics Learning System</h1>
+  <p class="lede">This module builds the habit every physics problem runs on: name the system, fix the units, sketch the interactions, then choose an equation. You learn the loop expert solvers repeat before they touch numbers.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>The solving loop runs in one direction: isolate the system, list the forces and units acting on it, pick a coordinate frame, then write the law that connects them. Each step constrains the next, so a clean sketch fixes most errors before any algebra starts.</p>
+    <p data-example>A 2 kg block slides down a lab ramp. Before reaching for <code>F = ma</code>, you draw the block alone, mark gravity (about 20 N down), the normal force, and friction up the slope, and label the axis along the incline. The picture tells you which force components matter and which cancel.</p>
+    <p data-metaphor>The loop works like dimensional bookkeeping in accounting: every quantity carries a unit the way every entry carries a currency, and a sum only balances when the units match on both sides of the equation.</p>
+    <p data-test>Tilt the ramp steeper. Predict which labeled quantity grows first, then check: the gravity component along the slope rises with the angle while the normal force shrinks, so friction drops and the block accelerates sooner.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/00-orientation.png" alt="The four-step solving loop: isolate the system, label forces and units, choose a coordinate frame, then write the governing equation, with a worked ramp example beside it">
+    <figcaption>The solving loop: isolate the system, label every force with its units, fix a coordinate frame, then write the governing law, checked against a limiting case.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">A ramped block: what is its acceleration?</p>
+      <ul class="card-points">
+        <li>Numbers alone miss which forces act.</li>
+        <li>Labeled quantities lead to one equation.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Draw one object, arrows, units, and the shortest axis.</p>
+      <ul class="card-points">
+        <li>Every push and pull gets an arrow.</li>
+        <li>The equation comes after the picture.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">System boundary, crossing forces, units, and coordinate frame.</p>
+      <ul class="card-points">
+        <li>Name what is inside the system.</li>
+        <li>Name outside actions and measured axis.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Free-body diagram plus <code>ΣF = ma</code> formalizes the setup.</p>
+      <ul class="card-points">
+        <li>Diagram fixes forces and signs.</li>
+        <li>Units must match on both sides.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">A 1 kg book rests on a flat desk.</p>
+      <ul class="card-points">
+        <li>Gravity: about 10 N down.</li>
+        <li>Normal force: 10 N up; <code>ΣF = 0</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Hidden interactions, mixed units, or bad axes break the method.</p>
+      <ul class="card-points">
+        <li>Compare a working case with a failing one.</li>
+        <li>The changed assumption stands out.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, walk a peer through the solving loop: isolate the system, label forces and units, choose a frame, write <code>ΣF = ma</code>. Sentence five names a setup where a hidden interaction or a unit mismatch breaks the result.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Fix the system boundary first, choose the governing law, then confirm the scale and units fit the problem.</p>
+        <p><strong>Representation:</strong> Build a free-body diagram, graph, field sketch, or conservation ledger before you finalize the answer.</p>
+        <p><strong>Evidence check:</strong> Test with dimensions, limiting cases, sign conventions, and agreement with a measurable result.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Work in short cycles: retrieve the method, solve one small case, then change a condition and explain how the answer transfers.</p>
+        <p><strong>Show you understand:</strong> You can teach the solving loop through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are models, measurements, assumptions. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>models</td><td>Use models to explain the campus example in plain language, then define it from memory.</td><td>dimensions, limiting cases, sign conventions, and agreement with measurable behavior</td></tr>
+<tr><td>measurements</td><td>Connect measurements to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if measurements were absent, reversed, or measured differently.</td></tr>
+<tr><td>assumptions</td><td>Connect assumptions to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if assumptions were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>In the intro lab, you measure how long a cart takes to roll down a track. The solving loop tells you what to record before you start: the cart as the system, the track angle, the distance, and the units on each. With those four labeled, one kinematics equation predicts the time, and your stopwatch reading confirms or corrects the setup.</p>
+    <p data-boundary>The loop assumes you drew the right system boundary. Forget that the track exerts friction, or leave the cart and a hanging weight as separate systems when a string couples them, and a clean diagram still gives a wrong answer. The method protects the algebra, not the choice of what to include.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Model physics learning system with a backpack, bike, elevator, ball, circuit kit, lab cart, or cooling drink before touching a formal problem set. Use this small case to make models, measurements, assumptions visible before solving.</p>
+      <ol>
+        <li>Name the everyday situation, what changes, what stays fixed, and what answer would actually help someone decide.</li>
+        <li>Choose the representation: free-body diagram, graph, field sketch, or conservation ledger; then label it with the real objects from the scenario; then label it with the real objects from the scenario.</li>
+        <li>Apply the model: model the system boundary, choose the conserved quantity or governing law, then validate the scale for physics learning system.</li>
+        <li>Audit the result using dimensions, limiting cases, sign conventions, and agreement with measurable behavior.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating models as a memorized keyword instead of using it to explain a new case.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate exactly which assumption, definition, or measurement invalidates it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define models from memory and give one example.</li>
+      <li>Explain how the idea of measurements changes the solution strategy.</li>
+      <li>Describe a case where assumptions would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Solve a standard exercise on physics learning system and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Original case: a block sliding down a tilted binder. Changed surface case: a cart tied to a hanging mass. Invariant: units, system boundary, and force directions still control the setup. Broken assumption: the object is no longer isolated from a string constraint.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Physics Learning System with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes the solving loop operational in College Physics instead of naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Run the full solving loop on one real motion you can measure, and turn a stopwatch reading into a prediction you can check.</p>
+    <ol>
+      <li>Pick a measurable motion: a book sliding off a tilted binder, a ball rolling down a ramp, or a cart on a track. Measure the distance with a ruler and the slope angle with your phone, and write each value with its unit.</li>
+      <li>Apply the loop: isolate the object as the system, draw its free-body diagram, and write <code>ΣF = ma</code> along the slope to get the acceleration, then use <code>d = ½ a t²</code> to predict the travel time.</li>
+      <li>Predict the time from your equation, then time the real motion three times with a stopwatch and compare the average to your prediction.</li>
+      <li>Sanity-check against a limiting case: set the angle to zero and confirm your equation predicts no motion, and set it near vertical and confirm the time approaches free fall over that distance.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your predicted time lands within about 20 percent of the measured average and your zero-angle case correctly predicts the object stays put.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add friction to the diagram, measure the coefficient by finding the angle where the object begins to slide, and fold it back into the prediction.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Measured inputs</td><td>Distance, angle, mass, and times are recorded with units and realistic precision.</td></tr>
+          <tr><td>System sketch</td><td>The free-body diagram names the object, axes, gravity, normal force, and friction if used.</td></tr>
+          <tr><td>Prediction check</td><td>The calculated travel time is compared with the average of three stopwatch trials.</td></tr>
+          <tr><td>Limit test</td><td>The zero-angle case predicts no slide and the near-vertical case approaches free fall.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The ball rolled about right, so the formula worked."</p>
+      <p><strong>Repair:</strong> If you miss force labels or units, redraw the free-body diagram and recompute the time before moving on.</p>
+    </div>
+  </section>
+</article>

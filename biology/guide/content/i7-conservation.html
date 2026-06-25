@@ -1,0 +1,165 @@
+<!doctype html>
+<article class="module-page" data-module="i7-conservation">
+  <h1>Conservation Biology</h1>
+  <p class="lede">This module trains you to read biodiversity, extinction risk, and restoration as quantities you can measure and predict. You leave able to estimate how much diversity a shrinking habitat keeps and what restoration buys back.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Habitat area sets how many species a patch holds. The species-area relationship <code>S = c·A^z</code> turns hectares into species counts, so cutting area predicts how many species the patch sheds before any go locally extinct.</p>
+    <p data-example>The wooded strip behind your dorm shrinks by half when the new parking lot goes in. With a typical exponent <code>z = 0.25</code>, the strip keeps <code>0.5^0.25 = 0.84</code> of its species, so roughly 16 percent of the birds and insects that lived there lose their habitat.</p>
+    <p data-metaphor>Biodiversity in a fragment drains like water from a leaking tank after you seal the inflow. The first species lost are the wide-ranging predators that needed the most area, the same way the top of the tank empties first.</p>
+    <p data-test>Connect two half-sized fragments with a corridor so animals move between them. The effective area rises toward the single large patch, and the predicted species count climbs back above what two isolated halves would hold.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i7-conservation.png" alt="A large habitat patch splitting into smaller fragments, with species count dropping as area falls along the species-area curve">
+    <figcaption>Habitat area drives species count through <code>S = c·A^z</code>: a large patch holds the full community, and each fragment keeps a predictable fraction set by the exponent <code>z</code>.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How many species does a road-cut forest lose?</p>
+      <ul class="card-points"><li>Which species disappear first also matters</li><li>Area, isolation, and range size shape count</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Habitat patches support communities sized to area.</p>
+      <ul class="card-points"><li>Shrinking area reduces food and shelter</li><li>Rarest and widest-ranging species drop out</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Species count follows area, colonization, and extinction.</p>
+      <ul class="card-points"><li>Primitives: <code>S</code>, <code>A</code>, colonization rate, extinction rate</li><li>Fragmentation cuts <code>A</code> and adds edge</li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Species-area curves set equilibrium species count.</p>
+      <ul class="card-points"><li><code>S = c·A^z</code>; <code>z</code> about 0.25 or 0.35</li><li>Kept fraction after shrinkage: <code>(A'/A)^z</code></li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">A 1000-hectare reserve shrinks to 250 hectares.</p>
+      <ul class="card-points"><li>Starts with 200 species; <code>z = 0.25</code></li><li><code>0.25^0.25 = 0.71</code>: about 142 kept, 58 lost</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Species-area curves predict equilibrium, not timing.</p>
+      <ul class="card-points"><li>Extinction debt makes recent surveys overcount</li><li>Edges and predator loss can undercut <code>S = c·A^z</code></li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how the species-area relationship predicts species loss from habitat fragmentation and how restoration reverses it. Sentence five names a case where the equilibrium count misleads, such as extinction debt in a fresh fragment.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>For any habitat change, read off three linked numbers: the original species count <code>S</code>, the area ratio <code>A'/A</code>, and the kept fraction <code>(A'/A)^z</code>. The product predicts the equilibrium count after the change.</p>
+        <p><strong>Representation:</strong> Plot <code>log S</code> against <code>log A</code> so the species-area relationship reads as a straight line with slope <code>z</code>.</p>
+        <p><strong>Evidence check:</strong> Confirm the count came from enough sampling effort and ask whether extinction debt still inflates a recent survey.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Keep one worked fragment in your head, such as a patch cut to a quarter of its area with <code>z = 0.25</code>, and recompute the kept fraction <code>0.71</code> from memory each day. Once it falls out fast, change <code>z</code> to 0.35 and predict whether the loss grows or shrinks before checking.</p>
+        <p><strong>Show you understand:</strong> You can predict the species loss for a fresh habitat-cut scenario without copying the module's worked numbers.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are biodiversity, fragmentation, and restoration. Learn them as a connected system: each one moves the species count <code>S = c·A^z</code> through area, isolation, or recovery.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>biodiversity</td><td>Measure species richness for a patch and read it as the equilibrium <code>S</code> set by area and habitat type.</td><td>Confirm the count came from adequate sampling effort, not a single short survey.</td></tr>
+<tr><td>fragmentation</td><td>Predict species loss when a habitat splits by applying <code>(A'/A)^z</code> to the original count.</td><td>Check whether extinction debt means the current count still overstates the new equilibrium.</td></tr>
+<tr><td>restoration</td><td>Estimate the species a corridor or replanting recovers by raising effective area back toward the original patch.</td><td>Verify the added area connects to source populations that can recolonize it.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>The patch of campus woods slated for a new dorm drops from 12 hectares to 4. With <code>z = 0.25</code>, the kept fraction is <code>(4/12)^0.25 = 0.76</code>, so a bird community of 30 species settles toward about 23. The campus survey taken right after construction still lists close to 30, because extinction debt takes years to come due.</p>
+    <p data-boundary>The species-area relationship gives an equilibrium, not a schedule. Reading a fresh post-cut survey as the new steady state overcounts what the fragment can hold, and a count below <code>S = c·A^z</code> can signal edge effects or lost predators rather than a wrong exponent.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A 600-hectare wetland holding 80 bird species loses two-thirds of its area to drainage, leaving 200 hectares. Predict the new equilibrium species count.</p>
+      <ol>
+        <li>Name what changes and what stays fixed: area drops from 600 to 200 hectares, habitat type and exponent <code>z = 0.25</code> hold.</li>
+        <li>Write the kept fraction as <code>(A'/A)^z = (200/600)^0.25 = 0.76</code>.</li>
+        <li>Apply it to the count: <code>S' = 80 × 0.76 = 61</code> species at the new equilibrium, a loss of about 19.</li>
+        <li>Audit the result: a survey taken next year still shows close to 80 because of extinction debt, so the predicted 61 is where the wetland settles, not where it starts.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is reading a fresh post-fragmentation survey as the patch's permanent species count. The patch still carries doomed species that have not yet gone extinct, so the count overstates what the area can hold.</p>
+    <p><strong>Correction move:</strong> Predict the equilibrium from <code>S = c·A^z</code> first, then treat any excess in the current survey as extinction debt the patch will pay over the coming years.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>State the species-area relationship and explain what the exponent <code>z</code> controls.</li>
+      <li>Show why halving a patch's area removes fewer than half its species.</li>
+      <li>Explain how extinction debt makes a recent survey overstate a fragment's equilibrium count.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Given a patch of 500 species cut to one-tenth its area with <code>z = 0.25</code>, compute the equilibrium count.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why a slope <code>z</code> of 0.35 on islands predicts steeper species loss than 0.25 on the mainland.</li>
+      <li><strong>Transfer:</strong> A reserve adds a corridor to a second patch. Explain which prediction from the isolated-patch model still holds and which breaks once the patches connect.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Conservation Biology with four parts: the species-area relationship, a worked fragment case, the extinction-debt correction, and a restoration variant. A strong artifact lets you predict species loss for a new patch from its area and exponent.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Estimate the species-area exponent <code>z</code> for one real habitat type, then use it to predict how many species a planned development would cost.</p>
+    <ol>
+      <li>Gather area and species counts for several patches of one habitat, such as city parks or woodland reserves, from a field guide, an iNaturalist export, or a published park survey.</li>
+      <li>Plot <code>log S</code> against <code>log A</code> and fit a line. The slope estimates <code>z</code> and the intercept gives <code>log c</code>, so you now have <code>S = c·A^z</code> for that habitat.</li>
+      <li>Pick a patch facing a known area cut, predict its new species count with <code>S' = S·(A'/A)^z</code>, then check the prediction against a smaller patch already at that area.</li>
+      <li>Sanity-check against a limiting case: setting <code>A' = A</code> must return the original count, and <code>z = 0</code> must predict zero species loss for any cut.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your fitted <code>z</code> lands between 0.15 and 0.40 for mainland habitat and your predicted count for a smaller patch matches its observed count within your survey's margin.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a corridor between two fragments, treat the connected pair as one larger effective area, and predict how many species the corridor recovers.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+        <tr><td>Area-richness data</td><td>several patches of one habitat have paired area and species counts.</td></tr>
+        <tr><td>Exponent estimate</td><td>log S versus log A is plotted and the slope is interpreted as z.</td></tr>
+        <tr><td>Development prediction</td><td>S prime is calculated from the proposed area cut and the fitted z.</td></tr>
+        <tr><td>Delay or corridor case</td><td>extinction debt or connected effective area is named as a model boundary.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including exponent estimate.</p>
+      <p><strong>Weak answer:</strong> "Cutting the woods in half will lose half the species."</p>
+      <p><strong>Repair:</strong> If the exponent row is weak, plot the log-log data and use the slope before predicting species loss.</p>
+    </div>
+  </section>
+</article>

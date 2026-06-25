@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="a0-reading-playbook">
+  <h1>Maths Paper Reading Playbook</h1>
+  <p class="lede">This module teaches you to turn definitions, lemmas, and proof strategy into a reading map. It treats the topic as a usable expert habit rather than a vocabulary list.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A paper is a dependency graph. Each lemma rests on earlier definitions and feeds a later theorem. Read it by mapping which result each step uses and which result it serves, so the main theorem becomes a chain of small justified moves.</p>
+    <p data-example>You open a graph-theory paper for a class presentation. The main theorem cites Lemma 3, which cites the definition of a "matching" and Lemma 1. You build the lemma map before reading any proof, so when Lemma 3 appears you already know it only needs Lemma 1 and that one definition.</p>
+    <p data-metaphor>A lemma map is a directed acyclic graph. Definitions are source nodes with no incoming edges, the main theorem is the sink, and each lemma is an interior node whose proof reads only its in-neighbours. Topologically sort the nodes and you get a valid reading order.</p>
+    <p data-test>Remove one hypothesis from a lemma and search for a counterexample. If a counterexample appears, that hypothesis was load-bearing, and every theorem downstream of that lemma in the map inherits the same hypothesis.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a0-reading-playbook.png" alt="A dependency graph where definitions feed lemmas and lemmas feed the main theorem, with one removed hypothesis exposing a counterexample">
+    <figcaption>Definitions feed lemmas, lemmas feed the main theorem. Removing a hypothesis from one lemma exposes a counterexample that propagates downstream.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">What order makes a 20-page paper understandable?</p>
+      <ul class="card-points">
+        <li>Top-to-bottom stalls at the first opaque lemma</li>
+        <li>Each step should rest on known results</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Read definitions, lemmas, and theorems as dependency nodes</p>
+      <ul class="card-points">
+        <li>Edges point to cited results</li>
+        <li>Dependency order avoids unseen citations</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Use definitions, hypotheses, lemmas, proof steps, counterexamples</p>
+      <ul class="card-points">
+        <li>List every lemma citation</li>
+        <li>Record each lemma's assumptions and conclusion</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">The lemma map is a directed acyclic graph</p>
+      <ul class="card-points">
+        <li>Topological sort gives reading order</li>
+        <li>Unique sink; longest path measures depth</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Map a result: if A and B then C</p>
+      <ul class="card-points">
+        <li>Theorem cites one lemma</li>
+        <li>Lemma cites one definition: a two-edge chain</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Silent hypotheses create hidden dependency edges</p>
+      <ul class="card-points">
+        <li>Drop each stated hypothesis</li>
+        <li>Counterexamples reveal missing assumptions</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain Maths Paper Reading Playbook using lemma map, counterexample, and dependency. Sentence five must say when the idea fails or needs a better model.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>State the definition, test examples, prove the claim under stated assumptions, then look for failure cases for maths paper reading playbook.</p>
+        <p><strong>Representation:</strong> Build a definition ledger, proof outline, counterexample, graph, table, or symbolic derivation before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use clear hypotheses, valid inference steps, edge cases, counterexamples, and computational checks.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach lemma map through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are lemma map, counterexample, dependency. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>lemma map</td><td>Use lemma map to explain the campus example in plain language, then define it from memory.</td><td>clear hypotheses, valid inference steps, edge cases, counterexamples, and computational checks</td></tr>
+<tr><td>counterexample</td><td>Connect counterexample to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if counterexample were absent, reversed, or measured differently.</td></tr>
+<tr><td>dependency</td><td>Connect dependency to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if dependency were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You present a paper in a senior seminar and the professor asks which lemma the main theorem actually needs. A lemma map answers in seconds: you trace the edges from the theorem back to its sources and name the two lemmas and one definition on the critical path, skipping the lemmas that support other results.</p>
+    <p data-boundary>A clean dependency graph assumes the proof cites every result it uses. Many papers lean on a standard fact without naming it, which is a hidden edge missing from your map. When a proof step feels unjustified, suspect a missing citation before assuming the author erred, and add the edge once you find the source.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Read a short paper with Definition 1, Lemma 2, Lemma 3, and a main theorem. Draw arrows from each proof to the results it uses, then remove one hypothesis and look for the counterexample that breaks a downstream theorem.</p>
+      <ol>
+        <li>Name the everyday situation, what changes, what stays fixed, and what answer would actually help someone decide.</li>
+        <li>Choose the representation: definition ledger, proof outline, counterexample, graph, table, or symbolic derivation; then label it with the real objects from the scenario; then label it with the real objects from the scenario.</li>
+        <li>Apply the model: state the definition, test examples, prove the claim under stated assumptions, then look for failure cases for maths paper reading playbook.</li>
+        <li>Audit the result using clear hypotheses, valid inference steps, edge cases, counterexamples, and computational checks.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is copying lemma order instead of mapping proof dependency. Diagnostic case: if Lemma 4 cites Lemma 2 and a hidden compactness fact, both arrows must appear even when the paper mentions the fact only in passing.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate exactly which assumption, definition, or measurement invalidates it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define lemma map from memory and give one example.</li>
+      <li>Explain how the idea of counterexample changes the solution strategy.</li>
+      <li>Describe a case where dependency would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Prove or compute a standard exercise on maths paper reading playbook and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Start with an acyclic lemma map ending at the main theorem, then change the surface case by adding a hidden citation from an early lemma to a later one. The invariant is that arrows mean proof use; the broken assumption is that dependencies never cycle.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Maths Paper Reading Playbook with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes lemma map operational in College Maths rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build the lemma map of one real paper and measure its argument depth as the longest dependency path to the main theorem.</p>
+    <ol>
+      <li>Pick a short paper or a textbook chapter with at least one main theorem and three supporting lemmas. List every definition, lemma, and theorem as a node.</li>
+      <li>For each node, write down which earlier results its proof cites, drawing an edge from each cited result to the node that uses it. This citation list is the lemma map.</li>
+      <li>Topologically sort the map and predict the reading order, then check it by reading in that order and confirming no proof cites a result you have not yet reached.</li>
+      <li>Sanity-check against a limiting case: a single self-contained theorem with no lemmas must give a map of one node, depth zero, and a trivial reading order.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your map has no cycles, the main theorem is the only sink, and your predicted reading order lets every proof cite only nodes that come before it.</p>
+    <p class="project-stretch"><strong>Push further:</strong> mark each edge with the hypothesis it carries, then remove one hypothesis and trace which downstream theorems lose their justification.</p>
+    <div class="self-check">
+        <h3>Self-check</h3>
+        <table class="rubric">
+          <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+          <tbody>
+            <tr><td>Nodes and edges justified</td><td>Every definition, lemma, and theorem node has directed edges for actual proof use.</td></tr>
+            <tr><td>No cycles remain</td><td>The map admits a topological reading order with no result proving itself downstream.</td></tr>
+            <tr><td>Depth measured</td><td>The longest dependency path to the main theorem is counted and named.</td></tr>
+            <tr><td>Hidden facts handled</td><td>Uncited standard facts are added as hidden edges instead of ignored.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Pass:</strong> 3 of 4 rows met, including acyclicity.</p>
+        <p><strong>Weak answer:</strong> "I listed the lemmas in the order they appear."</p>
+        <p><strong>Repair:</strong> If the edge row fails, reread each proof and draw an arrow for every cited or hidden dependency.</p>
+      </div>
+  </section>
+</article>

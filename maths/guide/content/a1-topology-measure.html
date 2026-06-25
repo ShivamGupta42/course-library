@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="a1-topology-measure">
+  <h1>Topology and Measure Survey</h1>
+  <p class="lede">This module builds three views of the same line: open sets decide which points sit near a set, a sigma-algebra decides which sets you can size, and a measure assigns those sets a length. You learn to move between the three views and to spot where one fails.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A topology marks the open sets. A sigma-algebra marks the measurable sets. A measure <code>m</code> sends each measurable set to a length, with <code>m(empty) = 0</code> and countable additivity on disjoint pieces. The three layers stack: topology fixes nearness, the Borel sigma-algebra grows from the open sets, and the measure puts a number on each Borel set.</p>
+    <p data-example>Picture the campus quad as the interval <code>[0, 1]</code> of paving stones. An open set is any region you can shrink around each of its points without hitting an edge. The set of "stones you can actually rope off and survey" is the sigma-algebra. The length you read off the survey tape is the measure: the open strip <code>(0.2, 0.5)</code> measures <code>0.3</code>, and a single painted line measures <code>0</code>.</p>
+    <p data-metaphor>A measure works like the surveyor's tape that the topology and sigma-algebra hand it. Topology says which plots have clean edges, the sigma-algebra says which plots are legal to survey, and the measure reports the area. Cut a legal plot into countably many disjoint legal plots and the reported areas sum back to the whole.</p>
+    <p data-test>Replace Lebesgue measure with counting measure on <code>[0, 1]</code>. Now <code>m(A)</code> counts points in <code>A</code>, so the open strip <code>(0.2, 0.5)</code> jumps to infinity while a single point measures <code>1</code>. The sets stay measurable, but every length you predicted changes.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a1-topology-measure.png" alt="Three stacked layers on the interval [0,1]: open sets from the topology, the Borel sigma-algebra built from them, and a measure assigning each set a length">
+    <figcaption>Three layers over <code>[0, 1]</code>: the topology marks open sets, the Borel sigma-algebra grows from those open sets, and a measure assigns each set its length.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Which subsets of <code>[0,1]</code> are allowed a length?</p>
+      <ul class="card-points">
+        <li>Every subset breaks additivity</li>
+        <li>Paradoxical set forces measurable-set rules</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Open sets seed the sizeable collection</p>
+      <ul class="card-points">
+        <li>Close under complement and countable union</li>
+        <li>Assign length only after choosing sets</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">On <code>X</code>, topology <code>T</code> seeds sigma-algebra <code>S</code></p>
+      <ul class="card-points">
+        <li><code>S</code> contains <code>X</code>, complements, countable unions</li>
+        <li><code>m:S -> [0, infinity]</code>; <code>m(empty)=0</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Countable additivity is the defining measure rule</p>
+      <ul class="card-points">
+        <li>Disjoint <code>A_i</code>: <code>m(union A_i)=sum m(A_i)</code></li>
+        <li>On <code>[0,1]</code>, <code>m((a,b))=b-a</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Rationals in <code>[0,1]</code> are dense but measure zero</p>
+      <ul class="card-points">
+        <li>Cover nth rational by width <code>eps/2^n</code></li>
+        <li>Total width is <code>eps</code> for every <code>eps&gt;0</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Dense and large are different notions</p>
+      <ul class="card-points">
+        <li>Rationals: everywhere yet measure <code>0</code></li>
+        <li>Fat Cantor set: nowhere dense, measure <code>1/2</code></li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a topology seeds the Borel sigma-algebra, why a measure needs the sigma-algebra instead of every subset, and what countable additivity buys you. Sentence five names a set where topological size and measure size disagree.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>For any set you meet, answer three questions in order: is it open, is it Borel-measurable, and what is its measure. A set can be measurable with measure zero, so the last two answers stay independent.</p>
+        <p><strong>Representation:</strong> Draw the set on <code>[0, 1]</code>, mark which intervals cover it, and write the additivity sum before you commit to a number.</p>
+        <p><strong>Evidence check:</strong> Confirm the sigma-algebra axioms hold, that your cover is countable, and that the limit of the covering widths matches the measure you claim.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Take one set, compute its measure under Lebesgue measure, then swap to counting measure and recompute. Watch which sets keep their value and which jump to infinity.</p>
+        <p><strong>Show you understand:</strong> You can build a measure-zero set that is dense and a positive-measure set that is nowhere dense, and explain why neither contradicts the other.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The three concepts stack in order. A topology marks open sets, a sigma-algebra marks measurable sets and grows from the topology, and a measure assigns each measurable set a length.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>topology</td><td>Decide which points sit near a set by asking whether you can fit an open ball around each interior point.</td><td>Confirm the open sets are closed under arbitrary union and finite intersection.</td></tr>
+<tr><td>sigma algebra</td><td>List the sets you are allowed to measure by closing the open sets under complement and countable union.</td><td>Check that <code>X</code> belongs, that complements stay in, and that countable unions stay in.</td></tr>
+<tr><td>measure</td><td>Assign a length to a measurable set by covering it with intervals and summing their widths.</td><td>Verify <code>m(empty) = 0</code> and countable additivity on disjoint pieces.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A probability model of exam scores assigns each score range a chance, and that assignment is a measure with total mass <code>1</code>. The event "scored in <code>(0.7, 0.9)</code>" is a measurable set, and its probability is the measure of that interval. Disjoint grade bands add the way disjoint plots add length, so the chance of "A or B" equals the chance of A plus the chance of B.</p>
+    <p data-boundary>A measure-zero event still can happen. Drawing an exact score of <code>0.834...</code> from a continuous model has probability <code>0</code>, yet some exact value occurs every time. Reading "measure zero" as "impossible" misleads, because the whole interval is a countable-additivity sum over individually zero-measure points only when the set stays countable.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Compute the Lebesgue measure of the rationals in <code>[0, 1]</code> and compare it to their topological size.</p>
+      <ol>
+        <li>List the rationals as a sequence <code>q_1, q_2, q_3, ...</code>, using the fact that the rationals are countable.</li>
+        <li>Cover <code>q_n</code> with the open interval of width <code>eps / 2^n</code> centered at <code>q_n</code>.</li>
+        <li>Sum the widths: <code>eps (1/2 + 1/4 + ...) = eps</code>. Since this holds for every <code>eps > 0</code>, the measure is <code>0</code>.</li>
+        <li>Check the topological side: the rationals are dense in <code>[0, 1]</code>, so a dense set carries measure zero. Topological size and measure size diverge.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is reading "measure zero" as "empty" or "impossible." The rationals fill <code>[0, 1]</code> densely yet measure zero, and a continuous draw lands on some exact point whose individual probability is zero.</p>
+    <p><strong>Correction move:</strong> Separate the two sizes. Ask whether the set is dense or nowhere dense (topology) and ask its length (measure) as two independent questions, then state both answers.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>State the sigma-algebra axioms and explain why a measure needs them instead of acting on every subset.</li>
+      <li>Explain how the Borel sigma-algebra grows from the open sets of a topology.</li>
+      <li>Give a dense set of measure zero and a nowhere-dense set of positive measure, and say why neither is a contradiction.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Compute the Lebesgue measure of <code>[0, 1/3] union [2/3, 1]</code> by additivity, then of the standard Cantor set.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why countable additivity, not finite additivity, is the axiom that gives the rationals measure zero.</li>
+      <li><strong>Transfer:</strong> Swap Lebesgue measure for counting measure on <code>[0, 1]</code> and state which of your earlier answers change and which hold.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Build a one-page card with four cells: the sigma-algebra axioms, the rationals-measure-zero computation, the "measure zero is not impossible" correction, and the counting-measure transfer. The card should let you size a new set without rereading the module.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a measure table for a handful of subsets of <code>[0, 1]</code> and use countable additivity to size a set you cannot measure directly.</p>
+    <ol>
+      <li>Gather real inputs: list five subsets, for example <code>(0.2, 0.5)</code>, the rationals, the standard Cantor set, a finite point set, and a union of two disjoint intervals.</li>
+      <li>Apply the tool: assign each set its Lebesgue measure using interval widths and countable additivity, recording the covering argument for the rationals and the Cantor set.</li>
+      <li>Predict then check: forecast the measure of the union of two disjoint sets from your table, then recompute it directly and compare.</li>
+      <li>Sanity-check against a limiting case: send the Cantor construction to its limit and confirm the removed lengths sum to <code>1</code>, leaving measure <code>0</code>.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your table gives <code>0</code> for the rationals and the standard Cantor set, the correct width for each interval, and a disjoint union whose measure equals the sum of its parts.</p>
+    <p class="project-stretch"><strong>Push further:</strong> build the fat Cantor set that removes shrinking middles, show it is nowhere dense, and compute its positive measure.</p>
+    <div class="self-check">
+        <h3>Self-check</h3>
+        <table class="rubric">
+          <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+          <tbody>
+            <tr><td>Measurable family named</td><td>Each set is tied to the Borel or Lebesgue sigma-algebra before assigning measure.</td></tr>
+            <tr><td>Interval widths correct</td><td>Open, closed, and half-open intervals receive the same length when endpoints match.</td></tr>
+            <tr><td>Countable cover shown</td><td>The rationals-measure-zero row uses an <code>epsilon/2^n</code> cover or equivalent argument.</td></tr>
+            <tr><td>Measure change tested</td><td>Switching to counting measure changes interval answers and explains why.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Pass:</strong> 3 of 4 rows met, including the countable-cover row.</p>
+        <p><strong>Weak answer:</strong> "The rationals are everywhere, so their measure is one."</p>
+        <p><strong>Repair:</strong> If the cover row fails, enumerate the rationals and assign shrinking intervals whose total width is below <code>epsilon</code>.</p>
+      </div>
+  </section>
+</article>

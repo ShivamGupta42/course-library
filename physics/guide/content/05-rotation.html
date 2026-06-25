@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="05-rotation">
+  <h1>Rotation and Angular Momentum</h1>
+  <p class="lede">This module connects torque, moment of inertia, and angular momentum so you can predict how spinning objects speed up, slow down, and hold their spin.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A torque is a force applied with leverage: <code>τ = r F sin θ</code>. Feed that torque into a rigid body and it produces angular acceleration through the moment of inertia, <code>τ = I α</code>. When no outside torque acts, the angular momentum <code>L = I ω</code> stays fixed, so shrinking <code>I</code> spins the body faster.</p>
+    <p data-example>A lab turntable carries a student holding two weights at arm's length and spinning slowly. When the student pulls the weights inward, the moment of inertia drops, and because no external torque acts on the turntable, <code>L = I ω</code> holds and the spin rate jumps. The same math sets how fast a dorm-room desk fan coasts down once you cut its power.</p>
+    <p data-metaphor>Angular momentum behaves like a budget that the body refuses to overspend. With the budget fixed, any drop in moment of inertia has to be paid back as extra angular speed, which is why the arms-in skater accelerates without pushing on anything.</p>
+    <p data-test>Hand the spinning student a third weight from outside the system. That outside push delivers a torque, so angular momentum is no longer conserved, and the final spin rate now depends on how and where the weight was added rather than on <code>I ω</code> alone.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/05-rotation.png" alt="A force applied at radius r produces a torque that drives a rigid body's angular acceleration, with angular momentum L equal to I times omega held constant when no external torque acts">
+    <figcaption>A force at radius <code>r</code> makes a torque <code>τ = r F sin θ</code>, which drives angular acceleration through <code>τ = I α</code>; with no external torque, <code>L = I ω</code> stays fixed.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Figure skater pulls arms in: why spin faster?</p>
+      <ul class="card-points">
+        <li>No outside push is needed.</li>
+        <li>Rotation needs force and momentum analogs.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Off-center force twists; mass spread resists spin change.</p>
+      <ul class="card-points">
+        <li>Torque changes angular speed.</li>
+        <li>No external twist means spin quantity stays put.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead"><code>F</code>, radius arm <code>r</code>, and mass distribution define rotation.</p>
+      <ul class="card-points">
+        <li>Torque comes from <code>τ = r F sin θ</code>.</li>
+        <li>Moment: <code>I = Σ m r²</code>; angular momentum <code>I ω</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Rotational second law reads <code>τ = I α</code> for spinning bodies.</p>
+      <ul class="card-points">
+        <li><code>τ = dL/dt</code> links torque to angular momentum.</li>
+        <li>Zero external torque conserves <code>L = I ω</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Desk chair plus two textbooks: pull them inward.</p>
+      <ul class="card-points">
+        <li>No external torque: <code>I₁ ω₁ = I₂ ω₂</code>.</li>
+        <li>Halve <code>I</code>, double angular speed; time it by phone.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">External torque or deformation breaks angular-momentum conservation.</p>
+      <ul class="card-points">
+        <li>Axle friction, outside hand, or gravity tilt.</li>
+        <li>Wobbling bodies need <code>τ = dL/dt</code>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain Rotation and Angular Momentum using torque, moment of inertia, and angular momentum. Sentence five must say when the idea fails or needs a better model.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Translate force ideas into torque, moment of inertia, and angular momentum.</p>
+        <p><strong>Representation:</strong> Build a free-body diagram, graph, field sketch, or conservation ledger before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use dimensions, limiting cases, sign conventions, and agreement with measurable behavior.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach torque through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are torque, rigid body, angular momentum. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>torque</td><td>Use torque to explain the campus example in plain language, then define it from memory.</td><td>dimensions, limiting cases, sign conventions, and agreement with measurable behavior</td></tr>
+<tr><td>rigid body</td><td>Connect rigid body to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if rigid body were absent, reversed, or measured differently.</td></tr>
+<tr><td>angular momentum</td><td>Connect angular momentum to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if angular momentum were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Open a door by pushing near the hinge and it barely swings; push at the far edge and it opens with the same effort. The lever arm <code>r</code> in <code>τ = r F sin θ</code> is doing the work, which is also why a long wrench loosens a stubborn bolt that your fingers cannot. The same handle of leverage sets how hard a flywheel in a campus gym is to start and stop.</p>
+    <p data-boundary>Conserved angular momentum is the wrong tool the moment an outside torque enters. A spinning bike wheel slows because axle friction and air drag apply real torques, so reading its coast-down as pure conservation predicts a wheel that never stops. Check for outside twists before assuming <code>I ω</code> holds.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Model rotation and angular momentum with a backpack, bike, elevator, ball, circuit kit, lab cart, or cooling drink before touching a formal problem set. Use this small case to make torque, rigid body, angular momentum visible before solving.</p>
+      <ol>
+        <li>Name the everyday situation, what changes, what stays fixed, and what answer would actually help someone decide.</li>
+        <li>Choose the representation: free-body diagram, graph, field sketch, or conservation ledger, then label it with the real objects from the scenario.</li>
+        <li>Apply the model: translate force ideas into torque, moment of inertia, and angular momentum.</li>
+        <li>Audit the result using dimensions, limiting cases, sign conventions, and agreement with measurable behavior.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating torque as a memorized keyword instead of using it to explain a new case.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate exactly which assumption, definition, or measurement invalidates it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define torque from memory and give one example.</li>
+      <li>Explain how the idea of rigid body changes the solution strategy.</li>
+      <li>Describe a case where angular momentum would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Solve a standard exercise on rotation and angular momentum and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Original case: a skater pulls in her arms with no outside torque. Changed surface case: someone hands her a weight while she spins. Invariant: <code>L = I omega</code> tracks rotation. Broken assumption: the system is closed to external angular momentum.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Rotation and Angular Momentum with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes torque operational in College Physics rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Measure conservation of angular momentum on a spinning chair and predict the speed-up before you feel it.</p>
+    <ol>
+      <li>Sit on a swivel chair holding a full water bottle in each hand at arm's length. Have a partner spin you gently and time one full turn with a phone stopwatch to get your starting angular speed <code>ω₁</code>.</li>
+      <li>Estimate your moment of inertia arms-out and arms-in, then apply conservation: with no external torque, <code>I₁ ω₁ = I₂ ω₂</code>, so <code>ω₂ = ω₁ (I₁ / I₂)</code>.</li>
+      <li>Predict <code>ω₂</code> from your two moment-of-inertia estimates, then pull the bottles to your chest and time a turn again to check the measured spin rate against your prediction.</li>
+      <li>Sanity-check against the limiting case: if you barely move the bottles, <code>I₂ ≈ I₁</code> and the spin rate should stay nearly unchanged, which it must.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your measured arms-in spin rate matches the predicted <code>ω₁ (I₁ / I₂)</code> within your timing error, and the no-change limiting case holds.</p>
+    <p class="project-stretch"><strong>Push further:</strong> compute the rotational kinetic energy <code>½ I ω²</code> before and after and explain where the extra energy comes from, since angular momentum is conserved but kinetic energy is not.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Inertia estimate</td><td>Arms-out and arms-in moments of inertia use measured radii and the same mass model.</td></tr>
+          <tr><td>Angular momentum</td><td><code>I1 omega1 = I2 omega2</code> is solved before the second timing trial.</td></tr>
+          <tr><td>Spin measurement</td><td>Multiple rotation times are averaged for both arm positions.</td></tr>
+          <tr><td>Energy note</td><td>The kinetic-energy increase is tied to work done pulling the bottles inward.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "I pulled my arms in and spun faster."</p>
+      <p><strong>Repair:</strong> If you cannot state the no-external-torque condition, redo the system boundary before using <code>I omega</code>.</p>
+    </div>
+  </section>
+</article>

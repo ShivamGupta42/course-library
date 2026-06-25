@@ -1,0 +1,165 @@
+<!doctype html>
+<article class="module-page" data-module="i8-biostatistics">
+  <h1>Biostatistics for Biology</h1>
+  <p class="lede">This module teaches you to separate a real biological effect from the noise of natural variation. You design the comparison, measure the size of the difference, and judge how likely chance alone could fake it.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Three numbers tell you whether a biological result means anything: the <strong>sample size</strong> sets how much chance can wobble your average, the <strong>effect size</strong> measures how far the treatment moved the outcome, and the <strong>p-value</strong> reports how often pure noise would produce a gap this big.</p>
+    <p data-example>You test whether caffeine shortens reaction time. Twelve dormmates drink coffee and twelve drink water, and the coffee group reacts 30 milliseconds faster. Before you celebrate, you ask whether 30 milliseconds beats the spread you already see between people who drank the same thing.</p>
+    <p data-metaphor>Sampling a population works like reading one cross-section of a tree trunk. One ring tells you little, because any single year varies. Count many rings and the average growth rate emerges, and your confidence in that average tightens as you add more rings.</p>
+    <p data-test>Hold the 30-millisecond difference fixed and raise the sample from 12 per group to 200 per group. The p-value drops, because a real gap survives more measurements while random gaps shrink toward zero.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i8-biostatistics.png" alt="Two overlapping reaction-time distributions for a treatment and control group, with the gap between their means labeled as effect size and the overlap shrinking as sample size grows">
+    <figcaption>Treatment and control distributions overlap; the gap between their means is the effect size, and a larger sample shrinks the overlap that chance can exploit.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Did coffee cause a 30 ms faster reaction?</p>
+      <ul class="card-points"><li>Water-drinking dormmates can differ more</li><li>Luck can align person-to-person variation</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Treatment effects must rise above ordinary scatter.</p>
+      <ul class="card-points"><li>Scatter comes from individuals and measurement noise</li><li>Compare against no-treatment variation</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Mean gaps matter relative to standard error.</p>
+      <ul class="card-points"><li>Measurements, mean, standard deviation are primitives</li><li>Standard error divides spread by sample-size square root</li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">A two-sample test compares effect to noise.</p>
+      <ul class="card-points"><li><code>t = (mean_A - mean_B) / SE_difference</code></li><li>p-value asks if one population could differ this much</li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Two groups of 12 give a fragile coffee result.</p>
+      <ul class="card-points"><li>Mean gap 30 ms; SD 40 ms</li><li><code>t = 30/16 = 1.9</code>, near significance edge</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Tiny p-values can hide trivial effects.</p>
+      <ul class="card-points"><li>50,000 subjects make 1 ms significant</li><li>Effect size says whether it matters</li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why biological data scatters, how the standard error shrinks with sample size, what the effect size measures, and what a p-value does and does not claim. Sentence five names a case where a significant p-value still describes a useless effect.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Read three linked numbers together: the effect size in real biological units, the sample size that sets the noise floor, and the p-value that ties them into a chance probability. Report the effect size first, because significance without magnitude tells a reader nothing about biological importance.</p>
+        <p><strong>Representation:</strong> Plot both group distributions before quoting any test, so the overlap and the gap stay visible.</p>
+        <p><strong>Evidence check:</strong> Confirm a control group, replicates, randomization, and that the spread you compare against came from untreated variation.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Keep one worked two-group comparison in your head, then change one input each day: double the sample, halve the spread, or shrink the gap, and predict which way the p-value moves before computing it.</p>
+        <p><strong>Show you understand:</strong> You can state why doubling the sample size cuts the standard error by a factor of <code>sqrt(2)</code> without rederiving it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are sample size, p-value, effect size. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>sample size</td><td>Use sample size to set the noise floor: a larger sample shrinks the standard error and makes a real gap easier to detect.</td><td>controls, replicates, scale, mechanism, uncertainty, and alternative explanations</td></tr>
+<tr><td>p-value</td><td>Read the p-value as the chance that random variation alone produces a gap this large, then check it never substitutes for effect size.</td><td>Ask what would change if the sample doubled or the spread halved.</td></tr>
+<tr><td>effect size</td><td>Report the effect size in real units to say how much the treatment moved the outcome, separate from whether the move is significant.</td><td>Ask whether the difference is large enough to matter biologically, not just statistically.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A campus health study tracks whether a new flu vaccine cuts infections in the dorms. Researchers vaccinate 500 students and leave 500 unvaccinated, then compare infection rates. The large sample shrinks the standard error enough that even a modest drop in infections clears the noise and reaches significance.</p>
+    <p data-boundary>A significant p-value answers "does an effect exist," not "is the effect big." A drug trial with 100,000 patients can report p below 0.001 for a blood-pressure drop of half a point, which no clinician acts on. Read effect size and p-value together, and never treat one as the other.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> You water 10 bean plants with plain water and 10 with diluted fertilizer, then measure height after two weeks. The fertilizer group averages 2 cm taller. Use this case to make sample size, p-value, and effect size visible before solving.</p>
+      <ol>
+        <li>Name what changes (fertilizer) and what stays fixed (light, pot size, water volume, seed batch), so the only difference between groups is the treatment.</li>
+        <li>Plot both height distributions and measure the spread within each group, since that within-group scatter sets the noise you compare the 2 cm gap against.</li>
+        <li>Compute the standard error of the difference from the spread and the sample size, then form the ratio of the 2 cm gap to that standard error.</li>
+        <li>Audit the result: a 2 cm gap with tight spread and a control group means more than a 2 cm gap with wild scatter and no control.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is reading a small p-value as proof of a big or important effect. A p-value reports only how unlikely chance is, never how large the difference is.</p>
+    <p><strong>Correction move:</strong> Write the effect size in real units beside every p-value, then ask whether that magnitude would change a biological decision before you call the result meaningful.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define sample size and explain how it changes the standard error.</li>
+      <li>Explain what a p-value of 0.03 claims and what it does not claim.</li>
+      <li>Describe a case where a tiny p-value reports an effect too small to matter.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Given two group means, their spreads, and sample sizes, compute the standard error of the difference and the t-ratio.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why the same 30 ms gap can be significant at 200 subjects and not at 12.</li>
+      <li><strong>Transfer:</strong> Start with the fertilizer bean-plant trial, then change the surface case to a caffeine reaction-time trial with doubled within-group spread. The invariant is comparing a mean gap to standard error; the broken assumption is that noise stayed small.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Biostatistics for Biology with four parts: the standard-error definition, a worked two-group case, the significant-but-tiny-effect correction, and a transfer variant. A strong artifact makes sample size, p-value, and effect size operational in College Biology so a reader can apply each one.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Run a real two-group experiment on campus and decide, with a p-value and an effect size, whether your treatment did anything.</p>
+    <ol>
+      <li>Pick a measurable outcome and a treatment you can apply, for example reaction time with and without coffee, or plant height with and without fertilizer. Recruit or grow at least 10 per group and hold every other condition fixed.</li>
+      <li>Measure each individual, compute each group's mean and standard deviation, then form the standard error of the difference and the t-ratio of the gap to that standard error.</li>
+      <li>Predict whether your gap clears the noise, then compute the p-value (a spreadsheet t-test works) and check your prediction.</li>
+      <li>Sanity-check against a limiting case: split your control group in half at random and test those two halves against each other. A real method should report no significant effect, since nothing was done differently.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your two genuine groups return an effect size in real units alongside a p-value, and your split-control test comes back non-significant.</p>
+    <p class="project-stretch"><strong>Push further:</strong> rerun the analysis at half your sample size and watch the p-value rise, then estimate how many subjects you would need to detect your observed effect reliably.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+        <tr><td>Two-group design</td><td>treatment and control groups are matched except for the tested variable.</td></tr>
+        <tr><td>Summary statistics</td><td>means, standard deviations, sample sizes, standard error, and t-ratio are shown.</td></tr>
+        <tr><td>Effect size</td><td>the conclusion reports the gap in real biological units beside the p-value.</td></tr>
+        <tr><td>Noise check</td><td>a split-control or similar no-effect test returns no significant difference.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including effect size.</p>
+      <p><strong>Weak answer:</strong> "The spreadsheet says p is small, so the treatment worked."</p>
+      <p><strong>Repair:</strong> If the effect-size row is weak, write the group difference in real units and decide whether that magnitude matters before citing p.</p>
+    </div>
+  </section>
+</article>

@@ -1,0 +1,182 @@
+<!doctype html>
+<article class="module-page" data-module="a0-rag-assistant">
+  <h1 id="main-heading">Build a RAG Assistant</h1>
+  <p class="lede">A retrieval-augmented generation assistant answers a question by first fetching the relevant passages from your own documents and then asking the model to write an answer using only those passages. The pipeline runs in three stages: ingest your documents into a searchable index, retrieve the top passages for each question, and generate a grounded answer that cites what it used.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A RAG assistant routes every question through three boxes. Ingestion splits your documents into chunks and stores each chunk next to a vector that captures its meaning. Retrieval turns the question into the same kind of vector and pulls the closest chunks. Generation hands those chunks plus the question to the model and asks for an answer built only from the supplied text.</p>
+    <p data-example>A support team has 400 help-desk articles. A user asks "how do I reset my API key?" The bare prompt "Answer: how do I reset my API key?" sent to the model returns a confident but invented set of steps, because the model never saw this company's console. The RAG prompt prepends the three retrieved passages that name the exact menu path, and the model output now lists the real steps and cites article #218. The retrieval call costs about 1,100 input tokens and 90 ms; the generation call costs about 1,400 input tokens, 180 output tokens, and 900 ms.</p>
+    <p data-metaphor>Retrieval works like a database query in front of a web app. The model is the application server that formats a response, and the vector index is the database that holds the facts. You would never let the app server invent rows; you query the store first, then render. RAG puts the same query-then-render boundary between the index and the model.</p>
+    <p data-test>Take one real question your assistant answered well and delete the retrieved passages from the prompt, leaving only the question. Run it again and read the output. If the answer stays specific and correct, the model already knew the fact and retrieval added nothing for that question; if the answer turns vague or wrong, retrieval was carrying the answer and your grounding is working.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a0-rag-assistant.png" alt="A three-stage pipeline showing documents flowing into an ingestion box that chunks and embeds them into a vector index, a retrieval box that matches a question vector against the index, and a generation box that combines retrieved passages with the question to produce a grounded answer">
+    <figcaption>A retrieval-augmented generation pipeline: documents are chunked and embedded during ingestion, a question retrieves the closest chunks from the index, and the model generates an answer grounded in those chunks.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How ground runbook answers without training on documents?</p>
+      <ul class="card-points">
+        <li>Model never read internal runbook</li>
+        <li>Fluent answer sounds right and is wrong</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Put retrieved runbook passages in the prompt.</p>
+      <ul class="card-points">
+        <li>Paste relevant passages above the question</li>
+        <li>Answer using only those passages</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Chunked corpus, embeddings, and similarity search wire RAG.</p>
+      <ul class="card-points">
+        <li>Few-hundred-token chunks store source ids</li>
+        <li>Embed question; retrieve top k for grounded prompt</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Retrieval recall bounds grounded answer accuracy.</p>
+      <ul class="card-points">
+        <li>Chunks <code>c_1..c_n</code>; <code>R(q) = argmax_k cos(e(q), e(c_i))</code></li>
+        <li><code>a = model(prompt(q, R(q)))</code>; recall caps accuracy</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Three chunks answer where to reset an API key.</p>
+      <ul class="card-points">
+        <li>c1 API keys; c2 billing; c3 9 to 5 Pacific</li>
+        <li>R(q)=[c1]; Settings > Security > Rotate Key</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Different wording can miss the right runbook chunk.</p>
+      <ul class="card-points">
+        <li>"I'm locked out of my key" matches password reset</li>
+        <li>Chunk boundary splits supporting sentence in half</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how ingestion turns documents into embedded chunks, how retrieval ranks chunks by similarity to the question, and how the prompt forces the model to ground its answer in the retrieved text. Sentence four names the metric that caps end-to-end accuracy, retrieval recall. Sentence five names one failure, such as a reworded question missing the right chunk.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Before you blame the model for a wrong answer, separate the retrieval stage from the generation stage.</p>
+        <p><strong>Representation:</strong> For each failed question, log the retrieved chunk ids and the final answer side by side so you can see what the model received.</p>
+        <p><strong>Evidence check:</strong> Confirm the supporting passage actually appears in the retrieved set. If it does not, the failure is retrieval; if it does and the answer still drifts, the failure is grounding.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: build a 10-question eval set with known answers, measure retrieval recall alone, then measure answer faithfulness on the questions that retrieved correctly.</p>
+        <p><strong>Show you understand:</strong> You can point at a failing question and state whether retrieval or generation caused it, then name the one change that would fix that stage.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: ingestion, retrieval, and grounded answer. Read them as a pipeline. Ingest documents into embedded chunks, retrieve the chunks closest to a question, then generate an answer grounded only in those chunks.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>ingestion</td><td>Split each document into passages of a few hundred tokens, embed each one, and store it with its source id.</td><td>Confirm a single answer-bearing sentence sits inside one chunk rather than split across a boundary.</td></tr>
+<tr><td>retrieval</td><td>Embed the question and return the top-k chunks by cosine similarity to the question vector.</td><td>Check that the chunk holding the true answer appears in the returned set before judging the model.</td></tr>
+<tr><td>grounded answer</td><td>Build a prompt that pastes the retrieved chunks above the question and instructs the model to answer using only that text.</td><td>Verify every claim in the answer traces to a retrieved passage rather than to the model's prior knowledge.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You run support for a 200-page product. A teammate ships a bare prompt to the model that asks it to answer customer tickets directly, and it invents a refund window of 30 days when the real policy is 14. You wrap the same model in retrieval over the policy PDF: each ticket now retrieves the two policy chunks that name the 14-day window, and the answer cites the section. The change costs about 1,000 extra input tokens per ticket and 120 ms of retrieval latency, and the invented-policy errors stop.</p>
+    <p data-boundary>Retrieval grounding holds only when the answer lives in the indexed documents and the chunk that holds it ranks high enough to retrieve. If a customer asks about a policy you never wrote down, retrieval returns the nearest unrelated chunk and the model grounds on it, producing a fluent answer with no basis. Treating a high-similarity score as proof the answer is present misleads, because cosine similarity measures closeness among chunks you have, not whether any chunk truly answers the question.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> You have four onboarding docs and a test question whose answer sits in exactly one of them. Walk this case to make ingestion, retrieval, and the grounded prompt concrete before measuring quality.</p>
+      <ol>
+        <li>Split the four docs into chunks of about 300 tokens each and write down which chunk holds the true answer.</li>
+        <li>Embed every chunk and the question, then retrieve the top 3 chunks by cosine similarity.</li>
+        <li>Check whether the answer-bearing chunk appears in the top 3, which fixes whether retrieval recall is 1 or 0 for this question.</li>
+        <li>Build the grounding prompt from the retrieved chunks, run it, and confirm every claim in the answer traces to a retrieved passage.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap reads a fluent answer as a grounded answer. The model writes in complete, confident sentences whether or not the retrieved chunks support the claim, so fluency tells you nothing about faithfulness.</p>
+    <p><strong>Correction move:</strong> For each claim in the answer, find the retrieved passage that supports it. If a claim has no supporting passage, the model invented it and the answer fails the grounding test even though it reads well.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define retrieval recall from memory and explain why it caps end-to-end accuracy.</li>
+      <li>Explain why a fluent answer can still be ungrounded, and name the check that catches it.</li>
+      <li>State what happens to answer quality when an answer-bearing sentence is split across two chunk boundaries.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Build a RAG pipeline over five documents and show the retrieved chunk ids for three test questions.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why the assistant still hallucinates on some questions and which stage to fix first.</li>
+      <li><strong>Transfer:</strong> Original case: one onboarding answer lives in exactly one source chunk. Changed case: the answer is split across two chunks and k stays at 1. Invariant: recall and faithfulness are scored separately. Broken assumption: one retrieved citation is enough evidence for every claim.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page analysis of a RAG assistant over documents from your own work. State the corpus and how you chunked it, list five test questions with known answers, report retrieval recall and answer faithfulness, then say which single change would lift the weaker metric. A strong artifact lets a reader rerun your eval and reproduce the two numbers.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a working end-to-end RAG assistant over a small set of your own documents and score it with an eval that separates retrieval from grounding.</p>
+    <ol>
+      <li>Collect 5 to 10 documents you know well and chunk them into passages of about 300 tokens, storing each chunk with its source id.</li>
+      <li>Embed every chunk into a vector index, then write the query path: embed the question, retrieve the top 3 chunks, and build a prompt that instructs the model to answer using only those chunks.</li>
+      <li>Write a 10-question eval set with a known correct answer and a known source chunk for each question.</li>
+      <li>Run the eval and compute two scores: retrieval recall, the fraction of questions whose source chunk appears in the top 3, and faithfulness, the fraction of answers whose every claim traces to a retrieved chunk.</li>
+      <li>Sanity-check a bound: confirm your end-to-end correct-answer rate does not exceed your retrieval recall, since the model cannot ground on a chunk it never received.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your eval reports retrieval recall and faithfulness as named numbers on the 10 questions, end-to-end accuracy sits at or below retrieval recall as predicted, and you can name which stage each failed question belongs to.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a reranking step that reorders the top 10 retrieved chunks down to 3, then rerun the eval and report whether retrieval recall on the final 3 improved.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Ingestion</td><td>Documents are chunked around 300 tokens with source ids saved beside each vector.</td></tr>
+          <tr><td>Query path</td><td>Questions retrieve top 3 chunks and assemble a prompt that restricts answers to those chunks.</td></tr>
+          <tr><td>Two scores</td><td>The eval reports retrieval recall and faithfulness separately on ten questions.</td></tr>
+          <tr><td>Stage diagnosis</td><td>Each failed question is assigned to ingestion, retrieval, or generation with evidence.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The assistant answered with sources most of the time."</p>
+      <p><strong>Repair:</strong> If stage diagnosis is missing, inspect the failed question's source chunk and retrieved top 3 before editing the prompt.</p>
+    </div>
+  </section>
+</article>

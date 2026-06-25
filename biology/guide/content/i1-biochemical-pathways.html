@@ -1,0 +1,165 @@
+<!doctype html>
+<article class="module-page" data-module="i1-biochemical-pathways">
+  <h1>Biochemical Pathways</h1>
+  <p class="lede">This module teaches you to map enzymes, flux, inhibition, and energy coupling into a habit you can apply to any pathway.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A pathway is a chain of reactions where the product of one enzyme becomes the substrate of the next. Flux is how fast material moves through that chain. One slow enzyme caps the flux for the whole pathway, and inhibitors that bind that enzyme throttle everything downstream.</p>
+    <p data-example>Glycolysis runs in every cell of a student pulling an all-nighter. Glucose from a vending-machine soda enters a ten-step pathway, and the enzyme phosphofructokinase sets the pace. When ATP piles up because the cell already has plenty of energy, ATP binds phosphofructokinase and slows the line, so the cell stops burning sugar it does not need.</p>
+    <p data-metaphor>An enzyme pathway works like a checkout line with several registers in series. The slowest register sets how fast anyone reaches the exit, and closing that register backs up every shopper behind it. Feedback inhibition is the manager who closes the slow register once the parking lot fills.</p>
+    <p data-test>Add a competitive inhibitor that blocks phosphofructokinase. Predict the result: flux through glycolysis drops, the substrate before that step accumulates, and the products after it fall. Then raise the glucose concentration and predict whether flux recovers.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i1-biochemical-pathways.png" alt="A linear enzyme pathway converting substrate to product through three steps, with the rate-limiting enzyme marked and a feedback arrow from the final product inhibiting the first enzyme">
+    <figcaption>Substrate flows through three enzyme-catalyzed steps to product; the rate-limiting enzyme sets the flux, and the final product feeds back to inhibit the first enzyme.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How does glucose breakdown stay fast, ordered, and stoppable?</p>
+      <ul class="card-points"><li>Thousands of molecules could react in many orders</li><li>Uncatalyzed sugar breakdown takes years</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Each pathway step has one controlling enzyme.</p>
+      <ul class="card-points"><li>Enzyme lowers activation energy for one reaction</li><li>Each product feeds the next step</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Pathways chain substrates, enzymes, products, and free energy.</p>
+      <ul class="card-points"><li>Active site stabilizes transition state</li><li>ATP hydrolysis pays about <code>-30 kJ/mol</code></li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Michaelis-Menten kinetics set enzyme speed and saturation.</p>
+      <ul class="card-points"><li><code>v = V_max [S] / (K_m + [S])</code></li><li>Competitive raises <code>K_m</code>; noncompetitive lowers <code>V_max</code></li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">A half-saturated enzyme shows the curve flattening.</p>
+      <ul class="card-points"><li><code>V_max = 100</code>, <code>K_m = 5 mM</code>: rate <code>50</code></li><li>At <code>[S] = 10 mM</code>, rate is <code>67</code></li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">More substrate stops helping after active sites saturate.</p>
+      <ul class="card-points"><li>Every active site is already occupied</li><li>Competitive inhibitor weakens at high substrate</li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how an enzyme lowers activation energy, how chained enzymes form a pathway, why the rate-limiting step sets flux, and how feedback inhibition shuts the pathway off. Sentence five names a case where adding substrate fails to raise the rate.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>For any pathway, read three linked facts at once: which enzyme is rate-limiting, what regulates it, and where the free energy comes from. Trace flux to the slowest step, trace control to the feedback inhibitor, and trace energy to the coupled ATP reaction.</p>
+        <p><strong>Representation:</strong> Draw the pathway as boxes joined by arrows, mark the rate-limiting enzyme, and add a feedback arrow from the end product to the regulated step.</p>
+        <p><strong>Evidence check:</strong> Confirm an enzyme is rate-limiting by showing that adding more of it raises flux while adding more of other enzymes does not.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Keep one pathway like glycolysis in your head and recite its rate-limiting enzyme, its main inhibitor, and its net ATP yield from memory each day. Once those fall out fast, change one condition and predict which step responds first.</p>
+        <p><strong>Show you understand:</strong> You can predict how a pathway responds to an inhibitor on a pathway you have never studied, using only its enzyme map.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are pathway, flux, inhibition. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>pathway</td><td>Trace how the product of each enzyme becomes the substrate of the next, then name the rate-limiting step from memory.</td><td>controls, replicates, scale, mechanism, uncertainty, and alternative explanations</td></tr>
+<tr><td>flux</td><td>Measure how fast material moves through the chain, then name the one enzyme that caps it.</td><td>Ask what would change if flux were measured at the slow step versus a fast step.</td></tr>
+<tr><td>inhibition</td><td>Predict where products fall and substrate piles up when an inhibitor binds, then say whether more substrate rescues the rate.</td><td>Ask whether the inhibitor is competitive or noncompetitive, and how that changes <code>K_m</code> and <code>V_max</code>.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>The caffeine in dining-hall coffee blocks the enzyme that breaks down a signaling molecule in neurons, so the molecule lingers and you feel alert. Many drugs work this way: aspirin inhibits the cyclooxygenase enzyme to cut inflammation, and statins inhibit the rate-limiting enzyme of cholesterol synthesis to lower flux through that pathway.</p>
+    <p data-boundary>A drug that inhibits an enzyme in a dish at low substrate can fail in the body, because cellular substrate concentrations run high enough to overcome a competitive inhibitor. Reading a single inhibition number without the substrate level, or without checking whether the blocked enzyme is the rate-limiting one, predicts the wrong effect on flux.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A cell runs a three-enzyme pathway that converts substrate A to final product D. Enzyme 2 is the slowest, and product D feeds back to inhibit enzyme 1. Use this case to make pathway, flux, inhibition visible before solving.</p>
+      <ol>
+        <li>Name what flows through the pathway, which enzyme caps the flux, and which product controls the feedback.</li>
+        <li>Draw the representation: three boxes joined by arrows, mark enzyme 2 as rate-limiting, and draw a feedback arrow from D back to enzyme 1.</li>
+        <li>Apply the model: when product D accumulates, predict that it slows enzyme 1, so intermediate B and C fall and flux drops across the whole chain.</li>
+        <li>Audit the result: confirm by adding more enzyme 2 and checking that flux rises, while adding more enzyme 1 or enzyme 3 does not.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating every enzyme in a pathway as equally important to flux, instead of finding the rate-limiting step that caps it.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, that boosting any enzyme speeds the pathway, then annotate that only boosting the rate-limiting enzyme raises flux while the rest sit idle.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define the rate-limiting step from memory and explain why it caps pathway flux.</li>
+      <li>Explain how feedback inhibition changes the flux when the end product accumulates.</li>
+      <li>Describe a case where adding more substrate fails to overcome an inhibitor, and say why.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Given <code>V_max</code> and <code>K_m</code>, compute an enzyme's rate at a stated substrate concentration and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer, without the equation, why doubling substrate near saturation barely raises the rate.</li>
+      <li><strong>Transfer:</strong> Change a competitive inhibitor to a noncompetitive one and explain which conclusion about adding substrate still holds, which fails, and why.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Biochemical Pathways with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes the pathway concept operational in College Biology.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a flux model of a real enzyme pathway and use Michaelis-Menten kinetics to predict where an inhibitor bites hardest.</p>
+    <ol>
+      <li>Pick a real pathway with published kinetics, for example glycolysis, and gather the <code>V_max</code> and <code>K_m</code> for each enzyme from a biochemistry table.</li>
+      <li>Apply the tool: compute each enzyme's rate at a fixed substrate level with <code>v = V_max [S] / (K_m + [S])</code>, and identify the enzyme with the lowest rate as the flux cap.</li>
+      <li>Predict, then check: add a competitive inhibitor to the rate-limiting enzyme by raising its apparent <code>K_m</code>, recompute flux, then raise <code>[S]</code> and confirm the rate recovers.</li>
+      <li>Sanity-check against a limiting case: at very high <code>[S]</code> every enzyme should approach its own <code>V_max</code>, and the pathway flux should equal the smallest <code>V_max</code> in the chain.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your model names the rate-limiting enzyme, shows flux dropping when you inhibit it, and shows surplus substrate rescuing a competitive block but not a noncompetitive one.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add feedback inhibition from the end product to the first enzyme and watch the pathway self-regulate as product accumulates.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+        <tr><td>Pathway map</td><td>each product becomes the next substrate and the rate-limiting step is marked.</td></tr>
+        <tr><td>Kinetic calculation</td><td>Km, Vmax, and substrate concentration are used to predict rate.</td></tr>
+        <tr><td>Inhibitor logic</td><td>competitive and noncompetitive effects are distinguished by Km or Vmax changes.</td></tr>
+        <tr><td>Flux consequence</td><td>the artifact predicts which intermediates rise and fall after a block.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including inhibitor logic.</p>
+      <p><strong>Weak answer:</strong> "The first enzyme controls the pathway because it comes first."</p>
+      <p><strong>Repair:</strong> If the pathway map row is weak, redraw the chain and test which enzyme changes total flux when increased.</p>
+    </div>
+  </section>
+</article>

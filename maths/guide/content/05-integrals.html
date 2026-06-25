@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="05-integrals">
+  <h1>Integrals and Accumulation</h1>
+  <p class="lede">This module teaches you to use area, accumulation, substitution, and parts. The upgraded version treats the topic as a usable expert habit, not a vocabulary list.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>An integral adds up tiny slices. Split <code>[a,b]</code> into thin strips, take each strip as a rectangle of height <code>f(x)</code> and width <code>dx</code>, and sum the areas. As the strips shrink the sum approaches <code>∫<sub>a</sub><sup>b</sup> f(x) dx</code>, the signed area under the curve.</p>
+    <p data-example>Track your meal-plan balance across a semester. If you spend at a rate of <code>f(t)</code> dollars per week, the total spent from week 0 to week 10 is <code>∫<sub>0</sub><sup>10</sup> f(t) dt</code>. Weeks of heavy spending add tall rectangles; a week with zero spending adds nothing, and the running total is the accumulation function <code>F(t)</code>.</p>
+    <p data-metaphor>The definite integral is the odometer reading after a drive. The speedometer shows <code>f(t)</code> at each instant, and the odometer accumulates distance <code>∫ f(t) dt</code>. The Fundamental Theorem says the odometer's rate of change at any moment equals the speed it reads.</p>
+    <p data-test>Shift the spending rate so it dips below zero in week 5 when you get a refund. The strip for that week now points down, subtracts area, and the accumulated balance drops. Signed area lets the running total fall, not just rise.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/05-integrals.png" alt="A curve f(x) over an interval split into thin rectangles whose heights are f(x) and widths dx, with the shaded area labeled as the definite integral from a to b">
+    <figcaption>From a Riemann sum of thin rectangles of height <code>f(x)</code> and width <code>dx</code> to the definite integral <code>∫<sub>a</sub><sup>b</sup> f(x) dx</code>, the signed area under the curve.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How much is spent after ten changing-rate weeks?</p>
+      <ul class="card-points">
+        <li>One rate times time fails</li>
+        <li>The whole spending curve matters</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Chop ten weeks into many short intervals</p>
+      <ul class="card-points">
+        <li>Rate times width gives one piece</li>
+        <li>Finer chops approach the true total</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">A definite integral is a Riemann-sum limit</p>
+      <ul class="card-points">
+        <li><code>Σ f(x<sub>i</sub>) Δx</code> adds signed rectangle areas</li>
+        <li><code>n → ∞</code> makes <code>Δx → 0</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">The Fundamental Theorem turns area into antiderivatives</p>
+      <ul class="card-points">
+        <li><code>F(x)=∫<sub>a</sub><sup>x</sup> f(t) dt</code> gives <code>F'(x)=f(x)</code></li>
+        <li><code>∫<sub>a</sub><sup>b</sup> f(x) dx = F(b) − F(a)</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead"><code>∫<sub>0</sub><sup>2</sup> x dx</code> equals the triangle area</p>
+      <ul class="card-points">
+        <li>Antiderivative: <code>[x²/2]<sub>0</sub><sup>2</sup> = 2</code></li>
+        <li>Geometry: <code>½·2·2 = 2</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Definite substitution must move the bounds too</p>
+      <ul class="card-points">
+        <li>Use <code>u = g(x)</code></li>
+        <li>Change <code>x=a,b</code> to <code>u=g(a),g(b)</code></li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a Riemann sum becomes a definite integral, what signed area means, how the Fundamental Theorem turns area into <code>F(b) − F(a)</code>, and when substitution applies. Sentence five names the limit-changing step that trips people up in definite substitution.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Read an integral as accumulation: the integrand is a rate, the integral is the total, and the Fundamental Theorem connects them. Before integrating, decide whether substitution or integration by parts fits the form.</p>
+        <p><strong>Representation:</strong> Sketch the curve, shade the signed region, and write the antiderivative and bounds before computing a number.</p>
+        <p><strong>Evidence check:</strong> Verify by differentiating your antiderivative back to the integrand and by checking the result against a geometric area or a known limiting case.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Work in short cycles: state the integral, choose a method, compute, then differentiate the answer to confirm it returns the integrand.</p>
+        <p><strong>Show you understand:</strong> You can solve a fresh substitution problem and explain why the bounds changed, without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are Riemann sum, FTC, substitution. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>Riemann sum</td><td>Approximate signed area as <code>Σ f(x<sub>i</sub>) Δx</code> and read the integral as its limit when <code>Δx → 0</code>.</td><td>Refine the partition and confirm the sum settles toward a single value.</td></tr>
+<tr><td>FTC</td><td>Evaluate <code>∫<sub>a</sub><sup>b</sup> f(x) dx</code> as <code>F(b) − F(a)</code> and read <code>F'(x) = f(x)</code> as the accumulation rate.</td><td>Differentiate <code>F</code> and confirm it returns <code>f</code>.</td></tr>
+<tr><td>substitution</td><td>Reverse the chain rule with <code>u = g(x)</code> and convert the limits to <code>u = g(a), g(b)</code>.</td><td>Check that <code>du = g'(x) dx</code> matches a factor already present in the integrand.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Your phone logs walking speed every second on the way to class. Integrating speed over the 6-minute walk gives the distance to the lecture hall: <code>∫<sub>0</sub><sup>360</sup> v(t) dt</code> in meters. Fast stretches add tall strips, waiting at a crosswalk adds zero, and the accumulated area is the total distance.</p>
+    <p data-boundary>Signed area can mislead if you read it as physical area. A function that goes negative subtracts area, so <code>∫<sub>0</sub><sup>2π</sup> sin(x) dx = 0</code> even though the curve sweeps real space. To get total distance rather than net displacement you integrate <code>|f(x)|</code>, not <code>f(x)</code>.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A water tank fills at rate <code>r(t) = 2t</code> liters per minute. Use this case to make the Riemann sum, FTC, and substitution visible before solving for total volume over the first 3 minutes.</p>
+      <ol>
+        <li>Name the situation: the rate <code>r(t) = 2t</code> changes every minute, time runs from 0 to 3, and you want total liters added.</li>
+        <li>Set up the integral <code>∫<sub>0</sub><sup>3</sup> 2t dt</code> and sketch the region: a triangle under the line <code>r = 2t</code>.</li>
+        <li>Apply the FTC: the antiderivative is <code>t²</code>, so the volume is <code>[t²]<sub>0</sub><sup>3</sup> = 9</code> liters.</li>
+        <li>Audit the result: the triangle has base 3 and height 6, area <code>½·3·6 = 9</code>, and differentiating <code>t²</code> returns <code>2t</code>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>Antiderivatives and definite integrals answer different questions: an antiderivative is a family of functions <code>F(x) + C</code>, while a definite integral is a single number <code>F(b) − F(a)</code> in which the constant cancels.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then check whether the missing constant or unchanged substitution limits invalidate it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a Riemann sum from memory and explain how it becomes a definite integral.</li>
+      <li>Explain how the Fundamental Theorem turns an area problem into an antiderivative lookup.</li>
+      <li>Describe a substitution where forgetting to change the limits gives the wrong number.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Compute <code>∫<sub>1</sub><sup>4</sup> (2x + 1) dx</code> and verify by differentiating the antiderivative.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why <code>∫<sub>0</sub><sup>2π</sup> sin(x) dx = 0</code> without computing, using signed area.</li>
+      <li><strong>Transfer:</strong> Solve <code>∫<sub>0</sub><sup>1</sup> 2x e<sup>x²</sup> dx</code> by substitution, change the limits, and state which step fails if you keep the old bounds.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Integrals and Accumulation with four parts: the definite integral as a limit of Riemann sums, a worked FTC computation, a substitution with changed limits, and the signed-area trap. A strong artifact makes the integral operational in College Maths rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Measure the distance you walk on a real trip by accumulating speed, then check it against a map.</p>
+    <ol>
+      <li>Log your speed every 15 seconds on a walk across campus using a phone fitness app or by timing known distances. Record the speed-versus-time values as your rate function <code>v(t)</code>.</li>
+      <li>Approximate <code>∫ v(t) dt</code> as a Riemann sum: multiply each speed by 15 seconds and add the pieces to get total distance.</li>
+      <li>Predict the total distance before summing, then compute the sum and compare your prediction to the result.</li>
+      <li>Sanity-check against a limiting case: a 5-minute stretch standing still must contribute 0 meters, and a constant-speed stretch must give speed times time exactly.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your accumulated distance lands within 10 percent of the map distance for the same route, and a zero-speed interval adds zero.</p>
+    <p class="project-stretch"><strong>Push further:</strong> halve the sampling interval to 7.5 seconds and confirm the Riemann sum moves closer to the map distance, the way refining the partition tightens the integral.</p>
+    <div class="self-check">
+        <h3>Self-check</h3>
+        <table class="rubric">
+          <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+          <tbody>
+            <tr><td>Rate data has units</td><td>Each speed sample records time, speed, and the time width used for accumulation.</td></tr>
+            <tr><td>Riemann sum shown</td><td>The total distance is built from rate times time-width terms before any calculator shortcut.</td></tr>
+            <tr><td>Sign handled</td><td>Zero-speed intervals add zero and backward motion uses absolute velocity when distance is requested.</td></tr>
+            <tr><td>External check made</td><td>The accumulated distance is compared with a map distance for the same route.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Pass:</strong> 3 of 4 rows met, including the units row.</p>
+        <p><strong>Weak answer:</strong> "I integrated the speeds and got a number."</p>
+        <p><strong>Repair:</strong> If the sign row fails, mark each interval as forward, stopped, or backward and recompute distance with <code>|v(t)|</code>.</p>
+      </div>
+  </section>
+</article>

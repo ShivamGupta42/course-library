@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="03-context-tokenization">
+  <h1 id="main-heading">Context Windows and Tokenization</h1>
+  <p class="lede">A language model reads and writes in tokens, not characters or words, and it can hold only a fixed number of them at once. That fixed number is the context window. Every prompt, every retrieved document, and every line of output draws from the same budget, and you pay and wait in proportion to how many tokens you spend.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Text enters a model as a stream of tokens. A tokenizer splits the raw string into subword pieces, maps each piece to an integer ID, and the model processes those IDs. The context window is the maximum count of those IDs the model holds at once, shared across your system prompt, the user message, any retrieved context, and the generated answer.</p>
+    <p data-example>Send the prompt "Summarize this support ticket in one sentence: customer reports the checkout button is greyed out on Safari." A GPT-style tokenizer turns it into roughly 22 tokens. The model replies "The customer cannot complete checkout because the button is disabled in Safari," about 13 tokens. At a rate of $3 per million input tokens and $15 per million output tokens, that single call costs about 0.0003 cents, and the 35 total tokens stream back in well under a second.</p>
+    <p data-metaphor>The context window works like a fixed-size buffer in a streaming service. Bytes flow in, the buffer holds a bounded amount, and once it fills the oldest content drops or the request rejects. You manage a token budget the same way you manage a memory cap: account for every consumer before the buffer overflows.</p>
+    <p data-test>Take the support-ticket prompt and paste the full ticket thread of 40 messages in front of it. Count the tokens with a tokenizer. If the thread alone runs 9,000 tokens and your model window is 8,192, the call fails before it starts. Trim or chunk the thread until input plus reserved output fits, then watch the cost and latency rise in step with the token count.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/03-context-tokenization.png" alt="A pipeline showing raw text entering a tokenizer, splitting into subword tokens with integer IDs, flowing into a fixed-width context window that holds system prompt, user input, retrieved context, and reserved output space">
+    <figcaption>Text becomes tokens through a tokenizer, then those tokens fill a fixed context window shared by the system prompt, user input, retrieved context, and the space reserved for output.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Why does a 30-page contract miss termination?</p>
+      <ul class="card-points">
+        <li>Model may hallucinate a nonexistent clause</li>
+        <li>Length errors mean it never saw your text</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Everything competes for one fixed token pool.</p>
+      <ul class="card-points">
+        <li>Tokens are chunks like "token", "izer", " context"</li>
+        <li>Input and output share the same window</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Tokenizer, window <code>W</code>, and token rates bound the call.</p>
+      <ul class="card-points">
+        <li>Input count <code>I</code>; reserved output <code>O</code></li>
+        <li>Valid only when <code>I + O &lt;= W</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Budget split must fit inside context window <code>W</code>.</p>
+      <ul class="card-points">
+        <li><code>I = len(enc(prompt))</code>; <code>I + O &lt;= W</code></li>
+        <li><code>W = S + U + R + O</code>; <code>c = I * p_in + O * p_out</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">8,192-token window with 400-token retrieved chunks.</p>
+      <ul class="card-points">
+        <li>S=300, O=500, U=60 leaves 7,332</li>
+        <li>18 chunks fit; 20 chunks exceed window</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Characters and words mislead token budgeting.</p>
+      <ul class="card-points">
+        <li>URLs, code identifiers, names split into many tokens</li>
+        <li>Characters divided by four breaks on JSON</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain that a tokenizer splits text into subword tokens with integer IDs, that the context window caps the total tokens the model holds, and that the system prompt, user message, retrieved context, and output all draw from that one cap. State the feasibility rule that input plus reserved output must stay within the window. Sentence five names one case where token count diverges from word count, such as code or a non-English script.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Before you send a call, list every consumer of the window and its token count: system prompt, user message, retrieved context, and reserved output.</p>
+        <p><strong>Representation:</strong> Write the budget as a single equation W = S + U + R + O with a number on each term, measured with the actual tokenizer rather than estimated from characters.</p>
+        <p><strong>Evidence check:</strong> Confirm the four terms sum to at most W, then price the call as I * p_in + O * p_out and check the latency against your deadline.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: tokenize a real prompt and read off the count, build the budget equation for a retrieval call, then change one term and predict the new cost and feasibility.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh prompt-and-output pair, measure its tokens, price it, and name which term you would cut first when the window overflows.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: tokenization, context window, and context budget. Read them as a chain. Tokenize the text to get a count, fit that count inside the context window, then split the window into a budget across every consumer.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>tokenization</td><td>Run the real tokenizer on a prompt to get its integer token count rather than guessing from word count.</td><td>Confirm the count comes from the model's own tokenizer, since code and non-English text break the four-characters-per-token rule of thumb.</td></tr>
+<tr><td>context window</td><td>Read the model's maximum token count and check that input plus reserved output stays within it.</td><td>Verify the window covers both directions, since output tokens compete with input for the same cap.</td></tr>
+<tr><td>context budget</td><td>Split the window into named terms for system prompt, user message, retrieved context, and output, with a number on each.</td><td>Check the four terms sum to at most the window and that you reserved enough output room for a full answer.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You run a retrieval pipeline that answers questions over your team's internal docs. A user asks "what is our refund policy for annual plans," your code embeds the question, pulls the top 12 matching chunks at 500 tokens each, prepends a 400-token system prompt, and reserves 600 tokens for the answer. That sums to 6,000 + 400 + 600 plus the question, and on an 8,192-token model it fits with room to spare. Bump retrieval to 20 chunks and the call rejects, the user sees an error, and your on-call ticket queue fills up.</p>
+    <p data-boundary>The budget equation holds only when you measure with the model's own tokenizer and the model uses every token in the window equally. Two failures break it. Different model families tokenize the same text into different counts, so a count from one tokenizer misprices another model. And models attend unevenly across a long window, so stuffing the budget to the limit can bury the relevant chunk in the middle where the model overlooks it, which makes a technically feasible call still answer wrong.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> You build a one-call summarizer. The model window is 4,096 tokens, the system prompt is 150 tokens, and you reserve 300 tokens for the summary. A user pastes an article you measure at 3,800 tokens. Walk this case to make tokenization, the window, and the budget concrete before you ship.</p>
+      <ol>
+        <li>Tokenize the article with the model's tokenizer and confirm the input count of 3,800 tokens.</li>
+        <li>Write the budget: 150 (system) + 3,800 (article) + 300 (reserved output) = 4,250 tokens.</li>
+        <li>Compare 4,250 against the 4,096 window and confirm the call overflows by 154 tokens.</li>
+        <li>Cut the overflow by trimming the article to 3,646 tokens or lowering reserved output, then recheck the sum against the window.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap counts tokens as words and assumes output is free of the window. A 2,000-word article gets read as 2,000 tokens when the real count runs near 2,700, and the reserved answer space gets ignored, so a call that looks safe overflows once the model starts generating.</p>
+    <p><strong>Correction move:</strong> Tokenize the actual text with the model's tokenizer for the input count, then add the tokens you reserve for output before comparing the total against the window. If the sum exceeds the window, the call fails regardless of how short the input reads.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a token from memory and explain why a rare name or a code identifier costs more tokens than a common word of the same length.</li>
+      <li>Explain why a 7,000-token document fails on an 8,192-token model once you reserve 1,500 tokens for the answer.</li>
+      <li>State what happens to cost and latency when you double the number of retrieved chunks in a budget that already fits.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Tokenize three real prompts, report each token count, and price each call at given input and output rates.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why a longer context window raises cost and latency even when the answer stays short.</li>
+      <li><strong>Transfer:</strong> Original case: a 4,096-token summarizer budgets one 3,800-token article. Changed case: add three 600-token retrieved chunks. Invariant: input plus reserved output still shares window W. Broken assumption: the article-only fit proves the retrieval prompt fits.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page budget for a real prompt you ran this week. Tokenize the input with the model's tokenizer, record the token count, split the window into system prompt, user message, retrieved context, and reserved output, and price the call at the model's published rates. A strong artifact lets a reader recompute every term and see exactly which term to cut when the window overflows.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a small token-budgeting script for a retrieval prompt and run an eval that checks every call stays within the window and prices out correctly.</p>
+    <ol>
+      <li>Write a script that takes a system prompt, a user question, a list of retrieved chunks, and a reserved output count, then tokenizes each with the model's tokenizer and returns the per-term token counts.</li>
+      <li>Add a feasibility check that sums the terms and flags any total above the model window W, and a cost line that computes I * p_in + O * p_out from the published rates.</li>
+      <li>Run the script over a test set of 10 prompts that mix short questions, long documents, code blocks, and non-English text, and record each predicted token count.</li>
+      <li>Sanity-bound the result: confirm that a prompt you expanded to twice the chunk count produces roughly twice the retrieval token count and a proportional cost rise.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your eval scores every one of the 10 cases against two named criteria, feasible-within-window and predicted-cost-within-five-percent-of-measured, and at least 9 of 10 pass, with each failure traced to a specific over-budget term.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a trimming policy that drops the lowest-scoring retrieved chunks until the budget fits, then re-run the eval and measure whether answer quality holds against a reference rubric.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Tokenizer counts</td><td>The script counts system prompt, question, chunks, and reserved output with the target tokenizer.</td></tr>
+          <tr><td>Window check</td><td>Every case reports total tokens and a clear pass or fail against window W.</td></tr>
+          <tr><td>Mixed eval set</td><td>The 10 cases include short text, long documents, code, and non-English text.</td></tr>
+          <tr><td>Cost sanity</td><td>Doubling chunk count raises retrieval tokens and input cost in the logged direction.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The prompt is about 2,000 words, so it should fit."</p>
+      <p><strong>Repair:</strong> If the window check is missing, tokenize one overflowing case term by term and recompute the sum before adding trimming logic.</p>
+    </div>
+  </section>
+</article>

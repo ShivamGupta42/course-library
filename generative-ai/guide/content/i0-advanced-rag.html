@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="i0-advanced-rag">
+  <h1 id="main-heading">Advanced RAG</h1>
+  <p class="lede">Retrieval-augmented generation feeds a model passages pulled from your own documents before it answers. Three moves raise the quality of those passages: chunking splits documents into retrievable units, hybrid search combines keyword and vector matching, and reranking reorders the top candidates by true relevance. Get these right and the model answers from the correct passage instead of guessing.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A RAG pipeline runs a query through stages: split documents into chunks and embed them, retrieve candidates with hybrid search, rerank those candidates by relevance, then hand the top few to the model as context. Each stage narrows a large corpus down to the handful of passages that actually answer the question.</p>
+    <p data-example>A support bot gets the prompt "How do I rotate an expired API key?" The corpus holds a 40-page security guide. Fixed 200-token chunks cut the rotation steps in half, so vector search returns a chunk that mentions keys but stops before the steps. The answer comes back wrong. Re-chunk on headings so the full "Rotating keys" section stays in one chunk, and the same query now retrieves the complete procedure.</p>
+    <p data-metaphor>Retrieval works like a database index in front of a slow table scan. Chunking sets the row size, hybrid search is a query planner that merges two indexes, and reranking is the final WHERE clause that drops rows the coarse index let through.</p>
+    <p data-test>Take the same query and ask it twice: once over 800-token chunks, once over 200-token chunks split on headings. Score both answers against a 5-point rubric for whether the rotation steps appear in full. The smaller, heading-aligned chunks should score higher because the answer-bearing span survives intact.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i0-advanced-rag.png" alt="A retrieval pipeline: documents flow into a chunker, chunks into hybrid search combining keyword and vector retrieval, candidates into a reranker, and the top passages into the language model">
+    <figcaption>An advanced RAG pipeline: documents are chunked and embedded, a query runs hybrid search to gather candidates, a reranker reorders them by relevance, and the top passages become the model's context.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Which runbook passages survive a 200-page filter?</p>
+      <ul class="card-points">
+        <li>Model accepts only a few thousand tokens</li>
+        <li>Internal runbook cannot fit whole</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Hybrid retrieval narrows chunks before generation.</p>
+      <ul class="card-points">
+        <li>Index by keyword and embedding vector</li>
+        <li>Reranker reads query and chunk together</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Chunker, hybrid retriever, and reranker choose context.</p>
+      <ul class="card-points">
+        <li>BM25 plus dense cosine fuse ranks</li>
+        <li>Top 50 rerank to top 5</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">RRF, cosine, and cross-encoder reranking set final context.</p>
+      <ul class="card-points">
+        <li><code>RRF(d) = 1/(k + rank_bm25(d)) + 1/(k + rank_dense(d))</code>; <code>k</code> near 60</li>
+        <li><code>sim(q, d) = (e_q · e_d) / (||e_q|| ||e_d||)</code>; <code>score(q, d) = f(concat(q, d))</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Damaged-items refund query beats a shipping near-miss.</p>
+      <ul class="card-points">
+        <li>BM25 finds "damaged items refunded within 30 days"</li>
+        <li>Reranker scores 0.94 versus 0.30; answer 30 days</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Bigger chunks and rerankers both have costs.</p>
+      <ul class="card-points">
+        <li>1,500-token chunks dilute single-query embeddings</li>
+        <li>Reranker adds 200ms and per-call cost</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how chunking sets the unit of retrieval, how dense and sparse search catch different matches, how RRF fuses their rankings, and how a cross-encoder reranker reorders the survivors. Sentence five names a case where one stage backfires, such as oversized chunks that blur the embedding.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Before blaming the model for a wrong answer, confirm the answer-bearing passage reached the context window at all.</p>
+        <p><strong>Representation:</strong> Log the top retrieved chunks for the failing query and read them. Mark whether the correct passage appears and at what rank.</p>
+        <p><strong>Evidence check:</strong> If the passage sits at rank 12 after retrieval but rank 2 after reranking, the reranker earned its keep. If it never appears, the failure is chunking or recall, not generation.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: chunk one document three ways and inspect the spans, run a query through sparse and dense search separately to see what each catches, then add a reranker and watch the order shift.</p>
+        <p><strong>Show you understand:</strong> You can take a failing query and name which stage dropped the right passage, then change that stage and measure the answer improve.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: chunking, hybrid search, and reranking. Read them as a pipeline. Chunking fixes the retrievable unit, hybrid search gathers a broad candidate set, then reranking trims that set to the passages worth spending context on.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>chunking</td><td>Split documents on structure (headings, paragraphs) with token-bounded sizes and small overlap so each chunk holds one complete idea.</td><td>Open three random chunks and confirm each reads as a self-contained span, with no answer cut across a boundary.</td></tr>
+<tr><td>hybrid search</td><td>Run BM25 and dense retrieval, then fuse their ranks with RRF so exact-phrase matches and semantic matches both surface.</td><td>Pick a query with a rare exact term and confirm BM25 rescues a chunk that dense search alone ranked low.</td></tr>
+<tr><td>reranking</td><td>Score each (query, chunk) pair with a cross-encoder and keep the top few, reordering by joint relevance.</td><td>Compare answer quality with and without the reranker on the same candidate set and confirm the reranked order puts the answer chunk first.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You ship a docs assistant over your team's 600-page internal wiki. Users report it confidently invents config flags that do not exist. You pull the retrieval logs for ten failing prompts and find the correct page never enters the top 20 candidates, because each wiki page became one giant chunk whose embedding averages a dozen unrelated sections. You re-chunk on H2 headings, add BM25 alongside the vector index, and the same ten prompts now retrieve the right section, so the model answers from real flags instead of inventing them.</p>
+    <p data-boundary>This pipeline helps only when the answer exists somewhere in the corpus and a chunk can hold it. If the question needs facts spread across eight pages, no single chunk carries the answer and top-5 retrieval still starves the model. Reranking a candidate set that never contained the right passage cannot fix it, so a high rerank score on the wrong chunk gives a fluent wrong answer, which reads worse than an honest "I do not know."</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A 12-page returns policy, and the query "Can I return opened software?" The current bot answers "yes" while the policy says opened software is final sale. Walk this case to locate which stage fails before changing anything.</p>
+      <ol>
+        <li>Chunk the policy two ways: fixed 200-token windows, and split on each policy heading. List the chunks each method produces for the software section.</li>
+        <li>Run the query through dense search and through BM25 separately. Record where the "opened software is final sale" span ranks in each.</li>
+        <li>Fuse the two rankings with RRF and note whether the correct span enters the top 5.</li>
+        <li>Add a cross-encoder reranker over the fused top 50 and confirm the final answer chunk now sits at rank 1.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap treats a wrong answer as a model problem and reaches for a bigger model or more prompt instructions. The model answered faithfully from the passage it received, and the passage was wrong or missing.</p>
+    <p><strong>Correction move:</strong> Log the retrieved chunks for the failing query first. If the correct passage is absent, fix chunking or recall. If it is present but low-ranked, fix reranking. Only after the right passage reaches the context should you touch the prompt or model.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Explain why a 1,500-token chunk can match a query worse than a 250-token chunk from the same document.</li>
+      <li>Describe one query where BM25 retrieves the answer chunk but dense search misses it, and say why.</li>
+      <li>State what a cross-encoder reranker reads that a dense bi-encoder does not, and why that improves the final order.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Build a RAG pipeline over a small doc set with fixed chunking and dense-only retrieval, then log the top 5 chunks for five queries.</li>
+      <li><strong>Conceptual:</strong> Explain to a product owner why hybrid search plus reranking raises answer accuracy without changing the model.</li>
+      <li><strong>Transfer:</strong> Original case: the opened-software policy answer is missing from the final context. Changed case: an API-key rotation procedure is split across chunks. Invariant: the answer-bearing passage must reach the model. Broken assumption: a larger generator fixes a missing or cut passage.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Take a document set you actually use, such as your project README plus its issue history, and build a small RAG pipeline over it. Write 15 real questions you would ask it, chunk on structure, add hybrid search and a reranker, then score answers against a written rubric. A strong artifact lets a reader rerun your eval and see each stage's contribution to the score.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a working RAG pipeline over a real document set and prove that chunking, hybrid search, and reranking each raise a measured answer-quality score.</p>
+    <ol>
+      <li>Pick a real corpus you know well (your docs, a handbook, a set of policies) and write a fixed eval set of 15 questions with a one-line reference answer each.</li>
+      <li>Build a baseline: fixed 500-token chunks, dense-only retrieval, top 5 into the prompt. Score each answer 0 to 2 against its reference for a baseline total.</li>
+      <li>Re-chunk on structure with token bounds and overlap, add BM25 fused by RRF, then add a cross-encoder reranker over the top 50. Re-score the same 15 questions after each change.</li>
+      <li>Run a sanity-bound check: confirm the reranked top-1 chunk contains the reference answer span for at least 12 of the 15 questions, since the generator cannot beat the passages it receives.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your eval score rises at each stage and the final pipeline scores at least 25 percent above the dense-only baseline on the same 15-question rubric, with the reranked top-1 chunk holding the answer span for 12 or more questions.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a query-rewrite step that expands the question before retrieval, and measure whether it lifts recall on the questions your pipeline still misses.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Fixed eval</td><td>The same 15 questions and reference answers are used for every retrieval stage.</td></tr>
+          <tr><td>Baseline logged</td><td>Dense-only fixed chunks produce a recorded starting score before improvements.</td></tr>
+          <tr><td>Stage isolation</td><td>Structural chunking, BM25 fusion, and reranking are added one at a time and rescored.</td></tr>
+          <tr><td>Answer-span bound</td><td>The reranked top-1 chunk contains the reference span for at least 12 of 15 questions.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "I added a reranker and the answers seemed better."</p>
+      <p><strong>Repair:</strong> If stages are mixed together, restore the dense baseline and rerun each retrieval change separately on the fixed set.</p>
+    </div>
+  </section>
+</article>

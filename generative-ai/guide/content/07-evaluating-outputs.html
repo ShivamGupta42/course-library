@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="07-evaluating-outputs">
+  <h1 id="main-heading">Evaluating LLM Outputs</h1>
+  <p class="lede">An evaluation measures how good your model's outputs are against something you trust: a reference dataset, a written rubric, or a second model acting as a judge. Build the eval once and every prompt change, model swap, or temperature tweak gets scored the same way, so you ship on evidence instead of vibes.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>An eval turns "this output looks fine" into a number you can track. You collect a fixed set of inputs with known good answers, run your system on each one, and score every output against named criteria. The same set scored the same way lets you compare version A to version B without arguing.</p>
+    <p data-example>You run the prompt "Summarize this support ticket in one sentence" against a ticket about a failed payment. The model returns "The customer's card was declined twice and they want a refund on the duplicate charge." You score it on three criteria: covers the failed payment (yes), names the refund request (yes), stays to one sentence (yes). Three of three, and the call cost 412 input tokens plus 28 output tokens at 740 ms latency, so you log accuracy beside cost and speed.</p>
+    <p data-metaphor>An eval set works like a regression test suite for a service. Each test pins one input to an expected behavior, the suite runs on every deploy, and a red test blocks the release. You would not ship a payment API on a hunch that it "felt right" in one manual click, and you score model outputs the same way.</p>
+    <p data-test>Swap the model from a large one to a cheaper small one and rerun the same 50-ticket eval set. Watch the rubric score and the per-call cost move together. If the small model holds 46 of 50 on the rubric while cutting cost by 80 percent, the eval tells you the swap is safe.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/07-evaluating-outputs.png" alt="A pipeline showing a fixed eval set of prompts flowing into the model under test, then into a scorer that applies a rubric and an LLM judge, producing an aggregate score with cost and latency">
+    <figcaption>An evaluation pipeline: a fixed set of prompts with reference answers runs through the model, a scorer applies the rubric and an LLM judge, and the result is an aggregate quality score logged next to token cost and latency.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Did one prompt edit beat luck on ten inputs?</p>
+      <ul class="card-points">
+        <li>Next ten outputs only looked better</li>
+        <li>"By how much, on what?" needs measurement</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">A fixed eval set gives every change the same exam.</p>
+      <ul class="card-points">
+        <li>Criteria define what good output means</li>
+        <li>Average scores; log cost and latency</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Eval set, rubric, and scorer build the eval.</p>
+      <ul class="card-points">
+        <li>Inputs pair with references or expected properties</li>
+        <li>Score pass/fail or small-scale criteria</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Eval score is a mean over a fixed dataset.</p>
+      <ul class="card-points">
+        <li><code>y_i = f(x_i)</code>; <code>s(y_i, r_i)</code> returns <code>{0,1}</code></li>
+        <li><code>S = (1/n) * sum s(y_i, r_i)</code>; report sample size <code>n</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Three product-name prompts under 15 characters.</p>
+      <ul class="card-points">
+        <li>"Brightwave Pro" scores 1/2; "Lumen" scores 2/2</li>
+        <li>"Hyperflow Systems Inc" scores 0/2; mean 0.50</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">High averages hide tails, judge bias, and noise.</p>
+      <ul class="card-points">
+        <li>0.95 mean still fails dangerous 5 percent</li>
+        <li>9 of 10 differs from 90 of 100</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain what an eval set holds, how a rubric turns "good" into scorable criteria, and how the mean score compares two versions. Sentence four explains when an LLM judge replaces a hand-written scorer and one bias it introduces. Sentence five names why you log cost and latency next to the quality score.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>State the eval set, the rubric criteria, and the scorer before you read any output. Decide what "good" means in writing first, so the model cannot define success after the fact.</p>
+        <p><strong>Representation:</strong> Write the rubric as a short table, one row per criterion with its pass condition, so every output gets scored on the same checklist.</p>
+        <p><strong>Evidence check:</strong> For each reported score, confirm the sample size and check that the worst 10 percent of outputs were read by hand, not just the average.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: build a 10-input eval set with references, score one version by a hand-written rubric, then rescore with an LLM judge and compare where the two disagree.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh prompt task, write its rubric, and name one case where the LLM judge would score it wrong.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: eval set, rubric, and LLM judge. Read them as a chain. Fix the eval set so every version faces the same inputs, write the rubric so "good" is scorable, then apply a scorer, by hand or by an LLM judge, to turn outputs into numbers.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>eval set</td><td>Collect a fixed list of representative inputs, each paired with a reference answer or an expected property, and freeze it so versions stay comparable.</td><td>Confirm the inputs span the real job, including the hard and adversarial cases, and that the set never changes mid-comparison.</td></tr>
+<tr><td>rubric</td><td>Write each quality dimension as a named criterion with a pass condition, then score every output against the full list.</td><td>Check that two people scoring the same output by your rubric land on the same number.</td></tr>
+<tr><td>LLM judge</td><td>Hand the rubric, the output, and the reference to a model and have it return a score per criterion when no exact answer exists.</td><td>Spot-check the judge against human scores on a sample and watch for length or confidence bias.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You ship a chatbot that answers billing questions for a small SaaS. A new prompt that "sounds friendlier" goes live on Friday, and by Monday support tickets about wrong refund amounts double. You had no eval set, so you cannot tell whether the friendly prompt broke accuracy or whether Monday traffic just got harder. You build a 40-question eval set from real tickets with correct answers, rerun both prompts, and the friendly one scores 0.78 against the old 0.91, with cost unchanged. Now you roll back on evidence instead of guessing.</p>
+    <p data-boundary>An eval score holds only for inputs that resemble your eval set. A system scoring 0.92 on English support tickets tells you nothing about Spanish tickets, voice transcripts, or a user pasting a 30-page contract. When the input distribution shifts, the old score expires, and reading it as a permanent quality stamp ships a regression you already measured away on the wrong data.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> You have a prompt that extracts the due date from an invoice as YYYY-MM-DD. Build a tiny eval to decide whether a new prompt version is better. Walk this case to make the eval set, rubric, and score concrete before trusting either version.</p>
+      <ol>
+        <li>Build an eval set of five invoices, each paired with its correct due date as the reference.</li>
+        <li>Write the rubric: exact date match (1 or 0), and correct YYYY-MM-DD format (1 or 0).</li>
+        <li>Run both prompt versions on all five invoices and score each output against the rubric.</li>
+        <li>Compute the mean for each version, then read the invoices where they disagree to see which prompt handles the hard format.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap reads a high average score as proof the system is safe to ship. A 0.95 mean still means one in twenty outputs fails, and the failing cases are rarely random: they cluster on the longest inputs, the edge formats, or the adversarial prompts that cause the worst user harm.</p>
+    <p><strong>Correction move:</strong> Sort outputs by score and read the bottom 10 percent by hand. If those failures land on inputs a real user will send, the average is hiding a problem the headline number cannot show.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define an eval set from memory and explain why it must stay frozen while you compare two prompt versions.</li>
+      <li>Explain how a rubric turns a vague goal like "good summary" into a score two people would agree on.</li>
+      <li>State one bias an LLM judge introduces and how you would detect it against human scores.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Build a 10-input eval set with a two-criterion rubric and score one prompt version, showing every per-output number.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why a 0.90 mean score does not mean the feature is ready to ship.</li>
+      <li><strong>Transfer:</strong> Original case: invoice due dates are extracted as YYYY-MM-DD from English invoices. Changed case: Spanish invoices use different date wording. Invariant: both prompt versions face the same frozen set and rubric. Broken assumption: the English score transfers to the new distribution.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page eval report for a prompt you actually use. State the eval set and where the inputs came from, write the rubric criteria, report the mean score with its sample size, and log the cost and latency per call. A strong artifact lets a reader rerun your eval and reproduce your number.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a working eval script for one real prompt task and use it to score two versions of the prompt on the same set.</p>
+    <ol>
+      <li>Pick a prompt task you run, such as summarizing tickets or extracting a field. Collect 15 to 30 real inputs and write a reference answer or expected property for each. This is your frozen eval set.</li>
+      <li>Write a rubric of two or three named criteria, each with a clear pass condition. Encode each criterion as a check the scorer can apply: an exact match, a length bound, or a yes/no the LLM judge answers from the rubric.</li>
+      <li>Write a script that runs your system on every input, applies the scorer, and returns the mean score, the per-input scores, and the total token cost and average latency from the API responses.</li>
+      <li>Run version A and version B on the same set, then sort by score and read the lowest-scoring outputs for both to confirm the score tracks real quality.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your script reports a mean rubric score with its sample size for each version next to cost and latency, and your hand-read of the bottom-scoring outputs agrees with the rank the score gives the two versions.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add an LLM judge as a second scorer on the same set, then measure how often it disagrees with your hand-written rubric and on which kind of input.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Frozen set</td><td>The eval uses 15 to 30 real inputs with references or expected properties saved before tuning.</td></tr>
+          <tr><td>Rubric clarity</td><td>Each criterion has a concrete pass condition a scorer can apply consistently.</td></tr>
+          <tr><td>Comparable runs</td><td>Versions A and B run on the same inputs and report mean score, cost, and latency.</td></tr>
+          <tr><td>Bottom-case read</td><td>The lowest-scoring outputs are hand-read to confirm the metric tracks real failures.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "Prompt B felt better on the examples I checked."</p>
+      <p><strong>Repair:</strong> If the runs are not comparable, freeze the input set and rerun both versions before changing the rubric.</p>
+    </div>
+  </section>
+</article>

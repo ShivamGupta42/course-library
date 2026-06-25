@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="i6-statistical">
+  <h1>Statistical Mechanics</h1>
+  <p class="lede">This module teaches you to connect microstates to thermodynamic laws. It treats the topic as a usable expert habit, so you read temperature, energy, and probability off a system on sight.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A system at temperature <code>T</code> spreads its particles across energy levels. Each microstate of energy <code>E</code> carries weight <code>e^(-E/kT)</code>, the Boltzmann factor. Sum those weights over every state and you get the partition function <code>Z</code>, the one quantity that unlocks energy, entropy, and free energy.</p>
+    <p data-example>Watch the air in your dorm room. Most molecules sit near the average thermal energy <code>kT</code>, while a small tail moves fast enough to escape a slightly open window. Raise <code>T</code> and that fast tail grows, since the Boltzmann factor <code>e^(-E/kT)</code> falls off more slowly at higher temperature.</p>
+    <p data-metaphor>The Boltzmann factor acts like a crowd settling into stadium seats priced by energy. Low-energy seats fill first because they cost little; high-energy seats stay sparse. Temperature sets how freely the crowd pays for expensive seats, and <code>Z</code> counts the weighted seats taken.</p>
+    <p data-test>Drop the temperature toward absolute zero. The factor <code>e^(-E/kT)</code> crushes every excited state toward zero weight, so the partition function collapses onto the ground state and the system freezes into its lowest energy configuration.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i6-statistical.png" alt="Energy levels stacked by height, each weighted by its Boltzmann factor e to the minus E over kT, the weights summing into the partition function Z">
+    <figcaption>Each energy level <code>E</code> gets weight <code>e^(-E/kT)</code>; summing the weights gives the partition function <code>Z</code>, which sets the probability of every state.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead"><code>10^23</code> gas molecules: how does predictable thermodynamics emerge?</p>
+      <ul class="card-points">
+        <li>Microstates are too many to track.</li>
+        <li>Pressure and temperature still settle sharply.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Boltzmann weights turn microstates into macroscopic averages.</p>
+      <ul class="card-points">
+        <li>Weight each energy by <code>e^(-E/kT)</code>.</li>
+        <li>Higher energy is exponentially rarer.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Energy levels, heat bath, temperature, and <code>k</code> set weights.</p>
+      <ul class="card-points">
+        <li>Use <code>e^(-E_i/kT)</code> for each level.</li>
+        <li>Sum weights to build statistical mechanics.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Partition function <code>Z</code> normalizes every Boltzmann weight.</p>
+      <ul class="card-points">
+        <li>Partition sum and probability: <code>Z = Σ_i e^(-E_i/kT)</code>; <code>p_i = e^(-E_i/kT) / Z</code>.</li>
+        <li>Energy and free energy: <code>⟨E⟩ = kT^2 ∂(ln Z)/∂T</code>; <code>F = -kT ln Z</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Single spin with energies <code>0</code> and <code>ε</code>.</p>
+      <ul class="card-points">
+        <li>Two-level partition function: <code>Z = 1 + e^(-ε/kT)</code>.</li>
+        <li>At <code>kT = ε</code>, excited probability is <code>0.27</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Quantum identity or strong coupling breaks canonical counting.</p>
+      <ul class="card-points">
+        <li>Bose or Fermi statistics replace it.</li>
+        <li>Classical partition function miscounts occupations.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain statistical mechanics using the Boltzmann factor, the partition function, and the ensemble. Sentence five names when the classical weighting fails and quantum statistics takes over.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Model the system boundary, choose the conserved quantity or governing law, then validate the scale for statistical mechanics.</p>
+        <p><strong>Representation:</strong> Build a free-body diagram, graph, field sketch, or conservation ledger before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use dimensions, limiting cases, sign conventions, and agreement with measurable behavior.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach Boltzmann factor through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are Boltzmann factor, partition function, ensemble. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>Boltzmann factor</td><td>Use Boltzmann factor to explain the campus example in plain language, then define it from memory.</td><td>dimensions, limiting cases, sign conventions, and agreement with measurable behavior</td></tr>
+<tr><td>partition function</td><td>Connect partition function to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if partition function were absent, reversed, or measured differently.</td></tr>
+<tr><td>ensemble</td><td>Connect ensemble to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if ensemble were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A semiconductor lab measures how many electrons jump a band gap <code>E_g</code> at room temperature. The carrier population scales as <code>e^(-E_g/2kT)</code>, the same Boltzmann factor from this module, which is why a diode conducts more as you warm it and why your laptop runs hotter chips slightly leakier.</p>
+    <p data-boundary>The Boltzmann weight <code>e^(-E/kT)</code> describes states in thermal equilibrium with a bath. Apply it to a system driven out of equilibrium, like a laser pumped into population inversion, and it gives the wrong sign of occupation. Inverted populations look like a negative temperature, which the equilibrium formula cannot produce.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Model statistical mechanics with a backpack, bike, elevator, ball, circuit kit, lab cart, or cooling drink before touching a formal problem set. Use this small case to make Boltzmann factor, partition function, ensemble visible before solving.</p>
+      <ol>
+        <li>Name the everyday situation, what changes, what stays fixed, and what answer would actually help someone decide.</li>
+        <li>Choose the representation: free-body diagram, graph, field sketch, or conservation ledger, then label it with the real objects from the scenario.</li>
+        <li>Apply the model: model the system boundary, choose the conserved quantity or governing law, then validate the scale for statistical mechanics.</li>
+        <li>Audit the result using dimensions, limiting cases, sign conventions, and agreement with measurable behavior.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating Boltzmann factor as a memorized keyword instead of using it to explain a new case.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate exactly which assumption, definition, or measurement invalidates it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define Boltzmann factor from memory and give one example.</li>
+      <li>Explain how the idea of partition function changes the solution strategy.</li>
+      <li>Describe a case where ensemble would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Solve a standard exercise on statistical mechanics and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Original case: a two-level spin in thermal equilibrium. Changed surface case: a pumped laser medium with population inversion. Invariant: probabilities must still normalize over states. Broken assumption: positive-temperature Boltzmann weights describe the occupations.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Statistical Mechanics with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes the Boltzmann factor operational in College Physics rather than naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a two-level partition function and use it to predict how a system's average energy climbs with temperature.</p>
+    <ol>
+      <li>Pick a real two-state system you can name, such as a single electron spin in a magnetic field with energies <code>0</code> and <code>ε = 2μB</code>. Look up or estimate <code>ε</code> in joules and fix a temperature <code>T</code> in kelvin.</li>
+      <li>Apply the partition function <code>Z = 1 + e^(-ε/kT)</code>, then compute the excited-state probability <code>p = e^(-ε/kT)/Z</code> and the average energy <code>⟨E⟩ = ε·p</code>.</li>
+      <li>Predict, before computing, whether warming the system from <code>kT = ε/2</code> to <code>kT = 2ε</code> raises <code>p</code> above or below <code>0.4</code>, then run both numbers and check.</li>
+      <li>Sanity-check against the limiting case: as <code>T</code> goes to infinity, confirm <code>p</code> approaches <code>0.5</code> and <code>⟨E⟩</code> approaches <code>ε/2</code>, the equal-occupation ceiling for two levels.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your model returns <code>p = 0</code> at <code>T = 0</code>, <code>p</code> approaching <code>0.5</code> at high <code>T</code>, and a smooth monotonic rise of <code>⟨E⟩</code> between those limits.</p>
+    <p class="project-stretch"><strong>Push further:</strong> extend <code>Z</code> to three or more energy levels and plot heat capacity <code>C = d⟨E⟩/dT</code> against temperature to locate the Schottky peak where the level spacing matches <code>kT</code>.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Energy scale</td><td>The two energy levels, gap <code>epsilon</code>, temperature, and <code>kT</code> are stated.</td></tr>
+          <tr><td>Partition function</td><td><code>Z</code>, excited probability, and average energy are computed from the same weights.</td></tr>
+          <tr><td>Limit check</td><td><code>T = 0</code> gives ground occupation and high <code>T</code> approaches equal occupation.</td></tr>
+          <tr><td>Extension</td><td>The heat-capacity or three-level stretch uses normalized probabilities.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "Hotter means the upper level is more likely."</p>
+      <p><strong>Repair:</strong> If probabilities do not sum to one, rebuild <code>Z</code> before interpreting temperature effects.</p>
+    </div>
+  </section>
+</article>

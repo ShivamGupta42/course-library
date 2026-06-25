@@ -1,0 +1,184 @@
+<!doctype html>
+<article class="module-page" data-module="a4-ml-evaluation">
+  <h1>Machine Learning Evaluation Project</h1>
+  <p class="lede">This module teaches you to measure model behavior, bias, robustness, and deployment risk. You learn to turn a single accuracy score into a defensible decision about whether a model is ready to ship.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A test accuracy of 95% is one number that hides many failure modes. Evaluation pulls that number apart: it splits performance across slices, checks calibration, stresses the model on shifted data, and asks what breaks before deployment.</p>
+    <p data-example>Your study-group app ranks classmates as likely or unlikely to reply to a message. It reports 92% accuracy on last term's data. This term most messages arrive during exam week, when almost nobody replies, so the model now predicts "unlikely" for everyone and still scores 88% accuracy while ranking nobody usefully. The headline number stayed high while the model became worthless.</p>
+    <p data-metaphor>Evaluation works like a test suite for a model. A single passing run tells you little; you want unit tests on each input slice, edge-case inputs that probe the boundaries, and a regression check against the data the model was trained on. Accuracy alone is one integration test that hides which units fail.</p>
+    <p data-test>Take a model judged on accuracy over a balanced test set, then make the test set 95% one class. Accuracy can jump even as the model gets worse, because predicting the majority class always wins. Precision, recall, and per-slice metrics expose the drop that accuracy hides.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a4-ml-evaluation.png" alt="An evaluation pipeline taking model predictions through metric selection, per-slice breakdown, calibration check, and shift stress test to a deployment decision">
+    <figcaption>Predictions enter, then split across metric choice, per-slice performance, calibration, and a distribution-shift stress test, ending in a go or no-go deployment call.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Should a 95% accurate model ship?</p>
+      <ul class="card-points">
+        <li>One score hides failure slices</li>
+        <li>Confidence, drift, and production behavior decide trust</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Confusion matrix counts every prediction outcome</p>
+      <ul class="card-points">
+        <li>TP, FP, TN, FN</li>
+        <li>Precision and recall weight costly errors</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Label, prediction, and held-out set ground evaluation</p>
+      <ul class="card-points">
+        <li>Slice confusion counts by subgroup</li>
+        <li>Check calibration and robustness under shifted tests</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Precision, recall, F1, ROC, AUC, and calibration</p>
+      <ul class="card-points">
+        <li><code>precision = TP/(TP+FP)</code>; <code>recall = TP/(TP+FN)</code></li>
+        <li><code>F1 = 2·P·R/(P+R)</code>; confidence <code>p</code> matches fraction <code>p</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Fraud detector flags 100 transactions with 90 TP</p>
+      <ul class="card-points">
+        <li>10 FP, 30 FN</li>
+        <li>Precision <code>0.9</code>, recall <code>0.75</code>, F1 <code>0.82</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Test-set drift breaks a clean evaluation result</p>
+      <ul class="card-points">
+        <li>99% accuracy can collapse under noise</li>
+        <li>Shifted balance or adversarial inputs change assumptions</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain machine learning evaluation using the confusion matrix, precision and recall, and calibration. Sentence five names a case where high accuracy hides a failing model.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>For any model, read three things at once: the metric that matches the cost of each error type, the per-slice breakdown that exposes where the model fails, and the calibration of its confidence scores. Pick recall when missing a positive is expensive and precision when a false alarm is.</p>
+        <p><strong>Representation:</strong> Build the confusion matrix, a per-subgroup metric table, a reliability diagram, and a shifted test set before trusting any single score.</p>
+        <p><strong>Evidence check:</strong> Hold out untouched test data, sweep the threshold, stress the model on shifted and adversarial inputs, and report the metric that the deployment cost actually rewards.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Keep one confusion matrix in your head and recompute precision, recall, and F1 from its four cells until they fall out fast. Then flip the class balance and predict which metric moves before you check.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh model report and name the metric it should have used and the slice it failed to check, without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are the confusion matrix, precision and recall, calibration, and distribution shift. Learn them as a connected system: each metric reads off the same four counts, and each answers a different deployment question.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>confusion matrix</td><td>Sort every prediction into TP, FP, TN, FN, then derive any metric you need from those four counts.</td><td>Confirm the four cells sum to the test-set size and that every later metric traces back to them.</td></tr>
+<tr><td>precision vs recall</td><td>Pick precision when false alarms cost most and recall when missed positives cost most, then report F1 when both matter.</td><td>Flip the class balance and check that precision and recall move while accuracy stays misleadingly flat.</td></tr>
+<tr><td>calibration</td><td>Check whether a stated confidence of 0.8 means the model is right 80% of the time at that confidence.</td><td>Bin predictions by confidence and compare each bin's stated probability against its observed accuracy.</td></tr>
+<tr><td>distribution shift</td><td>Re-evaluate on data that resembles production, not the clean test set, to expose hidden failure.</td><td>Shift the class balance or add noise and confirm the metric drops as the input drifts.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>The campus plagiarism checker flags submissions as copied or original. Graders trust its 97% accuracy until they notice it almost never flags real copying, because copied work is rare and the model wins by labeling everything original. Recall on the copied class is what tells you whether the tool catches cheating, and that number sits far below the headline accuracy.</p>
+    <p data-boundary>A high AUC does not mean the model is ready to ship. AUC ranks predictions well across thresholds, yet says nothing about calibration or about the slice where the model fails worst. A classifier can post 0.95 AUC overall and still misclassify nearly every example from an underrepresented subgroup, so reading one aggregate score as deployment-readiness misleads.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A spam filter scores 1,000 emails. It catches 40 of the 50 spam messages and wrongly flags 20 of the 950 legitimate ones. Build the confusion matrix and read off what accuracy hides.</p>
+      <ol>
+        <li>Fill the four cells: TP = 40, FN = 10, FP = 20, TN = 930. These four counts hold every metric you will compute.</li>
+        <li>Compute precision <code>40/(40+20) = 0.67</code> and recall <code>40/(40+10) = 0.80</code>, then F1 <code>= 2·0.67·0.80/(0.67+0.80) = 0.73</code>.</li>
+        <li>Compute accuracy <code>(40+930)/1000 = 0.97</code> and see that it looks excellent while one spam in five still lands in the inbox.</li>
+        <li>Decide which metric matters: a user who hates missed spam optimizes recall; a user who hates lost real mail optimizes precision. The cost picks the metric.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is reading accuracy as model quality. On an imbalanced set, a model that ignores its input and always predicts the majority class can post 95% accuracy while catching zero positives.</p>
+    <p><strong>Correction move:</strong> Compute precision and recall on the minority class first. If recall is near zero while accuracy is high, the model learned the base rate, not the task.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Why can a model with 95% accuracy be useless on an imbalanced dataset?</li>
+      <li>When does optimizing recall hurt precision, and which error cost decides the tradeoff?</li>
+      <li>What does it mean for a model to be calibrated, and why can a high-AUC model still be poorly calibrated?</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Given a confusion matrix, compute accuracy, precision, recall, and F1 by hand and state which metric the use case rewards.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why a fraud detector should optimize recall while a spam filter often optimizes precision.</li>
+      <li><strong>Transfer:</strong> Start with the balanced classifier test set, change the surface case to a 95% negative fraud dataset, keep the invariant that recall counts caught positives, and name the broken assumption that accuracy alone tracks minority-class performance.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page evaluation checklist you reuse on any model: the confusion matrix, the metric matched to your error cost, a per-slice breakdown, a calibration check, and a shifted-data stress test. A strong checklist turns a single accuracy number into a deployment decision you can defend.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build an evaluation harness that takes any classifier's predictions and reports the metrics accuracy alone would hide.</p>
+    <ol>
+      <li>Gather real predictions: train a simple classifier on an imbalanced campus dataset, such as spam versus inbox or flagged versus original submissions, and save its predicted labels and confidence scores on a held-out set.</li>
+      <li>Apply the tool: build the confusion matrix, then compute accuracy, precision, recall, F1, and AUC from its cells, and bin the confidence scores into a calibration table.</li>
+      <li>Predict then check: before running, guess which metric will look best and which will expose the model's real weakness, then compare your guess against the numbers.</li>
+      <li>Sanity-check against a limiting case: replace your model with one that always predicts the majority class and confirm accuracy stays high while recall on the minority class drops to zero.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your harness reports near-perfect accuracy yet near-zero minority-class recall for the always-majority baseline, and shows the real model beating that baseline on F1 and AUC.</p>
+    <p class="project-stretch"><strong>Push further:</strong> shift the test set's class balance in steps and plot how each metric responds, then add a reliability diagram to see where the model's confidence is overstated.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Confusion matrix</td><td>TP, FP, FN, and TN are computed from actual predictions.</td></tr>
+          <tr><td>Baseline exposure</td><td>The always-majority baseline shows high accuracy and poor minority recall.</td></tr>
+          <tr><td>Metric choice</td><td>Precision, recall, F1, and AUC are tied to the cost of the task.</td></tr>
+          <tr><td>Slice warning</td><td>At least one subgroup or calibration check is reported beyond aggregate accuracy.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The model is good because accuracy is 95%."</p>
+      <p><strong>Repair:</strong> If the metric row is weak, compute recall and precision from the matrix before discussing accuracy.</p>
+    </div>
+  </section>
+</article>

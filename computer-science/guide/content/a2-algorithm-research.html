@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="a2-algorithm-research">
+  <h1>Algorithm Research Studio</h1>
+  <p class="lede">This module teaches you to turn a problem into proofs, data structures, and experiments. The upgraded version treats the topic as a usable expert habit, not a vocabulary list.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Algorithm research turns a vague question into three concrete claims: a <strong>lower bound</strong> that says no algorithm can do better, an <strong>amortized cost</strong> that averages an expensive step over the cheap ones around it, and an <strong>experiment</strong> that checks the analysis against real running time.</p>
+    <p data-example>You write the campus course-registration scraper. A friend claims their version is fast because the worst page loads in 2 seconds. You measure 500 pages and find the average is 80 milliseconds because slow pages are rare. The amortized cost, not the single worst case, predicts how long a full registration run takes.</p>
+    <p data-metaphor>A dynamic array that doubles when full is the clean model. Most appends copy nothing and cost <code>O(1)</code>. One append in a doubling occasionally copies every element at cost <code>O(n)</code>. Spread that rare copy across the <code>n</code> cheap appends before it and each append costs <code>O(1)</code> amortized.</p>
+    <p data-test>Change the growth rule from doubling to adding a fixed 10 slots. Now a copy happens every 10 appends, so <code>n</code> appends trigger <code>n/10</code> copies of growing size, and the amortized cost climbs from <code>O(1)</code> to <code>O(n)</code> per append.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a2-algorithm-research.png" alt="A pipeline from a problem through a lower-bound proof and an amortized-cost analysis to an experiment that confirms the predicted running time">
+    <figcaption>The research loop: prove a lower bound on the problem, find the amortized cost of your algorithm, then run an experiment to confirm the predicted running time.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Can any comparison sort beat <code>O(n log n)</code> on 30,000 rows?</p>
+      <ul class="card-points">
+        <li>Prove what no algorithm can do</li>
+        <li>Comparison floor, not timing, is the puzzle</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Comparison sort asks yes/no questions about pairs</p>
+      <ul class="card-points">
+        <li><code>n!</code> orderings must be distinguished</li>
+        <li><code>log2(n!)</code> questions isolate one ordering</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Decision-tree leaves encode every possible final ordering</p>
+      <ul class="card-points">
+        <li>At least <code>n!</code> leaves</li>
+        <li><code>2^h >= n!</code> forces <code>h >= log2(n!)</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Lower bounds, amortization, and experiments carry algorithm research</p>
+      <ul class="card-points">
+        <li>Decision tree proves <code>Ω(n log n)</code>; experiments check curves</li>
+        <li>Aggregate, accounting, potential methods bound sequences</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Sort three items <code>a, b, c</code></p>
+      <ul class="card-points">
+        <li><code>3! = 6</code> orderings need height <code>>= log2 6</code></li>
+        <li>Worst case needs 3 comparisons</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead"><code>Ω(n log n)</code> assumes only key comparisons</p>
+      <ul class="card-points">
+        <li>Counting sort reads digits</li>
+        <li>Radix sort runs in <code>O(n)</code> outside the model</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why comparison sorting needs <code>Ω(n log n)</code> comparisons using the decision-tree argument, how amortized analysis bounds a doubling array at <code>O(1)</code> per append, and why an experiment is still required. Sentence five names a case where the lower bound fails because the algorithm stops comparing keys.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>For any algorithm, read three linked claims at once: the lower bound that fixes the best any algorithm can do, the amortized cost per operation across a sequence, and the experimental running-time curve that confirms both.</p>
+        <p><strong>Representation:</strong> Draw the decision tree for the lower bound, write the potential function for the amortized cost, and plot measured time against input size.</p>
+        <p><strong>Evidence check:</strong> A correct analysis predicts the slope of the measured curve. If doubling the input size quadruples the time, your <code>O(n log n)</code> claim is wrong and you missed a quadratic step.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Keep the doubling-array amortization in your head. Recompute from memory why <code>n</code> appends cost <code>O(n)</code> total and <code>O(1)</code> each, using the accounting method where every cheap append prepays for the next copy.</p>
+        <p><strong>Show you understand:</strong> Switch the growth rule to add-a-constant and rederive the amortized cost as <code>O(n)</code> per append without checking the notes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are lower bound, amortization, experiment. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>lower bound</td><td>Use lower bound to explain the campus example in plain language, then define it from memory.</td><td>tests, asymptotic analysis, profiling, invariants, failure cases, and clear tradeoff documentation</td></tr>
+<tr><td>amortization</td><td>Connect amortization to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if amortization were absent, reversed, or measured differently.</td></tr>
+<tr><td>experiment</td><td>Connect experiment to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if experiment were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Your dorm chat app keeps a growing list of messages in a dynamic array. Each new message appends in <code>O(1)</code> amortized time even though the array occasionally doubles and copies everything. When you profile a 10,000-message session and see a flat per-message cost, the amortized analysis predicted it. The rare doubling spikes hide inside the average.</p>
+    <p data-boundary>The <code>Ω(n log n)</code> sorting floor only binds algorithms that compare keys. If you sort student IDs that range from 0 to 99,999, counting sort runs in <code>O(n)</code> by indexing into a bucket array, so quoting the comparison lower bound here gives the wrong design choice.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Use a dynamic array that either doubles capacity or adds 10 slots when full. Make lower-bound scope, amortized cost, and experimental growth visible before solving.</p>
+      <ol>
+        <li>Name the operation sequence: append <code>n</code> items, count copies, and keep the payload identical across both growth rules.</li>
+        <li>Represent the doubling array with accounting credits that prepay for the rare full copy.</li>
+        <li>Apply the model by summing total copies for both growth rules and dividing by the number of appends.</li>
+        <li>Audit the result by plotting measured copies as <code>n</code> doubles and checking whether the curve stays linear or bends toward quadratic.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is applying a lower bound outside its model. Diagnostic case: the <code>Omega(n log n)</code> sorting lower bound applies to comparison sorts, while counting sort can run in linear time by indexing integer key values directly.</p>
+    <p><strong>Correction move:</strong> State the model assumptions before citing the bound, then test a non-comparison algorithm against the same input family.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define lower bound from memory and give one example.</li>
+      <li>Explain how the idea of amortization changes the solution strategy.</li>
+      <li>Describe a case where experiment would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Design and test a standard exercise on algorithm research studio and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Start with the doubling dynamic-array append sequence, change the surface case to fixed-plus-10 growth, keep the invariant that total cost over the sequence sets amortized cost, and name the broken assumption that any growing array keeps O(1) append.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Algorithm Research Studio with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes lower bound operational in College Computer Science rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Measure the amortized cost of a doubling dynamic array and confirm it matches the predicted <code>O(1)</code> per append.</p>
+    <ol>
+      <li>Write a counter that grows your own array: when it fills, allocate double the capacity and copy every element. Append 100,000 integers and record the total number of element copies performed.</li>
+      <li>Apply the aggregate method: divide total copies by 100,000 appends to get the average copies per append, then time the full run to get wall-clock seconds per append.</li>
+      <li>Predict that doubling to 200,000 appends keeps both numbers flat, then run it and check the per-append cost stays near constant.</li>
+      <li>Sanity-check against the limiting case: switch the growth rule to add a fixed 10 slots, predict the per-append cost rises to <code>O(n)</code>, and confirm the copy count now grows with the array size.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> total copies for the doubling array stay under <code>2n</code> so average copies per append sit below 2, while the add-10 version copies roughly <code>n^2/20</code> elements and its per-append cost climbs with size.</p>
+    <p class="project-stretch"><strong>Push further:</strong> assign each append a charge of 3 using the accounting method, prove the stored credit never goes negative, and match that bound to your measured copy count.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Cost accounting</td><td>Copies are counted across the whole append sequence, not only one append.</td></tr>
+          <tr><td>Amortized result</td><td>Total doubling-array copies stay linear and average cost stays bounded.</td></tr>
+          <tr><td>Contrast case</td><td>The add-10 growth rule shows rising per-append cost as size grows.</td></tr>
+          <tr><td>Scope note</td><td>You state whether a lower bound applies to comparison algorithms only.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "Append is O(1) because most appends are cheap."</p>
+      <p><strong>Repair:</strong> If the amortized row is weak, sum total copies for the whole sequence and divide by <code>n</code>.</p>
+    </div>
+  </section>
+</article>

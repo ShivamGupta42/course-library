@@ -1,0 +1,184 @@
+<!doctype html>
+<article class="module-page" data-module="i0-discrete-structures">
+  <p class="module-eyebrow">Systems and Theory</p>
+  <h1>Discrete Structures</h1>
+  <p class="lede">This module teaches you to use logic, proofs, counting, graphs, and recurrence. The upgraded version treats the topic as a usable expert habit, not a vocabulary list.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Discrete structures study objects you can count and connect: statements that are true or false, finite sets, graphs of nodes and edges, and rules that build big cases from small ones. You reason about them with proof, counting, and recurrence rather than measurement.</p>
+    <p data-example>You schedule final exams so no student sits two exams at once. Model each course as a node and draw an edge between two courses that share a student. Coloring the nodes so adjacent nodes differ assigns time slots, and the smallest number of colors is the fewest slots the timetable needs.</p>
+    <p data-metaphor>A proof by induction works like a chain of dominoes. You show the first domino falls (base case) and that any falling domino knocks the next one over (inductive step), so the whole infinite line falls without checking each tile.</p>
+    <p data-test>Add one more course that shares students with every existing course. That node connects to all others, so the graph now needs one extra color, and the exam timetable grows by one slot.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i0-discrete-structures.png" alt="An exam-conflict graph with course nodes, edges joining courses that share students, and node colors standing for distinct time slots">
+    <figcaption>Courses become nodes, shared students become edges, and a proper coloring assigns each course a non-conflicting exam slot.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How few final-exam slots avoid every student conflict?</p>
+      <ul class="card-points">
+        <li>Courses sharing students create conflicts</li>
+        <li>Count depends on conflicts, not course count</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Propositions, sets, and graph edges build conclusions</p>
+      <ul class="card-points">
+        <li>True-or-false claims become blocks</li>
+        <li>Rules must be writable and checkable</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Logic, set operations, and graphs are the primitives</p>
+      <ul class="card-points">
+        <li>AND, OR, NOT, IMPLIES</li>
+        <li>Union, intersection, complement; nodes plus edges</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Induction, counting, and graph coloring solve the timetable</p>
+      <ul class="card-points">
+        <li><code>C(n,k) = n! / (k!(n-k)!)</code></li>
+        <li>Chromatic number equals fewest exam slots</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">A, B, C triangle plus isolated D</p>
+      <ul class="card-points">
+        <li>Triangle forces 3 colors</li>
+        <li>D reuses any color; timetable needs 3 slots</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Chromatic number is cheap to check, hard to minimize</p>
+      <ul class="card-points">
+        <li>General graph coloring is NP-hard</li>
+        <li>Greedy order can waste colors</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain Discrete Structures using proof by induction, counting, and graph coloring. Sentence five names a case where greedy coloring overshoots the chromatic number.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Define the abstraction boundary, reason about correctness and cost, then test edge cases and failure modes for discrete structures.</p>
+        <p><strong>Representation:</strong> Build an interface contract, invariant, data layout, trace table, complexity proof, or threat model before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use tests, asymptotic analysis, profiling, invariants, failure cases, and clear tradeoff documentation.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach proof through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are proof, graph, recurrence. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>proof</td><td>Use proof to explain the campus example in plain language, then define it from memory.</td><td>tests, asymptotic analysis, profiling, invariants, failure cases, and clear tradeoff documentation</td></tr>
+<tr><td>graph</td><td>Connect graph to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if graph were absent, reversed, or measured differently.</td></tr>
+<tr><td>recurrence</td><td>Connect recurrence to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if recurrence were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Your campus registration system runs on discrete structures. Course prerequisites form a directed graph, and the registrar topologically sorts it to order which classes you can take each term. The same coloring idea that schedules exams also assigns classrooms so two sections never claim one room at the same hour.</p>
+    <p data-boundary>The chromatic number tells you the minimum slots, but computing it exactly is NP-hard, so production schedulers settle for a good coloring instead of a provably optimal one. A small slot count from a greedy pass does not prove no smaller count exists; only an optimality argument or an exhaustive search proves that.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Use an exam timetable where nodes are courses and edges mean the two courses share at least one student. Make proof, graph coloring, and recurrence-style reasoning visible before solving.</p>
+      <ol>
+        <li>Name the graph objects: courses as nodes, shared-student conflicts as edges, and exam slots as colors.</li>
+        <li>Represent the timetable with an adjacency list and a coloring, then check each edge for unequal colors.</li>
+        <li>Apply the model by coloring a triangle of mutually conflicting courses plus one isolated course.</li>
+        <li>Audit the result by adding a new course connected to every existing node and proving why it needs a fresh slot.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating a proof as a few convincing examples. Diagnostic case: checking a formula at <code>n = 1</code> and <code>n = 2</code> does not prove it for every roster size; induction needs a base case and a step from <code>n</code> to <code>n + 1</code>.</p>
+    <p><strong>Correction move:</strong> Write the base case, then write the exact assumption used to move from one size to the next.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define proof from memory and give one example.</li>
+      <li>Explain how the idea of graph changes the solution strategy.</li>
+      <li>Describe a case where recurrence would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Design and test a standard exercise on discrete structures and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Start with the exam-conflict graph, change the surface case to lab-room scheduling, keep the invariant that adjacent nodes need different colors, and name the broken assumption when room capacity adds a constraint graph coloring did not model.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Discrete Structures with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes proof operational in College Computer Science rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build an exam scheduler that models course conflicts as a graph and colors it to find a slot count.</p>
+    <ol>
+      <li>Collect a real conflict list: take 8 to 10 courses from your department and mark every pair that shares at least one student or instructor.</li>
+      <li>Build the conflict graph and color it greedily, assigning each course the lowest-numbered slot not used by an already-colored neighbor.</li>
+      <li>Predict the slot count from the largest clique you can spot, then run the coloring and compare the prediction to the result.</li>
+      <li>Sanity-check against a limiting case: a graph with no shared students needs 1 slot, and a fully connected set of <code>k</code> courses needs exactly <code>k</code> slots.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your scheduler returns 1 slot for a conflict-free set, returns <code>k</code> slots for <code>k</code> mutually conflicting courses, and gives a valid no-conflict timetable for your real list.</p>
+    <p class="project-stretch"><strong>Push further:</strong> reorder the nodes by descending degree before coloring and measure how often that lowers the slot count compared to the original order.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Graph model</td><td>Courses, conflicts, and slots are correctly mapped to nodes, edges, and colors.</td></tr>
+          <tr><td>Validity check</td><td>Every edge connects courses assigned different slots.</td></tr>
+          <tr><td>Boundary cases</td><td>Conflict-free courses use one slot and a <code>k</code>-clique uses <code>k</code> slots.</td></tr>
+          <tr><td>Proof note</td><td>You justify the result with graph structure or induction, not examples alone.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "I colored the graph and it looks fine."</p>
+      <p><strong>Repair:</strong> If validity is weak, inspect every edge and recolor any pair sharing a slot.</p>
+    </div>
+  </section>
+</article>

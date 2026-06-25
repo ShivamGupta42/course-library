@@ -1,0 +1,182 @@
+<!doctype html>
+<article class="module-page" data-module="a5-capstone-system">
+  <h1 id="main-heading">Capstone: Ship a Complete AI System</h1>
+  <p class="lede">A capstone AI system wires three parts into one pipeline: retrieval that pulls the right context, tools that let the model act on the world, and an eval that scores the output before you trust it. Lay the flow out as a pipeline and you can read off where a bad answer comes from and which stage to fix.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A shipped AI system packs three stages into one request path: retrieval fetches passages that match the question, the prompt assembles those passages plus the user message, the model calls tools and returns text, and an eval scores that text against named criteria before a user sees it. Each stage hands a typed payload to the next, so a failure at any box shows up as a measurable drop downstream.</p>
+    <p data-example>A user asks your support bot "Does the Pro plan include audit logs?" Retrieval returns three doc chunks; the prompt packs them into a 1,400-token context window; the model answers "Yes, audit logs ship with Pro" and calls a <code>create_ticket</code> tool only when it cannot answer. The eval scores the answer against a rubric: groundedness 1, correct tool choice 1, latency 0 because the call took 4.2 seconds against a 2-second budget.</p>
+    <p data-metaphor>The system works like a web request moving through middleware. Retrieval is the database query, the prompt is the controller that assembles the response object, the tool calls are the outbound API requests, and the eval is the integration test gating the deploy. Each layer logs what it passed forward, so you trace a 500 to one handler.</p>
+    <p data-test>Swap the retriever to return zero chunks and rerun the same prompt. The model now answers from memory, groundedness drops from 1 to 0 on your rubric, and the cost stays flat. The eval score isolates retrieval as the stage that carries the answer's correctness.</p>
+    <p data-real-world-anchor>Every claim here traces to one prompt, the model's output for it, and the token count, dollar cost, and latency that output carried.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a5-capstone-system.png" alt="A left-to-right pipeline: a user query enters a retriever, flows into a prompt assembler, then a model that calls tools, then an eval harness that scores the output before returning to the user">
+    <figcaption>A capstone AI pipeline: the query flows through retrieval, prompt assembly, the model with tool access, and an eval harness, with each stage passing a typed payload and logging cost and latency.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">What architecture makes a bare model shippable?</p>
+      <ul class="card-points">
+        <li>Answer from docs, book ticket when stuck</li>
+        <li>Prove answers before they reach users</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Pipeline stages turn facts into gated answers.</p>
+      <ul class="card-points">
+        <li>Retrieval finds facts; prompt packs context</li>
+        <li>Eval clears a prewritten ship bar</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Query, retriever, prompt template, model, eval.</p>
+      <ul class="card-points">
+        <li>Inference chain: <code>score = eval(model(prompt(retrieve(query), query), tools))</code></li>
+        <li>Frozen model; no fine-tuning or training</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Typed functions compose into a ship gate.</p>
+      <ul class="card-points">
+        <li><code>R: Q -> [P]</code>; <code>A: ([P], Q) -> S</code>; <code>|S| &lt;= C</code></li>
+        <li><code>M: S -> (T, K)</code>; <code>E: (T, K, Q) -> [0,1]^d</code>; <code>mean(E) >= tau</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Pro plan price query with one pricing chunk.</p>
+      <ul class="card-points">
+        <li>"Pro: $40/seat/month" -> "$40 per seat per month"; groundedness 1</li>
+        <li>90 input, 12 output tokens; about $0.0006, 0.8 seconds</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Stage coupling hides failures until final score.</p>
+      <ul class="card-points">
+        <li>20 chunks can blow context budget</li>
+        <li>Error strings and wrong numbers pass weak checks</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how retrieval feeds passages into a prompt, how the prompt fits a context budget, how the model returns text plus tool calls, and how an eval scores that output against named criteria. Sentence five names a coupling failure, such as truncation when retrieval returns too many chunks, and says which stage's score reveals it.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Name the four stages and the typed payload each one hands forward before you debug any single answer.</p>
+        <p><strong>Representation:</strong> Draw the pipeline as boxes with the payload on each arrow: query, ranked passages, token string, text plus tool calls, score vector.</p>
+        <p><strong>Evidence check:</strong> For a wrong answer, pull the logged passages, the assembled prompt, and the raw output, then point to the first stage whose payload was already wrong.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: build the pipeline end to end on one query, run the eval and read every criterion score, then break one stage on purpose and watch which score moves.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh question, route it through your system, and name from the eval scores alone which stage carried the failure.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: architecture, integration, and deployment. Read them as a chain. Lay out the stage architecture, integrate the stages so payloads pass cleanly, then deploy behind an eval gate that scores output before users see it.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>architecture</td><td>Split the system into retrieval, prompt assembly, model with tools, and eval, each with one job and one typed output.</td><td>Confirm each stage's output type matches the next stage's input type, with no stage doing two jobs.</td></tr>
+<tr><td>integration</td><td>Wire the stages so passages fit the context budget, tool results return as structured data, and every stage logs its payload, tokens, and latency.</td><td>Check that a truncated context or a failed tool surfaces as a logged event rather than a silent wrong answer.</td></tr>
+<tr><td>deployment</td><td>Put the pipeline behind an eval gate that scores output against named criteria and blocks a ship below the threshold.</td><td>Verify the gate runs on a fixed test set and the threshold was set before you read the scores.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You run support for a small SaaS and the founder asks for a bot that answers plan questions from the live docs and files a ticket when it is stuck. You build the four-stage pipeline, point retrieval at the docs site, give the model a <code>create_ticket</code> tool, and write a 12-question eval set with a rubric for groundedness, correct tool use, and latency. The first run scores 0.7; the logs show retrieval returning stale chunks from an old pricing page, so you fix the index and the score climbs to 0.92 before you let the bot answer a real customer.</p>
+    <p data-boundary>The eval gate proves quality only on the questions in your test set. A gate that scores 0.92 on 12 pricing questions says nothing about a refund-policy question you never tested, and a rubric that rewards keyword overlap passes a fluent answer that cites the wrong plan. Treating one passing eval as a guarantee of correctness on every future question misleads, so you grow the test set as real failures arrive.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> You build a three-stage pipeline that answers one question, "Can I export my data as CSV?", from a docs chunk and scores the answer. Walk this case to make the retrieval, prompt, model output, and eval score concrete before scaling up.</p>
+      <ol>
+        <li>Retrieve: name the chunk the retriever should return, such as "Exports: CSV and JSON available on all plans."</li>
+        <li>Assemble: write the prompt that packs the chunk plus the question, and count its tokens against your context budget.</li>
+        <li>Generate: write the model's expected output, "Yes, CSV export is available on all plans," and note whether a tool call fires.</li>
+        <li>Score: check groundedness against the chunk and record the token cost and latency, then state the eval score per criterion.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap reads a fluent answer as a correct one. A model returns "Yes, audit logs ship with every plan" in clean prose, and a reviewer skims it and approves, even though retrieval pulled a chunk that says audit logs are Pro-only. Fluency is free; groundedness is the thing the eval must measure.</p>
+    <p><strong>Correction move:</strong> For each answer, pull the retrieved chunk and check that every claim in the output traces to a span in that chunk. If a claim has no source span, groundedness scores 0 regardless of how clean the prose reads.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define groundedness from memory and apply it to one answer-and-chunk pair from your pipeline.</li>
+      <li>Explain why an answer can pass a keyword-overlap eval yet fail a human read of the same rubric.</li>
+      <li>State what happens to your eval scores when retrieval returns zero chunks and the model answers from memory.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Run one query through all four stages and report the retrieved chunk, the token count, the output, and the per-criterion eval score.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why the eval gate, not the model's confidence, decides whether the bot ships.</li>
+      <li><strong>Transfer:</strong> Original case: the CSV export answer fits in context and the ticket tool is stable. Changed case: a smaller window drops the source chunk or the tool flakes. Invariant: groundedness, tool choice, and latency are scored separately. Broken assumption: all stages stay available under production limits.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page design of an AI system for a task from your own work. Name the four stages, give the retriever a real source, give the model one tool, and write a five-question eval set with a rubric and a ship threshold. A strong artifact lets a reader run your eval and reproduce every score you report.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Ship a working retrieval-plus-tool pipeline for one real task and gate it behind an eval that scores output against named criteria.</p>
+    <ol>
+      <li>Pick a narrow task with real source text, such as answering plan questions from your product docs. Write the four stages: retriever over the docs, a prompt template, a model call with one tool like <code>create_ticket</code>, and an eval function.</li>
+      <li>Wire the pipeline on one query end to end, then log the retrieved chunks, the assembled prompt's token count, the output text and any tool call, and the latency and dollar cost.</li>
+      <li>Write an eval set of at least eight questions with a rubric scoring groundedness, correct tool choice, and latency on each, then set a ship threshold before you run it.</li>
+      <li>Run the eval, read every criterion score, then break one stage on purpose by returning zero chunks and confirm groundedness drops while cost stays flat, isolating retrieval as the carrier of correctness.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your eval scores the full question set against the rubric, the mean clears your pre-set threshold, and your break-one-stage check moves the groundedness score in the direction you predicted while leaving the other criteria steady.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a second tool and a reranker to retrieval, then measure whether the mean eval score rises enough to justify the added latency and cost per query.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Four stages</td><td>Retriever, prompt template, model call with one tool, and eval function are wired end to end.</td></tr>
+          <tr><td>Run evidence</td><td>One query logs retrieved chunks, prompt tokens, output, tool call, latency, and dollar cost.</td></tr>
+          <tr><td>Ship gate</td><td>At least eight questions score groundedness, correct tool choice, and latency against a threshold.</td></tr>
+          <tr><td>Break-stage proof</td><td>Returning zero chunks drops groundedness while leaving unrelated criteria steady.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The full system answered my sample question."</p>
+      <p><strong>Repair:</strong> If the broken-stage proof is missing, force retrieval to return no chunks and rerun the same eval before tuning the model.</p>
+    </div>
+  </section>
+</article>

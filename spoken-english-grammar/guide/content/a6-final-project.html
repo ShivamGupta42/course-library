@@ -1,0 +1,182 @@
+<!doctype html>
+<article class="module-page" data-module="a6-final-project">
+  <h1 id="main-heading">Final Self-Correction Project</h1>
+  <p class="lede">You record a short stretch of your own speech, write down what you actually said word for word, and compare that transcript against a reference standard. The gap between what you said and the reference names every grammar fix you still need, and the correction loop turns that gap into a habit you carry into live conversation.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>The project runs in three moves stacked on top of each other: transcription writes down what you said, the reference check measures that transcript against a known-correct version, and correction rewrites each marked spot. The output is one corrected paragraph plus a list of the differences you closed.</p>
+    <p data-example>You recorded yourself answering "How was your weekend?" and said "I go to my cousin house and we was watching a movie." You write that down exactly, including "go" and "was." The reference for the same answer reads "I went to my cousin's house and we were watching a movie." Three spots differ: "go" against "went," "cousin house" against "cousin's house," and "was" against "were."</p>
+    <p data-metaphor>The reference check works like singing along to a recording. You hear your own pitch land a half-step under the track on one note, so you know exactly which note to adjust without re-listening to the whole song.</p>
+    <p data-test>Take the same answer and change only the time word to "every weekend." Now "I go to my cousin's house" matches the reference, because habit takes the present tense. The single feature that flips between wrong and right is the time frame, and that is the only thing your correction should touch.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a6-final-project.png" alt="A scorecard listing four grammar criteria with a score out of a maximum for a recorded answer, beside a stack showing the transcribe, check, and correct stages">
+    <figcaption>The self-correction project as a scorecard: each row scores one grammar feature in your recorded answer against the reference, and the stack beside it shows the three stages from raw recording to corrected paragraph.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How catch your own "he don't" with recording and reference?</p>
+      <ul class="card-points">
+        <li>Teacher cannot join every conversation</li>
+        <li>Fluent speech hides errors as they leave</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">The loop is record, transcribe, compare, correct, repeat.</p>
+      <ul class="card-points">
+        <li>Transcript keeps exactly what you said</li>
+        <li>Reference supplies the correct same meaning</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Use speech sample, faithful transcript, reference version.</p>
+      <ul class="card-points">
+        <li>Side-by-side differences become correction items</li>
+        <li>Tag tense, agreement, articles, or plurals</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Diff transcript <code>T</code> against reference <code>R</code>.</p>
+      <ul class="card-points">
+        <li>Difference: <code>T[i]</code> mismatches <code>R[i]</code> after meaning alignment</li>
+        <li>Score <code>correct_features / total_features</code>; <code>C</code> passes at zero grammar differences</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">"She have two sister" versus "She has two sisters."</p>
+      <ul class="card-points">
+        <li>"have" -> "has"; "sister" -> "sisters"</li>
+        <li>One root: third-person singular subject</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">The diff fails when reference meaning is wrong.</p>
+      <ul class="card-points">
+        <li>Finished past action differs from present perfect</li>
+        <li>Meaning mismatch is not a grammar error</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how recording freezes your speech, how a faithful transcript captures your real errors, how a reference supplies the correct version of the same meaning, and how a diff marks each difference as one correction item. Sentence five names a case where the diff fails, such as a reference that means something different from what you said.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Transcribe what you said word for word before you look at any reference, so the errors survive onto the page.</p>
+        <p><strong>Representation:</strong> Write the transcript and the reference on two lines, aligned word under word, so each difference sits in its own column.</p>
+        <p><strong>Evidence check:</strong> For each marked difference, name the feature it tests and confirm the reference matches the meaning you intended, not a different sentence.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Work in three passes: transcribe the recording raw, diff it against the reference and tag each difference by feature, then re-record the corrected paragraph and diff again to confirm it returns clean.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh recording, produce a faithful transcript, and reach a corrected paragraph whose diff against the reference shows zero grammar differences.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: transcription, reference check, and correction. Read them as a chain. Transcribe what you said, check it against a reference to surface the differences, then correct each difference and confirm the rewrite returns clean.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>transcription</td><td>Write down exactly what you said, keeping every error such as "we was" or "two sister."</td><td>Confirm the transcript would let a reader reproduce your spoken errors, not a cleaned-up version.</td></tr>
+<tr><td>reference check</td><td>Align the transcript against a correct version of the same meaning and mark every spot that differs.</td><td>Check that the reference says what you meant before you treat a difference as an error.</td></tr>
+<tr><td>correction</td><td>Rewrite each marked spot, tag the feature it tested, and diff the rewrite against the reference.</td><td>Verify the corrected paragraph returns zero grammar differences while keeping your intended meaning.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You sent a voice note to a friend planning a trip and said "If I will get leave, I will come." Later you replay the note, write it down, and check it against the reference "If I get leave, I will come." The diff marks one spot, "will get" against "get," and points to the rule that the if-clause drops "will." You re-record the note clean and the same fix now reaches your next voice message without replaying it.</p>
+    <p data-boundary>The reference check guides you only when the reference matches your meaning and your speech sample is long enough to repeat a pattern. One short sentence can hide a habit that shows up across a paragraph. If you diff a single line and stop, you correct one slip and miss the recurring error, so you need a sample where the same feature appears more than once before you trust the score.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> You recorded a 30-second answer to "Tell me about your job." You said "I am working here since two years and I handle many client." Walk this case to make the transcript, reference check, and correction concrete before fixing it.</p>
+      <ol>
+        <li>Write the transcript exactly as spoken: "I am working here since two years and I handle many client."</li>
+        <li>Write the reference for the same meaning: "I have been working here for two years and I handle many clients."</li>
+        <li>Align the two and mark each difference: "am working" against "have been working," "since" against "for," and "client" against "clients."</li>
+        <li>Tag each difference by feature, rewrite the corrected paragraph, then diff it against the reference to confirm zero grammar differences remain.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap transcribes what you meant to say instead of what you actually said. You write "we were watching" because you know the rule, even though the recording clearly says "we was watching," so the diff finds nothing and the error survives into your next conversation.</p>
+    <p><strong>Correction move:</strong> Transcribe with the recording paused after every few words, writing the sounds you hear. If the transcript reads correctly on the first try, replay the audio and check that you did not silently fix yourself on the page.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a reference check from memory and apply it to the line "He don't like coffee" against a correct reference.</li>
+      <li>Explain why a faithful transcript must keep your spoken errors instead of cleaning them up.</li>
+      <li>State what the diff should report when your corrected paragraph still uses different wording from the reference but no longer breaks any grammar rule.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Record one prepared answer, transcribe it, and diff it against a supplied reference, showing every marked difference and its feature tag.</li>
+      <li><strong>Conceptual:</strong> Explain to a friend why recording and transcribing catch errors that listening alone misses.</li>
+      <li><strong>Transfer:</strong> Record an unscripted answer where you have no reference, write your own reference for your intended meaning, then diff and correct against it.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Pick a question you expect in a real conversation this week, such as a job interview or a call with a relative. Record your answer, transcribe it faithfully, write or find a reference, and produce a corrected paragraph. A strong artifact lets a reader run the same diff and reach zero grammar differences while your meaning stays intact.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Produce a corrected paragraph from your own recorded speech and prove it clean with a diff-style check against a reference.</p>
+    <ol>
+      <li>Record a 30 to 60 second answer to a real question you expect this week, such as "Why do you want this role?" Speak naturally so your usual errors show up.</li>
+      <li>Transcribe the recording word for word with the audio paused often, keeping every error exactly as you said it.</li>
+      <li>Write or find a reference paragraph that says the same meaning with correct grammar, then align it under your transcript word by word.</li>
+      <li>Diff the two, score each named criterion (tense, agreement, articles, plurals, prepositions) as correct or wrong, and write the corrected paragraph fixing every marked spot.</li>
+      <li>Sanity-check a bound: count your differences before correcting and after. A clean run drops the grammar-difference count to zero while your word count stays close to the original.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> a fresh diff of your corrected paragraph against the reference returns zero grammar differences across all five named criteria, and the only remaining differences are wording you chose on purpose.</p>
+    <p class="project-stretch"><strong>Push further:</strong> record the same answer a week later without looking at your notes and diff it against the reference, then check whether the errors you corrected last week stayed fixed.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+        <tr><td>Faithful transcript</td><td>The page records the audio exactly, including errors and hesitations that affect grammar.</td></tr>
+        <tr><td>Meaning-matched reference</td><td>The reference says the same thing before any difference is treated as an error.</td></tr>
+        <tr><td>Feature tags</td><td>Every difference is tagged as tense, agreement, article, plural, preposition, or wording.</td></tr>
+        <tr><td>Clean final diff</td><td>The corrected paragraph returns zero grammar differences, with wording differences justified.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including Clean final diff.</p>
+      <p><strong>Weak answer:</strong> "I fixed my answer from memory and it sounds better now."</p>
+      <p><strong>Repair:</strong> If the transcript or reference row fails, replay the audio, rewrite the exact transcript, and realign the reference before correcting.</p>
+    </div>
+  </section>
+</article>

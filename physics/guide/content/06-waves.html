@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="06-waves">
+  <h1>Oscillations and Waves</h1>
+  <p class="lede">This module teaches you to model restoring forces, resonance, and wave propagation. You build the habit of finding the restoring force, reading off the frequency, and tracking how a disturbance travels.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A restoring force that grows with displacement, <code>F = -kx</code>, produces simple harmonic motion. The same oscillator, repeated along a medium, carries energy as a wave at speed <code>v = f&lambda;</code>. Read the restoring force first, then the frequency, then how the pattern travels.</p>
+    <p data-example>Pluck a guitar string in your dorm. The string snaps back toward its rest line with a force set by tension, so it vibrates at a fixed frequency you hear as a pitch. Tighten the tuning peg and the restoring force climbs, the frequency rises, and the note goes sharp.</p>
+    <p data-metaphor>Simple harmonic motion is a mass trading energy back and forth between a spring and its own speed, the way a pendulum trades height for swing. Kinetic energy peaks at the center where speed is highest, potential energy peaks at the turning points where the restoring force is largest.</p>
+    <p data-test>Hang a heavier mass on the same spring and predict the period. The restoring constant <code>k</code> stays fixed while inertia grows, so <code>T = 2&pi;&radic;(m/k)</code> lengthens and the oscillation slows.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/06-waves.png" alt="A mass on a spring oscillating under a linear restoring force, with its motion traced as a sine wave and two such waves adding into a standing-wave pattern">
+    <figcaption>From a linear restoring force <code>F = -kx</code> to a sinusoidal oscillation, then to two traveling waves that superpose into a standing wave with fixed nodes.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Mass on spring: why one fixed repeat rate?</p>
+      <ul class="card-points">
+        <li>Restoring force points toward equilibrium.</li>
+        <li>Force scales with pull distance.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">A displaced mass trades motion energy with spring energy.</p>
+      <ul class="card-points">
+        <li>It overshoots and gets pulled back.</li>
+        <li>Frequency depends on <code>k</code> and <code>m</code>, not amplitude.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Linear restoring force <code>F = -kx</code> creates sinusoidal motion.</p>
+      <ul class="card-points">
+        <li><code>ma = -kx</code> points acceleration opposite displacement.</li>
+        <li>Sinusoid solution: <code>x(t) = A cos(&omega;t + &phi;)</code>, frequency <code>&omega; = &radic;(k/m)</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Oscillator equation <code>m(d&sup2;x/dt&sup2;) = -kx</code> gives the period.</p>
+      <ul class="card-points">
+        <li>Period comes from <code>T = 2&pi;&radic;(m/k)</code>.</li>
+        <li>Traveling waves use <code>v = f&lambda;</code>; nodes sit half-wavelength apart.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Spring test: <code>0.2 kg</code> on <code>k = 20 N/m</code> spring.</p>
+      <ul class="card-points">
+        <li>Angular frequency is <code>&omega; = &radic;(20/0.2) = 10 rad/s</code>.</li>
+        <li><code>T = 0.63 s</code>, <code>f = 1.6 Hz</code>; amplitude does not change period.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Nonlinear restoring force or friction breaks the clean sinusoid.</p>
+      <ul class="card-points">
+        <li>Large pendulum: <code>sin&theta;</code> no longer equals <code>&theta;</code>.</li>
+        <li>Friction decays amplitude into a damped spiral.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why a linear restoring force forces sinusoidal motion, how <code>&omega; = &radic;(k/m)</code> sets the frequency, why amplitude leaves the period alone, and how repeating the oscillator builds a wave with <code>v = f&lambda;</code>. Sentence five names a case where the linear assumption fails.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Connect oscillation, phase, wavelength, frequency, and boundary conditions.</p>
+        <p><strong>Representation:</strong> Build a free-body diagram, graph, field sketch, or conservation ledger before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use dimensions, limiting cases, sign conventions, and agreement with measurable behavior.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach SHM through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are SHM, superposition, standing waves. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>SHM</td><td>Use SHM to explain the campus example in plain language, then define it from memory.</td><td>dimensions, limiting cases, sign conventions, and agreement with measurable behavior</td></tr>
+<tr><td>superposition</td><td>Connect superposition to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if superposition were absent, reversed, or measured differently.</td></tr>
+<tr><td>standing waves</td><td>Connect standing waves to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if standing waves were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>The strings on a guitar in the practice room are standing waves fixed at both ends. The fundamental fits a half wavelength between the bridge and the nut, so a shorter string or higher tension raises the frequency. Fretting a string shortens its length and bumps the pitch up by a predictable interval.</p>
+    <p data-boundary>The period <code>T = 2&pi;&radic;(m/k)</code> stays independent of amplitude only while the restoring force stays linear. A pendulum swung past about 15 degrees, or a spring stretched into its nonlinear range, breaks that promise: the period starts to depend on how hard you drive it, so reading frequency as fixed misleads.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Model oscillations and waves with a backpack, bike, elevator, ball, circuit kit, lab cart, or cooling drink before touching a formal problem set. Use this small case to make SHM, superposition, standing waves visible before solving.</p>
+      <ol>
+        <li>Name the everyday situation, what changes, what stays fixed, and what answer would actually help someone decide.</li>
+        <li>Choose the representation: free-body diagram, graph, field sketch, or conservation ledger; then label it with the real objects from the scenario; then label it with the real objects from the scenario.</li>
+        <li>Apply the model: connect oscillation, phase, wavelength, frequency, and boundary conditions.</li>
+        <li>Audit the result using dimensions, limiting cases, sign conventions, and agreement with measurable behavior.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating SHM as a memorized keyword instead of using it to explain a new case.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate exactly which assumption, definition, or measurement invalidates it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define SHM from memory and give one example.</li>
+      <li>Explain how the idea of superposition changes the solution strategy.</li>
+      <li>Describe a case where standing waves would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Solve a standard exercise on oscillations and waves and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Original case: a small-amplitude spring or pendulum oscillation. Changed surface case: a large-angle pendulum or damped spring. Invariant: restoring tendency sets the motion. Broken assumption: the restoring law is linear and lossless.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Oscillations and Waves with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes SHM operational in College Physics rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Measure the spring constant of a real spring, then predict the period of a mass hung on it and check your prediction with a stopwatch.</p>
+    <ol>
+      <li>Hang a known mass on a spring and measure how far it stretches at rest. From <code>k = mg/x</code>, read off the spring constant in newtons per meter.</li>
+      <li>Apply the oscillation law: pick a mass <code>m</code> and compute the predicted period <code>T = 2&pi;&radic;(m/k)</code>.</li>
+      <li>Pull the mass down a small distance, release it, and time 20 full oscillations. Divide by 20 to get the measured period, then compare it to your prediction.</li>
+      <li>Sanity-check the limiting case: double the mass and confirm the period grows by <code>&radic;2</code>, since the restoring constant <code>k</code> did not change.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your predicted and measured periods agree within about 10 percent, and doubling the mass lengthens the period by a factor near <code>1.41</code> rather than 2.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add visible damping by attaching a cardboard flag to the mass, then measure how many swings it takes for the amplitude to halve and relate that decay to the damping force.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Spring constant</td><td><code>k = mg/x</code> uses measured mass, stretch, and newtons per meter.</td></tr>
+          <tr><td>Period prediction</td><td><code>T = 2 pi sqrt(m/k)</code> is computed before timing oscillations.</td></tr>
+          <tr><td>Timing method</td><td>At least 20 oscillations are timed and divided to reduce stopwatch error.</td></tr>
+          <tr><td>Scaling check</td><td>Doubling mass gives a period ratio near <code>sqrt(2)</code>, not 2.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The spring bounced for about the right time."</p>
+      <p><strong>Repair:</strong> If the period scaling is linear in mass, redo the <code>sqrt(m/k)</code> calculation before moving on.</p>
+    </div>
+  </section>
+</article>

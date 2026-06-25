@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="08-auctions-basics">
+  <h1>Auctions and Mechanism Basics</h1>
+  <p class="lede">An auction is a game where private valuations meet an allocation rule and a payment rule. Your bid trades off the chance of winning against the price you pay, so the rule shapes how much you shade your bid below your true value.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Each bidder holds a private value for the item. The auction rule maps the profile of bids to a winner and a payment. A bidder picks a bid that maximizes expected value of winning minus expected payment, so the optimal bid depends on the payment rule and on beliefs about rival values.</p>
+    <p data-example>Three clubs want the same Friday-night room. In a sealed first-price bid, each club writes a number, the highest wins, and that club pays its own bid. A club that values the room at 100 dollars bids 70, because bidding 100 would win the room but leave no surplus. The shading depends on how many rivals bid and how high they might go.</p>
+    <p data-metaphor>A first-price auction is a sealed-bid game where each player solves the same tradeoff: bid higher to win more often, bid lower to keep more surplus when you do win. Equilibrium is the bid where no club can move its number and do better given what the others bid.</p>
+    <p data-test>Switch the rule from first-price to second-price, where the winner pays the runner-up bid. Now bidding your true value becomes a dominant strategy, so the shading vanishes and each club writes its full 100 dollars.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/08-auctions-basics.png" alt="A bidder's private value reduced by a shading factor to a submitted bid, which an allocation rule turns into a winner and a payment">
+    <figcaption>Private value passes through bid shading to a submitted bid, then the allocation and payment rules return a winner and a price.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How should a club bid for one room?</p>
+      <ul class="card-points">
+        <li>Three clubs know only their own values.</li>
+        <li>Price and win chance depend on rules.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Bid balances higher win chance against thinner surplus.</p>
+      <ul class="card-points">
+        <li>Surplus equals value minus payment.</li>
+        <li>It exists only when bid clears rivals.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Private value <code>v</code>, bid <code>b</code>, allocation, and payment.</p>
+      <ul class="card-points">
+        <li><code>v</code> is drawn from a known distribution.</li>
+        <li>Expected payoff: win probability times value minus payment.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Bayes-Nash bidding function <code>b(v)</code> blocks type deviations.</p>
+      <ul class="card-points">
+        <li>Values uniform on <code>[0,1]</code> with <code>n</code> bidders.</li>
+        <li>First-price bid: <code>b(v) = v(n-1)/n</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Two uniform <code>[0,1]</code> bidders, first-price versus second-price.</p>
+      <ul class="card-points">
+        <li>First-price: <code>b(v) = v/2</code>; 0.8 bids 0.4.</li>
+        <li>Second-price: bid true value, 0.8.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Second-price truth fails with common values.</p>
+      <ul class="card-points">
+        <li>Winning means your estimate was most optimistic.</li>
+        <li>Winner's curse forces second-price shading.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why a first-price bidder shades below its value, why a second-price bidder bids truthfully, and what the shading factor <code>(n-1)/n</code> means as the number of bidders grows. Sentence five names the common-value case where truthful bidding breaks.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>For any auction, read off four things at once: each bidder's private value, the allocation rule that picks a winner, the payment rule that sets the price, and the resulting equilibrium bid function. The payment rule determines whether bidders shade or bid truthfully.</p>
+        <p><strong>Representation:</strong> Write the expected payoff as win probability times value minus expected payment, then take the bid that maximizes it.</p>
+        <p><strong>Evidence check:</strong> Confirm that no bidder type gains by deviating, and that the rule is incentive compatible if you claim truthful bidding.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Keep the two-bidder uniform case in your head. Recompute the first-price bid <code>b(v) = v/2</code> and the second-price truthful bid from memory each day. Once both fall out fast, change the number of bidders and predict how the shading factor <code>(n-1)/n</code> moves.</p>
+        <p><strong>Show you understand:</strong> You can state why second-price bidding stays truthful as <code>n</code> grows while first-price bids climb toward the true value.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts drive every auction analysis: private value, bid shading, and the allocation rule. They chain together from model primitives to the equilibrium bid and its welfare result.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>private value</td><td>State what the item is worth to a bidder, independent of what rivals think it is worth.</td><td>Confirm the value is drawn from a known distribution and stays fixed as bids change.</td></tr>
+<tr><td>bid shading</td><td>Compute how far below value a bidder bids to keep surplus when it wins a first-price auction.</td><td>Check that the shading factor falls as the number of bidders rises.</td></tr>
+<tr><td>allocation</td><td>Map the bid profile to a winner and a payment, then read off who gets the item and at what price.</td><td>Verify the rule gives the item to the highest bidder and that the payment rule sets the incentive to shade or bid truthfully.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Your campus housing lottery and the meal-plan resale board both run auctions. When students post unused meal swipes and buyers name prices, the seller picking the highest offer runs a first-price allocation, and savvy buyers shade their offers below what a swipe is worth to them. eBay, ad placement on search engines, and Treasury bond sales run the same allocation-plus-payment machinery at scale.</p>
+    <p data-boundary>The shading prediction assumes each bidder knows its own value and that values are private. In a common-value auction, such as bidding on a jar of coins, every bidder estimates the same unknown value. Winning then signals you guessed highest, so you overpay unless you shade extra. Reading first-price shading rules into a common-value setting underbids the curse and overbids the item.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Two clubs bid for one room. Each draws a private value uniform on <code>[0,1]</code>. Solve the first-price equilibrium, then switch to second-price and compare.</p>
+      <ol>
+        <li>Name the players (two clubs), the action (a bid <code>b</code> in <code>[0,1]</code>), the information (each knows only its own value), and the payoff (value minus payment when it wins, zero otherwise).</li>
+        <li>Write expected payoff for the first-price rule: a club with value <code>v</code> bidding <code>b</code> wins when its bid tops the rival's, then pays <code>b</code>.</li>
+        <li>Solve the equilibrium bid <code>b(v) = v/2</code> and confirm no club gains by deviating given the rival uses the same rule.</li>
+        <li>Switch to second-price, show that bidding <code>b = v</code> is dominant, and compare expected revenue. Revenue equivalence makes both rules yield the same expected price.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>Winning the auction does not mean you maximized surplus. In a common-value setting, the winner is the bidder who estimated the value highest, so winning is evidence you overpaid. This is the winner's curse.</p>
+    <p><strong>Correction move:</strong> Condition your estimate on the event that you win, not on your raw guess. Then shade your bid by the expected overestimate before you submit it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Why does a first-price bidder shade below its value while a second-price bidder bids truthfully?</li>
+      <li>What does the shading factor <code>(n-1)/n</code> approach as the number of bidders grows, and why?</li>
+      <li>Why does truthful bidding break in a common-value auction even under the second-price rule?</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Solve the three-bidder first-price equilibrium for values uniform on <code>[0,1]</code> and confirm the bid is <code>2v/3</code>.</li>
+      <li><strong>Conceptual:</strong> Explain to a product designer why a second-price ad auction makes truthful value reporting the dominant strategy.</li>
+      <li><strong>Transfer:</strong> Move from private values to a common-value jar of coins and predict how each bidder adjusts its bid.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page analysis of one real auction with four parts: the private values and their distribution, the allocation and payment rules, the equilibrium bid function, and the welfare result. A strong artifact computes a shading factor rather than naming one.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Run a sealed-bid auction with friends and measure how far bidders shade below their assigned values under each payment rule.</p>
+    <ol>
+      <li>Deal each of three or more players a private value by drawing a card from a known range, then have each write a sealed bid for a small prize.</li>
+      <li>Run the first-price rule first: the highest bid wins and pays its own bid. Record each bid against its assigned value to get a shading ratio <code>b/v</code>.</li>
+      <li>Predict the average shading ratio from <code>(n-1)/n</code>, then rerun under the second-price rule and predict that bids now equal values.</li>
+      <li>Sanity-check against the two-bidder limit, where first-price theory says the ratio should sit near <code>1/2</code>, and against the large-<code>n</code> limit, where shading should nearly vanish.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your first-price shading ratios cluster near <code>(n-1)/n</code> and your second-price bids track assigned values within sampling noise.</p>
+    <p class="project-stretch"><strong>Push further:</strong> replace private cards with a shared hidden value that everyone estimates, then measure how often the winner overpays to see the winner's curse appear.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Private values</td><td>Each bidder has an assigned value and the value distribution is stated.</td></tr>
+          <tr><td>Payment rule</td><td>First-price and second-price outcomes charge the correct bid in each round.</td></tr>
+          <tr><td>Shading ratio</td><td>First-price bids are compared with (n-1)/n and second-price bids with true values.</td></tr>
+          <tr><td>Winner's curse check</td><td>The common-value variation conditions estimates on the event of winning.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including Payment rule.</p>
+      <p><strong>Weak answer:</strong> "The highest bidder wins, so bidding your value is always best."</p>
+      <p><strong>Repair:</strong> If Shading ratio is weak, recompute expected surplus from win probability times value minus payment.</p>
+    </div>
+  </section>
+</article>

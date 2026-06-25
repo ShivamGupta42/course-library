@@ -1,0 +1,184 @@
+<!doctype html>
+<article class="module-page" data-module="i4-chemical-thermo">
+  <h1>Chemical Thermodynamics</h1>
+  <p class="lede">This module connects Gibbs free energy, equilibrium, and spontaneity. You learn to read the sign of <code>&Delta;G</code> as a decision about which direction a reaction runs.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Gibbs free energy combines two pulls into one number: <code>&Delta;G = &Delta;H - T&Delta;S</code>. Enthalpy <code>&Delta;H</code> tracks heat released or absorbed, entropy <code>&Delta;S</code> tracks how spread out the matter and energy become, and temperature <code>T</code> sets their balance. A reaction runs forward when <code>&Delta;G &lt; 0</code> and reaches equilibrium when <code>&Delta;G = 0</code>.</p>
+    <p data-example>Drop an antacid tablet in water and it fizzes on its own. The reaction absorbs heat, so <code>&Delta;H</code> is positive, yet it still runs because it releases gas and ions that raise entropy enough to make <code>T&Delta;S</code> outweigh <code>&Delta;H</code>. The drink goes cold while the reaction proceeds.</p>
+    <p data-metaphor>Gibbs free energy works like a ball rolling on a tilted landscape whose height is <code>G</code>. The ball moves only downhill, and it stops at the lowest point it can reach. That resting point is equilibrium, where the slope flattens and <code>&Delta;G = 0</code>.</p>
+    <p data-test>Heat the antacid reaction. Raising <code>T</code> enlarges the <code>T&Delta;S</code> term, so the entropy-driven reaction runs more strongly forward. Raise <code>T</code> on a reaction that loses entropy and you push it the other way instead.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i4-chemical-thermo.png" alt="Gibbs free energy splitting into an enthalpy term and a temperature-times-entropy term, with the sign of delta G deciding spontaneous direction">
+    <figcaption>Gibbs free energy <code>&Delta;G = &Delta;H - T&Delta;S</code>: the enthalpy and entropy terms combine, and the sign of <code>&Delta;G</code> sets the spontaneous direction.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Fizzing antacid cools; rusting nail warms: which direction?</p>
+      <ul class="card-points">
+        <li>Both reactions run on their own.</li>
+        <li>Predict direction before naming the rule.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Free energy combines heat and disorder.</p>
+      <ul class="card-points">
+        <li>Heat exchange with surroundings matters.</li>
+        <li>Matter and energy spread into more states.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead"><code>&Delta;H</code> and <code>&Delta;S</code> predict direction at fixed temperature.</p>
+      <ul class="card-points">
+        <li><code>&Delta;H</code>: bonds broken and formed.</li>
+        <li><code>&Delta;S</code>: accessible states; subtract <code>T&Delta;S</code> from <code>&Delta;H</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead"><code>&Delta;G = &Delta;H - T&Delta;S</code> decides spontaneity.</p>
+      <ul class="card-points">
+        <li>Negative forward, positive reverse, zero equilibrium.</li>
+        <li><code>&Delta;G&deg; = -RT ln K</code>; large negative means large <code>K</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Water freezing at <code>-10&deg;C</code> makes ice spontaneously.</p>
+      <ul class="card-points">
+        <li><code>&Delta;H &lt; 0</code> and <code>&Delta;S &lt; 0</code>.</li>
+        <li>Below <code>0&deg;C</code>, <code>&Delta;H</code> wins; above, ice melts.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Negative <code>&Delta;G</code> does not guarantee speed.</p>
+      <ul class="card-points">
+        <li>Diamond to graphite has <code>&Delta;G &lt; 0</code>.</li>
+        <li>Large activation barrier makes kinetics control the rate.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why <code>&Delta;G = &Delta;H - T&Delta;S</code> predicts spontaneity, how temperature shifts the balance, what <code>&Delta;G = 0</code> means, and how <code>&Delta;G&deg;</code> ties to <code>K</code>. Sentence five names a case where a negative <code>&Delta;G</code> still gives no visible reaction.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Read the three terms of <code>&Delta;G = &Delta;H - T&Delta;S</code> at once: the sign of <code>&Delta;H</code>, the sign of <code>&Delta;S</code>, and how <code>T</code> tips their balance. The sign of <code>&Delta;G</code> then names the spontaneous direction.</p>
+        <p><strong>Representation:</strong> Build a balanced equation, list states of matter to estimate the sign of <code>&Delta;S</code>, then compute <code>&Delta;G</code> at the temperature of interest.</p>
+        <p><strong>Evidence check:</strong> Confirm with <code>&Delta;G&deg; = -RT ln K</code>: a measured <code>K</code> above 1 implies a negative <code>&Delta;G&deg;</code>, and the two must agree.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Keep the four sign cases in mind: <code>&Delta;H&lt;0,&Delta;S&gt;0</code> always runs, <code>&Delta;H&gt;0,&Delta;S&lt;0</code> never runs, and the two mixed cases flip at a crossover temperature <code>T = &Delta;H/&Delta;S</code>.</p>
+        <p><strong>Show you understand:</strong> You can take a reaction, assign signs to <code>&Delta;H</code> and <code>&Delta;S</code>, and predict the temperature where its direction reverses.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>This module rests on three linked quantities: Gibbs energy, entropy, and chemical potential. Each one feeds the prediction of which way a reaction runs and where it settles.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>Gibbs energy</td><td>Read the sign of <code>&Delta;G = &Delta;H - T&Delta;S</code> to predict whether a reaction runs forward at a given temperature.</td><td>Check that <code>&Delta;G&deg;</code> agrees with the measured <code>K</code> through <code>&Delta;G&deg; = -RT ln K</code>.</td></tr>
+<tr><td>entropy</td><td>Estimate the sign of <code>&Delta;S</code> by counting gas moles and phase changes across the reaction.</td><td>More gas moles on the product side should give <code>&Delta;S &gt; 0</code>.</td></tr>
+<tr><td>chemical potential</td><td>Track <code>&mu;</code> for each species to find which way matter flows until the potentials equalize.</td><td>At equilibrium the summed chemical potentials of products and reactants match.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>An instant cold pack snaps to mix ammonium nitrate with water and turns icy in your hand. The dissolving step absorbs heat, so <code>&Delta;H</code> is positive, yet the salt ions spread through the water and raise entropy enough that <code>T&Delta;S</code> drives <code>&Delta;G</code> negative. The pack stays cold because the surroundings supply the heat the process pulls in.</p>
+    <p data-boundary>A negative <code>&Delta;G</code> tells you a reaction can proceed, not that it will within your lifetime. A glucose molecule in air has a large negative <code>&Delta;G</code> of combustion, yet sugar sits stable on the shelf because no path clears the activation barrier. Reading <code>&Delta;G</code> as a speed misleads; it sets only the allowed direction.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Predict whether liquid water boils at <code>120&deg;C</code> and 1 atm. The vaporization of water has <code>&Delta;H&deg; = +41</code> kJ/mol and <code>&Delta;S&deg; = +109</code> J/(mol&middot;K).</p>
+      <ol>
+        <li>Write the change as <code>H&#8322;O(l) &rarr; H&#8322;O(g)</code> and note that gas has higher entropy, so <code>&Delta;S &gt; 0</code>.</li>
+        <li>Convert the temperature to kelvin: <code>120&deg;C = 393</code> K.</li>
+        <li>Compute <code>&Delta;G = 41000 - 393 &times; 109 = -1837</code> J/mol, which is negative, so vaporization runs forward at this temperature.</li>
+        <li>Audit the crossover: <code>T = &Delta;H&deg;/&Delta;S&deg; = 41000/109 = 376</code> K, near <code>100&deg;C</code>, the known boiling point.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is reading a negative <code>&Delta;G</code> as a guarantee the reaction happens fast. Spontaneity sets only direction; an activation barrier can stall a thermodynamically favorable reaction for years.</p>
+    <p><strong>Correction move:</strong> State the sign of <code>&Delta;G</code> and the size of the activation barrier as two separate claims, then check each against an observation of direction and an observation of rate.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Write <code>&Delta;G = &Delta;H - T&Delta;S</code> from memory and state what each sign of <code>&Delta;G</code> predicts.</li>
+      <li>Explain why raising temperature can reverse the direction of an entropy-losing reaction.</li>
+      <li>Describe a reaction where a negative <code>&Delta;G</code> would mislead you about how fast it runs.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Given <code>&Delta;H&deg;</code> and <code>&Delta;S&deg;</code>, compute <code>&Delta;G</code> at <code>298</code> K and state the direction.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why some reactions become spontaneous only above a crossover temperature.</li>
+      <li><strong>Transfer:</strong> Take a reaction with <code>&Delta;H &gt; 0</code> and <code>&Delta;S &gt; 0</code> and find the temperature where its direction flips.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Chemical Thermodynamics with four parts: the definition <code>&Delta;G = &Delta;H - T&Delta;S</code>, a small case, a misconception correction, and a transfer variant. A strong artifact lets you predict the direction of a fresh reaction from the signs of <code>&Delta;H</code> and <code>&Delta;S</code>.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Measure the crossover temperature where a real reaction switches direction, using <code>&Delta;G = &Delta;H - T&Delta;S</code>.</p>
+    <ol>
+      <li>Pick a reaction with tabulated values, such as the decomposition of solid ammonium chloride into ammonia and hydrogen chloride gas. Look up <code>&Delta;H&deg;</code> and <code>&Delta;S&deg;</code> from a standard table.</li>
+      <li>Compute <code>&Delta;G = &Delta;H&deg; - T&Delta;S&deg;</code> at three temperatures: room temperature, the predicted crossover <code>T = &Delta;H&deg;/&Delta;S&deg;</code>, and well above it.</li>
+      <li>Predict the direction at each temperature from the sign of <code>&Delta;G</code>, then check against a reference or a bench observation of whether the solid sublimes.</li>
+      <li>Sanity-check the limiting case: as <code>T</code> grows large, confirm the <code>T&Delta;S</code> term dominates so the sign of <code>&Delta;G</code> matches the sign of <code>-&Delta;S</code>.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your computed <code>&Delta;G</code> is positive below the crossover, zero at <code>T = &Delta;H&deg;/&Delta;S&deg;</code>, and negative above it, matching the temperature where the reaction starts to run forward.</p>
+    <p class="project-stretch"><strong>Push further:</strong> convert each <code>&Delta;G&deg;</code> into an equilibrium constant with <code>K = e^(-&Delta;G&deg;/RT)</code> and plot how <code>K</code> crosses 1 at the crossover temperature.</p>
+
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Thermo data</td><td>Delta H degrees and delta S degrees are taken from one consistent source with units converted.</td></tr>
+          <tr><td>Free-energy table</td><td>Delta G is computed at room temperature, the crossover, and a higher temperature.</td></tr>
+          <tr><td>Direction call</td><td>Positive, zero, and negative delta G are translated into reverse-favored, equilibrium, and forward-favored.</td></tr>
+          <tr><td>K connection</td><td>The optional K values cross 1 at the same temperature where delta G crosses zero.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "Heating always makes the reaction go forward."</p>
+      <p><strong>Repair:</strong> If the direction row misses, recompute delta G = delta H - T delta S with Kelvin and joule units aligned.</p>
+    </div>
+  </section>
+</article>

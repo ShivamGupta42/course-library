@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="a5-product-engineering">
+  <h1>Product Engineering Case Study</h1>
+  <p class="lede">Product engineering connects a technical design to the user workflow it serves and the maintenance it demands. You learn to carry a user need through requirements, a tradeoff, code, and observability, and to predict where each stage can break.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Product engineering turns a user need into a running system through a pipeline: requirements name what must hold, a design picks one tradeoff over others, the code builds it, and observability lets you watch it behave once real users arrive. Each stage constrains the next.</p>
+    <p data-example>You build the course-registration tool every student logs into at 8am on enrollment day. The requirement "200 students register in the same minute" forces a tradeoff: cache seat counts for speed and risk overselling, or check the database on every click and risk timeouts. You log seat-grant events so that when a class oversells you can replay exactly what happened.</p>
+    <p data-metaphor>The pipeline works like a compiler's stages. Requirements are the source language, the design is the intermediate representation that fixes structure, the code is the target, and observability is the debugger you attach to the running program. A defect introduced at one stage propagates down unless a later stage catches it.</p>
+    <p data-test>Change one requirement: registration must now survive a server crash mid-write. The cache-first design that was fastest now becomes wrong, because a crash loses the uncommitted seat grant. The tradeoff flips toward write-through, and the observability you need shifts from latency graphs to a durable event log.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a5-product-engineering.png" alt="A four-stage pipeline carrying a user need through requirements, design tradeoff, implementation, and observability, with feedback from observability back to requirements">
+    <figcaption>A user need flows through requirements, a design tradeoff, implementation, and observability; production signals feed back to revise the requirements.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Why does correct code become a broken product?</p>
+      <ul class="card-points">
+        <li>Laptop tests miss production conditions</li>
+        <li>Assumed requirements clash with real use</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Product work is a checkable decision chain</p>
+      <ul class="card-points">
+        <li>Who needs what, constraint, build, observe</li>
+        <li>Weak requirements poison later choices</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Requirement, tradeoff, and observability signal expose product risk</p>
+      <ul class="card-points">
+        <li>Latency against consistency is a tradeoff</li>
+        <li>Logs, metrics, traces reveal actual behavior</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Design contract names inputs, invariants, failures, and metrics</p>
+      <ul class="card-points">
+        <li>Function signature for the whole system</li>
+        <li>Each tradeoff names the relaxed invariant</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Registration tool with three concrete production requirements</p>
+      <ul class="card-points">
+        <li>200 concurrent users; never oversell; crash recovery</li>
+        <li>Metric tracks rejected-after-full count</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Changed input, concurrency, memory, attacker, or workload breaks design</p>
+      <ul class="card-points">
+        <li>Compare original case with broken case</li>
+        <li>Identify the changed assumption</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain Product Engineering Case Study using requirements, tradeoff, and observability. Sentence five must say when the idea fails or needs a better model.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Define the abstraction boundary, reason about correctness and cost, then test edge cases and failure modes for product engineering case study.</p>
+        <p><strong>Representation:</strong> Build an interface contract, invariant, data layout, trace table, complexity proof, or threat model before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use tests, asymptotic analysis, profiling, invariants, failure cases, and clear tradeoff documentation.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach requirements through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are requirements, tradeoff, observability. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>requirements</td><td>Use requirements to explain the campus example in plain language, then define it from memory.</td><td>tests, asymptotic analysis, profiling, invariants, failure cases, and clear tradeoff documentation</td></tr>
+<tr><td>tradeoff</td><td>Connect tradeoff to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if tradeoff were absent, reversed, or measured differently.</td></tr>
+<tr><td>observability</td><td>Connect observability to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if observability were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>The campus dining app shows the full pipeline. The requirement reads "students see live wait times," the tradeoff weighs polling the kitchen every second against caching a stale estimate, and observability is the dashboard that tells you the cache went cold during the lunch rush. When orders pile up, the logged queue depth shows you which stage fell behind.</p>
+    <p data-boundary>A green metrics dashboard does not prove the product works; it proves the signals you chose stayed in range. If you instrument latency but never log dropped requests, a flood of timeouts hides behind healthy averages. Observability reveals only what you decided to measure, so an unmeasured failure mode stays invisible until a user reports it.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Use a course-registration feature that must feel fast during enrollment week and must never oversell the last seat. Make requirements, tradeoff, and observability visible before solving.</p>
+      <ol>
+        <li>Name the two requirements, the conflict at 200 concurrent users, and the one-user case where the conflict should disappear.</li>
+        <li>Represent the design contract with inputs, invariant, tolerated failure mode, and one metric that would reveal overselling or slowness.</li>
+        <li>Apply the model by comparing a cache-first design with a write-through design and stating which invariant each relaxes.</li>
+        <li>Audit the result with a dashboard signal that reads differently in the working case and the oversell or latency failure case.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating a requirement as a slogan. Diagnostic case: "serve students fast" cannot decide between cache-first and write-through registration, but "95th-percentile search under 200 ms and zero oversold seats" exposes the tradeoff.</p>
+    <p><strong>Correction move:</strong> Rewrite the vague requirement as two measurable bars, then mark which design choice threatens each bar.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define requirements from memory and give one example.</li>
+      <li>Explain how the idea of tradeoff changes the solution strategy.</li>
+      <li>Describe a case where observability would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Design and test a standard exercise on product engineering case study and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Start with the registration feature that trades cached speed against zero oversells, change the surface case to crash recovery during a seat write, keep the invariant that the contract names accepted risk, and name the broken assumption that fastest cache-first remains correct.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Product Engineering Case Study with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes requirements operational in College Computer Science rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Take one feature you use on campus and write its design contract, then add one observability signal that would catch its most likely failure.</p>
+    <ol>
+      <li>Pick a real feature you can observe, such as course registration, the dining app, or the Wi-Fi login. Write three requirements as testable statements about load, failure, and scale.</li>
+      <li>Apply the contract: name the two requirements that conflict, pick which side you optimize, and state which invariant the other side relaxes.</li>
+      <li>Predict the failure mode your tradeoff accepts, then name one signal (a log, metric, or trace) that would reveal it, and predict what that signal reads during a normal day versus during the failure.</li>
+      <li>Sanity-check against the limiting case of one user: confirm your tradeoff disappears when only one student registers, so the conflict you found is genuinely about scale.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your contract names a conflict that vanishes at one user and reappears at 200, and your chosen signal reads differently in the working case and the failure case.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a second feature that depends on the first and show how its requirements inherit the failure mode you accepted upstream.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Requirement bars</td><td>The feature has measurable speed, safety, or reliability bars.</td></tr>
+          <tr><td>Tradeoff proof</td><td>The conflict disappears at one user and reappears at scale or concurrency.</td></tr>
+          <tr><td>Design contract</td><td>Inputs, invariant, tolerated failure, and watched metric are listed.</td></tr>
+          <tr><td>Signal behavior</td><td>The observability signal differs in the working case and the failure case.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The requirement is to make registration better."</p>
+      <p><strong>Repair:</strong> If the bars row is weak, rewrite the requirement with numbers and rerun the one-user versus 200-user comparison.</p>
+    </div>
+  </section>
+</article>

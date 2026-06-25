@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="a0-interview-playbook">
+  <h1 id="main-heading">The System Design Interview Playbook</h1>
+  <p class="lede">A system design interview gives you 45 minutes to turn a vague prompt into a defensible architecture. A reliable structure spends the first ten minutes nailing requirements and a capacity estimate, the middle twenty drawing the high-level path a request takes, and the last fifteen going deep on the one component that decides whether the system holds.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>The 45-minute interview runs as four ordered blocks: scope the requirements, run a capacity estimate, sketch the high-level request path, then deep-dive the bottleneck. Each block feeds the next. The numbers you compute in the estimate decide which boxes you draw, and the boxes you draw decide which one you defend under load.</p>
+    <p data-example>Design a URL shortener like Bitly. You ask three clarifying questions and learn it serves 100M new links per day with reads at 100x writes. That gives 1,160 writes per second and 116,000 reads per second at peak. The read number is what forces a cache and read replicas into your diagram, so the estimate done in minute eight changes the architecture you draw in minute twenty.</p>
+    <p data-metaphor>Treat the interview like a kitchen during a dinner rush. You first read the tickets to learn what is ordered and how fast they arrive, then you decide which station handles each dish, then you stand at the one station that backs up first and work out how it keeps up. Skip the ticket reading and you cook the wrong meal at full speed.</p>
+    <p data-test>Change the read-to-write ratio from 100:1 to 2:1 and redo the estimate. The 116,000 reads per second drop to roughly 2,300, the cache stops being the bottleneck, and the write path to durable storage becomes the component you deep-dive instead. One ratio flips which station you defend.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a0-interview-playbook.png" alt="A 45-minute interview timeline split into four blocks: requirements, capacity estimate, high-level design, and deep dive, with the estimate feeding numbers into the design and the design feeding the bottleneck into the deep dive">
+    <figcaption>The 45-minute structure: requirements and a back-of-envelope estimate set the constraints, the high-level design draws the request path, and the deep dive defends the component the numbers expose as the bottleneck.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How should 45 minutes produce a defensible photo-sharing design?</p>
+      <ul class="card-points">
+        <li>One sentence, whiteboard, full architecture risks shallow coverage.</li>
+        <li>Going deep first may stress the wrong component.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Spend minutes where interview risk concentrates.</p>
+      <ul class="card-points">
+        <li>Early: shared understanding and load estimate.</li>
+        <li>Middle: request path; late: first failing part.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Requirements, estimate, design, and deep dive structure time.</p>
+      <ul class="card-points">
+        <li>Estimate DAU into QPS, yearly storage, bandwidth.</li>
+        <li>Allocate roughly 10, then 20, then 15 minutes.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">QPS, storage, bandwidth, and headroom pick the deep dive.</p>
+      <ul class="card-points">
+        <li>Peak QPS = daily_requests / 86,400 x peak_factor.</li>
+        <li>Storage/year = daily_writes x bytes_per_write x 365; provisioned >= peak_QPS x safety_margin.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">A cached URL-shortener read averages 1.9 ms.</p>
+      <ul class="card-points">
+        <li>GET hits balancer, stateless API, Redis, then database on miss.</li>
+        <li>90% hits: 11,600 of 116,000 reads/sec reach DB.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">The four-block plan must bend live.</p>
+      <ul class="card-points">
+        <li>Requirements may eat 20 minutes.</li>
+        <li>Redirects or dual bottlenecks force rebalancing.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how the four blocks order the 45 minutes, how a capacity estimate turns daily users into peak QPS, and how the QPS number selects the deep-dive component. Name the formula that converts daily requests to peak QPS. Sentence five names a case where the fixed time split fails, such as a prompt whose requirements take 20 minutes to pin down.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>State the functional requirements, the non-functional targets, and the peak QPS estimate before you draw a single box.</p>
+        <p><strong>Representation:</strong> Write the estimate as a short chain of arithmetic on the board: daily requests, divide by 86,400, multiply by the peak factor, so the interviewer can audit each step.</p>
+        <p><strong>Evidence check:</strong> For the component you deep-dive, confirm its required throughput sits closest to a single node's ceiling, which is what makes it the bottleneck rather than a guess.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Practice in three passes: scope a prompt into requirements, run the estimate to peak QPS and yearly storage, then justify which one component you would deep-dive and why the numbers point there.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh prompt, produce a peak-QPS figure within 2x of a worked solution, and name the bottleneck component that figure exposes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three ideas carry the module: structure, tradeoff talk, and deep dive. Read them as a sequence. Use structure to allocate the 45 minutes, use tradeoff talk to defend each choice against an alternative, then use the deep dive to prove the bottleneck component holds.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>structure</td><td>Split the time into requirements, estimate, high-level design, and deep dive, then announce the plan so the interviewer follows your pacing.</td><td>Confirm the estimate lands before the design starts, since the QPS number drives which boxes appear.</td></tr>
+<tr><td>tradeoff talk</td><td>For each component, name one alternative and the cost of choosing yours, such as SQL for transactional consistency versus a key-value store for write throughput.</td><td>Check that every major box comes with the option you rejected and the reason tied to a requirement.</td></tr>
+<tr><td>deep dive</td><td>Pick the component whose required throughput sits closest to a single node's ceiling and show how sharding, caching, or replication keeps it under that ceiling.</td><td>Verify the chosen component is the one the estimate stresses, not the one you find most familiar.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Design a class-registration system that opens enrollment at 8:00 AM for 40,000 students. Most of the day sees a trickle, then a one-minute spike where tens of thousands of students hit submit at once. The estimate forces you to size for the peak, not the average: 40,000 requests in 60 seconds is 667 QPS sustained, but if half arrive in the first 10 seconds the burst is 2,000 QPS, which is the number that decides whether you need a queue in front of the seat-assignment service.</p>
+    <p data-boundary>The four-block structure assumes the prompt has a stable scope you can fix in the first ten minutes. When the interviewer keeps expanding the ask, adding live notifications, then analytics, then payments, the requirements never settle and the fixed time split stops applying. Reading the structure as a rigid script in that case wastes minutes you should spend renegotiating scope out loud.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Design a pastebin service that stores 10M new pastes per day, read 5x more often than written, with each paste averaging 10 KB. Walk this case to make the estimate, the request path, and the bottleneck concrete before deep-diving.</p>
+      <ol>
+        <li>Convert writes to QPS: 10M / 86,400 is about 116 writes per second, times a peak factor of 3 gives 348 writes per second at peak.</li>
+        <li>Convert reads to QPS: 5x the write rate is 580 reads per second average, about 1,740 at peak.</li>
+        <li>Estimate yearly storage: 10M x 10 KB x 365 is about 36.5 TB per year, before replication.</li>
+        <li>Name the bottleneck: at 36.5 TB per year growing, storage and read-fanout point you to deep-dive the storage layer with a cache for hot pastes, not the write path.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap starts drawing boxes before running the estimate, then defends whichever component feels most familiar. A candidate who deep-dives the API server's request parsing while the design actually bottlenecks on 116,000 cache reads per second spends the hardest 15 minutes on the wrong station.</p>
+    <p><strong>Correction move:</strong> Run the capacity estimate first and write the peak QPS and yearly storage on the board. Pick the deep-dive target as the component whose required throughput sits closest to a single node's ceiling, so the numbers choose the focus instead of comfort.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>State the formula that converts daily requests into peak QPS from memory and apply it to 100M requests per day with a peak factor of 2.</li>
+      <li>Explain why a read-heavy service pushes a cache and read replicas into the high-level design while a write-heavy service pushes sharding and a write-ahead path instead.</li>
+      <li>State what changes in your deep-dive target when the read-to-write ratio drops from 100:1 to 2:1.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Take a standard prompt like "design a URL shortener" and produce the four blocks with a worked peak-QPS estimate and storage figure.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why the capacity estimate, not personal preference, decides which component you defend under load.</li>
+      <li><strong>Transfer:</strong> Original case: news feed for 20 million daily users. Changed surface case: class registration receives a 10-second enrollment burst. Invariant: the estimate selects the deep-dive bottleneck before boxes. Broken assumption: daily average traffic describes the peak.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page design doc for a service you use this week, such as a food-delivery tracker or a group chat. State the functional requirements and non-functional targets, run the capacity estimate to peak QPS and yearly storage with your own numbers, draw the request path, then name the bottleneck and how you would scale it. A strong artifact lets a reader recompute every number in the estimate.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Produce a one-page design doc with a capacity estimate for a real service, ending with a named bottleneck that the numbers justify.</p>
+    <ol>
+      <li>Pick a service you know the rough scale of, such as a news feed for 20M daily active users who each open the app 5 times. State three functional requirements and two non-functional targets like p99 read latency under 200 ms and 99.9% availability.</li>
+      <li>Run the capacity estimate: convert daily opens to peak QPS with a peak factor of 2 to 3, estimate the payload per request, and compute bandwidth and yearly storage. Show each arithmetic step.</li>
+      <li>Draw the high-level request path as boxes and arrows for one read and one write, naming the load balancer, API tier, cache, and storage, and for each box write the alternative you rejected.</li>
+      <li>Name the bottleneck as the component whose required throughput sits closest to a single node's ceiling, then sanity-check it: 20M x 5 opens over 86,400 seconds is about 1,160 QPS average, so a peak near 2,300 to 3,500 QPS is the number your design must clear.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your peak-QPS estimate lands within 2x of the worked value above, your doc names one bottleneck component, and the estimate shows that component's required throughput is the one closest to a single node's ceiling.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a 10x traffic-growth scenario and show which component breaks first and which scaling move, sharding, caching, or replication, buys the most headroom per unit of added complexity.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Prompt frame</td><td>Functional requirements and non-functional targets are stated before boxes appear.</td></tr>
+          <tr><td>Estimate first</td><td>Peak QPS, bandwidth, and yearly storage are computed from the stated product scale.</td></tr>
+          <tr><td>Path and rejected options</td><td>Read and write paths show major boxes and one rejected alternative per box.</td></tr>
+          <tr><td>Deep-dive target</td><td>The bottleneck is the component closest to a single-node ceiling.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including estimate first and deep-dive target.</p>
+      <p><strong>Weak answer:</strong> "I would draw API, cache, database, then talk about scaling."</p>
+      <p><strong>Repair:</strong> If the deep dive is chosen by familiarity, redo the capacity table and pick the tightest headroom ratio.</p>
+    </div>
+  </section>
+</article>

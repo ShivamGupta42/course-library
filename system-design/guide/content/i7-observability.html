@@ -1,0 +1,182 @@
+<!doctype html>
+<article class="module-page" data-module="i7-observability">
+  <h1 id="main-heading">Observability: Metrics, Logs, Traces</h1>
+  <p class="lede">Observability is the ability to ask new questions about a running system from the outside, using the data it already emits. Three signal types carry that data: metrics aggregate numbers over time, logs record discrete events with context, and traces follow one request across every service it touches. Together they let you find where latency or errors come from without redeploying to add a print statement.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>One user request fans out across three services: an API gateway, a checkout service, and a payments service. Each hop emits the same three signals. The gateway counts requests per second as a metric, writes a log line with the order ID, and starts a trace that threads a single trace ID through checkout and payments so you can see which hop spent the 800 ms.</p>
+    <p data-example>A checkout endpoint serving 1,200 QPS shows p99 latency jump from 90 ms to 620 ms at 14:03. The metric tells you something slowed and when. The trace for one slow request shows 540 ms sitting inside the payments call. The payments log line for that trace ID reads "connection pool exhausted, waited 530 ms." Three signals, one root cause, found in under two minutes.</p>
+    <p data-metaphor>A package routing center stamps every parcel with one tracking number at intake. Conveyor counters report throughput per minute, the floor log notes which parcels were rerouted, and the tracking number lets you replay one parcel's full path across sorting, loading, and the truck. The tracking number is the trace ID that ties separate stations into one story.</p>
+    <p data-test>Drop the trace ID propagation between checkout and payments and re-run the slow request. The metric still shows p99 at 620 ms and the payments log still records the stall, but nothing connects them to the same request, so you cannot prove the gateway slowdown came from payments rather than from the database. Propagation is what turns three isolated signals into one diagnosis.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i7-observability.png" alt="A single request flowing left to right through an API gateway, a checkout service, and a payments service, with each hop emitting a metric counter, a log line, and a span that shares one trace ID">
+    <figcaption>One request across three services, each hop emitting a metric, a log, and a span that shares a single trace ID so the slow hop is visible end to end.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Which hop owns checkout p99 jumping to 620 ms?</p>
+      <ul class="card-points">
+        <li>Three services and two datastores involved.</li>
+        <li>No errors and no deploy.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Metrics, traces, then logs narrow the slowdown.</p>
+      <ul class="card-points">
+        <li>Metrics show what changed and when.</li>
+        <li>Traces locate lost time; logs confirm details.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Metric, log, and span form one trace.</p>
+      <ul class="card-points">
+        <li><code>http_request_duration{service="checkout",status="200"}</code> scraped every 15 seconds.</li>
+        <li>Span carries start, duration, parent span ID, trace ID.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Time series and span trees power alerts.</p>
+      <ul class="card-points">
+        <li>Metric: <code>m: (name, labels, t) -&gt; value</code>; trace spans share <code>trace_id</code>.</li>
+        <li>Alert: <code>p99_latency > 500ms for 5m</code>; cardinality drives cost.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Checkout traces cost 124 GB/day raw.</p>
+      <ul class="card-points">
+        <li>1,200 QPS x 3 spans = 3,600 spans/sec.</li>
+        <li>400 bytes/span; 1% success sampling stores near 1.3 GB/day.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Averages, labels, and trace volume hide or overwhelm.</p>
+      <ul class="card-points">
+        <li>p50 40 ms can hide p99 620 ms.</li>
+        <li>User-ID labels create millions of series; 50,000 QPS tracing explodes.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a metric samples a number over time, how a trace shares one trace ID across spans from many services, and how a log adds the detail that confirms a cause. Sentence four explains why you read p99 instead of the average. Sentence five names one case where the model breaks, such as a high-cardinality label exploding storage cost.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Before you debug, name which signal answers your question: metrics for "what and when," traces for "where," logs for "why."</p>
+        <p><strong>Representation:</strong> Sketch the request path as an ordered list of services, then mark which hop each span belongs to and where the trace ID enters and leaves.</p>
+        <p><strong>Evidence check:</strong> For a latency claim, confirm you read a quantile over a window, not a single sample or a raw average, and that the alert threshold sits above normal peak.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: pick one user-facing symptom, trace it from metric to span to log line, then change one constraint such as QPS or sampling rate and predict the new storage and query cost.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh slow-endpoint report and say which signal you open first, what label you group by, and why the average would mislead you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three signal types carry the module: metrics, traces, and logs, with alerting layered on metrics. Read them as a funnel. Metrics tell you something changed, a trace shows which hop owns the time, and a log line confirms the cause.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>metric</td><td>Track a number over time as a labeled time series, then read p99 latency and error rate per service.</td><td>Confirm you query a quantile over a window, and that label cardinality stays bounded.</td></tr>
+<tr><td>trace</td><td>Follow one request across services by sharing a trace ID, then read each span's duration to find the slow hop.</td><td>Check that the trace ID propagates across every network call and that span parent IDs form one tree.</td></tr>
+<tr><td>log</td><td>Record a structured event with the trace ID attached, then read the line for the failing request to confirm the cause.</td><td>Verify each line carries a timestamp, a level, and the trace ID so it joins back to the trace.</td></tr>
+<tr><td>alert</td><td>Fire when a metric predicate holds over a window, for example p99 above 500 ms for 5 minutes.</td><td>Confirm the threshold beats normal peak and the window is long enough to avoid flapping.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A ride-hailing app sees its "request a ride" p99 climb to 1.4 seconds during a Friday surge while the dashboard average stays at 110 ms. The metric flags the regression, a trace of one slow ride request shows 900 ms inside the driver-matching service, and that service's log reveals a geospatial query scanning a hot city partition. The team adds a partition and p99 falls back to 130 ms, all without shipping debug code.</p>
+    <p data-boundary>The three-signal funnel works when trace IDs propagate end to end and sampling keeps every error. It breaks when a third-party SDK drops the trace header, so the payments spans orphan and the slow hop becomes invisible. It also breaks when you sample errors at 1 percent to save money, because the one failing request you need is the one you threw away.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A search endpoint serving 3,000 QPS reports p99 latency of 850 ms while p50 holds at 45 ms. The request path is gateway, search service, and a Redis cache. Walk this case to make metrics, traces, and logs concrete before fixing anything.</p>
+      <ol>
+        <li>Read the metric: confirm p99 is a quantile over a 5-minute window, then group it by service to see which hop holds the tail.</li>
+        <li>Open one trace whose total exceeds 800 ms and list each span's duration: gateway 8 ms, search 60 ms, cache 780 ms.</li>
+        <li>Read the cache service log for that trace ID and find the line "cache miss, fell through to disk scan."</li>
+        <li>Estimate the storage if you traced 100 percent: 3,000 QPS times 3 spans times 400 bytes is 3.6 MB/sec, then pick a sampling rate that keeps every error.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap reads a healthy average as a healthy system. An endpoint with a 40 ms average can run a 620 ms p99, so 1 in 100 users waits 15 times longer than the dashboard suggests, and those are often your highest-value sessions.</p>
+    <p><strong>Correction move:</strong> Alert on a high quantile, p95 or p99, not the mean. For the suspect endpoint, plot the latency histogram and confirm the tail, then trace a single request from that tail rather than trusting the aggregate.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a trace ID from memory and explain how it links spans emitted by three separate services.</li>
+      <li>Explain why a 40 ms average can coexist with a 620 ms p99 and why you alert on the quantile.</li>
+      <li>State what happens to your trace storage cost when QPS doubles and you keep the same 1 percent sampling rate.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Take a slow-endpoint report and walk metric to trace to log, naming the slow span and the confirming line.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why the dashboard looked fine while real users waited, using p50 versus p99.</li>
+      <li><strong>Transfer:</strong> Original case: orders path samples 1 percent of successful traces. Changed surface case: QPS doubles and someone adds user_id as a metric label. Invariant: trace bytes scale with requests, spans, and sampling. Broken assumption: unchanged sampling rate means fixed cost and safe cardinality.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page observability plan for a service you know. Name the three or four key metrics with their alert thresholds, the trace ID propagation path across hops, and one log field that ties a failing request back to its trace. State your sampling rate and estimate daily trace storage. A strong artifact lets a reader recompute the storage number and name the first signal they would open for a latency spike.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Write a short design doc for the observability of a 3-service request path, with a capacity estimate for trace storage and a named bottleneck.</p>
+    <ol>
+      <li>Pick a real request path with three hops, such as gateway then orders service then a database. Draw the path and mark where the trace ID enters and propagates.</li>
+      <li>List four metrics with alert thresholds: request rate, error rate, p99 latency, and a saturation signal like connection-pool usage. State the threshold and the window for each.</li>
+      <li>Estimate trace storage from first principles: pick a QPS, multiply by spans per request and bytes per span to get raw bytes/sec, then apply a sampling rate and convert to GB/day.</li>
+      <li>Name the bottleneck the signals would expose under peak load and the one log field that would confirm it, then sanity-check by doubling QPS and recomputing storage.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your trace-storage estimate is within 2x of a back-of-envelope recompute, your doc names one concrete bottleneck the signals would surface, and your alert thresholds sit above normal peak rather than at it.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add tail-based sampling that keeps 100 percent of traces over 500 ms, and re-estimate storage and the extra buffering cost it adds at the collector.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Signals</td><td>Request rate, error rate, p99 latency, and saturation each have thresholds and windows.</td></tr>
+          <tr><td>Trace path</td><td>The trace ID is shown crossing all three services without a missing hop.</td></tr>
+          <tr><td>Storage math</td><td>QPS, spans per request, bytes per span, sampling rate, and GB per day are computed.</td></tr>
+          <tr><td>Debug funnel</td><td>The first metric, trace, and log field for a latency spike are named in order.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including storage math.</p>
+      <p><strong>Weak answer:</strong> "Collect logs and traces so debugging is easier."</p>
+      <p><strong>Repair:</strong> If storage is not computed, multiply QPS by spans and bytes, then apply sampling before adding labels.</p>
+    </div>
+  </section>
+</article>

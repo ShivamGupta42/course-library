@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="i3-circuits">
+  <h1>Circuits and Transients</h1>
+  <p class="lede">This module teaches you to model resistive and reactive networks over time. You track charge, current, and voltage as a circuit settles from one steady state into another.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A circuit obeys two bookkeeping rules at every instant. Charge that enters a node leaves it (Kirchhoff's current law), and voltage rises and drops around any loop cancel to zero (Kirchhoff's voltage law). When a capacitor or inductor sits in the loop, those rules become a differential equation, and the circuit relaxes toward its new steady state along an exponential set by the time constant.</p>
+    <p data-example>Wire a 9 V battery across a 10 kΩ resistor and a 100 μF capacitor in series, then close the switch. The capacitor charges with time constant <code>τ = RC = 1 s</code>. After one second it reaches 63% of 9 V, and after about five seconds it sits within 1% of the full 9 V. You can watch this on a multimeter as the voltage climbs and flattens.</p>
+    <p data-metaphor>The capacitor voltage chases the battery the way a cooling cup of coffee chases room temperature: the gap shrinks by the same fraction each time constant, so the approach is exponential and never reaches the target in finite time.</p>
+    <p data-test>Double the resistance to 20 kΩ. The final voltage stays at 9 V because no current flows once the capacitor is full, but the time constant doubles to 2 s, so the climb takes twice as long to reach 63%.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i3-circuits.png" alt="An RC charging curve rising exponentially toward the battery voltage, with the 63% point marked at one time constant and the loop showing resistor and capacitor in series">
+    <figcaption>An RC loop charges along <code>V(t) = V₀(1 - e^(-t/RC))</code>, reaching 63% of the source voltage after one time constant <code>τ = RC</code>.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Battery-resistor-capacitor switch: what shapes the voltage climb?</p>
+      <ul class="card-points">
+        <li>Capacitor starts below battery voltage.</li>
+        <li>It also does not stay zero.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Charging slows as capacitor voltage opposes the battery.</p>
+      <ul class="card-points">
+        <li>Current shrinks as charge builds.</li>
+        <li>Remaining distance to target gives exponential.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Charge, current, resistor law, and capacitor law define the loop.</p>
+      <ul class="card-points">
+        <li>Circuit definitions: <code>I = dQ/dt</code>, <code>V = IR</code>, <code>Q = CV</code>.</li>
+        <li><code>ε = IR + Q/C</code> becomes a first-order equation.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">RC charging solves one loop differential equation.</p>
+      <ul class="card-points">
+        <li>Charging solutions: <code>Q(t) = Cε(1 - e^(-t/RC))</code>; <code>V(t) = ε(1 - e^(-t/RC))</code>.</li>
+        <li>Time constants: <code>τ = RC</code> or <code>τ = L/R</code>; AC uses <code>1/(jωC)</code> and <code>jωL</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Circuit values: <code>R = 1 kΩ</code>, <code>C = 1 μF</code>, source <code>5 V</code>.</p>
+      <ul class="card-points">
+        <li>Time constant is <code>τ = RC = 1 ms</code>.</li>
+        <li>After one millisecond: <code>5(1 - e^(-1)) = 3.16 V</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Extra reactive parts or AC break single-exponential charging.</p>
+      <ul class="card-points">
+        <li>Second-order loops oscillate or ring.</li>
+        <li>AC response depends on frequency impedance.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how Kirchhoff's voltage law plus the capacitor relation <code>Q = CV</code> produces the RC charging equation, what the time constant <code>τ = RC</code> measures, why the approach is exponential, and how phasors handle the AC case. Sentence five names a circuit where the single-time-constant model fails.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Name the loop and node, write Kirchhoff's laws, then identify whether the circuit is resistive (instant response), first-order (one time constant), or second-order (oscillatory). Read the time constant straight off <code>RC</code> or <code>L/R</code>.</p>
+        <p><strong>Representation:</strong> Draw the loop, mark current direction, and label each component drop before writing the equation.</p>
+        <p><strong>Evidence check:</strong> Confirm units on <code>τ</code> are seconds, check the two limiting cases at <code>t = 0</code> and <code>t → ∞</code>, and verify the sign of each voltage drop.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in short cycles: write the loop equation from memory, solve one RC or RL case, then change one component value and predict how the time constant and final value move.</p>
+        <p><strong>Show you understand:</strong> You can explain RC charging through a fresh example, such as a camera flash or a defibrillator, without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are Kirchhoff's laws, RC and RL transients, and phasors. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>Kirchhoff's laws</td><td>Write a loop equation by summing voltage drops to zero and a node equation by balancing currents, then solve for the unknown branch current or voltage.</td><td>Confirm every loop sums to zero and every node conserves current; check signs against the chosen current direction.</td></tr>
+<tr><td>RC and RL transients</td><td>Find the time constant <code>τ = RC</code> or <code>L/R</code> and write the exponential approach to the new steady state.</td><td>Verify <code>τ</code> has units of seconds and that the response matches the values at <code>t = 0</code> and <code>t → ∞</code>.</td></tr>
+<tr><td>phasors</td><td>Replace sinusoidal voltages and currents with complex amplitudes and use impedance <code>Z</code> to solve AC circuits with algebra instead of calculus.</td><td>Check that impedance reduces to <code>R</code> at the resistor, grows with frequency for an inductor, and shrinks with frequency for a capacitor.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>The flash on your phone camera stores energy in a capacitor and dumps it through the bulb in a few milliseconds. The charging side is a slow RC climb from the battery, and the discharge is a fast RC decay through the low-resistance bulb. The same two-time-scale pattern appears in a defibrillator, a camera strobe, and the debounce circuit on a keyboard switch.</p>
+    <p data-boundary>The time constant <code>τ = RC</code> describes a circuit with one capacitor and constant source. Real circuits with stray inductance, multiple energy-storage elements, or AC drive do not follow a single exponential. Reading every transient as one clean <code>RC</code> decay hides ringing, resonance, and frequency-dependent behavior that a phasor or second-order analysis reveals.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A 12 V battery charges a 47 μF capacitor through a 2.2 kΩ resistor. Use this small case to make the time constant and the exponential approach visible before solving a full problem set.</p>
+      <ol>
+        <li>Name the loop, the source value, and the final steady state. Here the capacitor ends at 12 V with zero current flowing.</li>
+        <li>Choose the representation: draw the series loop, mark the current direction, and label the resistor drop and capacitor voltage.</li>
+        <li>Apply the model: compute <code>τ = RC = 2.2 kΩ × 47 μF = 0.103 s</code>, then write <code>V(t) = 12(1 - e^(-t/0.103))</code>.</li>
+        <li>Audit the result: check that <code>V(0) = 0</code>, that <code>V → 12 V</code> as <code>t</code> grows, and that the voltage reaches 63% of 12 V at <code>t = 0.103 s</code>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating capacitor voltage as something that can jump instantly when the switch closes. Voltage across a capacitor is continuous because charge cannot move onto the plates in zero time through a finite resistance.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer, that <code>V</code> jumps straight to the battery value, then annotate that <code>I = dQ/dt</code> stays finite, so charge and capacitor voltage build gradually along the exponential.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>State Kirchhoff's voltage law and apply it to a single series RC loop from memory.</li>
+      <li>Explain how doubling the resistance changes the time constant and the final capacitor voltage.</li>
+      <li>Describe a circuit where modeling the transient as a single exponential would mislead you.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Solve a standard RC charging exercise, compute the time constant, and show the limiting-case check at <code>t = 0</code> and <code>t → ∞</code>.</li>
+      <li><strong>Conceptual:</strong> Explain in words for a peer why the capacitor voltage approaches the source exponentially rather than linearly.</li>
+      <li><strong>Transfer:</strong> Replace the capacitor with an inductor, derive <code>τ = L/R</code>, and explain which features of the response carry over and which flip.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Circuits and Transients with four parts: the loop equation and its solution, a worked RC case with numbers, the capacitor-voltage-is-continuous correction, and a transfer variant to an RL circuit. A strong artifact makes the time constant operational rather than a memorized formula.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a real RC circuit, measure its charging curve, and confirm the time constant <code>τ = RC</code> predicts the measured climb.</p>
+    <ol>
+      <li>Gather a battery or bench supply, one resistor, one capacitor, a switch, and a multimeter or oscilloscope. Read the labeled values of <code>R</code> and <code>C</code> and record the source voltage.</li>
+      <li>Compute the predicted time constant <code>τ = RC</code> and write the expected voltage at <code>τ</code>, <code>2τ</code>, and <code>5τ</code> using <code>V(t) = V₀(1 - e^(-t/RC))</code>.</li>
+      <li>Close the switch, record the capacitor voltage at each predicted time, and compare the measured climb to your prediction.</li>
+      <li>Sanity-check against the limiting cases: the voltage must read 0 at the instant of switching and must flatten within 1% of the source after about five time constants.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your measured voltage hits 63% of the source within one computed time constant and settles near the source value by five, matching the exponential to within your meter's tolerance.</p>
+    <p class="project-stretch"><strong>Push further:</strong> swap the capacitor for an inductor or add a second capacitor, then predict whether you now see a different time constant or ringing before you measure.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Circuit values</td><td><code>R</code>, <code>C</code>, source voltage, and meter range are recorded.</td></tr>
+          <tr><td>Time constant</td><td><code>tau = RC</code> is used to predict voltages at <code>tau</code>, <code>2tau</code>, and <code>5tau</code>.</td></tr>
+          <tr><td>Voltage data</td><td>Measured capacitor voltages are compared with the exponential curve.</td></tr>
+          <tr><td>Limit check</td><td>The voltage starts at 0 and reaches about 63 percent at one time constant.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The capacitor filled up after a while."</p>
+      <p><strong>Repair:</strong> If your data skip the one-<code>tau</code> point, retake the curve before claiming an RC fit.</p>
+    </div>
+  </section>
+</article>

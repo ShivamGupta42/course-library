@@ -1,0 +1,184 @@
+<!doctype html>
+<article class="module-page" data-module="02-functions">
+  <p class="module-eyebrow">College Core</p>
+  <h1>Functions and Modeling</h1>
+  <p class="lede">This module teaches you to analyze domains, inverses, composition, and model fit. You learn to treat a function as a working tool: check whether it inverts, compose it with a second map, and predict what a domain change does.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A function <code>f</code> maps each input in its domain to exactly one output. Restrict the domain, reverse the arrows to get <code>f<sup>-1</sup></code>, or chain two maps into <code>f(g(x))</code>, and the diagram tracks how inputs flow to outputs at every step.</p>
+    <p data-example>Your meal-plan balance is a function of the week: swipe number 1 through 19 maps to one dollar amount. Two different weeks can share the same balance, so the map is not one-to-one, and you cannot recover the week from the balance alone.</p>
+    <p data-metaphor>A function works like a vending machine. Each button (input) drops exactly one item (output). One button never returns two snacks, though two buttons can dispense the same snack, which is what a non-injective function looks like.</p>
+    <p data-test>Shrink the domain to a stretch where the balance only falls. Now each balance comes from one week, the map becomes one-to-one, and the inverse exists. Change that one condition and the inverse appears.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/02-functions.png" alt="Arrows mapping each domain element to one range element, with a composition path g then f and a reversed inverse arrow">
+    <figcaption>Each domain element maps to one range element. Composition chains two maps, and an inverse exists only when the map is one-to-one.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Can a meal-plan balance recover the week?</p>
+      <ul class="card-points">
+        <li>Chain weekly spending into hours per dollar</li>
+        <li>Inputs flow through outputs</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Each legal input gets exactly one output</p>
+      <ul class="card-points">
+        <li>Domain lists legal inputs</li>
+        <li>Inverse reverses; composition feeds outputs forward</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">A bijection is both injective and surjective</p>
+      <ul class="card-points">
+        <li>Injective: no shared output</li>
+        <li>Surjective: every codomain element gets hit</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead"><code>f: A &rarr; B</code> sends <code>x</code> to <code>y</code></p>
+      <ul class="card-points">
+        <li><code>(f &compfn; g)(x) = f(g(x))</code></li>
+        <li><code>f<sup>-1</sup>(f(x)) = x</code> exactly for bijections</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead"><code>f(x) = x<sup>2</sup></code> becomes invertible only after a domain restriction</p>
+      <ul class="card-points">
+        <li>All real inputs share output: <code>f(2)=f(-2)=4</code></li>
+        <li><code>x &ge; 0</code>: inverse is <code>&radic;x</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">A formula is incomplete until the domain is fixed</p>
+      <ul class="card-points">
+        <li><code>1/x</code> fails at <code>x = 0</code></li>
+        <li><code>x<sup>2</sup></code> inverts only after restriction</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a function maps a domain to a range, when an inverse exists, and how composition chains two maps. Sentence five names a case where restricting the domain creates an inverse that did not exist before.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Inspect domain, codomain, injectivity, surjectivity, composition, and inverse conditions explicitly.</p>
+        <p><strong>Representation:</strong> Build a definition ledger, proof outline, counterexample, graph, table, or symbolic derivation before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use clear hypotheses, valid inference steps, edge cases, counterexamples, and computational checks.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach domain through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are domain, range, composition. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>domain</td><td>Use domain to explain the campus example in plain language, then define it from memory.</td><td>clear hypotheses, valid inference steps, edge cases, counterexamples, and computational checks</td></tr>
+<tr><td>range</td><td>Connect range to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if range were absent, reversed, or measured differently.</td></tr>
+<tr><td>composition</td><td>Connect composition to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if composition were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Your course-registration system maps each student ID to one schedule, a function from IDs to schedules. Reversing it asks whether a schedule names exactly one student. Shared schedules break the inverse, which is why the registrar searches by ID and not by class list.</p>
+    <p data-boundary>A graph that passes the vertical line test is a function, but reading invertibility off the picture misleads. <code>f(x) = x<sup>3</sup></code> and <code>f(x) = x<sup>2</sup></code> both pass the vertical line test, yet only the first inverts on all reals. Invertibility needs the horizontal line test, which checks injectivity.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Model a meal-plan balance as a function of week number, then compose it with a discount rule that turns balance into meals remaining. Use the table to test domain, range, injectivity, and composition.</p>
+      <ol>
+        <li>Name the everyday situation, what changes, what stays fixed, and what answer would actually help someone decide.</li>
+        <li>Choose the representation: definition ledger, proof outline, counterexample, graph, table, or symbolic derivation; then label it with the real objects from the scenario; then label it with the real objects from the scenario.</li>
+        <li>Apply the model: inspect domain, codomain, injectivity, surjectivity, composition, and inverse conditions explicitly.</li>
+        <li>Audit the result using clear hypotheses, valid inference steps, edge cases, counterexamples, and computational checks.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating a formula as a function before checking where it is defined. Diagnostic case: <code>f(x)=1/x</code> on all real numbers fails at <code>x=0</code>, so the domain must exclude the input with no output.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate exactly which assumption, definition, or measurement invalidates it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define domain from memory and give one example.</li>
+      <li>Explain how the idea of range changes the solution strategy.</li>
+      <li>Describe a case where composition would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Prove or compute a standard exercise on functions and modeling and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Start with the meal-plan balance table where each week has one balance, then change the surface case so two weeks share the same balance. The invariant is one output per week; the broken assumption is injectivity, so the inverse no longer recovers the week.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Functions and Modeling with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes domain operational in College Maths rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a function from your own data, test whether it inverts, and compose it with a second function.</p>
+    <ol>
+      <li>Gather 10 real input-output pairs from your life, for example day of the week mapped to hours you slept, or store item mapped to its price.</li>
+      <li>Write the rule as <code>f</code> and check the function condition: every input has exactly one output. Then apply the horizontal line test by scanning for two inputs that share an output.</li>
+      <li>Predict whether <code>f<sup>-1</sup></code> exists, then verify by trying to recover each input from its output. Build a second function <code>g</code> on the outputs and compute <code>f(g(x))</code> on three values.</li>
+      <li>Sanity-check against a limiting case: restrict your domain to a single input. The map is trivially injective, so the inverse must exist and return that one input.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> you can state whether your <code>f</code> inverts, name the two inputs that block the inverse if it fails, and evaluate <code>f(g(x))</code> correctly on three test values.</p>
+    <p class="project-stretch"><strong>Push further:</strong> restrict the domain of a non-invertible <code>f</code> to the largest interval where it stays one-to-one, then write the inverse explicitly on that interval.</p>
+    <div class="self-check">
+        <h3>Self-check</h3>
+        <table class="rubric">
+          <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+          <tbody>
+            <tr><td>Domain and codomain fixed</td><td>The data map states legal inputs, legal outputs, and any excluded value such as <code>x = 0</code>.</td></tr>
+            <tr><td>Function rule checked</td><td>Every input in your table has exactly one output, with ambiguous or missing cases marked.</td></tr>
+            <tr><td>Inverse tested</td><td>You either give the inverse or name the two inputs that collide and block injectivity.</td></tr>
+            <tr><td>Composition verified</td><td>Three sample values show that outputs of <code>g</code> land inside the domain of <code>f</code>.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Pass:</strong> 3 of 4 rows met, including the domain row.</p>
+        <p><strong>Weak answer:</strong> "I wrote a formula and said it has an inverse."</p>
+        <p><strong>Repair:</strong> If the inverse row fails, make a two-column input-output table and circle repeated outputs before moving on.</p>
+      </div>
+  </section>
+</article>

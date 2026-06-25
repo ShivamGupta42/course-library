@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="i7-relativity">
+  <h1>Special Relativity</h1>
+  <p class="lede">This module trains you to replace absolute time with the invariant spacetime interval. You learn to treat the topic as a usable expert habit instead of a vocabulary list.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Two observers moving past each other disagree about how long a clock ticks and how long a rod measures, yet they agree on one combined quantity: the spacetime interval <code>s² = (c·Δt)² − Δx²</code>. The Lorentz factor <code>γ = 1/√(1 − v²/c²)</code> sets how much their separate time and space readings stretch and shrink.</p>
+    <p data-example>A muon created in the upper atmosphere lives about 2.2 microseconds in its own rest frame, far too short to reach the ground at near light speed. In the lab frame its clock runs slow by the factor <code>γ ≈ 9</code>, so it survives long enough to hit detectors at sea level. You see the same muons a campus cosmic-ray demonstrator counts every minute.</p>
+    <p data-metaphor>Time and space behave like the shadow lengths of one fixed stick held at different angles. Tilt the stick and the horizontal shadow grows while the vertical one shrinks, yet the stick keeps its true length. The interval is that true length; <code>Δt</code> and <code>Δx</code> are the shadows each observer reads off.</p>
+    <p data-test>Raise the muon's speed from <code>0.99c</code> toward <code>c</code>. The Lorentz factor climbs steeply, the lab-frame lifetime stretches further, and more muons reach the ground. Drop the speed toward zero and <code>γ → 1</code>, so the relativistic stretch vanishes and ordinary Newtonian timing returns.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i7-relativity.png" alt="A spacetime diagram with a 45-degree light cone, a moving observer's tilted time and space axes, and the invariant hyperbola marking equal spacetime intervals">
+    <figcaption>One spacetime separation, two observers: each reads a different time <code>Δt</code> and distance <code>Δx</code>, but both compute the same invariant interval <code>s² = (c·Δt)² − Δx²</code>.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Muon at <code>0.998c</code>: how cross 15 kilometers before decay?</p>
+      <ul class="card-points">
+        <li>Proper lifetime is 2.2 microseconds.</li>
+        <li>Which observer's clock governs decay?</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Fixed light speed forces time dilation and length contraction.</p>
+      <ul class="card-points">
+        <li>Moving clocks tick slow.</li>
+        <li>Moving rods shrink along motion.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Constant <code>c</code> and inertial-frame equivalence force Lorentz mixing.</p>
+      <ul class="card-points">
+        <li>Light pulse obeys <code>Δx = c·Δt</code> in both frames.</li>
+        <li><code>γ = 1/√(1 − v²/c²)</code> mixes time and space.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Lorentz transform preserves the spacetime interval.</p>
+      <ul class="card-points">
+        <li>Frame transform: <code>x' = γ(x − vt)</code>; <code>t' = γ(t − vx/c²)</code>.</li>
+        <li>Invariant interval and proper time: <code>s² = (c·Δt)² − Δx²</code>; <code>Δτ = Δt/γ</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Muon test speed <code>v = 0.998c</code> gives <code>γ ≈ 15.8</code>.</p>
+      <ul class="card-points">
+        <li><code>2.2 µs</code> proper lifetime becomes <code>35 µs</code> lab lifetime.</li>
+        <li>Travel distance reaches roughly 10 kilometers.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Acceleration, gravity, or everyday speeds shift the model.</p>
+      <ul class="card-points">
+        <li>General relativity handles curved spacetime.</li>
+        <li>At <code>v ≪ c</code>, <code>γ → 1</code> hides effects.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain Special Relativity using the Lorentz transform, proper time, and the four-vector. Say why a constant light speed forces moving clocks to slow, how the interval stays invariant, and what proper time measures. Sentence five names when the idea fails: under acceleration or gravity, where general relativity takes over.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Name the two frames and their relative velocity, compute <code>γ</code>, then decide which observer reads proper time and which reads dilated time.</p>
+        <p><strong>Representation:</strong> Draw a spacetime diagram with a 45-degree light cone, plot both worldlines, and mark the invariant interval before trusting any number.</p>
+        <p><strong>Evidence check:</strong> Confirm <code>γ ≥ 1</code> always, that <code>v &lt; c</code>, and that the answer reduces to Newtonian values as <code>v → 0</code>.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: state the Lorentz transform from memory, solve one time-dilation case, then change the speed and predict how <code>γ</code> and proper time move.</p>
+        <p><strong>Show you understand:</strong> You can explain the muon's survival to a peer using proper time without quoting the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are the Lorentz transform, proper time, and the four-vector. Learn them as a connected system: definition, representation, calculation, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>Lorentz transform</td><td>Map an event's coordinates from one inertial frame to another using <code>γ</code>, then define the transform from memory.</td><td>Check that <code>γ ≥ 1</code>, the interval stays invariant, and the result reduces to Galilean motion as <code>v → 0</code>.</td></tr>
+<tr><td>proper time</td><td>Identify the clock that travels with the object and read its elapsed time <code>Δτ = Δt/γ</code> as the frame-independent lifetime.</td><td>Confirm proper time is the shortest elapsed time between two events and that every observer computes the same <code>Δτ</code>.</td></tr>
+<tr><td>four-vector</td><td>Combine time and space into one object <code>(ct, x, y, z)</code> whose squared length is the invariant interval.</td><td>Check that the four-vector's magnitude stays fixed under the Lorentz transform across all frames.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Every GPS satellite carries an atomic clock moving fast enough that special relativity slows it by about 7 microseconds per day relative to the ground. The receiver in your phone corrects for this Lorentz time dilation; skip the correction and position errors pile up at roughly 2 kilometers per day. The same physics governs the cosmic-ray muons a campus detector logs.</p>
+    <p data-boundary>Time dilation feels symmetric, so each observer sees the other's clock run slow, and that tempts you to call the twin paradox a contradiction. It resolves because the traveling twin accelerates to turn around, breaking the symmetry and leaving special relativity's inertial-frame assumption behind. Read <code>γ</code> as a frame-comparison factor, not a universal slowdown.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A spaceship passes Earth at <code>v = 0.6c</code> on a 6-light-year trip to a star. Use this small case to make the Lorentz transform, proper time, and the four-vector visible before solving.</p>
+      <ol>
+        <li>Name the two frames: Earth measures the 6-light-year distance and the trip time; the ship measures its own proper time. Compute <code>γ = 1/√(1 − 0.36) = 1.25</code>.</li>
+        <li>Choose the representation: draw a spacetime diagram with Earth's worldline vertical and the ship's worldline tilted by its speed, then mark both events.</li>
+        <li>Apply the model: Earth-frame travel time is <code>6/0.6 = 10</code> years; the ship's proper time is <code>Δτ = 10/γ = 8</code> years.</li>
+        <li>Audit the result: check <code>γ &gt; 1</code>, confirm proper time is shorter than Earth time, and verify both frames agree on the invariant interval.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating the Lorentz transform as a memorized keyword instead of using it to predict which clock runs slow in a fresh scenario.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, such as "both clocks read the same time," then annotate which event, frame, or invariant interval proves it wrong.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define the Lorentz transform from memory and give one example where it changes the predicted time.</li>
+      <li>Explain how proper time changes which clock you trust for a particle's decay.</li>
+      <li>Describe a case where treating the four-vector as separate time and space pieces would mislead you.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Compute <code>γ</code> and the dilated lifetime for a muon at <code>0.998c</code> and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why the muon reaches the ground, using proper time and no equations.</li>
+      <li><strong>Transfer:</strong> Change the muon's speed to <code>0.5c</code> and explain which conclusion survives, which fails, and why the survival rate drops.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Special Relativity with four parts: the interval definition, the muon small case, the twin-paradox correction, and a transfer variant at a new speed. A strong artifact makes the Lorentz transform operational in College Physics instead of merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Measure relativistic time dilation yourself by counting cosmic-ray muons and predicting their survival from the Lorentz factor.</p>
+    <ol>
+      <li>Gather real inputs: record the muon proper lifetime <code>Δτ = 2.2 µs</code>, the atmosphere thickness near 15 km, and a muon speed of about <code>0.998c</code> from a cosmic-ray dataset or a campus detector.</li>
+      <li>Apply the tool: compute <code>γ = 1/√(1 − 0.998²) ≈ 15.8</code> and the lab-frame lifetime <code>Δt = γ·Δτ ≈ 35 µs</code>.</li>
+      <li>Predict then check: the muon covers <code>0.998c × 35 µs ≈ 10 km</code>, so predict the fraction surviving to sea level and compare it against the detector's count rate.</li>
+      <li>Sanity-check against a limiting case: set <code>v = 0.1c</code>, confirm <code>γ ≈ 1.005</code> and almost no extra survival, matching the Newtonian expectation that slow muons decay before they land.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your predicted survival fraction matches the measured muon count within a factor of two, and your <code>γ</code> drops to near 1 at low speed.</p>
+    <p class="project-stretch"><strong>Push further:</strong> repeat the calculation in the muon's rest frame, where the atmosphere is length-contracted to <code>15 km / γ ≈ 0.95 km</code>, and confirm both frames predict the same survival.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Inputs</td><td>Muon lifetime, speed, atmosphere distance, and <code>gamma</code> are stated.</td></tr>
+          <tr><td>Lab frame</td><td>Dilated lifetime and travel distance are computed before comparing survival.</td></tr>
+          <tr><td>Muon frame</td><td>Length-contracted atmosphere gives the same survival story.</td></tr>
+          <tr><td>Low-speed check</td><td>At <code>0.1c</code>, <code>gamma</code> is near 1 and survival drops as Newtonian intuition predicts.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "Fast muons live longer because speed changes decay."</p>
+      <p><strong>Repair:</strong> If the two frames give different survival claims, redo proper time and length contraction before moving on.</p>
+    </div>
+  </section>
+</article>

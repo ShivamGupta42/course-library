@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="a4-multimodal-systems">
+  <h1 id="main-heading">Multimodal Systems</h1>
+  <p class="lede">A multimodal system feeds more than one kind of input into a single AI pipeline: text, an image, and audio all reach one model call or one chain of calls. The trick is fusion, the step that turns a picture and a question into one prompt the model can answer together.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A multimodal pipeline takes inputs of different types, converts each into tokens the model accepts, fuses them into one request, and returns one output. The model never sees a raw JPEG or a raw waveform. Every modality becomes tokens before fusion, and the fused token stream is what the model reasons over.</p>
+    <p data-example>A user uploads a photo of a fridge and types "what can I cook tonight?". The pipeline sends a single request with two content blocks: an image block holding the base64 photo and a text block holding the question. The model returns "You have eggs, spinach, and feta, so make a frittata." That one call billed 1,150 input tokens, where the image alone counted as 850 tokens, plus 95 output tokens, and returned in 2.3 seconds.</p>
+    <p data-metaphor>Fusion works like a load balancer that normalizes mixed traffic before it hits the backend. HTTP, gRPC, and WebSocket requests all get translated into one internal format the service understands. Image patches, text tokens, and audio frames all get translated into one token sequence the model understands.</p>
+    <p data-test>Send the same fridge question with no image, then with the image. Compare the token count and the answer. The text-only call drops to 22 input tokens and returns a generic list, which shows the image carried both the cost and the specific content.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a4-multimodal-systems.png" alt="A pipeline where an image input and a text input each pass through an encoder into tokens, merge at a fusion step into one token stream, feed a single model call, and produce one text output">
+    <figcaption>A multimodal pipeline: an image and a text prompt each become tokens, fuse into one request, pass through a single model call, and return one answer.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How does a million-pixel photo become tokens?</p>
+      <ul class="card-points">
+        <li>Model reads integer sequences, not pixels</li>
+        <li>Question must attach to that exact image</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Encoders turn each modality into token sequences.</p>
+      <ul class="card-points">
+        <li>Image patches map into text-token space</li>
+        <li>Fusion concatenates image and text tokens</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">One image plus one question becomes 864 tokens.</p>
+      <ul class="card-points">
+        <li>Vision encoder returns 850 image tokens</li>
+        <li>Text question adds 14 tokens after</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Typed content blocks encode, concatenate, then condition output.</p>
+      <ul class="card-points">
+        <li><code>[(t_1, x_1), ..., (t_k, x_k)]</code> run through <code>E_{t_i}</code></li>
+        <li>Fusion: <code>E_{t_1}(x_1) ++ ... ++ E_{t_k}(x_k)</code>, then <code>P(output | concat)</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">A 12-second voice memo plus chart screenshot.</p>
+      <ul class="card-points">
+        <li>Transcript: "remind me what this chart shows"</li>
+        <li>Transcript fuses with image for one answer</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Images are many tokens, not one input.</p>
+      <ul class="card-points">
+        <li>1024x1024 photo costs 850 to 1,600 tokens</li>
+        <li>Image encoder adds fixed pre-generation latency</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how each modality gets its own encoder, how an image becomes patch tokens, how fusion concatenates the token streams into one sequence, and how attention lets the picture and the question inform each other. Sentence five names a case where the model receives only text because an upstream step already transcribed the audio.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Name every modality in the request, the encoder each one uses, and the token cost each one adds before you trust the latency or the bill.</p>
+        <p><strong>Representation:</strong> Write the request as an ordered list of content blocks with a modality tag and a token estimate per block.</p>
+        <p><strong>Evidence check:</strong> Pull the actual input-token count from the API response and confirm the image block accounts for the share you expected.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: build a text-only call and record its tokens, add the image and record the new tokens, then swap a smaller image and watch the count drop.</p>
+        <p><strong>Show you understand:</strong> You can predict within a few hundred tokens what an image will add to a request and explain why resolution drives that number.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: modality, image input, and fusion. Read them as a chain. Tag each input by modality, encode the image input into tokens, then fuse the streams into one sequence the model reasons over.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>modality</td><td>Tag each input as text, image, or audio and pick the encoder that turns it into tokens.</td><td>Confirm every block in the request carries a modality tag the model's API accepts.</td></tr>
+<tr><td>image input</td><td>Pass a photo as a content block and read the token count it adds to the request.</td><td>Check the returned input-token count and confirm the image share matches the resolution and tiling.</td></tr>
+<tr><td>fusion</td><td>Concatenate the image tokens and the text tokens into one ordered sequence for a single model call.</td><td>Verify the model's answer references details from both inputs, not just the text question.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You maintain a support pipeline that answers tickets about a hardware product. A customer attaches a photo of a blinking error light and writes "is this safe to keep plugged in?". Your pipeline sends one request with the image block and the text block fused together, and the model answers "the double-amber blink means an over-temperature fault, so unplug it now." You watch the dashboard show that ticket cost 1,240 input tokens against the usual 80 for text-only tickets, so the image-heavy queue runs your spend up faster than the volume suggests.</p>
+    <p data-boundary>Fusion in one call only works when the model accepts that modality natively. The model has no audio input, so you cannot drop a raw voice memo into the request and expect an answer. You transcribe the audio in a separate step first, then fuse the transcript as text. Treating every modality as if one model swallows it directly produces a failed call and a confused log line.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A user sends a screenshot of a spreadsheet and asks "which row has the highest margin?". Walk this case to make the modalities, the encoding, and the fusion concrete before you trust the output.</p>
+      <ol>
+        <li>Tag the inputs: the screenshot is an image modality, the question is a text modality.</li>
+        <li>Encode the screenshot into image tokens and estimate the count from its resolution, then tokenize the question.</li>
+        <li>Fuse the two token streams into one request with the image block first and the text block second.</li>
+        <li>Read the answer and confirm it names a specific row, which proves the model fused the picture with the question rather than guessing from text alone.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap treats an image as a cheap, single input the way a short text prompt is cheap. A 1024x1024 photo can add 850 or more tokens, so an image-heavy pipeline costs many times what a text pipeline costs at the same request volume.</p>
+    <p><strong>Correction move:</strong> Pull the input-token count from the API response for one image request. If the image share dwarfs the text share, downscale the image or cap its resolution before fusion and recheck the count.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define fusion from memory and apply it to a request that holds one image block and one text block.</li>
+      <li>Explain why a single high-resolution image can cost more tokens than a full paragraph of text.</li>
+      <li>State what extra step a pipeline needs when the input is a voice memo and the model accepts only text and images.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Build one image-and-text request, send it, and report the input tokens, output tokens, and latency.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why adding image upload to a chat feature changes the per-message cost.</li>
+      <li><strong>Transfer:</strong> Original case: a spreadsheet screenshot answers the highest-margin question. Changed case: a voice memo transcript adds instructions about which rows to ignore. Invariant: the answer must be grounded in the fused evidence. Broken assumption: image-only token cost and latency describe the full pipeline.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page analysis of a multimodal feature you would add to a tool you use. Name the modalities, the encoder each one needs, and the fusion order. Estimate the token cost of a typical request and the latency the image encoder adds. A strong artifact lets a reader predict the bill for one request before running it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a working image-and-text pipeline that answers a question about an uploaded photo, then score its output quality against named criteria with an eval.</p>
+    <ol>
+      <li>Write a script that takes an image path and a question, builds one request with an image block and a text block, and prints the answer plus the input tokens, output tokens, and latency from the response.</li>
+      <li>Assemble an eval set of 10 image-and-question pairs with a reference answer for each, covering easy cases and hard ones like blurry photos and trick questions.</li>
+      <li>Score each output against three named criteria: grounded in the image, answers the actual question, and stays concise. Give one point per criterion for a 0-to-3 score per item.</li>
+      <li>Run a sanity bound: send one question with the image removed and confirm the grounded-in-image score drops, which proves your eval rewards fusion rather than text guessing.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your eval reports a mean score across the 10 items, the image-removed control scores lower on the grounded criterion, and you can name which item type the pipeline scored worst on.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add an audio modality by transcribing a voice memo first, fuse the transcript with the image, and rerun the eval to measure how the added step changes mean score and latency.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Request shape</td><td>The script sends one request containing both the image block and the text question.</td></tr>
+          <tr><td>Eval coverage</td><td>Ten image-question pairs include easy images, blurry images, and trick questions.</td></tr>
+          <tr><td>Grounding score</td><td>Outputs score grounded-in-image, answers-question, and concise as separate criteria.</td></tr>
+          <tr><td>Image control</td><td>Removing the image lowers the grounded criterion, proving the answer used visual evidence.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The model described the screenshot correctly."</p>
+      <p><strong>Repair:</strong> If the image control does not drop, rewrite the questions so the text alone cannot answer them.</p>
+    </div>
+  </section>
+</article>

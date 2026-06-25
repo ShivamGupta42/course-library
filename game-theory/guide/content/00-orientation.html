@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="00-orientation">
+  <h1>Game Theory Learning System</h1>
+  <p class="lede">A game model names four things: the players, the actions each can take, the information each holds, and the payoff each earns from every outcome. Solving the game means finding the action profile where no player gains by changing their own move alone.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Lay out the players down the rows and their actions across the columns. Each cell holds the payoff pair for that outcome. The solution is the cell where each player, holding the other fixed, already has their best reply.</p>
+    <p data-example>Two roommates each decide whether to clean the shared kitchen. If both clean, both get a tidy space worth 3. If one cleans while the other slacks, the slacker enjoys the clean kitchen for free at 4 while the cleaner does the work for 1. If neither cleans, both live in mess at 2. Reading down each column shows slacking pays more whatever the other does, so both slack and land at 2 each.</p>
+    <p data-metaphor>A payoff matrix works like a bracket where every player picks a row or column at the same time and the cell they land in is binding. A Nash equilibrium is a cell where no single player can move to a better cell by sliding along their own line alone.</p>
+    <p data-test>Raise the reward for cleaning together from 3 to 5 and add a fine of 3 for slacking while the other cleans. Now check each column again: cleaning becomes the best reply when the partner cleans, and a second equilibrium where both clean appears.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/00-orientation.png" alt="A two-by-two payoff matrix with players on the rows and columns, each cell holding a payoff pair, and the no-regret cell marked as the equilibrium">
+    <figcaption>A two-player payoff matrix: players choose rows and columns, each cell lists both payoffs, and the marked cell is the one where neither player gains by switching alone.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">What effort will two group-project students actually choose?</p>
+      <ul class="card-points">
+        <li>Each wants a good grade.</li>
+        <li>Each prefers the other carry the load.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Name players, actions, information, payoffs, then test best moves.</p>
+      <ul class="card-points">
+        <li>Who decides, can act, and knows what.</li>
+        <li>Choices survive every player's own check.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Rows, columns, and payoffs make the testable game.</p>
+      <ul class="card-points">
+        <li>Hold others fixed; ask whether one switches.</li>
+        <li>No switch for everyone means Nash equilibrium.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Nash requires every chosen action to be a best reply.</p>
+      <ul class="card-points">
+        <li>Profile <code>s* = (s_1*, ..., s_n*)</code>.</li>
+        <li><code>u_i(s_i*, s_-i*) ≥ u_i(s_i, s_-i*)</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Two roommates choose Clean or Slack.</p>
+      <ul class="card-points">
+        <li>Both Clean: 3 each; both Slack: 2 each.</li>
+        <li>Lone slacker gets 4; Slack beats Clean.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Single-shot prediction breaks under repetition, commitment, or hidden type.</p>
+      <ul class="card-points">
+        <li>Future punishment can sustain cooperation.</li>
+        <li>Then both roommates clean.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, name the players, actions, information, and payoffs of the roommate game, then state the equilibrium and why neither player deviates from it. Sentence five names the change that breaks the prediction.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Identify players, information, timing, payoffs, and incentive constraints for game theory learning system.</p>
+        <p><strong>Representation:</strong> Build a payoff table, game tree, belief table, mechanism rule, or welfare comparison before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Verify players, actions, information, timing, payoff comparisons, unilateral deviations, and incentive compatibility.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: model the game, solve the equilibrium or incentive claim, then change one assumption and predict the new behavior.</p>
+        <p><strong>Show you understand:</strong> You can explain players with a fresh strategic example and a failed-example boundary case.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The core concepts are players, actions, payoffs. Learn them as a chain: model primitives, strategic reasoning, equilibrium or design conclusion, and welfare critique.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>players</td><td>Use players to explain the campus example in plain language, then define it from memory.</td><td>Verify players, beliefs, deviations, and payoff comparisons.</td></tr>
+<tr><td>actions</td><td>Connect actions to the example, then name one situation where the analogy stops working.</td><td>Ask what changes if actions is hidden, noisy, repeated, or strategically manipulated.</td></tr>
+<tr><td>payoffs</td><td>Connect payoffs to the example, then name one situation where the analogy stops working.</td><td>Ask what changes if payoffs is hidden, noisy, repeated, or strategically manipulated.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A dorm sets quiet hours and each resident decides whether to honor them. One resident playing music loudly gains while everyone studying loses, so the dominant move is to defy quiet hours and the dorm ends up loud. A floor that meets every week and tracks who complies turns the one-shot game into a repeated one, and the threat of losing future goodwill makes honoring quiet hours a stable equilibrium.</p>
+    <p data-boundary>A Nash equilibrium predicts stability, not the outcome everyone prefers. Both roommates slacking is an equilibrium even though both cleaning pays more, so reading the equilibrium as the best collective result misleads. The equilibrium only guarantees that no single player gains by moving alone.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Use two roommates deciding whether to clean, two teams splitting project work, or clubs bidding for the same room to model game theory learning system. Use this small case to make players, actions, payoffs visible before solving.</p>
+      <ol>
+        <li>Name the players, actions, information, timing, and payoff-relevant outcomes.</li>
+        <li>Choose a representation: payoff matrix, game tree, type table, matching instance, mechanism rule, or network diagram.</li>
+        <li>Apply the strategic model: identify players, information, timing, payoffs, and incentive constraints for game theory learning system.</li>
+        <li>Audit the answer by checking deviations, beliefs, equilibrium stability, welfare, and distributional effects.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is naming the players and then jumping straight to the outcome both roommates like best. In the cleaning matrix, Clean/Clean has higher total payoff, but each roommate still checks whether Slack pays more after the other person's action is fixed.</p>
+    <p><strong>Correction move:</strong> Test the tempting Clean/Clean prediction by asking whether either roommate can slide to Slack alone and raise their own payoff.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define players from memory and give a strategic example.</li>
+      <li>Explain how the idea of actions changes the incentive analysis.</li>
+      <li>Describe a case where payoffs would mislead you if payoffs or information changed.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Build the roommate cleaning matrix and mark both players' best replies in every row and column.</li>
+      <li><strong>Conceptual:</strong> Explain why Slack/Slack can be stable even when Clean/Clean gives both roommates more.</li>
+      <li><strong>Transfer:</strong> Start from the one-shot roommate cleaning case, then switch to weekly cleaning with remembered shirking; the invariant is the unilateral-deviation check, while the broken assumption is that today is the only payoff that matters.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page analysis of one two-person standoff: players and actions, the payoff matrix, best-response marks, and a short note separating the stable cell from the group-best cell. A strong artifact lets a reader find the equilibrium by sliding along one player's row or column.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Model one real two-person standoff from your week as a payoff matrix and find its Nash equilibrium by checking best replies.</p>
+    <ol>
+      <li>Pick a real decision you share with one other person this week, such as splitting a chore, choosing where to eat, or deciding who drives. Name the two players and the two actions each can take.</li>
+      <li>Draw the two-by-two matrix and fill every cell with a payoff number for each player, ranking outcomes from best to worst as you both actually value them.</li>
+      <li>For each player, hold the other's action fixed and mark their best reply in every column and row, then predict the cell where both marks overlap.</li>
+      <li>Check the prediction against a limiting case: make one action dominant for both players and confirm the equilibrium lands in the dominant cell.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> you can point to a cell where neither player would switch their own action, and you can name the deviation each player rejected to stay there.</p>
+    <p class="project-stretch"><strong>Push further:</strong> repeat the same game ten times and design a punishment rule that makes the cooperative cell hold as an equilibrium.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Players and actions</td><td>The matrix names two real players and two actions each, with no vague labels.</td></tr>
+          <tr><td>Payoffs</td><td>Each cell has an ordered payoff pair that matches the players' stated preferences.</td></tr>
+          <tr><td>Best replies</td><td>Every row and column comparison is marked and the overlapping Nash cell is identified.</td></tr>
+          <tr><td>Boundary test</td><td>A dominant-action or repeated-game change predicts the direction the equilibrium should move.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including Best replies.</p>
+      <p><strong>Weak answer:</strong> "I made a chore matrix and picked the cell both people like best."</p>
+      <p><strong>Repair:</strong> If Best replies is missing, redo the matrix one player at a time and mark the rejected deviation in each column or row before moving on.</p>
+    </div>
+  </section>
+</article>

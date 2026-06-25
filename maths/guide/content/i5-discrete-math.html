@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="i5-discrete-math">
+  <h1>Discrete Mathematics</h1>
+  <p class="lede">This module teaches you to model finite structures with graphs, recurrences, and invariants, then prove what holds and what breaks. You work with countable objects you can list, connect, and count.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A graph reduces a messy situation to two things: a set of vertices and a set of edges between them. Once you draw the vertices and edges, counting paths, finding cycles, and checking connectivity become questions you can answer by tracing the picture.</p>
+    <p data-example>Map your dorm friendships as a graph: each person is a vertex, each "they hang out" pair is an edge. The number of edges touching one vertex is that person's degree. Sum every degree and you count each edge twice, so the total is always even. That single fact tells you a party where everyone shakes hands an odd number of people is impossible.</p>
+    <p data-metaphor>A graph is a subway map stripped to stations and tracks. Distance and shape vanish; only which stations connect to which survives. Two maps that connect the same stations the same way are the same graph even when one is drawn as a tangle and the other as a clean grid.</p>
+    <p data-test>Add one edge that closes a loop in a tree. A tree with <code>n</code> vertices has exactly <code>n-1</code> edges and no cycle. The new edge creates exactly one cycle and breaks the tree property, so any further claim that relied on "no cycle" now fails.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i5-discrete-math.png" alt="A small graph of labeled vertices and edges, with one vertex's degree highlighted, a spanning tree drawn in bold, and a closing edge marked to show the single cycle it creates">
+    <figcaption>Vertices and edges define a graph; degree counts edges at a vertex, a spanning tree uses <code>n-1</code> edges, and one extra edge closes exactly one cycle.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How many tables seat 30 conflicting students?</p>
+      <ul class="card-points">
+        <li>No disliked pair may share a table</li>
+        <li>Only pairwise conflict relations matter</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Graph coloring turns conflicts into table assignments</p>
+      <ul class="card-points">
+        <li>Students are dots; conflicts are lines</li>
+        <li>Fewest colors equals chromatic number</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Graphs start from vertices <code>V</code> and edges <code>E</code></p>
+      <ul class="card-points">
+        <li>Edges are unordered pairs from <code>V</code></li>
+        <li>Degree, path, cycle, tree, coloring follow</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">The handshake lemma counts every edge twice</p>
+      <ul class="card-points">
+        <li><code>Σ deg(v)=2|E|</code>, so degree sum is even</li>
+        <li>Recurrences include Fibonacci-style <code>a(n)=a(n-1)+a(n-2)</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">A triangle needs three colors, not two</p>
+      <ul class="card-points">
+        <li>Three vertices, three edges</li>
+        <li>Degree sum <code>6 = 2·3</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Edge count alone does not decide coloring</p>
+      <ul class="card-points">
+        <li>Bipartite graphs stay 2-colorable</li>
+        <li>Any odd cycle forces 3 colors</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a conflict graph turns seating into coloring, why the handshake lemma forces an even degree sum, how induction proves a claim for every <code>n</code>, and what a recurrence reduces a term to. Sentence five names a graph where edge count alone misleads you about the number of colors needed.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>For any finite-structure claim, fix the vertex and edge sets, then read off the invariant that must hold: degree sum stays even, a tree keeps <code>n-1</code> edges, an odd cycle forces a third color. Test the claim on one small graph before trusting it on a large one.</p>
+        <p><strong>Representation:</strong> Draw the graph, build a degree table, or write the recurrence with its base case before reasoning about the general <code>n</code>.</p>
+        <p><strong>Evidence check:</strong> Confirm the base case, verify one inductive step, and find a counterexample that removes a hypothesis to see the claim fail.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Work in short cycles: state a definition such as connectivity, build the smallest graph that satisfies it, then delete one edge and decide whether the property survives.</p>
+        <p><strong>Show you understand:</strong> You can re-derive the handshake lemma and explain a coloring bound on a fresh graph without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry this module: graph, recurrence, and invariant. Learn each as a definition, a representation, and a check you can run on a small case.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>graph</td><td>Model objects as vertices and relations as edges, then read degree, paths, cycles, and connectivity off the picture.</td><td>Sum the degrees and confirm you get <code>2|E|</code>; if it comes out odd, you miscounted an edge.</td></tr>
+<tr><td>recurrence</td><td>Define a sequence by reducing each term to earlier terms, as <code>a(n) = a(n-1) + a(n-2)</code> does for Fibonacci.</td><td>Plug in the base cases and unroll two steps; the values must match a direct count of the small case.</td></tr>
+<tr><td>invariant</td><td>Name a quantity that never changes under the allowed moves, then use it to prove a target state is unreachable.</td><td>Verify the invariant holds at the start and survives one move; if it differs at the goal, the goal is impossible.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>The registrar schedules final exams so no student sits two exams at once. Build a graph with one vertex per course and an edge between any two courses a student shares. A valid exam timetable colors that graph: each color is a time slot, and the chromatic number is the fewest slots the schedule needs. Add one cross-listed course and a new edge can force an extra slot.</p>
+    <p data-boundary>A low edge count does not promise an easy coloring. A graph with only odd cycles still needs 3 colors no matter how sparse it looks, and a complete graph on <code>k</code> vertices needs all <code>k</code>. Reading the table count off the number of conflicts alone undercounts whenever a tight clique or an odd cycle hides in the data.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Five clubs want meeting slots. Clubs that share members cannot meet at the same time. The shared-member pairs are Chess-Debate, Debate-Robotics, Robotics-Chess, and Robotics-Drama. Find the fewest slots.</p>
+      <ol>
+        <li>Draw the conflict graph: five vertices, an edge for each shared-member pair listed above.</li>
+        <li>Spot the structure. Chess, Debate, and Robotics form a triangle, an odd cycle, so they need 3 colors among them.</li>
+        <li>Color it: Chess slot A, Debate slot B, Robotics slot C, Drama can reuse slot A since it conflicts only with Robotics.</li>
+        <li>Check the bound. The triangle forces at least 3 slots, and 3 slots suffice, so the chromatic number is 3.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is assuming a graph with few edges always needs few colors. A long odd cycle has the same number of edges as a path of the same length, yet the cycle needs 3 colors and the path needs 2.</p>
+    <p><strong>Correction move:</strong> Before coloring, scan for an odd cycle or a clique. Those substructures set the lower bound, so find the largest one first and color outward from it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>State the handshake lemma and explain why a graph cannot have exactly three vertices of odd degree.</li>
+      <li>Explain how solving the recurrence <code>a(n) = a(n-1) + a(n-2)</code> differs from computing one term directly.</li>
+      <li>Describe a puzzle where a parity invariant proves a target arrangement is unreachable.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Compute the degree sequence of a given 6-vertex graph and confirm the degree sum equals <code>2|E|</code>.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why every tree on <code>n</code> vertices has exactly <code>n-1</code> edges, using the idea that each new vertex adds one edge.</li>
+      <li><strong>Transfer:</strong> Take a bipartite scheduling graph, add one edge that creates an odd cycle, and explain why the slot count jumps from 2 to 3.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Build a one-page sheet for one structure you use often, such as your course-conflict graph. Include its definition, the conflict graph drawn from real data, the coloring you found, and one edge whose removal changes the answer. The sheet works when you can hand it to a peer and they reproduce your slot count.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a conflict graph from your own week and find the fewest time slots that fit every commitment without overlap.</p>
+    <ol>
+      <li>List 8 to 12 real commitments (classes, club meetings, shifts) and the pairs that clash because they share a person, room, or your own time.</li>
+      <li>Draw the graph with one vertex per commitment and one edge per clash, then greedily color it, giving each vertex the lowest slot not used by its neighbors.</li>
+      <li>Predict the chromatic number from the largest clique or odd cycle you can spot, then check whether your coloring matches that lower bound.</li>
+      <li>Sanity-check against a limiting case: delete every edge and confirm the graph now needs exactly 1 slot, since no two commitments clash.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your coloring uses no two slots on adjacent vertices and its slot count equals the size of the largest clique or the 3 forced by an odd cycle.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a recurrence that counts how many distinct valid colorings exist as you grow the schedule one commitment at a time.</p>
+    <div class="self-check">
+        <h3>Self-check</h3>
+        <table class="rubric">
+          <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+          <tbody>
+            <tr><td>Graph modeled</td><td>Each commitment is a vertex and each real conflict is an edge, with no missing shared-member pairs.</td></tr>
+            <tr><td>Coloring valid</td><td>No adjacent vertices share a time slot in the proposed schedule.</td></tr>
+            <tr><td>Lower bound argued</td><td>A clique, odd cycle, or bipartite argument explains why fewer slots cannot work.</td></tr>
+            <tr><td>Invariant or recurrence named</td><td>Any puzzle or counting extension states what stays fixed or how each term depends on prior ones.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Pass:</strong> 3 of 4 rows met, including valid coloring.</p>
+        <p><strong>Weak answer:</strong> "I used three slots because the graph looked complicated."</p>
+        <p><strong>Repair:</strong> If the lower-bound row fails, search for a largest clique or an odd cycle before claiming the slot count is minimal.</p>
+      </div>
+  </section>
+</article>

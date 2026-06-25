@@ -1,0 +1,243 @@
+<header class="module-header">
+  <p class="module-eyebrow">Intermediate 7</p>
+  <h1 id="main-heading">Feedback and Interactive Information</h1>
+  <p class="module-lede">
+    Communication is often adaptive. Feedback and interaction change strategy,
+    even when they do not always increase Shannon capacity.
+  </p>
+</header>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>The sender watches earlier channel outputs come back over a feedback link, then picks the next input <code>X_t</code> based on what already arrived. Directed information <code>I(X^n &rarr; Y^n)</code> measures only the flow that respects this causal order, which is what plain mutual information mismeasures once the loop closes.</p>
+    <p data-example>You email a professor a question, read the reply, and your follow-up depends on that reply. The professor's answer is the feedback link. Directed information credits how much your questions actually pushed the exchange forward, separate from how much their answers shaped your next question.</p>
+    <p data-metaphor>It works like twenty questions where you choose each question after hearing the last answer. The chain of your questions carries information toward the target, and directed information is the bookkeeping that counts only the questions your earlier answers caused you to ask.</p>
+    <p data-test>Remove the feedback link so inputs are fixed in advance. Directed information collapses to ordinary mutual information, and for a memoryless channel the capacity does not move. Add channel memory or a latency budget instead, and feedback's advantage in reliability and code simplicity reappears.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i7-feedback-interaction.png" alt="A feedback loop where the sender adapts input X_t from earlier output Y_t-1 returned over a feedback link, with directed information measured along the causal path from X to Y">
+    <figcaption>The sender adapts input <code>X_t</code> from earlier outputs <code>Y_{t-1}</code> returned over a feedback link, and directed information <code>I(X^n &rarr; Y^n)</code> tracks the causal flow from inputs to outputs.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Feedback channels</h2>
+  <p>
+    If the sender observes previous channel outputs, it can adapt later inputs.
+    Feedback can simplify coding and improve reliability or latency, even in
+    cases where the asymptotic capacity stays the same.
+  </p>
+  <p>
+    Think of a video call adapting bitrate after packet loss. The feedback does
+    not erase noise, but it changes future encoding decisions. In finite-latency
+    systems, that adaptation can be more valuable than an asymptotic capacity
+    increase.
+  </p>
+</section>
+
+<section>
+  <h2>Directed information</h2>
+  <p>
+    <span class="term" data-term="directed information">Directed information</span>
+    accounts for causal order. It separates "X helps predict Y" from "Y was
+    already feeding back into X."
+  </p>
+</section>
+
+<section>
+  <h2>Adaptive experiments</h2>
+  <p>
+    Active learning, A/B testing, and debugging all use feedback: each
+    observation changes the next question. Information theory helps ask whether
+    the next observation is expected to reduce decision uncertainty.
+  </p>
+  <div class="quiz" data-quiz-id="i7-feedback">
+    <p class="quiz-q">Why does timing matter in interactive information?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">Later inputs may depend on earlier outputs.</li>
+      <li data-correct="false">Entropy is undefined for sequences.</li>
+      <li data-correct="false">Feedback removes all noise.</li>
+    </ul>
+    <div class="quiz-explain">Causal order matters when communication adapts to previous observations.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Interactive experiment design</h2>
+  <p>
+    In debugging, each query you run should reduce uncertainty about the fault.
+    In active learning, each label request should reduce uncertainty about the
+    decision boundary. In both cases, the next action depends on what the last
+    observation revealed.
+  </p>
+  <pre><code>prior uncertainty -> choose query -> observe result -> update -> choose next query</code></pre>
+</section>
+
+<section>
+  <h2>Exercises</h2>
+  <ol>
+    <li>Describe a feedback signal in TCP, video streaming, or an interactive ML labeling tool.</li>
+    <li>Explain why causal ordering matters for measuring information flow.</li>
+    <li>Give an example where feedback improves latency but not the theoretical capacity formula.</li>
+  </ol>
+</section>
+
+
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>An adaptive placement quiz picks your next question from which problems you just missed. Each answer feeds back to choose the next item, so the quiz is an adaptive experiment, and a good design maximizes the information each question is expected to reveal about your skill level.</p>
+    <p data-boundary>The "feedback must help" instinct fails for a memoryless channel, where Shannon proved capacity is unchanged. The benefit returns once the channel has memory or you measure latency and reliability instead of asymptotic rate, so reading feedback as a free capacity boost misleads.</p>
+  </section>
+
+<section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Does feedback let a sender push more bits through?</p>
+      <ul class="card-points"><li>Sender sees every channel output</li><li>Define what "more" means before formulas</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Feedback makes communication a time-ordered conversation</p>
+      <ul class="card-points"><li>Sender reads back arrivals, then speaks again</li><li>Plain mutual information overcounts feedback influence</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Each <code>X_t</code> can depend on past outputs <code>Y^{t-1}</code></p>
+      <ul class="card-points"><li>Channel emits <code>Y_t</code> at step <code>t</code></li><li>Credit causal influence with <code>I(X^t; Y_t | Y^{t-1})</code></li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Directed information sums influence in causal order</p>
+      <ul class="card-points"><li>Directed sum credits causal influence: <code>I(X^n&rarr;Y^n)=&Sigma;_{t=1}^nI(X^t;Y_t|Y^{t-1})</code></li><li>No feedback equals MI; capacity maximizes <code>I(X^n &rarr; Y^n)/n</code></li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Three-bit BSC exposes feedback's accounting difference</p>
+      <ul class="card-points"><li>Without feedback, directed information equals mutual information</li><li>Input dependence on past outputs makes them diverge</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Memoryless channels keep capacity unchanged despite feedback</p>
+      <ul class="card-points"><li>Shannon's result breaks feedback-must-help intuition</li><li>Memory, latency, reliability, or effort revive gains</li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why directed information replaces mutual information once a feedback link exists, what causal ordering buys you, and which operational tasks (latency, reliability, query selection) feedback improves. Sentence five must state the case where feedback leaves capacity unchanged.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+  <h2>How to reason about this</h2>
+  <div class="callout callout-note">
+    <p class="callout-title">Expert Check</p>
+    <p>
+      For <strong>Feedback and Interactive Information</strong>, be able to say in one breath: directed information I(X^n &rarr; Y^n)
+      sums conditional mutual informations respecting causal order, it governs adaptive tasks like active learning and channel coding with feedback,
+      and for a memoryless channel feedback does not raise capacity even though it can cut latency and coding complexity.
+    </p>
+  </div>
+  <div class="callout callout-tip">
+    <p class="callout-title">Study Move</p>
+    <p>
+      Practice the with-and-without-feedback contrast: take one channel, compute directed information once with no feedback link and once with inputs that depend on past outputs,
+      and write down which operational quantity (capacity, latency, reliability) actually moved. Repeat for a channel with memory tomorrow.
+    </p>
+  </div>
+  <h3>Check your understanding</h3>
+  <ul>
+    <li>Why does directed information <code>I(X^n &rarr; Y^n)</code> replace mutual information once inputs can depend on past outputs?</li>
+    <li>What quantity does feedback capacity maximize, and why does adding feedback leave it fixed for a memoryless channel?</li>
+    <li>What changes when the channel gains memory or a finite latency budget?</li>
+  </ul>
+  <h3>Show you understand</h3>
+  <p>
+    Take a binary symmetric channel and send three bits, first with inputs fixed in advance and then with each input chosen from the previous output. Compute <code>I(X^3 &rarr; Y^3)</code> in bits for both, state where it equals mutual information, and say which operational quantity moves when the feedback link is present.
+  </p>
+</section>
+
+<section class="build-project" data-build-project>
+  <h2>Build it yourself</h2>
+  <p class="project-goal">Build a two-player guessing game whose adaptive questions you score with directed information, then show that fixing the questions in advance wastes bits.</p>
+  <ol>
+    <li>Pick a target set you can sample, for example the 16 contacts you message most. Have a friend think of one. You ask yes/no questions <code>X_t</code>, your friend answers <code>Y_t</code>, and you log each question and its answer for several rounds, choosing each next question from the answers you already heard.</li>
+    <li>For each round compute the per-step score <code>I(X^t; Y_t | Y^{t-1})</code> from your logged answer frequencies, then sum them to get the directed information <code>I(X^n &rarr; Y^n) = &Sigma;_t I(X^t; Y_t | Y^{t-1})</code> your adaptive play carried toward the target.</li>
+    <li>Predict that a fixed list of questions written before any answer scores no higher, then run that fixed game over the same targets and compute its directed information to check.</li>
+    <li>Sanity-check against the no-feedback anchor: when your questions ignore prior answers, directed information must equal ordinary mutual information <code>I(X^n; Y^n)</code> over the same rounds.</li>
+  </ol>
+  <p class="project-check"><strong>You have it when</strong> your adaptive game reaches the target in fewer questions than the fixed list, your directed information sum matches the bits those answers resolved, and the no-feedback run makes directed information and mutual information coincide.</p>
+  <p class="project-stretch"><strong>Push further:</strong> add a 10 percent chance your friend lies, turning the answers into a binary symmetric channel, and measure how the directed information per question drops as that noise rises.</p>
+  <div class="self-check">
+    <h3>Self-check</h3>
+    <table class="rubric">
+      <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+      <tbody>
+        <tr><td>Adaptive log</td><td>Each question <code>X_t</code> is recorded with the past answers it used.</td></tr>
+        <tr><td>Directed sum</td><td>The score sums <code>I(X^t;Y_t|Y^{t-1})</code> over rounds.</td></tr>
+        <tr><td>No-feedback check</td><td>Fixed questions make directed information match ordinary mutual information.</td></tr>
+        <tr><td>Noise test</td><td>A lie probability lowers information per question in the measured game.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+    <p><strong>Weak answer:</strong> "Adaptive questions found the contact faster."</p>
+    <p><strong>Repair:</strong> If the directed sum fails, rebuild the round log with past-answer conditioning before comparing adaptive and fixed games.</p>
+  </div>
+</section>
+
+<section class="module-check-pack">
+  <h2>Module check</h2>
+  <p>These questions test reasoning about feedback, directed information, and adaptive experiments rather than recall of definitions.</p>
+  <div class="quiz" data-quiz-id="i7-feedback-interaction-q1">
+    <p class="quiz-q">A discrete memoryless channel gains a noiseless feedback link from receiver to sender. What happens to its Shannon capacity?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">It strictly increases because the sender can correct every error.</li>
+      <li data-correct="true">It is unchanged, even though latency and coding complexity can improve.</li>
+      <li data-correct="false">It drops because the feedback consumes part of the channel's bandwidth.</li>
+    </ul>
+    <div class="quiz-explain">For a memoryless channel, feedback does not raise capacity; its benefit shows up in finite-latency reliability and simpler codes.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i7-feedback-interaction-q2">
+    <p class="quiz-q">Why does directed information I(X^n &rarr; Y^n) differ from mutual information I(X^n; Y^n) when feedback is present?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">Directed information respects causal order, so it excludes the part where past outputs influenced later inputs.</li>
+      <li data-correct="false">Directed information uses a different logarithm base than mutual information.</li>
+      <li data-correct="false">They are always equal; the names just describe different notations.</li>
+    </ul>
+    <div class="quiz-explain">Mutual information is symmetric and double-counts the feedback path, while directed information conditions on the causal past.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i7-feedback-interaction-q3">
+    <p class="quiz-q">When no feedback link exists and inputs are chosen in advance, how do directed information and mutual information compare?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Directed information is always strictly larger.</li>
+      <li data-correct="true">They coincide, because there is no causal influence of past outputs on later inputs.</li>
+      <li data-correct="false">Mutual information becomes undefined without feedback.</li>
+    </ul>
+    <div class="quiz-explain">With no feedback the two quantities agree; the gap only opens once later inputs depend on earlier outputs.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i7-feedback-interaction-q4">
+    <p class="quiz-q">In an active-learning loop that picks each label request to maximize expected information gain, what does choosing the highest-gain query operationally accomplish?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">It guarantees the very next label resolves the decision boundary exactly.</li>
+      <li data-correct="true">It is expected to reduce uncertainty about the decision the fastest per observation.</li>
+      <li data-correct="false">It removes all dependence between successive queries.</li>
+    </ul>
+    <div class="quiz-explain">Maximizing expected information gain is about expected uncertainty reduction per query, not a guarantee on any single outcome.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i7-feedback-interaction-q5">
+    <p class="quiz-q">Under which change does feedback start to provide an advantage that it could not provide for a memoryless channel?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">Giving the channel memory or imposing a finite latency budget.</li>
+      <li data-correct="false">Switching the logarithm from base 2 to base e.</li>
+      <li data-correct="false">Increasing the alphabet size while keeping the channel memoryless.</li>
+    </ul>
+    <div class="quiz-explain">Feedback's capacity benefit appears once the memoryless assumption is dropped or when finite-latency reliability is the target.</div>
+  </div>
+</section>

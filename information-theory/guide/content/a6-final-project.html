@@ -1,0 +1,249 @@
+<header class="module-header">
+  <p class="module-eyebrow">Advanced 6</p>
+  <h1 id="main-heading">Final Project and Oral Exam</h1>
+  <p class="module-lede">
+    Finish by applying the full course to one source, channel, inference problem,
+    or representation-learning question.
+  </p>
+</header>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A finished capstone traces one problem from its random variables, through the single information quantity you compute, into a report table and the operational claim you defend at the oral exam. The diagram is that pipeline, and your job is to fill it for one chosen option.</p>
+    <p data-example>Run the compression option on your own keyboard-typing logs. Estimate the letter-frequency entropy, code the log with two schemes you build, and report each code's average length against the entropy bound. The table holds three numbers: the entropy, and the two average lengths.</p>
+    <p data-metaphor>The project works like a thesis defense. The report is your written argument, the one numeric table is your evidence, and the oral exam is a committee probing the single assumption that could overturn your conclusion.</p>
+    <p data-test>Swap the option from compression to inference. The center quantity changes from entropy-versus-code-length to mutual information between a test and a condition, and the table now compares prior uncertainty against posterior uncertainty in bits.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a6-final-project.png" alt="A chosen problem flowing into random variables, one computed information quantity, a numeric report table, and an operational claim defended at the oral exam">
+    <figcaption>The capstone pipeline. A chosen problem yields random variables, one information quantity, a numeric report table, and the operational claim you defend at the oral exam.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Project options</h2>
+  <ul>
+    <li>Compression: measure a source and compare two coding schemes.</li>
+    <li>Communication: model a noisy channel and propose a reliability strategy.</li>
+    <li>Inference: analyze information gain from a diagnostic signal.</li>
+    <li>Representation: audit what an embedding keeps and leaks.</li>
+    <li>Paper: reconstruct and explain one theorem from a primary source.</li>
+  </ul>
+  <p>
+    Choose one option and keep the scope narrow enough to finish in a week. A
+    strong project stays explicit about its variables, assumptions,
+    measurements, and the operational claim, which a broad scope makes hard to
+    state or defend.
+  </p>
+</section>
+
+<section>
+  <h2>Final report structure</h2>
+  <ol>
+    <li>Problem statement and operational goal.</li>
+    <li>Random variables and assumptions.</li>
+    <li>Information quantities used.</li>
+    <li>Calculation, simulation, or proof sketch.</li>
+    <li>Engineering conclusion and limitations.</li>
+  </ol>
+  <p>
+    Include one table of numbers. Examples: entropy versus average code length,
+    channel capacity versus chosen rate, prior versus posterior, or target probe
+    accuracy versus nuisance probe accuracy. The table forces the conclusion to
+    be inspectable.
+  </p>
+</section>
+
+<section>
+  <h2>Oral exam prompts</h2>
+  <ul>
+    <li>What is the entropy lower bound in your problem?</li>
+    <li>Where does mutual information enter?</li>
+    <li>What assumption would break your conclusion?</li>
+    <li>What would you measure next?</li>
+  </ul>
+  <div class="quiz" data-quiz-id="a6-final">
+    <p class="quiz-q">What makes a final project information-theoretic rather than only empirical?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">It names variables, assumptions, and an information quantity tied to an operational limit or objective.</li>
+      <li data-correct="false">It uses a large dataset but no model.</li>
+      <li data-correct="false">It avoids probabilities.</li>
+    </ul>
+    <div class="quiz-explain">The key is connecting measurement or design to uncertainty, coding, communication, inference, or representation limits.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Grading rubric</h2>
+  <table>
+    <thead><tr><th>Area</th><th>Excellent answer</th></tr></thead>
+    <tbody>
+      <tr><td>Variables</td><td>Names every random variable and explains the dependency assumptions.</td></tr>
+      <tr><td>Computation</td><td>Shows a reproducible calculation, simulation, or proof step.</td></tr>
+      <tr><td>Operational meaning</td><td>Connects the information quantity to a compression, communication, inference, or representation decision.</td></tr>
+      <tr><td>Limitations</td><td>States what changes would invalidate the conclusion.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Scope the inference option around the campus health center. Model a rapid-test result as a noisy observation of true infection status, then report how much the test reduces uncertainty about a student's status, measured as an information gain in bits. The prior entropy, the posterior entropy, and their difference make up your table.</p>
+    <p data-boundary>The information gain stops meaning anything if the test's error rates were guessed rather than measured. A polished report still fails the oral exam when the operational claim outruns the numbers, so for each table value name the assumption that, if relaxed, would flip the conclusion you defend.</p>
+  </section>
+
+<section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How do you narrow vague text-compression into a defensible project?</p>
+      <ul class="card-points"><li>Name variables and one computed quantity</li><li>Make a single operational claim</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">A passing project answers four concrete questions</p>
+      <ul class="card-points"><li>Random variable, measured quantity, controlled decision</li><li>Assumption that would break the claim</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Write variables, distribution or channel, and acted-on object</p>
+      <ul class="card-points"><li>Measure, assume, or hold fixed each piece</li><li>Compression uses source distribution, code, alphabet</li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Anchor the report to one named bit quantity</p>
+      <ul class="card-points"><li><code>H(X)</code> floor, <code>C = max I(X;Y)</code> ceiling</li><li><code>I(X;Y)</code> expected uncertainty drop</li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Run the whole project on a toy source first</p>
+      <ul class="card-points"><li>Use four-symbol known probabilities</li><li>Compare entropy to one code's average length</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Hidden assumptions sink the oral exam claim</p>
+      <ul class="card-points"><li>Independence, fixed distribution, or noiseless channel</li><li>Name the assumption that flips your conclusion</li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>Rehearse your oral exam in five sentences: name your random variables, name the information quantity you computed, read one number off your table, state the compression or communication or inference decision it controls, and name the one assumption whose failure would invalidate the conclusion.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+  <h2>How to reason about this</h2>
+  <div class="callout callout-note">
+    <p class="callout-title">Expert Check</p>
+    <p>
+      Graders score the bridge, not the breadth. For <strong>Final Project and Oral Exam</strong>, a top answer ties one
+      table number to a named operational limit (entropy as a code-length floor, capacity as a reliable-rate ceiling, mutual
+      information as test-driven uncertainty reduction) and names the single assumption that would void that tie.
+    </p>
+  </div>
+  <div class="callout callout-tip">
+    <p class="callout-title">Study Move</p>
+    <p>
+      Build the report backwards from the oral exam: draft the four exam prompts' answers first, let those answers
+      dictate which variables and which single quantity you need, and only then compute the table. This keeps
+      the scope narrow enough to finish in a week and guarantees every number earns its place.
+    </p>
+  </div>
+  <h3>Check your understanding</h3>
+  <ul>
+    <li>What typed-text alphabet and empirical distribution <code>p(x)</code> does your final table use?</li>
+    <li>How do entropy, fixed-length average, and Huffman average support the operational claim?</li>
+    <li>What changes when the sample shifts from chat text to code or another alphabet?</li>
+  </ul>
+  <h3>Show you understand</h3>
+  <p>
+    Compute the three-row table for a four-symbol text source, then repeat the entropy line after one symbol becomes dominant.
+    State the bit unit, the uniquely decodable-code assumption, and why the Huffman row must stay at or above <code>H(X)</code>.
+  </p>
+</section>
+
+<section class="build-project" data-build-project>
+  <h2>Build it yourself</h2>
+  <p class="project-goal">Build the compression capstone end to end on your own typed text: one entropy number, two codes you design, and one table that defends an operational claim.</p>
+  <ol>
+    <li>Save a short file you wrote, for example 2,000 characters of your own chat messages, and count how often each character appears to estimate the source distribution <code>p(x)</code> over your alphabet.</li>
+    <li>Compute the source entropy <code>H(X) = -Σ p(x) log2 p(x)</code> in bits per symbol, then design two codes for that alphabet: a fixed-length code and a Huffman code built from your counts.</li>
+    <li>Predict that the Huffman average length lands between <code>H(X)</code> and <code>H(X) + 1</code> while the fixed-length code sits at <code>log2 k</code> for <code>k</code> symbols, then encode your file with each code and measure the two average lengths against that prediction.</li>
+    <li>Sanity-check against the source coding theorem: confirm both average lengths sit at or above <code>H(X)</code>, since no uniquely decodable code averages below the entropy.</li>
+  </ol>
+  <p class="project-check"><strong>You have it when</strong> your table holds three numbers, the entropy and the two average lengths, the Huffman length falls in <code>[H, H+1)</code>, and neither code drops below <code>H(X)</code>.</p>
+  <p class="project-stretch"><strong>Push further:</strong> add a third row by zipping the same file and comparing the compressed size in bits per symbol against your entropy estimate, then name the assumption that gap exposes for your oral exam.</p>
+  <div class="self-check">
+    <h3>Self-check</h3>
+    <table class="rubric">
+      <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+      <tbody>
+        <tr><td>Text distribution</td><td>The alphabet and <code>p(x)</code> come from the saved file, not a toy example.</td></tr>
+        <tr><td>Three-number table</td><td>Entropy, fixed-length average, and Huffman average are all in bits per symbol.</td></tr>
+        <tr><td>Theorem check</td><td>Both code averages are at or above <code>H(X)</code>, with Huffman below <code>H(X)+1</code>.</td></tr>
+        <tr><td>Claim defense</td><td>The report states what the Huffman-vs-fixed gap means operationally.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+    <p><strong>Weak answer:</strong> "Huffman was better than fixed length."</p>
+    <p><strong>Repair:</strong> If the table or theorem row fails, recompute counts from the file and rebuild both code averages before writing the claim.</p>
+  </div>
+</section>
+
+<section class="module-check-pack">
+  <h2>Module check</h2>
+  <p>These questions test whether you can defend a capstone project the way the rubric and oral exam demand.</p>
+  <div class="quiz" data-quiz-id="a6-final-project-q1">
+    <p class="quiz-q">In the compression option, your report's table shows a source entropy of 2.1 bits/symbol and your code's average length is 1.9 bits/symbol. What does this combination indicate?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">A valid result, because shorter codes are always better than the entropy.</li>
+      <li data-correct="true">An error somewhere, because the source coding theorem forbids any uniquely decodable code from averaging below the source entropy.</li>
+      <li data-correct="false">A valid result showing the channel removed redundancy faster than expected.</li>
+    </ul>
+    <div class="quiz-explain">Entropy is a hard lower bound on expected code length, so 1.9 below 2.1 signals a miscount or a non-decodable code, not a record.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a6-final-project-q2">
+    <p class="quiz-q">The rubric awards "Operational meaning" credit for connecting an information quantity to a decision. For the inference option, what does the mutual information between a diagnostic test and the true condition quantify?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">The expected reduction in uncertainty (in bits) about the condition once the test result is observed.</li>
+      <li data-correct="false">The probability that the test result is correct on any single patient.</li>
+      <li data-correct="false">The total entropy of the test outcomes regardless of the condition.</li>
+    </ul>
+    <div class="quiz-explain">Mutual information I(X;Y) is the average drop in entropy of X given Y, which is exactly the information gain the diagnostic provides.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a6-final-project-q3">
+    <p class="quiz-q">An oral examiner asks, "What assumption would break your conclusion?" Your channel project reported a chosen rate just below capacity. Which answer best satisfies the rubric's Limitations row?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">"None, because operating below capacity guarantees zero errors at any block length."</li>
+      <li data-correct="true">"My capacity figure assumes the channel is memoryless with the stated noise; correlated noise or a shifted error rate would lower the true capacity and could push my rate above it."</li>
+      <li data-correct="false">"The conclusion holds as long as I used base-2 logarithms throughout."</li>
+    </ul>
+    <div class="quiz-explain">Capacity is computed under specific channel assumptions, so naming the assumption (memorylessness, fixed noise) that, if relaxed, moves the ceiling is the defensible answer.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a6-final-project-q4">
+    <p class="quiz-q">Two students propose capstones. Why does the module call a narrow, explicit project stronger than a broad one?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Because graders give more points for covering more topics from the course.</li>
+      <li data-correct="true">Because a narrow scope lets every random variable, assumption, and measurement be stated and an operational claim be defended in the oral exam.</li>
+      <li data-correct="false">Because narrow projects avoid using probability, which simplifies grading.</li>
+    </ul>
+    <div class="quiz-explain">The module states a strong project is explicit about variables, assumptions, measurements, and the operational claim, which breadth makes impossible to finish or defend.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a6-final-project-q5">
+    <p class="quiz-q">In the representation option you audit an embedding with a target probe and a nuisance probe. What pattern of probe accuracies would best support a claim that the embedding keeps task information while leaking little sensitive information?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">High target-probe accuracy paired with low nuisance-probe accuracy.</li>
+      <li data-correct="false">High accuracy on both probes, since more decodable information is always better.</li>
+      <li data-correct="false">Low accuracy on both probes, proving the embedding discarded everything.</li>
+    </ul>
+    <div class="quiz-explain">"Keeps task, leaks little" means the target attribute is recoverable (high target probe) while the nuisance attribute is not (low nuisance probe).</div>
+  </div>
+</section>

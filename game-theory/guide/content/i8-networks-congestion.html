@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="i8-networks-congestion">
+  <h1>Networks and Congestion Games</h1>
+  <p class="lede">This module teaches you to model strategic use of shared resources and externalities. Every claim names the incentive, the deviation a player is tempted to make, and the welfare gap between selfish routing and the social optimum.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Many players each pick a route across a shared network. Each road's travel time rises with the number of cars on it, so one player's choice raises everyone else's cost. At a <strong>Wardrop equilibrium</strong> no driver can switch to a faster route, and the gap between that selfish outcome and the best coordinated routing is the <strong>price of anarchy</strong>.</p>
+    <p data-example>Picture 4,000 students walking from the dorms to the dining hall along two paths. One leg is a narrow bridge whose crossing time grows with the crowd on it; the other leg is a wide lawn that takes a fixed 45 minutes no matter how many walk it. Each student picks the path that is fastest given where everyone else goes, and the bridge fills until no one can save time by switching.</p>
+    <p data-metaphor>A congestion game works like a potluck where each dish you bring costs you effort but feeds the whole table. Your private cost of taking the crowded shortcut counts only your own delay, while the social cost adds the extra second you impose on every driver behind you. Equilibrium balances private costs; the optimum balances social costs.</p>
+    <p data-test>Add a brand-new zero-cost express lane between the two paths. Predict the new equilibrium travel time before solving. In Braess networks each driver routes onto the new lane, congestion rises, and the equilibrium gets slower even though you added capacity.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i8-networks-congestion.png" alt="A two-route network where edge costs rise with traffic, marking the Wardrop equilibrium flow and the lower-cost social optimum flow, with the price-of-anarchy gap between them">
+    <figcaption>Selfish flow settles at the Wardrop equilibrium where no driver gains by switching; the social optimum routes fewer cars onto the congesting edge, and the price of anarchy measures the cost gap.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Why does selfish traffic settle, and how wasteful?</p>
+      <ul class="card-points">
+        <li>Thousands choose routes minimizing own time.</li>
+        <li>Ask how much group time is wasted.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Flows stop when used routes tie for cheapest.</p>
+      <ul class="card-points">
+        <li>Road cost rises with load.</li>
+        <li>Drivers switch if another road is faster.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Players, edge costs <code>c_e(x)</code>, paths, and deviations.</p>
+      <ul class="card-points">
+        <li>Payoff is negative sum of path costs.</li>
+        <li>No unused path costs less at equilibrium.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Potential function tracks every player's cost change.</p>
+      <ul class="card-points">
+        <li><code>Φ(x) = Σ_e Σ_{k=1..x_e} c_e(k)</code>.</li>
+        <li>Price of anarchy bounded by <code>4/3</code> for linear costs.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">One unit crosses edges A and B.</p>
+      <ul class="card-points">
+        <li><code>c_A(x) = x</code>; <code>c_B(x) = 1</code>.</li>
+        <li>Equilibrium all A; optimum splits flow.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Braess's paradox: added road can slow everyone.</p>
+      <ul class="card-points">
+        <li>Zero-cost shortcut becomes dominant.</li>
+        <li>Equilibrium travel time rises above original.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain a congestion game using the externality of load-dependent cost, the Wardrop equilibrium, and the price of anarchy. Sentence five names Braess's paradox as the case where adding capacity raises equilibrium cost.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>For a congestion game, name the players, the edge cost functions, and each player's path payoff before solving. Find the equilibrium by checking that every used route ties for cheapest and no deviation helps.</p>
+        <p><strong>Representation:</strong> Build the network with a cost function on each edge, then write the potential function whose minima are the pure equilibria.</p>
+        <p><strong>Evidence check:</strong> Verify that no single player gains by rerouting, then compare the equilibrium cost against the coordinated optimum to read the price of anarchy.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: model the network and its edge costs, solve for the Wardrop equilibrium, then add or remove one edge and predict whether equilibrium cost rises or falls.</p>
+        <p><strong>Show you understand:</strong> You can build a fresh two-route example, compute its price of anarchy, and exhibit a Braess case where new capacity hurts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The core concepts are the congestion externality, the Wardrop equilibrium, and the price of anarchy. Learn them as a chain: load-dependent edge costs create the externality, selfish routing settles at the equilibrium, and the equilibrium-to-optimum ratio measures the welfare loss.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>congestion externality</td><td>Show how one player's route choice raises the cost every other player on that edge pays, the gap between private and social cost.</td><td>Verify that each player ignores the delay they impose on others when choosing a path.</td></tr>
+<tr><td>Wardrop equilibrium</td><td>Find the flow where every used route ties for cheapest, so no driver can switch to a faster one.</td><td>Check that no unilateral reroute lowers any single player's travel cost.</td></tr>
+<tr><td>price of anarchy</td><td>Divide the worst equilibrium cost by the social optimum cost to bound the welfare lost to selfish routing.</td><td>Confirm the ratio is at least 1, and recall it caps at <code>4/3</code> for linear edge costs.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Two routes connect the dorms to the dining hall at peak time: a narrow stair whose crossing time grows with the crowd, and a long ramp with fixed cost. Students fill the stair until it ties the ramp, and that tie is the Wardrop equilibrium. If the college could assign half the crowd to each path it would lower the average walk, and the gap between the self-organized crowd and that assignment is the price of anarchy.</p>
+    <p data-boundary>A low price of anarchy does not mean the equilibrium is fair or that any single driver is well off; it bounds only the total cost ratio. Braess's paradox shows the deeper trap: adding a road can raise everyone's equilibrium time, so a route that looks like extra capacity can make the whole network slower.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Route 1 unit of flow from start to end. Two parallel edges carry it: edge A with cost <code>c_A(x) = x</code> and edge B with fixed cost <code>c_B(x) = 1</code>. Use this case to make the congestion externality, the Wardrop equilibrium, and the price of anarchy visible before solving.</p>
+      <ol>
+        <li>Name the players (the flow), the actions (pick edge A or B), and the payoff (negative travel cost on the chosen edge).</li>
+        <li>Represent the network: write each edge's cost function and the potential function <code>Φ(x) = Σ_e Σ_{k=1..x_e} c_e(k)</code>.</li>
+        <li>Apply the model: find the flow split where edge A's cost ties edge B's fixed cost, so no unit gains by switching.</li>
+        <li>Audit the answer: compute the coordinated optimum that minimizes total cost, divide equilibrium cost by optimum cost, and read off the price of anarchy.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is reading the congestion externality as a fixed toll instead of a cost that rises with the load each player adds.</p>
+    <p><strong>Correction move:</strong> Write the cost function as a function of flow, then show how one extra player shifts the cost every other player on that edge already pays.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define the congestion externality from memory and show the gap between a player's private cost and the social cost they create.</li>
+      <li>Explain why a Wardrop equilibrium leaves every used route tied for cheapest, and why that makes deviation pointless.</li>
+      <li>Describe how Braess's paradox lets a new edge raise equilibrium travel time even though it adds capacity.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Solve a two-route congestion game and show the deviation check that confirms the equilibrium flow.</li>
+      <li><strong>Conceptual:</strong> Explain to a city planner why selfish routing can waste time the network could have saved.</li>
+      <li><strong>Transfer:</strong> Add a zero-cost edge to a network and predict whether the equilibrium gets faster or slower, then verify with the potential function.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page analysis with four parts: the network and its edge cost functions, the Wardrop equilibrium flow, the price of anarchy, and a Braess case where added capacity backfires. A strong artifact computes the equilibrium rather than naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a small router for a two-route network, find its Wardrop equilibrium, and measure the price of anarchy against the coordinated optimum.</p>
+    <ol>
+      <li>Gather real inputs: pick two paths you actually use between two campus spots and estimate each path's cost as a function of crowd size, for example <code>c(x) = base + slope * x</code>.</li>
+      <li>Apply the tool: write the potential function <code>Φ(x) = Σ_e Σ_{k=1..x_e} c_e(k)</code> and find the flow split that minimizes it, which is the Wardrop equilibrium where used routes tie for cheapest.</li>
+      <li>Predict then check: compute the coordinated optimum that minimizes total travel cost, divide equilibrium cost by optimum cost, and predict the price of anarchy before you confirm it stays at or below <code>4/3</code> for your linear costs.</li>
+      <li>Sanity-check a limiting case: send all flow onto one edge with a fixed cost and verify the equilibrium and the optimum coincide, so the price of anarchy reads exactly 1.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your router returns a flow where every used route ties for cheapest, reports a price of anarchy at or below <code>4/3</code> for linear costs, and reads exactly 1 on a network with no congestion.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a zero-cost edge that creates a Braess case and confirm your router reports a higher equilibrium cost after the edge is added.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Network costs</td><td>Each route or edge has a cost function that changes with flow when congestion exists.</td></tr>
+          <tr><td>Wardrop flow</td><td>Every used route ties for lowest private cost, and unused routes are no cheaper.</td></tr>
+          <tr><td>Welfare comparison</td><td>Total equilibrium cost is compared with the coordinated optimum.</td></tr>
+          <tr><td>Braess or toll test</td><td>A new edge or toll changes the equilibrium in the predicted direction.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including Wardrop flow.</p>
+      <p><strong>Weak answer:</strong> "The shortcut is free, so adding it must lower travel time."</p>
+      <p><strong>Repair:</strong> If Welfare comparison is weak, multiply each route's flow by its cost and compare the sum to the optimum.</p>
+    </div>
+  </section>
+</article>

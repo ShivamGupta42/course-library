@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="i8-optimization">
+  <h1>Optimization</h1>
+  <p class="lede">Optimization finds the input that minimizes or maximizes an objective, with or without constraints. You learn to spot when a stationary point is the true minimum and how a budget reshapes the answer.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>An objective <code>f(x)</code> assigns a cost to every choice. You walk downhill until the gradient vanishes, <code>∇f = 0</code>. When a constraint <code>g(x) = c</code> blocks the path, you stop where the constraint surface stops letting you descend, and the Lagrange condition <code>∇f = λ∇g</code> marks that spot.</p>
+    <p data-example>Plan your study hours across three courses to maximize total grade points. With no limit you would pour hours everywhere, so the budget of 20 hours per week binds. The optimum lands where one more hour in any course buys the same marginal grade gain, which is exactly what <code>λ</code> measures.</p>
+    <p data-metaphor>A convex objective is a single smooth bowl. Drop a marble anywhere and it rolls to the one lowest point, so any stationary point is the global minimum. A non-convex objective is a hilly landscape with many basins, and the marble settles in whichever valley it started above.</p>
+    <p data-test>Change the objective from convex to a double-well shape and rerun gradient descent from two start points. The two runs now land in different minima, so the answer depends on where you begin, which never happens for a convex bowl.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i8-optimization.png" alt="A convex objective curve with its single minimum where the gradient is zero, beside a constraint line touching a level set at the Lagrange point where gradients align">
+    <figcaption>A convex objective bottoms out where <code>∇f = 0</code>; under a constraint <code>g(x) = c</code>, the optimum sits where <code>∇f = λ∇g</code> and the level set just grazes the constraint.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Where should 20 study hours go?</p>
+      <ul class="card-points">
+        <li>Three courses have diminishing returns</li>
+        <li>Maximize total grade points</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Equalize marginal grade per hour across courses</p>
+      <ul class="card-points">
+        <li>Shift hours from low-return to high-return courses</li>
+        <li>At balance, no swap helps</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Optimization uses objective, gradient, and constraint</p>
+      <ul class="card-points">
+        <li>Unconstrained minimum needs <code>∇f=0</code> and nonnegative curvature</li>
+        <li>Constrained optimum lines up <code>∇f</code> with <code>∇g</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">The Lagrangian packages objective and constraint</p>
+      <ul class="card-points">
+        <li>Lagrangian conditions: <code>L(x,λ)=f(x)-λ(g(x)-c)</code>; <code>∇f=λ∇g</code></li>
+        <li>Convex/affine makes global; <code>λ</code> values one budget unit</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Minimize distance <code>x²+y²</code> subject to <code>x+y=1</code></p>
+      <ul class="card-points">
+        <li>Lagrange equation <code>(2x,2y)=λ(1,1)</code> forces <code>x=y</code></li>
+        <li><code>x=y=0.5</code>; minimum <code>0.5</code>; <code>λ=1</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Non-convex stationary points can be impostors</p>
+      <ul class="card-points">
+        <li>Gradient descent can stall in saddles</li>
+        <li>Second-order test plus convexity check</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why <code>∇f = 0</code> marks an unconstrained minimum, how the constraint bends that to <code>∇f = λ∇g</code>, what <code>λ</code> measures, and why convexity makes a stationary point global. Sentence five names a non-convex case where this reasoning fails.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>For any problem, read three things at once: the stationary condition (<code>∇f = 0</code> or <code>∇f = λ∇g</code>), whether <code>f</code> is convex on the feasible set, and what the multiplier <code>λ</code> says about the binding constraint.</p>
+        <p><strong>Representation:</strong> Build a definition ledger, proof outline, counterexample, graph, table, or symbolic derivation before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use clear hypotheses, valid inference steps, edge cases, counterexamples, and computational checks.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach convexity through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are convexity, Lagrange multiplier, duality. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>convexity</td><td>Use convexity to explain the campus example in plain language, then define it from memory.</td><td>clear hypotheses, valid inference steps, edge cases, counterexamples, and computational checks</td></tr>
+<tr><td>Lagrange multiplier</td><td>Connect Lagrange multiplier to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if Lagrange multiplier were absent, reversed, or measured differently.</td></tr>
+<tr><td>duality</td><td>Connect duality to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if duality were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A meal plan gives you 200 dining dollars per week, and you want to maximize total satisfaction across breakfast, lunch, and dinner. The budget binds, so the optimum spends each dollar where it adds the same satisfaction, and the Lagrange multiplier tells you how much one extra dining dollar would buy.</p>
+    <p data-boundary>The condition <code>∇f = 0</code> finds a stationary point, which fails to be a minimum when <code>f</code> is non-convex. A saddle point and a local dip both satisfy <code>∇f = 0</code>, so reading every flat spot as the answer misleads you whenever the objective has more than one basin.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Allocate a fixed weekly study budget across practice, review, and sleep using a concave payoff model. Solve the Lagrange equations, then add a nonconvex bonus tier and test whether the same local answer stays global.</p>
+      <ol>
+        <li>Name the everyday situation, what changes, what stays fixed, and what answer would actually help someone decide.</li>
+        <li>Choose the representation: definition ledger, proof outline, counterexample, graph, table, or symbolic derivation, then label it with the real objects from the scenario.</li>
+        <li>Apply the model: state the definition, test examples, prove the claim under stated assumptions, then look for failure cases for optimization.</li>
+        <li>Audit the result using clear hypotheses, valid inference steps, edge cases, counterexamples, and computational checks.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is assuming any stationary point found by gradients is globally best. Diagnostic case: a nonconvex bonus-tier payoff can create two local optima, while a convex feasible set with a convex objective cannot hide a better local minimum elsewhere.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate exactly which assumption, definition, or measurement invalidates it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define convexity from memory and give one example.</li>
+      <li>Explain how the idea of Lagrange multiplier changes the solution strategy.</li>
+      <li>Describe a case where duality would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Prove or compute a standard exercise on optimization and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Start with the convex weekly-budget allocation, then change the surface case by adding a nonconvex bonus tier. The invariant is the feasibility and marginal-check equations; the broken assumption is convexity guaranteeing a global answer from one stationary point.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Optimization with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes convexity operational in College Maths rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Allocate a fixed weekly budget across three activities to maximize a payoff, solve it with a Lagrange multiplier, and confirm the multiplier predicts the value of one more unit of budget.</p>
+    <ol>
+      <li>Pick three real activities (study hours, dining dollars, gym sessions) and write a payoff <code>f(x, y, z)</code> with diminishing returns, plus a budget <code>x + y + z = B</code>.</li>
+      <li>Form the Lagrangian <code>L = f - λ(x + y + z - B)</code>, set <code>∇L = 0</code>, and solve for the allocation and <code>λ</code>.</li>
+      <li>Predict the new payoff when you raise <code>B</code> by 1, using <code>λ</code> as the slope, then resolve the problem at <code>B + 1</code> and compare.</li>
+      <li>Sanity-check the limiting case <code>B → 0</code>: every activity should drop toward zero and the payoff toward its floor.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your solved allocation makes the marginal payoff equal across all three activities and the multiplier <code>λ</code> matches the measured payoff jump from raising <code>B</code> by one unit within rounding.</p>
+    <p class="project-stretch"><strong>Push further:</strong> swap one activity for a non-concave payoff and show that the Lagrange stationary point is no longer the global maximum.</p>
+    <div class="self-check">
+        <h3>Self-check</h3>
+        <table class="rubric">
+          <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+          <tbody>
+            <tr><td>Objective and constraint stated</td><td>The payoff function and budget equation are written before derivatives are taken.</td></tr>
+            <tr><td>Marginals equalized</td><td>The solved allocation makes active activities have matching marginal payoff per budget unit.</td></tr>
+            <tr><td>Feasibility checked</td><td>The final allocation satisfies the budget and any nonnegativity limits.</td></tr>
+            <tr><td>Multiplier interpreted</td><td><code>λ</code> predicts the payoff change from one more budget unit and is checked numerically.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Pass:</strong> 3 of 4 rows met, including feasibility.</p>
+        <p><strong>Weak answer:</strong> "I set the gradients equal and wrote an allocation."</p>
+        <p><strong>Repair:</strong> If the multiplier row fails, raise the budget by one unit, re-solve, and compare the payoff jump with <code>λ</code>.</p>
+      </div>
+  </section>
+</article>

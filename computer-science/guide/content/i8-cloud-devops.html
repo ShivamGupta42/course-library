@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="i8-cloud-devops">
+  <h1>Cloud, DevOps, and Reliability</h1>
+  <p class="lede">This module teaches you to deploy, observe, and operate software services. You package code into containers, ship it through a pipeline, and hold the running service to an error budget that you measure.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A change moves left to right: commit, build, test, deploy, run. Each stage either passes the change forward or stops it. Once the service runs, an <code>SLO</code> sets the target reliability and the <span class="term" data-term="error-budget">error budget</span> measures how much failure you have left to spend.</p>
+    <p data-example>You and three classmates run the course-registration helper app. Every push to the shared repo triggers a build, runs the tests, and deploys to the campus server within two minutes. When a bad commit fails the test stage, the pipeline blocks the deploy, so the live app the dorm uses never sees the broken code.</p>
+    <p data-metaphor>A container is a shipping container for software. It packs the code, its runtime, and its libraries into one sealed box that runs the same way on your laptop, a teammate's laptop, and the cloud server, so "works on my machine" stops being an excuse.</p>
+    <p data-test>Set the SLO at 99.9% monthly availability, then raise the deploy rate from once a day to once an hour. Each deploy risks a small outage, so predict the error budget draining faster and the pipeline gating more deploys until the budget refills.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i8-cloud-devops.png" alt="A five-stage delivery pipeline from commit through build, test, and deploy to a running service governed by an SLO and error budget">
+    <figcaption>A code change flows through commit, build, test, and deploy into a running service, where the SLO and error budget govern how often the next change ships.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How does every laptop deploy the same reliable app?</p>
+      <ul class="card-points">
+        <li>Four laptops ship to one campus server</li>
+        <li>Catch broken changes before users see them</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Containers, pipelines, and SLOs standardize shipping</p>
+      <ul class="card-points">
+        <li>Container seals app and environment</li>
+        <li>Pipeline builds, tests, deploys each change</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Container, CI/CD pipeline, and SLO are the primitives</p>
+      <ul class="card-points">
+        <li>Container bundles code, runtime, dependencies</li>
+        <li>SLO targets measured success, such as 99.9%</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">SLO turns reliability into arithmetic budget</p>
+      <ul class="card-points">
+        <li><code>99.9%</code> over 30 days allows about 43 min downtime</li>
+        <li>Error budget is <code>1 − SLO</code>; zero freezes deploys</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Registration app targets <code>99.9%</code> monthly availability</p>
+      <ul class="card-points">
+        <li>30-minute outage spends 30 of 43 minutes</li>
+        <li>15-minute deploy would overspend remaining 13</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Green pipeline does not prove healthy production service</p>
+      <ul class="card-points">
+        <li>Real load, dependency outage, region failure</li>
+        <li>Clean deploy can still burn SLO budget</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a change reaches users using container, pipeline, and SLO. Say what each stage gates, how the error budget is computed from the SLO, and what spending it to zero forces. Sentence five names a case where a passing pipeline still burns the budget.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Define the abstraction boundary, reason about correctness and cost, then test edge cases and failure modes for cloud, devops, and reliability.</p>
+        <p><strong>Representation:</strong> Build an interface contract, invariant, data layout, trace table, complexity proof, or threat model before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use tests, asymptotic analysis, profiling, invariants, failure cases, and clear tradeoff documentation.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach container through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are container, CI/CD, SLO. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>container</td><td>Use container to explain the campus example in plain language, then define it from memory.</td><td>tests, asymptotic analysis, profiling, invariants, failure cases, and clear tradeoff documentation</td></tr>
+<tr><td>CI/CD</td><td>Connect CI/CD to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if CI/CD were absent, reversed, or measured differently.</td></tr>
+<tr><td>SLO</td><td>Connect SLO to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if SLO were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Your registration helper runs in a container on a campus VM, and every merge to the main branch deploys it through a pipeline. On registration day the load spikes, a slow database query trips the latency SLO, and the error budget starts draining. You see the budget burn in the dashboard and freeze further deploys until you fix the query, so a small slowdown never compounds into an outage during the busiest hour.</p>
+    <p data-boundary>A 99.9% SLO sounds like "almost never down," but it permits roughly 43 minutes of failure a month, and where those minutes land matters more than the total. Forty-three minutes spread across quiet nights costs almost nothing, while the same minutes during registration hits every user at once. Reading the SLO as a flat percentage hides that the cost of spending the budget depends on when you spend it.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Use a tiny campus app with a container image, a test gate, and an SLO for monthly availability. Make container packaging, CI/CD, and the error budget visible before solving.</p>
+      <ol>
+        <li>Name the build artifact, the pipeline stages, the SLO percentage, and the deploy decision you need to make.</li>
+        <li>Represent the pipeline as gates that stop a commit on failed tests and represent reliability as <code>(1 - SLO) * minutes_in_month</code>.</li>
+        <li>Apply the model by computing downtime budgets at 99.9% and 99.99%, then deciding whether a risky deploy fits the remaining budget.</li>
+        <li>Audit the result by passing tests but forcing a production dependency outage, showing why SLO burn can occur after a green pipeline.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating a container as a reliability guarantee. Diagnostic case: the same immutable image can run on every machine and still fail its health check if a required database is down or the SLO budget is already spent.</p>
+    <p><strong>Correction move:</strong> Separate reproducible packaging from production health, then check the pipeline result against live SLO burn.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define container from memory and give one example.</li>
+      <li>Explain how the idea of CI/CD changes the solution strategy.</li>
+      <li>Describe a case where SLO would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Design and test a standard exercise on cloud, devops, and reliability and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Start with the tiny app that passes tests and deploys from a container, change the surface case to a dependency outage after deploy, keep the invariant that the SLO measures production behavior, and name the broken assumption that a green pipeline guarantees reliability.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Cloud, DevOps, and Reliability with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes container operational in College Computer Science rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a tiny CI/CD pipeline for one small app and compute its error budget so you can decide when a deploy is safe to ship.</p>
+    <ol>
+      <li>Take a small project you already have, write a one-line Dockerfile or container spec for it, and add a config that runs your tests on every push using a free CI runner.</li>
+      <li>Pick an SLO and apply the tool: from <code>budget = (1 − SLO) × minutes_in_month</code>, compute the monthly downtime you are allowed at 99%, 99.9%, and 99.99%.</li>
+      <li>Predict how many 5-minute deploy blips your 99.9% budget survives in a month, then deploy on a schedule and log each minute of downtime to check your count.</li>
+      <li>Sanity-check against a limiting case: set the SLO to 100% and confirm the budget goes to zero, which forbids any downtime and so any risky deploy.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> a failing test blocks your deploy automatically, and your budget table reads about 43 minutes a month at 99.9% and about 4 minutes at 99.99%.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a burn-rate alert that fires when you spend the month's budget faster than the days remaining allow, and test it by forcing a short outage.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Pipeline gate</td><td>A failing test prevents deployment in the actual pipeline run.</td></tr>
+          <tr><td>Budget math</td><td>Monthly downtime is computed correctly for 99.9% and 99.99% SLOs.</td></tr>
+          <tr><td>Container scope</td><td>The image packages code and dependencies without claiming production health.</td></tr>
+          <tr><td>Burn decision</td><td>Deploy choices are tied to remaining error budget and live SLO evidence.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The Docker image builds and the app is reliable."</p>
+      <p><strong>Repair:</strong> If budget math is weak, recompute allowed downtime from <code>(1 - SLO) * minutes_in_month</code> before approving deploys.</p>
+    </div>
+  </section>
+</article>

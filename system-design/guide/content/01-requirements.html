@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="01-requirements">
+  <h1 id="main-heading">Requirements, SLAs, and Estimation</h1>
+  <p class="lede">A system design starts by turning a vague prompt into three concrete artifacts: a list of what the system must do, the latency and availability targets it must hit, and a back-of-envelope estimate of the load it must carry. Get these right and the architecture writes itself, because every component choice traces back to a number you wrote down.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A prompt like "design a URL shortener" hides three layers underneath it. The top layer is functional needs: create a short link, redirect a visitor to the original. The middle layer is non-functional targets: redirects return in under 50 ms at the 99th percentile, the service stays up 99.9 percent of the month. The bottom layer is the numbers: 100 million new links a day, a 10-to-1 read-to-write ratio, five years of storage to plan for.</p>
+    <p data-example>Take a photo-sharing feed serving 50 million daily active users. Each user opens the app 10 times a day, so reads land near 500 million a day. Divide by 86,400 seconds and the average read load is about 5,800 QPS, with a peak near 3 times that at 17,000 QPS. That single division tells you a single database replica will not hold the read traffic and you need a fan-out cache.</p>
+    <p data-metaphor>Estimation works like sizing a post office before you build it. You count the letters per day, divide by the open hours to get letters per minute, then decide how many clerks and how many sorting bins that flow needs. You never weigh every letter; you bound the flow and size the building to the bound.</p>
+    <p data-test>Raise daily active users from 50 million to 150 million and hold the per-user behavior fixed. Recompute the peak read QPS and check whether one cache tier still absorbs it. The arithmetic scales linearly, so peak reads climb to roughly 51,000 QPS and the design needs cache sharding it did not need before.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/01-requirements.png" alt="A funnel turning a one-line product prompt into functional requirements, then non-functional SLA targets, then back-of-envelope QPS and storage numbers that feed the architecture">
+    <figcaption>A prompt flows down through three layers: functional requirements, non-functional SLA and SLO targets, and back-of-envelope estimates, with each layer feeding concrete numbers into the architecture below it.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How does "design Twitter" become sizing numbers?</p>
+      <ul class="card-points">
+        <li>45-minute clock; no schema before requirements.</li>
+        <li>Need behavior, response speed, and traffic.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Split the prompt into actions and targets.</p>
+      <ul class="card-points">
+        <li>Functional requirements name user actions.</li>
+        <li>Load uses users, action frequency, read-to-write ratio.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Users, actions, ratios, and payloads size version one.</p>
+      <ul class="card-points">
+        <li>Daily requests = users times actions.</li>
+        <li>QPS: /86,400, peak 2 to 3; storage: payload times retention.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">SLOs like <code>p99_latency &lt;= 200ms</code> bound error budget.</p>
+      <ul class="card-points">
+        <li>QPS: <code>(DAU * actions_per_user_per_day) / 86400</code>; peak: <code>avg_QPS * peak_factor</code>.</li>
+        <li>Storage: <code>writes_per_day * bytes_per_write * 365 * retention_years * replication_factor</code>; 99.9% allows 43.2 minutes/month.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">One million 10 KB pastes size storage, not writes.</p>
+      <ul class="card-points">
+        <li>Average writes: about 12 QPS; peak near 36.</li>
+        <li>One year: 3.65 TB; replication factor 3 gives 11 TB.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Linear estimates break on spikes and fan-out.</p>
+      <ul class="card-points">
+        <li>Flash sale or viral post: peak factor 10.</li>
+        <li>Feed read fans out to 200 follower writes.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a prompt splits into functional and non-functional requirements, how QPS comes from users times actions divided by seconds in a day, how a peak factor lifts the average to the busy-hour load, and how storage multiplies writes by payload, retention, and replication. Sentence five names a case where the linear estimate misleads, such as a viral spike or heavy write fan-out.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>State the functional requirements, the SLA targets, and the load estimate before you draw a single box in the architecture.</p>
+        <p><strong>Representation:</strong> Write QPS as users times actions divided by 86,400, and storage as writes times payload times retention times replication, so each number traces to a stated fact.</p>
+        <p><strong>Evidence check:</strong> For your peak QPS, confirm a single component's published throughput either covers it or forces the shard or cache you added.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: list functional and non-functional requirements, compute average and peak QPS plus storage, then change one input such as DAU or retention and predict which component breaks first.</p>
+        <p><strong>Show you understand:</strong> You can size a fresh prompt into QPS and storage within 2x of a reference estimate and name the bottleneck the numbers expose.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: functional versus non-functional requirements, SLA and SLO targets, and QPS estimation. Read them as a chain. List what the system does, set the targets it must hit, then estimate the load those targets must survive.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>functional vs non-functional</td><td>Separate the actions a user takes (post, search, redirect) from the qualities they must meet (latency, availability, durability).</td><td>Confirm every functional item is a verb a user performs and every non-functional item is a measurable number with a unit.</td></tr>
+<tr><td>SLA / SLO</td><td>Set an internal SLO like p99 under 200 ms, then wrap it in an SLA only where a customer contract and penalty apply.</td><td>Check the SLO names a percentile and threshold, and the error budget (1 minus the SLO) is computed in minutes per month.</td></tr>
+<tr><td>QPS estimation</td><td>Multiply users by actions, divide by 86,400, apply a peak factor, then size each tier against its throughput.</td><td>Verify the peak QPS traces to stated DAU and per-user actions, and the bottleneck tier is named.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Design a ride-hailing dispatch service. Functional needs are request a ride, match a driver, and stream location. With 5 million daily riders requesting once and drivers pinging location every 4 seconds for a 15-minute trip, the location stream dominates: 5 million trips times 225 pings is over 1 billion writes a day, about 13,000 QPS average and 40,000 at peak. That single estimate tells you the location channel needs its own write-optimized store separate from the ride-request path, which carries a thousandth of the load.</p>
+    <p data-boundary>A back-of-envelope estimate sizes the steady state, not the tail event. It holds when traffic spreads across the day and per-user behavior stays stable. New Year's Eve surge pricing drives a peak factor near 10 rather than 3, so reading the average-based estimate as the capacity ceiling underprovisions the system at the exact moment it matters most. Size the busy hour, then stress the busiest minute you can foresee.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Design a notification fan-out service. 20 million daily active users, each follows 200 accounts, and a creator posts 1 notification that fans out to every follower. Walk this case to make the functional needs, SLA targets, and load estimate concrete before choosing components.</p>
+      <ol>
+        <li>List functional requirements (publish a notification, deliver to all followers, mark read) and non-functional targets (p99 delivery under 5 seconds, 99.9 percent availability).</li>
+        <li>Estimate write amplification: if 100,000 posts happen a day and each fans out to 200 followers, that is 20 million delivery writes a day, about 230 QPS average.</li>
+        <li>Apply a peak factor of 3 for the evening rush to get roughly 700 QPS, then size storage at 20 million writes times 1 KB times 30-day retention times replication 3, about 1.8 TB.</li>
+        <li>Name the bottleneck: fan-out writes, not reads, dominate, so the design needs a queue and a write-batching layer rather than a bigger read cache.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap sizes the system to average QPS and calls it done. A service averaging 5,000 QPS over a day can hit 50,000 QPS in a 90-second spike when a campaign launches, and the average-sized cluster falls over precisely then.</p>
+    <p><strong>Correction move:</strong> For every average you compute, multiply by a peak factor and state the spike scenario behind it. If a foreseeable event drives a peak factor above 3, size the cluster and autoscaling to that minute, not the daily mean.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define functional versus non-functional requirements from memory and classify "redirect in under 50 ms" as one of them.</li>
+      <li>Explain why 99.9 percent availability still permits 43.2 minutes of downtime per month and what the error budget buys you.</li>
+      <li>State what happens to peak QPS and storage when daily active users triple while per-user behavior and retention stay fixed.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Estimate average and peak QPS plus five-year storage for a stated prompt and show every multiplication and division.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why the SLA target, not the feature list, decides whether you need a multi-region deployment.</li>
+      <li><strong>Transfer:</strong> Original case: group-chat brief with a 3x peak factor and five-year message retention. Changed surface case: course registration compresses half of submits into the first 10 seconds. Invariant: functional verbs and SLOs still need QPS and storage math. Broken assumption: a normal daily peak factor captures the event spike.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page requirements brief for a product you use this week. State the functional requirements as user verbs, set two non-functional targets with percentiles and thresholds, then estimate average QPS, peak QPS, and five-year storage from a few stated facts. A strong artifact lets a reader recompute every number and points at the component that breaks first.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Write a short design doc that turns a real product prompt into functional requirements, SLA targets, and a capacity estimate, then names the bottleneck the numbers expose.</p>
+    <ol>
+      <li>Pick a product you understand, such as a group-chat app, and write 4 functional requirements as user verbs (send message, fetch history, show presence, push notification).</li>
+      <li>Set 2 non-functional targets with units: a latency SLO like p99 message send under 150 ms and an availability SLA like 99.95 percent, then compute the error budget in minutes per month.</li>
+      <li>Estimate load from stated facts: pick DAU, messages per user per day, and a read-to-write ratio, then compute average QPS as users times messages over 86,400, peak QPS with a factor of 3, and five-year storage as writes times payload times retention times replication 3.</li>
+      <li>Sanity-check a limiting case: triple DAU and confirm peak QPS and storage scale linearly, then name the first component (database, cache, or message queue) that crosses its throughput or capacity limit.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your QPS estimate lands within 2x of the worked reference for a comparable load, your storage figure includes payload, retention, and replication, and your doc names one bottleneck component that the peak number forces.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a 10x flash-event peak factor to one endpoint and show which tier needs autoscaling or sharding that the steady-state estimate missed.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Functional scope</td><td>Four user verbs describe what the product must do without naming implementation.</td></tr>
+          <tr><td>SLO and SLA targets</td><td>Latency and availability targets include units, percentiles, and an error-budget calculation.</td></tr>
+          <tr><td>Load and storage estimate</td><td>DAU, behavior rate, peak factor, payload size, retention, and replication all appear in the math.</td></tr>
+          <tr><td>Bottleneck call</td><td>The first tier to cross throughput or capacity is named from the peak number.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including the load estimate.</p>
+      <p><strong>Weak answer:</strong> "Users can chat, it should be fast, and we need lots of servers."</p>
+      <p><strong>Repair:</strong> If a target has no unit or the bottleneck is guessed, rewrite the requirement as a measurable number and recompute the tier that saturates.</p>
+    </div>
+  </section>
+</article>

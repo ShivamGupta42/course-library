@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="08-software-engineering">
+  <h1>Software Engineering</h1>
+  <p class="lede">Software engineering keeps code correct while it changes. Tests pin behavior, reviews catch what a second reader sees, and interface contracts insulate callers from internals.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Software engineering moves code through a pipeline that catches mistakes before users do. A change passes a test suite, then a code review, then a release gate, and each stage stops a different class of defect.</p>
+    <p data-example>You and three classmates build a course-registration app the night before the deadline. One person edits the database query, another edits the login screen, and the two changes collide. A test suite that runs on every commit flags the broken query in seconds, and a code review catches the login change that nobody asked for.</p>
+    <p data-metaphor>A test suite works like an assertion that the whole program must satisfy. A unit test pins one function to a known input and output, so any future edit that violates the contract fails loudly instead of shipping silently.</p>
+    <p data-test>Skip the review stage and let every commit deploy straight to users. Defects that a second reader would have caught now reach production, and the cost of each bug rises because you fix it under load instead of before release.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/08-software-engineering.png" alt="A change flowing through tests, code review, and a release gate, with each stage rejecting a different class of defect">
+    <figcaption>A code change moves through tests, then review, then release. Each gate rejects a different class of defect before it reaches users.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How do you edit 10,000 lines next month safely?</p>
+      <ul class="card-points">
+        <li>Features arrive and bugs surface weekly</li>
+        <li>Guardrails matter more than memory</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Tests, refactoring, and APIs guard changing code</p>
+      <ul class="card-points">
+        <li>Tests pin behavior and fail fast</li>
+        <li>API hides internals behind a contract</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">One function, expected result, test, and interface</p>
+      <ul class="card-points">
+        <li>Run the test on every commit</li>
+        <li>Refactor body while callers stay insulated</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Regression tests act as executable interface contracts</p>
+      <ul class="card-points">
+        <li>Green: behavior matches contract</li>
+        <li>Red: edit changed expected output</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">The <code>parsePrice("$4.50")</code> function should return <code>4.5</code></p>
+      <ul class="card-points">
+        <li>Edge case: <code>parsePrice("free")</code> returns <code>0</code></li>
+        <li>Refactor from string slicing to regex</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Passing tests prove only checked inputs work</p>
+      <ul class="card-points">
+        <li>Untested concurrency, large inputs, malicious data remain</li>
+        <li>Coverage can miss the shipped race condition</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a regression test pins behavior, how refactoring reshapes code without changing results, and how an API contract insulates callers. Sentence five names a case where a green test suite still hides a real defect.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Before you ship a change, read off three guards at once: a test that pins the new behavior, a reviewer who reads the diff, and an interface that hides what the caller should not touch.</p>
+        <p><strong>Representation:</strong> Write the contract first. State the inputs, the expected output, and the failure cases as executable tests, so the spec runs on every commit.</p>
+        <p><strong>Evidence check:</strong> A change is safe when the suite stays green, the reviewer signs off, and no caller reaches past the interface.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Take one function you wrote this week. Add a test that pins its behavior, then refactor the body and confirm the test stays green. Repeat on a function with a hidden edge case and watch the test go red.</p>
+        <p><strong>Show you understand:</strong> You can write a failing test for a bug, fix the code, and watch the test turn green.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>This module rests on three concepts: testing, refactoring, and the API contract. Each one controls how code changes over time.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>What it does</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>testing</td><td>Pins a function to known inputs and outputs so any later edit that changes the result fails.</td><td>Write a failing test for a bug, then make it pass with the fix.</td></tr>
+<tr><td>refactoring</td><td>Reshapes code structure while keeping every test green, so behavior holds as readability improves.</td><td>Run the suite before and after; a true refactor leaves the same tests passing.</td></tr>
+<tr><td>API</td><td>Names the contract a module promises and hides its internals, so callers depend on behavior instead of implementation.</td><td>Change the implementation behind the interface and confirm callers keep working.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Your group builds a chat app for a class project. You add a continuous-integration check that runs the test suite on every pull request, so a teammate's commit that breaks message delivery fails the check before it merges. The whole group sees the red build and fixes the regression in minutes instead of discovering it during the demo.</p>
+    <p data-boundary>A passing test suite proves the inputs you tested behave, not that the code is correct. Code coverage measures which lines ran, so a function can hit 100 percent coverage and still crash on an empty list or a concurrent write that no test exercised. Reading green tests as proof of correctness ships bugs.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A <code>splitBill(total, people)</code> helper in your food-order app should divide a total evenly and round each share to the cent.</p>
+      <ol>
+        <li>State the contract: <code>splitBill(30, 3)</code> returns <code>10.00</code>, and <code>splitBill(10, 3)</code> returns shares that sum back to <code>10.00</code>.</li>
+        <li>Write those two cases as tests, including the rounding edge case where naive division leaves a stray cent.</li>
+        <li>Refactor the body from floating-point division to integer-cent arithmetic, and rerun the suite.</li>
+        <li>Confirm both tests stay green, which proves the refactor preserved behavior while fixing the rounding bug.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is reading a green test suite as proof of correctness. Tests check the cases you wrote, so passing tells you the checked inputs work and stays silent about the inputs you forgot.</p>
+    <p><strong>Correction move:</strong> When a bug slips past the suite, write a test that reproduces it before you fix the code. The test goes red, the fix turns it green, and the gap in coverage closes.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Why does a refactor require the test suite to stay green before and after?</li>
+      <li>What does code coverage measure, and why does 100 percent coverage fail to prove correctness?</li>
+      <li>How does an API contract let you rewrite a module without touching the code that calls it?</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Write a unit test for a function you already have, then run it and confirm it passes.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why a passing suite proves the tested inputs work yet leaves room for bugs on untested ones.</li>
+      <li><strong>Transfer:</strong> Take a function with a known bug, write a failing test that reproduces it, fix the code, and confirm the test turns green.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Pick one function from a project you already wrote. Add a regression test that pins its current behavior, refactor the body, and confirm the test stays green. Keep the test in the repo so the next edit runs against it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a test-guarded version of one function from a project you already have, and measure how the suite catches a real regression.</p>
+    <ol>
+      <li>Pick a function with clear inputs and outputs, for example <code>parsePrice</code> or <code>splitBill</code>, and list three concrete input-output pairs plus one edge case.</li>
+      <li>Write those four cases as unit tests and run them until they pass, so the suite now pins the current behavior.</li>
+      <li>Predict the result, then deliberately introduce a bug in the function and rerun: the test that covers the broken case should turn red while the others stay green.</li>
+      <li>Sanity-check against the limiting case: a function with no tests gives the suite nothing to catch, so revert the bug and confirm every test returns to green.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your suite passes on the correct code, turns exactly one test red when you inject the known bug, and returns to all green once you revert it.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a continuous-integration config that runs the suite on every push, so a broken commit fails the check before it merges.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Known behavior</td><td>The function has an explicit input-output contract and a green starting suite.</td></tr>
+          <tr><td>Regression test</td><td>The injected bug turns one specific test red before the fix.</td></tr>
+          <tr><td>Coverage caveat</td><td>You name at least one untested input that coverage alone would not guarantee.</td></tr>
+          <tr><td>Review note</td><td>You explain what a second reader or suite would catch before deployment.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "All tests passed so the function is correct."</p>
+      <p><strong>Repair:</strong> If the regression row is weak, write the failing test first, then fix only the code needed to turn it green.</p>
+    </div>
+  </section>
+</article>

@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="02-data-structures">
+  <h1>Data Structures</h1>
+  <p class="lede">This module teaches you to choose arrays, lists, maps, stacks, queues, trees, and graphs. The upgraded version treats the topic as a usable expert habit, not a vocabulary list.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A data structure is a layout of values in memory plus the operations it makes cheap. Pick the layout to match the operations you run most, and the cost of lookup, insert, and delete falls out of that choice.</p>
+    <p data-example>You store the 6,000 students in a course-registration app. To check whether a given ID is enrolled, an array forces you to scan every entry, so a full section costs thousands of comparisons. A hash table keys each ID to a slot, so the same check reads one slot. Switch the layout and one membership query drops from <code>O(n)</code> to <code>O(1)</code> on average.</p>
+    <p data-metaphor>A hash table works like the mailbox wall in a dorm. The hash function maps a name to a box number, so you walk straight to that box instead of opening every box in the hall. When two names map to the same box, you sort their mail inside it, which is the collision chain a hash table keeps in each bucket.</p>
+    <p data-test>Replace the membership check with "list every ID in sorted order." The hash table loses its edge because its slots hold no order, so you pay <code>O(n log n)</code> to sort. A balanced binary search tree answers the same request in <code>O(n)</code> by walking left to right, so the best structure flips when the operation changes.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/02-data-structures.png" alt="An array scanned slot by slot, a hash table mapping a key straight to one bucket, and a binary search tree branching by comparison, each labeled with its lookup cost">
+    <figcaption>Three layouts for the same keys: an array scanned in <code>O(n)</code>, a hash table reaching one bucket in <code>O(1)</code> average, and a binary search tree finding a key in <code>O(log n)</code> while keeping order.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Which layout fits 6,000 student records and three operations?</p>
+      <ul class="card-points">
+        <li>Check enrolled ID, add student, list in order</li>
+        <li>Layout decides cost before logic</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">A data structure stores values behind fixed operations</p>
+      <ul class="card-points">
+        <li>Array scan grows with length</li>
+        <li>Hash slots stay flat; tree cost follows height</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Array index reads are one step; content lookup scans</p>
+      <ul class="card-points">
+        <li>Hash function maps keys to buckets</li>
+        <li>Tree links halve range while preserving order</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Big-O compares operation growth with input size <code>n</code></p>
+      <ul class="card-points">
+        <li>Array search: <code>O(n)</code>; hash average: <code>O(1)</code></li>
+        <li>Balanced tree: <code>O(log n)</code>; collisions hit <code>O(n)</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Insert 50, 30, 70, 20, 40 into a tree</p>
+      <ul class="card-points">
+        <li>Search 40 visits 50, 30, 40</li>
+        <li>Three comparisons for five keys</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Hash <code>O(1)</code> assumes keys spread evenly across buckets</p>
+      <ul class="card-points">
+        <li>One bucket turns lookup into <code>O(n)</code></li>
+        <li>Sorted inserts make height <code>n</code>, not <code>log n</code></li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how an array, a hash table, and a binary search tree store the same keys and why their lookup costs differ. Sentence five names the case where a hash table or tree degrades to <code>O(n)</code> and what fixes it.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Choose a structure by operation mix, memory behavior, and invariants rather than familiarity.</p>
+        <p><strong>Representation:</strong> Build an interface contract, invariant, data layout, trace table, complexity proof, or threat model before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use tests, asymptotic analysis, profiling, invariants, failure cases, and clear tradeoff documentation.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach array through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are array, hash table, tree. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>array</td><td>Use array to explain the campus example in plain language, then define it from memory.</td><td>tests, asymptotic analysis, profiling, invariants, failure cases, and clear tradeoff documentation</td></tr>
+<tr><td>hash table</td><td>Connect hash table to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if hash table were absent, reversed, or measured differently.</td></tr>
+<tr><td>tree</td><td>Connect tree to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if tree were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>The campus dining app holds a queue of pending orders. A queue serves orders first-in first-out, so the burrito ordered at noon comes out before the one ordered at 12:05. Swap the queue for a stack and the kitchen would serve the newest order first, leaving the noon order to starve at the bottom. The operation order you need decides the structure.</p>
+    <p data-boundary>Big-O ranks growth, not wall-clock time. A hash table's <code>O(1)</code> lookup can run slower than an array's <code>O(n)</code> scan when <code>n</code> is small, because hashing and cache misses cost real cycles that the notation hides. Read <code>O(1)</code> as "stops growing with <code>n</code>," not "always fastest," and profile before trusting it at small sizes.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Use a roster lookup that asks whether a student ID is enrolled, then also asks for every ID in sorted order. Make the array, hash table, and tree tradeoff visible before solving.</p>
+      <ol>
+        <li>Name the operations: membership lookup is frequent, sorted listing is occasional, and the fixed data is the same roster of IDs.</li>
+        <li>Represent the same IDs three ways: contiguous array, hash table buckets, and a balanced search tree with ordered links.</li>
+        <li>Apply the model by counting expected lookup steps and sorted-listing steps for each structure instead of choosing by name familiarity.</li>
+        <li>Audit the result with a small roster, a forced hash-collision case, and a sorted-output check that exposes the hash table's missing order.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>Big O does not erase constants, memory locality, or workload shape.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate exactly which assumption, definition, or measurement invalidates it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define array from memory and give one example.</li>
+      <li>Explain how the idea of hash table changes the solution strategy.</li>
+      <li>Describe a case where tree would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Design and test a standard exercise on data structures and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Start with the roster membership case, change the surface case to exporting the IDs in sorted order, keep the invariant that operation mix decides the structure, and name the broken assumption that O(1) lookup makes the hash table best for every task.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Data Structures with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes array operational in College Computer Science rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a contact lookup in two layouts, an array and a hash table, and measure how lookup cost grows as you add records.</p>
+    <ol>
+      <li>Gather a real list of names or IDs, for example every contact in your phone or every student in a roster, and load it into a plain array.</li>
+      <li>Write membership lookup two ways: a linear scan over the array, and a dictionary or hash-map keyed by the same value. Count the comparisons each one makes per lookup.</li>
+      <li>Predict the comparison counts for 100, 1,000, and 10,000 records before running, then run and check: the array count should grow with <code>n</code> while the hash count stays near 1.</li>
+      <li>Sanity-check against a limiting case: force every key to hash to one bucket and confirm the hash lookup degrades to a scan that grows with <code>n</code>, matching its <code>O(n)</code> worst case.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your array lookup count rises in proportion to record count while your hash lookup stays flat, and the forced-collision case makes the hash version grow like the array.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a balanced binary search tree as a third layout, time a sorted listing of all keys from each structure, and show the tree wins that operation while the hash table loses it.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Same dataset</td><td>The array, hash table, and any tree use the same keys and lookup targets.</td></tr>
+          <tr><td>Growth measurement</td><td>Lookup counts are recorded at multiple sizes and compared to <code>n</code> or near-constant growth.</td></tr>
+          <tr><td>Collision case</td><td>A forced-collision run shows the hash table degrading toward a scan.</td></tr>
+          <tr><td>Operation match</td><td>You state which structure wins membership lookup and which wins sorted listing, with evidence.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "I used a dictionary because it is faster."</p>
+      <p><strong>Repair:</strong> If operation match is weak, rerun one membership test and one sorted-listing test on the same data.</p>
+    </div>
+  </section>
+</article>

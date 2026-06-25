@@ -1,0 +1,184 @@
+<!doctype html>
+<article class="module-page" data-module="04-computer-architecture">
+  <p class="module-eyebrow">Foundations</p>
+  <h1>Computer Architecture</h1>
+  <p class="lede">Bits encode every value, the CPU executes instructions in stages, and a memory hierarchy hides the speed gap between fast registers and slow main memory. You learn to predict runtime from how data moves through that hierarchy.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A CPU runs instructions in stages, and memory sits in a hierarchy from fast registers down to slow main memory. The machine fetches an instruction, decodes it, reads operands, computes, and writes back, while a cache keeps recently used data close so the CPU rarely waits on slow memory.</p>
+    <p data-example>You open your course-registration page and it loads the same dropdown of majors you viewed a second ago. The first load read the list from a database far away; the second load hit a nearby cache and returned in microseconds. The CPU did the same work both times, but the data lived at different distances.</p>
+    <p data-metaphor>The memory hierarchy works like a library reading room. Books on the desk in front of you are registers, the shelf beside you is the L1 cache, the floor you are on is the L2 cache, and the off-site archive is main memory. The closer the book, the faster you read it, and the less you store there.</p>
+    <p data-test>Shrink the cache so the working data no longer fits. Predict the result before you measure: more accesses miss the cache and reach main memory, so each access that used to take a few cycles now takes hundreds, and the program slows even though the instruction count did not change.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/04-computer-architecture.png" alt="A five-stage CPU pipeline feeding fetch, decode, execute, memory, and write-back, with a cache between the CPU and main memory">
+    <figcaption>An instruction moves through fetch, decode, execute, memory, and write-back, while the cache sits between the CPU and main memory to hide memory latency.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How do voltage levels become a running program?</p>
+      <ul class="card-points">
+        <li>Bits encode numbers and instructions</li>
+        <li>Cache can beat more clock speed</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">CPU executes bit-pattern instructions against registers</p>
+      <ul class="card-points">
+        <li>Operation names registers and stores a result</li>
+        <li>Cache keeps recently used data close</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Bits, bytes, gates, registers, ISA, clock, and cache</p>
+      <ul class="card-points">
+        <li>8 bits form a byte</li>
+        <li>CPU-memory speed gap dominates cost</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">AMAT and CPU time predict runtime changes</p>
+      <ul class="card-points">
+        <li><code>AMAT = hit_time + miss_rate * miss_penalty</code></li>
+        <li><code>time = instructions * CPI * clock_period</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Cache with 1-cycle hits and 5% misses</p>
+      <ul class="card-points">
+        <li><code>AMAT = 1 + 0.05 * 100 = 6</code> cycles</li>
+        <li>Miss rate <code>0.02</code> drops AMAT to <code>3</code> cycles</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Faster clocks stall when cache misses dominate</p>
+      <ul class="card-points">
+        <li>CPU spends faster cycles idle</li>
+        <li>Memory latency makes AMAT dominate runtime</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how bits encode data, how the CPU fetches and executes one instruction, why a cache exists, and how AMAT scores the memory hierarchy. Sentence five names a case where a faster clock fails to speed up the program.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Connect source-level behavior to binary representation, memory hierarchy, and CPU execution.</p>
+        <p><strong>Representation:</strong> Build an interface contract, invariant, data layout, trace table, complexity proof, or threat model before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use tests, asymptotic analysis, profiling, invariants, failure cases, and clear tradeoff documentation.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach binary through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are binary, cache, instruction. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>binary</td><td>Use binary to explain the campus example in plain language, then define it from memory.</td><td>tests, asymptotic analysis, profiling, invariants, failure cases, and clear tradeoff documentation</td></tr>
+<tr><td>cache</td><td>Connect cache to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if cache were absent, reversed, or measured differently.</td></tr>
+<tr><td>instruction</td><td>Connect instruction to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if instruction were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Your course-registration system slows to a crawl at 8 a.m. when thousands of students hit it at once. The fix often lives in the memory hierarchy: caching the course catalog in fast memory turns each lookup from a database round trip into a near-instant cache hit, so the same CPUs serve far more students per second.</p>
+    <p data-boundary>A high clock speed does not guarantee a fast program. A 4 GHz chip that misses cache on most accesses stalls for hundreds of cycles per miss, so it can run slower than a 3 GHz chip with a cache that holds the working set. Read clock speed as a ceiling on work per second, not a measure of delivered speed.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Use two loops over the same integer array: one walks addresses in order and one jumps randomly. Make binary storage, cache behavior, and instruction cost visible before solving.</p>
+      <ol>
+        <li>Name the fixed program, the access pattern that changes, and the runtime question a measurement should answer.</li>
+        <li>Represent each memory access with AMAT: hit time, miss rate, and miss penalty, plus the register-sized values the CPU operates on.</li>
+        <li>Apply the model by predicting why the sequential walk gets cache-line reuse while the random walk pays more miss penalties.</li>
+        <li>Audit the result by shrinking the array below cache size and checking that the random and sequential walks converge.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating binary as a decorative spelling of decimal numbers. Diagnostic case: an 8-bit unsigned register can hold 255, and adding 1 wraps to 0 because the hardware stores fixed-width voltage states, not unlimited decimal digits.</p>
+    <p><strong>Correction move:</strong> Write the bit pattern before and after the overflow, then connect the wraparound to register width rather than arithmetic notation.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define binary from memory and give one example.</li>
+      <li>Explain how the idea of cache changes the solution strategy.</li>
+      <li>Describe a case where instruction would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Design and test a standard exercise on computer architecture and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Start with the sequential-versus-random array walk, change the surface case to a matrix transpose, keep the invariant that locality controls cache misses, and name the broken assumption when the working set no longer fits in cache.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Computer Architecture with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes binary operational in College Computer Science rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Measure how the cache shapes real runtime by timing a program that walks an array in two access patterns and predicting the result with AMAT.</p>
+    <ol>
+      <li>Allocate an array larger than your CPU cache, for example 64 MB of integers, and time a loop that reads every element in order, then a loop that reads them in a random order.</li>
+      <li>Apply the tool: estimate AMAT for each pattern using <code>AMAT = hit_time + miss_rate * miss_penalty</code>, taking the sequential walk as near-all-hits and the random walk as near-all-misses.</li>
+      <li>Predict which loop runs faster and by roughly how much, then time both and compare the ratio to your AMAT ratio.</li>
+      <li>Sanity-check against a limiting case: shrink the array below the cache size and confirm both patterns run at near the same speed, since every access now hits.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> the random walk runs several times slower than the sequential walk for the large array, the gap closes once the array fits in cache, and your measured ratio lands near the AMAT ratio you predicted.</p>
+    <p class="project-stretch"><strong>Push further:</strong> sweep the array size from below L1 to above L2 to main memory and plot access time against size, then mark where each cache level ends.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Access patterns</td><td>Sequential and random walks use the same array size and element type.</td></tr>
+          <tr><td>AMAT estimate</td><td>Hit time, miss rate, and miss penalty are named before comparing runtimes.</td></tr>
+          <tr><td>Cache-size check</td><td>The large-array gap and below-cache convergence are both measured.</td></tr>
+          <tr><td>Clock caveat</td><td>You explain why higher clock speed would not remove memory stalls.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The random loop is slower because computers dislike randomness."</p>
+      <p><strong>Repair:</strong> If the AMAT row is weak, estimate miss penalties for both walks and rerun below cache size.</p>
+    </div>
+  </section>
+</article>

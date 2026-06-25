@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="03-nash-equilibrium">
+  <h1>Pure Nash Equilibrium</h1>
+  <p class="lede">A pure Nash equilibrium is a strategy profile where no player can raise their own payoff by changing their action alone. You test it one player at a time: hold everyone else fixed and check whether anyone wants to deviate.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Write the game as a payoff table. A cell is a pure Nash equilibrium when each player already plays a best response to the others, so no one gains by switching rows or columns alone.</p>
+    <p data-example>Two roommates each decide whether to clean the kitchen. If both clean, each gets payoff 3. If one cleans alone, the cleaner gets 1 and the free-rider gets 4. If neither cleans, both get 0. Check the cell where neither cleans: a roommate who switches to cleaning alone moves from 0 to 1, so that switch helps and "neither cleans" is not an equilibrium. The cell where one cleans and the other free-rides survives every one-player check, so it is a pure Nash equilibrium.</p>
+    <p data-metaphor>A pure Nash equilibrium is a no-regret standoff. Each player looks at what everyone else locked in, sees their own action was already the best reply, and has no private reason to move. Stability comes from every player passing that test at once, not from anyone coordinating.</p>
+    <p data-test>Raise the free-rider payoff from 4 to 1 so cleaning together now beats free-riding. The "one cleans, one free-rides" cell stops being an equilibrium because the free-rider now gains by also cleaning, and "both clean" becomes the stable profile instead.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/03-nash-equilibrium.png" alt="A two-by-two payoff matrix with each player's best-response cells highlighted, and the cell where both highlights overlap marked as the pure Nash equilibrium">
+    <figcaption>In a two-by-two payoff table, mark each player's best response, then read the pure Nash equilibrium off the cell where both best responses overlap.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Which cleaning choices hold once both see the outcome?</p>
+      <ul class="card-points">
+        <li>Each roommate cares about own payoff.</li>
+        <li>Flag profiles no one wants to leave.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Freeze everyone except one, then test profitable switches.</p>
+      <ul class="card-points">
+        <li>Others' choices stay fixed.</li>
+        <li>No better action for every player.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Players, actions, payoffs, and one-player deviations define stability.</p>
+      <ul class="card-points">
+        <li>Payoff function scores every full profile.</li>
+        <li>Rest stay put while one swaps.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Pure Nash is the best-response condition for all players.</p>
+      <ul class="card-points">
+        <li>Profile <code>(a*_1, ..., a*_n)</code>.</li>
+        <li><code>u_i(a*_i, a*_-i) >= u_i(a_i, a*_-i)</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Cleaning game with both-clean, clean-alone, and neither.</p>
+      <ul class="card-points">
+        <li>Payoffs: 3 each, 1/4, or 0.</li>
+        <li>Exactly-one-cleans cells are pure Nash equilibria.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Pure Nash may be inefficient, nonunique, or nonexistent.</p>
+      <ul class="card-points">
+        <li>Matching Pennies has no pure equilibrium.</li>
+        <li>Every cell tempts one player to switch.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain Pure Nash Equilibrium using best response, deviation, and stability. Sentence five names a game with no pure equilibrium and says why the best-response check fails there.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Test each profile by asking whether any single player has a profitable unilateral deviation.</p>
+        <p><strong>Representation:</strong> Build a payoff table, game tree, belief table, mechanism rule, or welfare comparison before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Verify players, actions, information, timing, payoff comparisons, unilateral deviations, and incentive compatibility.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: model the game, solve the equilibrium or incentive claim, then change one assumption and predict the new behavior.</p>
+        <p><strong>Show you understand:</strong> You can explain Nash equilibrium with a fresh strategic example and a failed-example boundary case.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The core concepts are Nash equilibrium, deviation, stability. Learn them as a chain: model primitives, strategic reasoning, equilibrium or design conclusion, and welfare critique.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>Nash equilibrium</td><td>Use Nash equilibrium to explain the campus example in plain language, then define it from memory.</td><td>Verify players, beliefs, deviations, and payoff comparisons.</td></tr>
+<tr><td>deviation</td><td>Connect deviation to the example, then name one situation where the analogy stops working.</td><td>Ask what changes if deviation is hidden, noisy, repeated, or strategically manipulated.</td></tr>
+<tr><td>stability</td><td>Connect stability to the example, then name one situation where the analogy stops working.</td><td>Ask what changes if stability is hidden, noisy, repeated, or strategically manipulated.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>When two student clubs each pick a Friday slot for their event, the pure Nash equilibria are the slot pairs where neither club gains by moving. If both want the big auditorium and a clash splits the audience, the stable profiles are the ones where the clubs take different slots, since each club checking its own turnout finds no reason to switch.</p>
+    <p data-boundary>A pure Nash equilibrium guarantees stability against one-player deviations, so it can still be worse for everyone than another outcome. In the cleaning game both roommates prefer the cooperative payoff of 3, yet "both clean" fails the equilibrium test whenever free-riding pays more, so reading equilibrium as the best joint outcome misleads you. Some games also have no pure equilibrium at all.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Use two roommates deciding whether to clean, two teams splitting project work, or clubs bidding for the same room to model pure nash equilibrium. Use this small case to make Nash equilibrium, deviation, stability visible before solving.</p>
+      <ol>
+        <li>Name the players, actions, information, timing, and payoff-relevant outcomes.</li>
+        <li>Choose a representation: payoff matrix, game tree, type table, matching instance, mechanism rule, or network diagram.</li>
+        <li>Apply the strategic model: test each profile by asking whether any single player has a profitable unilateral deviation.</li>
+        <li>Audit the answer by checking deviations, beliefs, equilibrium stability, welfare, and distributional effects.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is calling the highest-total-payoff cell the equilibrium. In the cleaning game, both-clean may be efficient, but it fails Nash if a roommate can switch alone and earn more as a free-rider.</p>
+    <p><strong>Correction move:</strong> For the tempting efficient cell, write each player's unilateral switch payoff and reject the cell if either switch pays more.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define Nash equilibrium from memory and give a strategic example.</li>
+      <li>Explain how the idea of deviation changes the incentive analysis.</li>
+      <li>Describe a case where stability would mislead you if payoffs or information changed.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Check all four cells of the cleaning matrix and name every profitable unilateral deviation.</li>
+      <li><strong>Conceptual:</strong> Explain why stability against one-player moves can conflict with joint efficiency.</li>
+      <li><strong>Transfer:</strong> Start from the cleaning matrix with free-riding, then lower the free-rider payoff below both-clean; the invariant is the unilateral-deviation test, while the broken assumption is that free-riding remains privately attractive.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page pure-Nash audit: payoff matrix, best-response marks for both players, every equilibrium cell, and a note comparing stability with total payoff. A strong artifact lets a reader falsify any claimed equilibrium by checking one switch.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Find every pure Nash equilibrium in a real two-person decision from your own week by building its payoff table and running the best-response check.</p>
+    <ol>
+      <li>Pick a two-person choice you faced, such as you and a roommate deciding whether to cook or order in, and list each person's two actions. Assign a payoff number to each of the four outcomes based on how each person actually ranks them.</li>
+      <li>Apply the best-response check: for each cell, hold one player fixed and ask whether the other player gains by switching. Mark each player's best-response cells, then read off the cells where both best responses overlap.</li>
+      <li>Predict which outcome you would expect to hold in real life, then check it against the equilibria your table flagged.</li>
+      <li>Sanity-check against a limiting case: make one action strictly dominate for both players by raising its payoffs, and confirm your table now returns exactly one equilibrium at that dominant cell.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> every cell you marked as an equilibrium survives a switch by each player alone, and your dominance limiting case collapses to the single expected cell.</p>
+    <p class="project-stretch"><strong>Push further:</strong> build a three-action game and find a payoff table that has no pure Nash equilibrium, then explain which player wants to deviate in each cell.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Equilibrium set</td><td>Every pure Nash cell is listed, including the possibility of none or more than one.</td></tr>
+          <tr><td>Deviation checks</td><td>For each candidate cell, both players' one-step deviations are compared to the current payoff.</td></tr>
+          <tr><td>Efficiency note</td><td>The artifact separates stable cells from the group-best cell when they differ.</td></tr>
+          <tr><td>Limiting case</td><td>A dominant-action change collapses the equilibrium set exactly as predicted.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including Deviation checks.</p>
+      <p><strong>Weak answer:</strong> "I picked the highest total payoff and called it Nash."</p>
+      <p><strong>Repair:</strong> If Efficiency note is missing, add the total-payoff comparison after the deviation checks so stability and welfare stay separate.</p>
+    </div>
+  </section>
+</article>

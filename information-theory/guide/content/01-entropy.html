@@ -1,0 +1,250 @@
+<header class="module-header">
+  <p class="module-eyebrow">Module 1</p>
+  <h1 id="main-heading">Bits, Surprise, and Entropy</h1>
+  <p class="module-lede">
+    Entropy is the lower bound, and in long blocks the achievable average, for
+    the number of yes/no questions needed to identify outcomes from a source.
+  </p>
+</header>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>One symbol carries surprise <code>-log2 p</code>. Average that surprise over the whole distribution and you get entropy <code>H(X)</code>, the bits-per-symbol the source costs in the long run.</p>
+    <p data-example>Guess the grade a random classmate earned. If everyone scored an A, the guess costs nothing and entropy is zero. If grades split evenly across A, B, C, and D, each guess carries <code>log2 4 = 2</code> bits, and the source behaves like 4 equally likely choices.</p>
+    <p data-metaphor>Entropy is the average length of the smartest game of twenty questions you can play against a source. Common answers fall out in one or two questions; rare answers take more; <code>H(X)</code> is the per-round average once you ask in the best order.</p>
+    <p data-test>Tilt the grade distribution from even toward one dominant grade. Entropy falls because most guesses now resolve fast, and the source starts to act like a single outcome.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/01-entropy.png" alt="A distribution of probabilities feeding an entropy sum that returns a bit count, with the uniform maximum and the certain-outcome minimum marked">
+    <figcaption>From one symbol's surprise <code>-log2 p</code> to expected surprise <code>H(X)</code>, with the uniform maximum and the certain-outcome floor marked.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Surprise of one outcome</h2>
+  <p>
+    The <span class="term" data-term="surprise">surprise</span> of an outcome is
+    <code>-log2 p(x)</code>. A probability-1 event has zero surprise. A fair coin
+    outcome has one <span class="term" data-term="bit">bit</span> of surprise.
+    A one-in-eight outcome has three bits.
+  </p>
+  <pre><code>surprise(x) = -log2 p(x)</code></pre>
+  <p>
+    The logarithm appears because independent choices add. Two fair coin
+    flips have four outcomes, and identifying one of four possibilities takes
+    two bits.
+  </p>
+</section>
+
+<section>
+  <h2>Entropy is expected surprise</h2>
+  <p>
+    <span class="term" data-term="entropy">Entropy</span> averages surprise over
+    the whole distribution:
+  </p>
+  <pre><code>H(X) = - sum_x p(x) log2 p(x)</code></pre>
+  <p>
+    Entropy is high when many outcomes are plausible and low when the next
+    outcome is predictable. For a two-outcome source it peaks when the split is
+    even, the shape the second diagram traces.
+  </p>
+  <figure class="diagram-art diagram-inline">
+    <img src="assets/diagrams/01-entropy-2.svg" alt="The binary entropy curve rising from 0 at p=0 to 1 bit at p=0.5 and back to 0 at p=1">
+    <figcaption>Binary entropy <code>H(p)</code> peaks at one bit when <code>p = 0.5</code> and falls to zero at either certain end.</figcaption>
+  </figure>
+  <div class="lab">
+    <p class="lab-title">Lab 1.1 - Compare distributions <span class="tag tag-lab">Browser lab</span></p>
+    <p class="objective">Try <code>0.5,0.5</code>, <code>0.9,0.1</code>, and <code>1,1,1,1</code>.</p>
+    <div class="entropy-lab" data-values="0.7, 0.2, 0.1"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Perplexity and effective choices</h2>
+  <p>
+    <span class="term" data-term="perplexity">Perplexity</span> is <code>2^H</code>.
+    It converts entropy back into an effective number of equally likely choices.
+    A distribution with entropy 3 bits has perplexity 8.
+  </p>
+  <div class="callout callout-tip">
+    <p class="callout-title">Quick interpretation</p>
+    <p>
+      Entropy is measured in bits; perplexity is measured in choices. Language
+      modeling papers report perplexity because it reads as an average
+      branching factor.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2>Entropy and code length</h2>
+  <p>
+    Entropy lower-bounds the average length of any lossless code for a source.
+    You can beat entropy on a specific sample, but not on average for
+    the source distribution without losing information.
+  </p>
+  <div class="quiz" data-quiz-id="m1-entropy">
+    <p class="quiz-q">Which distribution has the highest entropy?</p>
+    <ul class="quiz-options">
+      <li data-correct="false"><code>0.99, 0.01</code></li>
+      <li data-correct="true"><code>0.25, 0.25, 0.25, 0.25</code></li>
+      <li data-correct="false"><code>0.7, 0.2, 0.1</code></li>
+    </ul>
+    <div class="quiz-explain">For a fixed number of outcomes, entropy is maximized by the uniform distribution.</div>
+  </div>
+</section>
+
+<section class="real-world-anchor" data-real-world-anchor>
+  <h2>Where this shows up</h2>
+  <p data-campus>A dining-hall menu rotates 8 equally likely entrees, so guessing tonight's dish costs <code>log2 8 = 3</code> bits. Once Taco Tuesday makes one entree near-certain, the distribution sharpens and the entropy of your guess drops well below 3 bits.</p>
+  <p data-boundary>Perplexity 8 does not mean exactly 8 outcomes exist; it means the source is as hard to guess as 8 equally likely ones. A skewed 20-outcome source can have perplexity far below 20, so reading perplexity as a raw count of options misleads.</p>
+</section>
+
+<section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How many yes/no questions identify the dining-hall entree?</p>
+      <ul class="card-points"><li>Fair 8-way choice needs more questions</li><li>Near-certain choice costs fewer bits</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Entropy averages surprise across all outcome probabilities</p>
+      <ul class="card-points"><li>One-in-eight pick is worth 3 bits</li><li>Certain pick is worth 0 bits</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Use <code>p(x)</code> and <code>-log2 p(x)</code> for average surprise</p>
+      <ul class="card-points"><li>Rare outcomes get large scores</li><li>Independent-draw surprises must add</li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead"><code>H(X) = -Σ p(x) log2 p(x)</code> is the entropy definition in bits</p>
+      <ul class="card-points"><li><code>H = 0</code> certain; <code>H = log2 k</code> uniform over <code>k</code></li><li>Perplexity <code>2^H</code> is effective choices</li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Biased coin <code>p = 0.9, 0.1</code> has 0.47 bits</p>
+      <ul class="card-points"><li>Far below fair coin's 1 bit</li><li>Perplexity <code>2^0.47 = 1.4</code> effective choices</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Entropy bounds average codes, not every sample</p>
+      <ul class="card-points"><li>Single lucky samples can beat it</li><li>Block or arithmetic coding closes integer gaps</li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why surprise is <code>-log2 p</code>, how entropy averages it, what perplexity <code>2^H</code> tells you, and why <code>H(X)</code> is the floor on average code length. Sentence five names a case where a per-symbol code cannot reach that floor.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+  <h2>How to reason about this</h2>
+  <div class="callout callout-note">
+    <p class="callout-title">Expert Check</p>
+    <p>
+      For any source, read off three linked numbers at once: the surprise of a specific outcome, the entropy <code>H(X)</code> as expected surprise, and the perplexity <code>2^H</code> as the effective branching factor. <code>H</code> is the average-bits-per-symbol floor that no lossless code beats.
+    </p>
+  </div>
+  <div class="callout callout-tip">
+    <p class="callout-title">Study Move</p>
+    <p>
+      Keep one worked distribution like <code>0.5, 0.25, 0.25</code> in your head and recompute its surprise per symbol, its entropy, and its perplexity from memory each day. Once all three fall out fast, perturb one probability and predict which number moves most before checking.
+    </p>
+  </div>
+  <h3>Check your understanding</h3>
+  <ul>
+    <li>Why does a near-certain source have entropy close to zero?</li>
+    <li>What distribution maximizes entropy for a fixed number of outcomes, and why?</li>
+    <li>How does the achievable average code length move as the distribution sharpens?</li>
+  </ul>
+  <h3>Show you understand</h3>
+  <p>
+    Pick a 4-outcome distribution, compute its entropy and perplexity by hand, then change one probability and state which quantity moves most. Include the log base and an operational reading of the result.
+  </p>
+</section>
+
+<section class="build-project" data-build-project>
+  <h2>Build it yourself</h2>
+  <p class="project-goal">Build a small entropy meter and use it to rank real sources by how predictable they are.</p>
+  <ol>
+    <li>Pick two sources you can sample, for example the last 40 songs you played and the last 40 characters you typed. Count how often each distinct item appears to get its probability <code>p(x)</code>.</li>
+    <li>Compute <code>H(X) = -Σ p(x) log2 p(x)</code> for each source, by hand for a few outcomes or with a three-line script.</li>
+    <li>Predict which source a compressor shrinks more, then check: save each as a text file and zip it. The lower-entropy source should compress better.</li>
+    <li>Sanity-check the meter against the anchors: a one-item source must read 0 bits, and a uniform source over <code>k</code> items must read <code>log2 k</code>.</li>
+  </ol>
+  <p class="project-check"><strong>You have it when</strong> your meter returns 0 for a one-item source, <code>log2 4 = 2</code> bits for four equally likely items, and ranks your two real sources in the order their zipped sizes confirm.</p>
+  <p class="project-stretch"><strong>Push further:</strong> compute perplexity <code>2^H</code> for each source and compare it to the per-token perplexity a language model reports on text.</p>
+  <div class="self-check">
+    <h3>Self-check</h3>
+    <table class="rubric">
+      <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+      <tbody>
+        <tr><td>Source samples</td><td>Two real sources are counted into explicit probability tables.</td></tr>
+        <tr><td>Entropy meter</td><td>The script or hand table computes <code>-sum p log2 p</code> for every nonzero item.</td></tr>
+        <tr><td>Compression check</td><td>The lower-entropy source also gives the smaller zipped file.</td></tr>
+        <tr><td>Calibration</td><td>Zero and uniform-source anchors return the expected bit values.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+    <p><strong>Weak answer:</strong> "Songs feel random, so their entropy is high."</p>
+    <p><strong>Repair:</strong> If the rank or anchors fail, inspect the probability sums and recompute the zip comparison on equal-length samples.</p>
+  </div>
+</section>
+
+<section class="module-check-pack">
+  <h2>Module check</h2>
+  <p>Each question targets the reasoning behind surprise, entropy, perplexity, and the code-length bound.</p>
+  <div class="quiz" data-quiz-id="01-entropy-q1">
+    <p class="quiz-q">Why does surprise use a logarithm, <code>-log2 p(x)</code>, instead of just <code>1/p(x)</code>?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Because <code>1/p</code> can exceed 1, and surprise must always stay below one bit.</li>
+      <li data-correct="true">Because the surprise of two independent outcomes should add, and <code>log</code> turns the multiplied probabilities into a sum.</li>
+      <li data-correct="false">Because the logarithm guarantees entropy is always larger than perplexity.</li>
+    </ul>
+    <div class="quiz-explain">Independent events multiply probabilities, so only a log makes their information contents add, matching the bit count of separate questions.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="01-entropy-q2">
+    <p class="quiz-q">A source over 8 symbols is reported to have perplexity 8. What does that tell you about its distribution?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">One symbol dominates, so the source is nearly deterministic.</li>
+      <li data-correct="true">All 8 symbols are equally likely, since perplexity equals the symbol count only at the uniform maximum.</li>
+      <li data-correct="false">The distribution is unknowable from perplexity alone.</li>
+    </ul>
+    <div class="quiz-explain">For 8 outcomes, entropy maxes at <code>log2 8 = 3</code> bits only when uniform, and <code>2^3 = 8</code>, so perplexity 8 forces the uniform distribution.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="01-entropy-q3">
+    <p class="quiz-q">You shift a source from <code>0.25, 0.25, 0.25, 0.25</code> toward <code>0.97, 0.01, 0.01, 0.01</code>. What happens to entropy and the achievable average code length?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">Both drop sharply, because a more predictable source needs fewer bits per symbol on average.</li>
+      <li data-correct="false">Entropy rises while code length falls, since skew adds information.</li>
+      <li data-correct="false">Neither changes, because there are still four possible outcomes.</li>
+    </ul>
+    <div class="quiz-explain">Entropy is the floor on average code length, and concentrating probability mass lowers entropy, so fewer bits per symbol become achievable.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="01-entropy-q4">
+    <p class="quiz-q">A friend compresses one specific 100-symbol sample below its source entropy and claims they beat the entropy bound. Why is this not a contradiction?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Entropy only bounds the surprise of the single most likely symbol, not whole samples.</li>
+      <li data-correct="true">The bound is on the expected length over the source distribution; a single lucky sample can be shorter, but the average over all samples cannot beat <code>H</code>.</li>
+      <li data-correct="false">Compression always violates the entropy bound, which is just a loose heuristic.</li>
+    </ul>
+    <div class="quiz-explain">Entropy lower-bounds the average code length across the distribution, so individual favorable samples beating it is consistent.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="01-entropy-q5">
+    <p class="quiz-q">For a biased coin with <code>p = 0.9, 0.1</code>, entropy is about 0.47 bits. What does the value 0.47 mean operationally?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">Roughly 0.47 bits per flip is the best achievable average code length when coding long sequences of flips.</li>
+      <li data-correct="false">Each individual flip can be stored in exactly 0.47 bits with a simple per-flip code.</li>
+      <li data-correct="false">The coin produces 0.47 distinct outcomes, fewer than the two faces it has.</li>
+    </ul>
+    <div class="quiz-explain">A per-flip code needs a whole bit, but block or arithmetic coding of long runs approaches the 0.47-bit-per-symbol entropy on average.</div>
+  </div>
+</section>

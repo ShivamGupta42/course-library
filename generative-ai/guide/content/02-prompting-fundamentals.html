@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="02-prompting-fundamentals">
+  <h1 id="main-heading">Prompting Fundamentals</h1>
+  <p class="lede">A prompt is a specification you hand to a model: the instruction that names the task, the examples that pin down the shape of a correct answer, and the structure that separates fixed rules from the input that changes each call. Write it like a function contract and the model returns the output you can score, not the output you have to guess about.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A prompt carries three parts into one request: the instruction that states what to do, the few-shot examples that show one or two solved cases, and the structure that marks where the rules end and the variable input begins. The model reads all of it as one text and continues from where it stops.</p>
+    <p data-example>Ask a model to classify a support email as "billing", "bug", or "other". The bare instruction "Classify this email" with the text "I was charged twice this month" returns "billing" but sometimes adds a paragraph of apology. Add two worked examples before the input, each ending with a single label on its own line, and the model returns "billing" alone. The output drops from 60 tokens to 1 token, and the cost per call falls with it.</p>
+    <p data-metaphor>The prompt is the request payload an API endpoint receives. The instruction is the route handler that defines the operation, the few-shot examples are the schema that fixes the response shape, and the system prompt is the middleware that runs before every request and sets the defaults. Change the middleware and every downstream response shifts.</p>
+    <p data-test>Take a prompt that works and delete the two examples, keeping the instruction. Run the same ten inputs and read the outputs. The label format drifts, extra prose appears, and the share of correctly formatted answers drops, which shows the examples were carrying the format contract the instruction left unstated.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/02-prompting-fundamentals.png" alt="A pipeline showing a system prompt and instruction feeding into few-shot examples, then the variable input, then the model, then a scored output">
+    <figcaption>A prompt as a pipeline: the system prompt and instruction set the task, few-shot examples fix the output shape, the input slot carries the case to solve, and the model emits an output you score against named criteria.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Why does one summary instruction produce different shapes?</p>
+      <ul class="card-points">
+        <li>Outputs drift to three sentences or "Sure, here is"</li>
+        <li>Fix shape without per-reply parsers</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Prompts remove degrees of freedom from continuation.</p>
+      <ul class="card-points">
+        <li>Instruction names task; example shows answer</li>
+        <li>Structure separates fixed prompt from new input</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Specification lives in system, instruction, examples, delimiter.</p>
+      <ul class="card-points">
+        <li>Order: system, instruction, examples, input slot</li>
+        <li>Weights stay fixed; prompt carries spec</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Model output conditions on instruction, examples, and input.</p>
+      <ul class="card-points">
+        <li>Call: <code>output = model(system, instruction + examples + input)</code></li>
+        <li>Few-shot <code>(x_k, y_k)</code>; score <code>s = eval(output, criteria)</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">One-word sentiment prompt with two examples.</p>
+      <ul class="card-points">
+        <li>"It was fine, nothing special" returns one-line "neutral"</li>
+        <li>Without examples: "It seems neutral, leaning slightly positive"</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Extra prompt tokens can lower cost-adjusted quality.</p>
+      <ul class="card-points">
+        <li>Third and fourth examples add cost, not score</li>
+        <li>Contradictory system prompt creates competing specs</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how an instruction names the task, how a few-shot example fixes the output shape the instruction leaves open, and how a system prompt sets defaults for every call. Sentence four names the score that makes two prompts comparable on the same inputs. Sentence five names a case where adding examples stops helping, such as a fixed format where more examples only add cost.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Before you tune wording, write the instruction, the examples, and the output format as three separate pieces, then name the criteria you will score against.</p>
+        <p><strong>Representation:</strong> Lay out the prompt as system prompt, instruction, examples, and input slot, with a visible delimiter between the fixed prompt and the variable input.</p>
+        <p><strong>Evidence check:</strong> Run the prompt on a held-out set of inputs and read the score against named criteria, confirming the change you made raised the score rather than just the first output you eyeballed.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: write a bare instruction and score it, add two examples and re-score on the same inputs, then strip one part and watch which score drops.</p>
+        <p><strong>Show you understand:</strong> You can take a flaky prompt, name which part is missing from the instruction, examples, or structure, and predict which output property changes when you add it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: instruction, few-shot example, and system prompt. Read them as a chain. State the task in the instruction, fix the output shape with examples, then set session-wide defaults in the system prompt, and score the whole prompt against named criteria.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>instruction</td><td>Name the task and the exact output format in one or two sentences, such as "Return one label on its own line."</td><td>Confirm a reader who knows nothing about the input could produce a correctly shaped answer from the instruction alone.</td></tr>
+<tr><td>few-shot example</td><td>Place one or two solved input-output pairs before the real input so the model imitates a finished answer.</td><td>Check that each example ends in the exact format you want and that the examples cover the classes the model confuses.</td></tr>
+<tr><td>system prompt</td><td>Set the role, tone, and hard constraints that apply to every call in the session, separate from the per-call instruction.</td><td>Verify the system prompt does not contradict the instruction, since the model has to resolve two specifications when they conflict.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You run a script that tags incoming customer reviews as "praise", "complaint", or "question" and writes the tag to a spreadsheet. The first version sends "Tag this review" and the model sometimes returns "This is a complaint about shipping," which breaks the downstream parser that expects one word. You add a system prompt fixing the role, two examples ending in a single tag, and an instruction that says "Reply with one word only." The parser stops failing, the average response drops from 40 tokens to 1, and the per-review cost falls enough that the nightly batch runs under budget.</p>
+    <p data-boundary>A prompt specification controls the output only when the task fits in the model's context and the criteria are stable. If the reviews start arriving in three languages the two English examples no longer fix the format, and a single eyeballed output stops being evidence, so reading one good reply as proof the prompt works misleads. Re-score on a held-out set that includes the new cases before trusting the prompt.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> You want a model to extract the order number from a support message and return it alone. Messages vary in wording, and a downstream system reads only the digits. Walk this case to make the instruction, examples, and output format concrete before tuning.</p>
+      <ol>
+        <li>Write the instruction: "Return only the order number as digits, or NONE if the message has no order number."</li>
+        <li>Add two examples: "My order 48213 is late" gives "48213" and "Where is my package?" gives "NONE".</li>
+        <li>Run three real inputs through the prompt and read each output against the format criterion: digits only or NONE.</li>
+        <li>Score the three outputs, then remove the NONE example and rerun to see which input now returns a sentence instead of NONE.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap reads one good output as proof the prompt works. You run the prompt once, the reply looks right, and you ship it. The next ten inputs drift in format because the single output never tested the cases the instruction left open.</p>
+    <p><strong>Correction move:</strong> Run the prompt on a held-out set of inputs and score every output against named criteria. If even one output fails the format or the label, the prompt has a gap, and the failing input names the example or instruction clause you still need to add.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a few-shot example from memory and explain which property of the output it fixes that the instruction alone leaves open.</li>
+      <li>Explain why a longer system prompt can lower output quality even when every sentence in it is true.</li>
+      <li>State what happens to cost-adjusted quality when a fourth example raises the score by one point but doubles the prompt's token count.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Take a bare instruction, add two examples and a system prompt, and show the before-and-after score on the same five inputs.</li>
+      <li><strong>Conceptual:</strong> Explain to a teammate why the examples, not the instruction, were carrying the output format, using one prompt as evidence.</li>
+      <li><strong>Transfer:</strong> Original case: English support messages return only the order number. Changed case: the same messages arrive in Spanish and Hindi. Invariant: the downstream parser still accepts digits only. Broken assumption: two English examples cover the input distribution.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page prompt spec for a task from your own work. State the instruction and output format, write two examples that end in the exact shape you want, set a system prompt with the role and constraints, then run it on five inputs and report the score against named criteria. A strong artifact lets a reader rerun your five inputs and reproduce your score.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a working classifier prompt with an eval that scores its outputs against named criteria, then prove the examples raise the score.</p>
+    <ol>
+      <li>Pick a small labeling task with three or four classes, such as tagging messages as billing, bug, feature, or other. Collect ten inputs with known correct labels as your eval set.</li>
+      <li>Write a bare instruction with the output format, run it on the ten inputs, and score each output against two criteria: correct label and correct format (one word, on its own line).</li>
+      <li>Add a system prompt that fixes the role and two few-shot examples covering the classes the model confused, then rerun the same ten inputs and re-score.</li>
+      <li>Sanity-check a bound: count the prompt tokens before and after adding the examples, and confirm the score gain justifies the added cost per call.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your eval scores the example-equipped prompt higher than the bare instruction on the same ten inputs, with every output passing the format criterion, and your token count gives a sane cost bound for the gain.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a fifth ambiguous class and find the point where a new example stops raising the score and only adds tokens, then report that break-even as a rule for this task.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Task and labels</td><td>The classifier has 3 or 4 named classes and ten inputs with known gold labels.</td></tr>
+          <tr><td>Format control</td><td>The bare and example prompts both demand one label on its own line and the parser checks it.</td></tr>
+          <tr><td>Example targeting</td><td>The few-shot examples cover labels or edge cases the bare prompt confused.</td></tr>
+          <tr><td>Cost-adjusted gain</td><td>The rerun uses the same ten inputs and reports both score change and added prompt tokens.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "I added examples and the first email classified correctly."</p>
+      <p><strong>Repair:</strong> If the score gain is not comparable, rerun both prompts on the identical ten inputs and rebuild the before/after table.</p>
+    </div>
+  </section>
+</article>

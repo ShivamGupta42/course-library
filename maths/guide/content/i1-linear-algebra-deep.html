@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="i1-linear-algebra-deep">
+  <h1>Linear Algebra Deep Dive</h1>
+  <p class="lede">This module teaches you to work with vector spaces, rank, spectral structure, and projections as one toolkit. You will read a matrix as a map, measure how much it collapses with rank, split any vector into a part the matrix sees and a part it ignores with projection, and read its stretch directions with eigenvalues.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A matrix <code>A</code> is a map that sends each input vector to an output vector. Its <span class="term" data-term="rank">rank</span> counts the independent directions that survive the map. Its eigenvectors mark the directions <code>A</code> only stretches, by a factor called the eigenvalue. A projection drops a vector onto a subspace and keeps the closest point.</p>
+    <p data-example>Three roommates split rent, groceries, and utilities. Write each month as a row of three numbers and stack three months into a 3x3 matrix. If one month equals two others added together, the rows are dependent and the rank is 2, so the three months really carry only two independent spending patterns.</p>
+    <p data-metaphor>A matrix acts like a stage light hitting an object. Eigenvectors are the directions whose shadow points the same way as the object, only longer or shorter by the eigenvalue. Rank is the number of dimensions the shadow still spreads across; a rank drop means the light flattened one dimension to nothing.</p>
+    <p data-test>Take a 2x2 matrix with rank 2 and overwrite its second row with a copy of the first. Predict the rank before computing: the rows now point the same direction, the determinant goes to zero, and the rank falls to 1, so the map collapses the plane onto a line.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i1-linear-algebra-deep.png" alt="A matrix mapping input vectors to outputs, with two eigenvector directions stretched by their eigenvalues, a rank label counting surviving directions, and a vector split into a projection onto a subspace plus an orthogonal remainder">
+    <figcaption>A matrix as a map: eigenvectors mark the stretch directions scaled by eigenvalues, rank counts the surviving directions, and a projection splits a vector into a part inside the subspace and an orthogonal remainder.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Do three spending rows hold three independent patterns?</p>
+      <ul class="card-points">
+        <li>Independent count decides unique shares</li>
+        <li>Fewer patterns leave a free direction</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">A matrix preserves or loses output directions</p>
+      <ul class="card-points">
+        <li>Some inputs return scaled, same-direction outputs</li>
+        <li>Independent outputs measure information kept</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Rank counts pivots of the linear map <code>A</code></p>
+      <ul class="card-points">
+        <li>Orthogonality means inner product <code>&lt;u,v&gt;=0</code></li>
+        <li>Split vectors into subspace and perpendicular pieces</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead"><code>Av=&lambda;v</code> finds directions only scaled by <code>A</code></p>
+      <ul class="card-points">
+        <li>Solve <code>det(A-&lambda;I)=0</code>, then <code>(A-&lambda;I)v=0</code></li>
+        <li>Diagonalization formula <code>A=PDP&#8315;&sup1;</code> reveals powers</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead"><code>[[2,0],[0,3]]</code> stretches axes by <code>2</code> and <code>3</code></p>
+      <ul class="card-points">
+        <li>Rank is <code>2</code>; both axes survive</li>
+        <li>Determinant <code>6</code> gives area scaling</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Matrix <code>[[2,1],[0,2]]</code> has too few eigenvectors</p>
+      <ul class="card-points">
+        <li>Single eigenvalue <code>2</code>; one eigenvector direction</li>
+        <li><code>A=PDP&#8315;&sup1;</code> fails; Jordan form handles it</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain Linear Algebra Deep Dive using rank, orthogonality, and diagonalization. Say what rank counts, how an inner product defines orthogonality and projection, and what <code>A v = &lambda; v</code> picks out. Sentence five names a matrix that has no eigenbasis and states why diagonalization fails there.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Read a matrix as a map, then check three linked facts at once: its rank as the count of surviving directions, its eigenvalues as the stretch factors solving <code>det(A - &lambda; I) = 0</code>, and whether the eigenvectors form a basis that lets <code>A = P D P&#8315;&sup1;</code>.</p>
+        <p><strong>Representation:</strong> Write the matrix, its row-reduced form, its characteristic polynomial, and its eigenpairs side by side before you trust an answer.</p>
+        <p><strong>Evidence check:</strong> Confirm rank equals the pivot count, eigenvalues multiply to the determinant, and each claimed eigenvector satisfies <code>A v = &lambda; v</code>.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Keep one 2x2 matrix in your head and recompute its rank, determinant, eigenvalues, and eigenvectors from memory each day. Once they fall out fast, change one entry and predict which quantity moves before you check.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh matrix, find its eigenpairs, and decide whether it diagonalizes without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are rank, orthogonality, and diagonalization. Learn them as a connected system: a definition, a way to represent it, a calculation, and an evidence check.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>rank</td><td>Row-reduce a matrix and count pivots to find how many independent directions the map keeps.</td><td>Rank equals the pivot count and the dimension of the column space; a zero determinant on a square matrix forces rank below full.</td></tr>
+<tr><td>orthogonality</td><td>Use the inner product <code>&lt;u,v&gt; = 0</code> to test perpendicularity and split a vector into a projection plus an orthogonal remainder.</td><td>The projection onto a subspace leaves a remainder orthogonal to every basis vector of that subspace.</td></tr>
+<tr><td>diagonalization</td><td>Solve <code>A v = &lambda; v</code> for eigenpairs and write <code>A = P D P&#8315;&sup1;</code> when the eigenvectors form a basis.</td><td>Diagonalization holds only when independent eigenvectors span the space; a defective matrix has too few and fails.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A study group rates five courses on difficulty, workload, and interest, making a 5x3 ratings matrix. Diagonalizing the related covariance matrix gives eigenvectors that point along the main axes of disagreement, so the top eigenvalue names the single rating pattern that explains most of the spread. This is the principal component the group argues about most.</p>
+    <p data-boundary>A near-zero eigenvalue does not mean rank zero. A 3x3 matrix with eigenvalues 5, 4, and 0.001 still has rank 3 and inverts, but it inverts badly: small input errors blow up because one direction barely survives. Reading a tiny eigenvalue as a true rank drop misjudges when a system is solvable.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Three roommates log spending as rows of a matrix, and you want to know whether the three months hold three independent patterns. Use this small case to make rank, orthogonality, and diagonalization visible before solving.</p>
+      <ol>
+        <li>Write the months as rows: <code>[100,50,30]</code>, <code>[200,100,60]</code>, <code>[60,40,20]</code>. Notice the second row is twice the first.</li>
+        <li>Row-reduce. The second row zeros out against the first, leaving two pivots, so the rank is 2 and one month carried no new pattern.</li>
+        <li>Predict the determinant before computing: dependent rows force <code>det = 0</code>, so the matrix has no inverse and the spending system has a free direction.</li>
+        <li>Check against the eigenvalue picture: a singular matrix has 0 as an eigenvalue, and the eigenvector for 0 names the direction the map crushes to nothing.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating rank as a count of rows or columns rather than a count of independent directions. A 3x3 matrix can have rank 1 when all rows are multiples of one vector.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong rank first, then row-reduce and count pivots. The pivot count, not the matrix size, sets the rank and exposes the dependent rows.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define rank from memory and explain why duplicate rows lower it.</li>
+      <li>Explain how orthogonality lets you split a vector into a projection and a remainder, and why the remainder is perpendicular to the subspace.</li>
+      <li>Describe a matrix where diagonalization fails and say what makes it defective.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Find the eigenvalues and eigenvectors of <code>[[4,1],[2,3]]</code> and verify each pair satisfies <code>A v = &lambda; v</code>.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why a singular matrix must have 0 as an eigenvalue, using the link between determinant and the product of eigenvalues.</li>
+      <li><strong>Transfer:</strong> Take a diagonalizable matrix, change one entry to make a row a multiple of another, and explain which eigenvalue moves to 0 and why the rank drops.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Linear Algebra Deep Dive with four parts: the rank definition with a worked pivot count, a projection split of one vector, a diagonalized 2x2 matrix, and a defective matrix that resists diagonalization. A strong artifact makes rank, orthogonality, and diagonalization operational in your own work rather than naming them.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a small linear-algebra probe that reads any 2x2 or 3x3 matrix you feed it and reports its rank, determinant, eigenvalues, and whether it diagonalizes.</p>
+    <ol>
+      <li>Gather real inputs: turn three weeks of your own spending or step counts into rows of a matrix.</li>
+      <li>Apply the tool: row-reduce to get the rank, compute the determinant, then solve <code>det(A - &lambda; I) = 0</code> for the eigenvalues and <code>(A - &lambda; I) v = 0</code> for each eigenvector.</li>
+      <li>Predict then check: before computing, guess whether your data rows are independent, then confirm the rank and the determinant match your guess.</li>
+      <li>Sanity-check against a limiting case: feed in a matrix whose second row copies the first, confirm the determinant reads 0, the rank reads 1, and 0 appears as an eigenvalue.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your probe returns rank 2 and a nonzero determinant for independent rows, returns rank 1 with a zero determinant and a zero eigenvalue for duplicated rows, and recovers eigenvalues 2 and 3 from <code>[[2,0],[0,3]]</code>.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a check that flags defective matrices like <code>[[2,1],[0,2]]</code>, where the eigenvalues repeat but the eigenvectors fail to span, so diagonalization breaks.</p>
+    <div class="self-check">
+        <h3>Self-check</h3>
+        <table class="rubric">
+          <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+          <tbody>
+            <tr><td>Core diagnostics reported</td><td>The probe returns rank, determinant, eigenvalues, and a diagonalization verdict for each matrix.</td></tr>
+            <tr><td>Independence explained</td><td>Rank is tied to independent row or column directions, not to matrix size alone.</td></tr>
+            <tr><td>Eigenbasis checked</td><td>Diagonalization is accepted only when enough independent eigenvectors form a basis.</td></tr>
+            <tr><td>Conditioning noted</td><td>Tiny nonzero eigenvalues are marked as invertible but numerically fragile.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Pass:</strong> 3 of 4 rows met, including the eigenbasis row.</p>
+        <p><strong>Weak answer:</strong> "It is 3x3, so its rank is 3 and it diagonalizes."</p>
+        <p><strong>Repair:</strong> If the eigenbasis row fails, compute eigenvector directions and count independent ones before claiming diagonalization.</p>
+      </div>
+  </section>
+</article>

@@ -1,0 +1,254 @@
+<header class="module-header">
+  <p class="module-eyebrow">Intermediate 3</p>
+  <h1 id="main-heading">Channel Coding Theorem Intuition</h1>
+  <p class="module-lede">
+    Shannon's channel coding theorem explains why reliable communication below
+    capacity is possible and why rates above capacity fail.
+  </p>
+</header>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Plot decoding-error probability against transmission rate, with capacity <code>C</code> marking a fixed wall. As block length grows, the error curve drops toward zero for every rate left of the wall and stays pinned above zero for every rate to its right.</p>
+    <p data-example>You give each of 200 club members a multi-digit check-in code for a scanner that sometimes misreads a digit. Spread the codes far apart and one misread still points to a single member. Pack in too many codes and two members start sharing the same misread, so the scanner can no longer tell them apart.</p>
+    <p data-metaphor>Each codeword is a tent pitched in sequence space, and noise inflates a fog around it. Below capacity you can pitch roughly <code>2^(nR)</code> tents whose fogs barely touch, so the decoder reads the fog and names the right tent. Above capacity the fogs merge and the decoder guesses.</p>
+    <p data-test>Raise the flip probability <code>p</code> on the channel while holding the rate <code>R</code> fixed. Capacity <code>C</code> falls, the wall slides left past your rate, and the error probability stops heading to zero.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i3-channel-coding.png" alt="A curve of decoding-error probability against transmission rate, collapsing to zero left of the capacity wall C and staying bounded above zero to its right as block length grows">
+    <figcaption>Decoding-error probability against rate: as block length grows it collapses to zero for any rate below capacity <code>C</code> and stays bounded above zero for any rate beyond it.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Random codebooks</h2>
+  <p>
+    The proof chooses many long codewords at random. With high probability,
+    those codewords are separated enough that the noisy output still lands in
+    the right typical region when the rate is below capacity.
+  </p>
+  <p>
+    A rate <code>R</code> code has about <code>2^(nR)</code> messages for block
+    length <code>n</code>. The noise creates a cloud of likely received
+    sequences around each codeword. Below capacity, those clouds can be made to
+    overlap with vanishing probability. Above capacity, there are too many
+    messages to keep the clouds separated.
+  </p>
+</section>
+
+<section>
+  <h2>Typical decoding</h2>
+  <p>
+    The receiver looks for the codeword jointly typical with the received
+    sequence. Below capacity, the true codeword is typical with the output and
+    wrong codewords are unlikely to be plausible.
+  </p>
+  <p>
+    The decoder does not need the received sequence to equal the sent codeword.
+    It needs the received sequence to look statistically compatible with exactly
+    one codeword. This is the conceptual jump from "remove every error" to
+    "recover the message reliably."
+  </p>
+</section>
+
+<section>
+  <h2>Capacity check</h2>
+  <div class="lab">
+    <p class="lab-title">Lab I3.1 - Rate budget for a binary symmetric channel <span class="tag tag-lab">Browser lab</span></p>
+    <p class="objective">Use the capacity result as the ceiling for reliable rate.</p>
+    <div class="channel-lab" data-p="0.12"></div>
+  </div>
+  <div class="quiz" data-quiz-id="i3-capacity">
+    <p class="quiz-q">What changes when you communicate above capacity?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">A clever code can always remove all errors.</li>
+      <li data-correct="true">Reliable decoding is impossible in the Shannon limit.</li>
+      <li data-correct="false">The channel stops being noisy.</li>
+    </ul>
+    <div class="quiz-explain">Capacity is the fundamental reliable-rate boundary for the channel model.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Worked rate budget</h2>
+  <p>
+    Suppose a binary symmetric channel has <code>p=0.1</code>. Its capacity is
+    roughly <code>1 - h2(0.1) = 0.531</code> bits per channel use. A code that
+    sends 100 message bits using 300 channel uses has rate <code>1/3</code>,
+    which is below capacity. A code that sends 100 message bits using 150 channel
+    uses has rate <code>2/3</code>, which is above capacity for this channel.
+  </p>
+  <pre><code>below capacity: R = 100 / 300 = 0.333
+above capacity: R = 100 / 150 = 0.667
+capacity at p=0.1: C ~= 0.531</code></pre>
+</section>
+
+<section>
+  <h2>Exercises</h2>
+  <ol>
+    <li>Use the lab to find the largest flip probability that still supports rate <code>0.5</code>.</li>
+    <li>Explain why repetition codes are easy to understand but inefficient at moderate noise.</li>
+    <li>Write the difference between detecting an error and decoding the original message.</li>
+  </ol>
+</section>
+
+
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A registrar assigns student ID numbers that a noisy scanner sometimes misreads. Choosing IDs spaced far enough apart means a single misread digit still resolves to exactly one student. That spacing is the redundancy a channel code buys you below capacity, and the number of IDs you can hand out while staying recoverable is what capacity measures.</p>
+    <p data-boundary>The clean below-or-above-capacity story assumes long block lengths and a fixed, memoryless channel. With short ID strings, feedback, or a scanner whose error rate drifts through the day, the sharp wall softens into a tradeoff and the theorem's guarantee no longer holds as stated.</p>
+  </section>
+
+<section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How do long noisy messages recover nearly perfectly?</p>
+      <ul class="card-points"><li>Phone calls, hard drives, deep-space probes</li><li>Reliability stops past a rate threshold</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Keep noisy output clouds from overlapping</p>
+      <ul class="card-points"><li>Messages are widely separated codewords</li><li>Reliability is not preventing every bit flip</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Capacity controls whether length-<code>n</code> noise clouds separate</p>
+      <ul class="card-points"><li>Use about <code>2^(nR)</code> codewords</li><li>Mutual information controls separability as <code>n</code> grows</li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Capacity is max mutual information over input distributions</p>
+      <ul class="card-points"><li><code>R &lt; C</code> gives errors approaching zero</li><li>Binary symmetric channel: <code>C = 1 - h2(p)</code></li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">At <code>p=0.1</code>, capacity is about 0.531 bits/use</p>
+      <ul class="card-points"><li>Rate 1/3 can become reliable</li><li>Rate 2/3 cannot cross 0.531 safely</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Finite blocks and drifting channels break the threshold</p>
+      <ul class="card-points"><li>Short <code>n</code> leaves overlapping clouds</li><li>Memory or drift ruins single-number <code>C</code></li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why a rate below capacity C admits codes whose error probability approaches zero. Name the random-codebook argument, the roughly 2^(nR) messages, and joint-typicality decoding. State what capacity C means operationally as the largest reliable rate. Then explain why rates above C cannot be made reliable. Sentence five must say what assumption (large block length n, a fixed memoryless channel) the guarantee depends on and when it fails.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+  <h2>How to reason about this</h2>
+  <div class="callout callout-note">
+    <p class="callout-title">Expert Check</p>
+    <p>
+      Can you state capacity C as the supremum of rates R for which the error probability can be driven to zero, and explain why
+      the random-codebook proof shows existence without exhibiting a single explicit good code? Then name one condition (short block
+      length, or a channel with memory) under which the sharp below-or-above-C verdict stops holding.
+    </p>
+  </div>
+  <div class="callout callout-tip">
+    <p class="callout-title">Study Move</p>
+    <p>
+      Build a rate-versus-capacity table for the binary symmetric channel: pick three flip probabilities p, compute C = 1 - h2(p)
+      for each, then for a fixed block length decide which of two candidate rates is achievable. Redo it tomorrow with the noise
+      pushed higher and watch which rates cross from achievable to impossible.
+    </p>
+  </div>
+  <h3>Check your understanding</h3>
+  <ul>
+    <li>Why does a rate below capacity let the codeword clouds stay separable as block length grows?</li>
+    <li>What quantity does capacity <code>C = max I(X;Y)</code> maximize, and over what?</li>
+    <li>How does the achievable-rate ceiling move when the channel's flip probability <code>p</code> rises?</li>
+  </ul>
+  <h3>Show you understand</h3>
+  <p>
+    Take a binary symmetric channel, compute its capacity <code>C = 1 - h2(p)</code> for one value of <code>p</code>, and name one rate that is achievable and one that is not. State the log base, the assumption of large block length, and what capacity means operationally as the largest reliable rate.
+  </p>
+</section>
+
+<section class="build-project" data-build-project>
+  <h2>Build it yourself</h2>
+  <p class="project-goal">Build a binary symmetric channel simulator and watch a repetition code cross from reliable to unreliable as you push its rate past capacity.</p>
+  <ol>
+    <li>Pick a flip probability you can measure, for example flip a real coin to corrupt bits, or set <code>p = 0.1</code> in a short script that flips each transmitted bit with probability <code>p</code>. Send a long random message through it and count the raw bit-error rate to confirm it matches <code>p</code>.</li>
+    <li>Encode each message bit with a length-<code>m</code> repetition code, so rate <code>R = 1/m</code>, send all bits through your channel, and decode each block by majority vote. Compute capacity <code>C = 1 - h2(p)</code> for your chosen <code>p</code> using <code>h2(p) = -p log2 p - (1-p) log2 (1-p)</code>.</li>
+    <li>Predict the decoded error rate as you raise <code>m</code> from 1 to 9, then run it and plot decoded-error against rate <code>R</code>. The error should fall toward zero only while <code>R</code> stays below <code>C</code>.</li>
+    <li>Sanity-check against the capacity wall: at <code>p = 0.1</code>, <code>C = 0.531</code>, so rate <code>1/3 = 0.333</code> sits below the wall and rate <code>1/2 = 0.5</code> sits just under it, while a hypothetical rate above <code>0.531</code> must leave a stubborn error floor no <code>m</code> removes.</li>
+  </ol>
+  <p class="project-check"><strong>You have it when</strong> your simulator drives the decoded error rate down as you lower <code>R</code> below <code>C = 1 - h2(p)</code>, and your measured raw bit-error rate matches the <code>p</code> you set.</p>
+  <p class="project-stretch"><strong>Push further:</strong> replace majority-vote repetition with a Hamming(7,4) code at rate <code>4/7 = 0.571</code> and check that it beats repetition at the same noise, since repetition wastes the capacity headroom that a smarter code claims.</p>
+  <div class="self-check">
+    <h3>Self-check</h3>
+    <table class="rubric">
+      <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+      <tbody>
+        <tr><td>BSC validation</td><td>The raw bit-error rate matches the chosen flip probability <code>p</code>.</td></tr>
+        <tr><td>Rate calculation</td><td>Each repetition length is converted to <code>R=1/m</code>.</td></tr>
+        <tr><td>Capacity comparison</td><td>Decoded-error trends are read against <code>C=1-h2(p)</code>.</td></tr>
+        <tr><td>Code contrast</td><td>The Hamming or smarter-code comparison is made at a stated rate.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+    <p><strong>Weak answer:</strong> "Longer repetition made the channel reliable."</p>
+    <p><strong>Repair:</strong> If the capacity row fails, recompute <code>R</code> and <code>C</code> on the same plot before comparing code families.</p>
+  </div>
+</section>
+
+<section class="module-check-pack">
+  <h2>Module check</h2>
+  <p>These questions probe why the capacity boundary holds and what it means operationally.</p>
+  <div class="quiz" data-quiz-id="i3-channel-coding-q1">
+    <p class="quiz-q">On a binary symmetric channel with p=0.1 (capacity C ~= 0.531), why can a rate-1/3 code achieve vanishing error probability while a rate-2/3 code cannot?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Rate 1/3 uses fewer channel uses, so less noise enters the system overall.</li>
+      <li data-correct="true">1/3 is below C so codeword "clouds" can be kept nearly disjoint as n grows, while 2/3 exceeds C, forcing the clouds to overlap.</li>
+      <li data-correct="false">A rate-2/3 code has shorter codewords, which the decoder cannot read at all.</li>
+    </ul>
+    <div class="quiz-explain">The capacity C separates rates whose noise clouds can be made disjoint from those that cannot, independent of how clever the code is.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i3-channel-coding-q2">
+    <p class="quiz-q">Joint-typicality decoding outputs the codeword statistically compatible with the received sequence rather than the one that matches it bit-for-bit. What does this buy?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">It lets the receiver correct every individual bit flip before reading the message.</li>
+      <li data-correct="true">It recovers the intended message reliably even though the received sequence almost never equals the sent codeword.</li>
+      <li data-correct="false">It removes the need for any redundancy in the codebook.</li>
+    </ul>
+    <div class="quiz-explain">Reliable communication asks for the right message back, not an error-free channel, so "looks compatible with one codeword" is enough.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i3-channel-coding-q3">
+    <p class="quiz-q">The achievability proof picks the entire codebook of about 2^(nR) codewords at random. Why is choosing codewords randomly a sensible move rather than a desperate one?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Random codewords are guaranteed to be the unique optimal code for the channel.</li>
+      <li data-correct="true">If the average error over random codebooks is small, at least one specific codebook must do at least as well, proving good codes exist.</li>
+      <li data-correct="false">Randomness makes the noise cancel out so the channel behaves noiselessly.</li>
+    </ul>
+    <div class="quiz-explain">Averaging over random codebooks bounds the expected error, and a member no worse than the average must exist.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i3-channel-coding-q4">
+    <p class="quiz-q">If you raise the flip probability p on the binary symmetric channel, what happens to the set of achievable rates?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">The achievable set is unchanged, since capacity depends only on block length n.</li>
+      <li data-correct="true">Capacity C = 1 - h2(p) shrinks, so some rates that were below C now exceed it and become unachievable.</li>
+      <li data-correct="false">Capacity rises because more noise gives the decoder more information to work with.</li>
+    </ul>
+    <div class="quiz-explain">Higher p increases the binary entropy h2(p), lowering C and pushing the achievable-rate ceiling down.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i3-channel-coding-q5">
+    <p class="quiz-q">The theorem promises error probability approaching zero below capacity. Which assumption makes that promise asymptotic rather than a guarantee for any fixed code?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">The assumption that the rate R is an integer number of bits.</li>
+      <li data-correct="true">The assumption that the block length n grows large; at small n the noise clouds genuinely overlap and an error floor remains.</li>
+      <li data-correct="false">The assumption that the receiver already knows the message before decoding.</li>
+    </ul>
+    <div class="quiz-explain">Vanishing error is a limit as n grows; short blocks leave a residual error probability even below capacity.</div>
+  </div>
+</section>

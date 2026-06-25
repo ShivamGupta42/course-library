@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="03-apis">
+  <h1 id="main-heading">API Design: REST, RPC, and Idempotency</h1>
+  <p class="lede">An API is a contract between services. The contract names the resources, the verbs that act on them, how a caller walks a large result set, how the contract changes over time, and what happens when the same request arrives twice. Get those five right and a client team integrates in an afternoon instead of filing tickets for a month.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A REST API exposes resources at stable URLs and uses HTTP verbs to act on them: GET reads, POST creates, PUT replaces, DELETE removes. An RPC API exposes named procedures and you call them like functions over the wire. Idempotency means sending a request twice leaves the system in the same state as sending it once, which matters because networks drop responses and clients retry.</p>
+    <p data-example>A payments service handles 1,200 charge requests per second at peak. The mobile client posts <code>POST /v1/charges</code> with an <code>Idempotency-Key</code> header set to a UUID the client generated. When the response times out at 800 ms, the client retries with the same key. The server finds the stored result for that key and returns the original charge instead of billing the card a second time.</p>
+    <p data-metaphor>An idempotency key works like the order number a coffee shop writes on your cup. If you walk back to the counter unsure whether your order went through, the barista checks the number, sees a cup already in the queue, and does not start a second drink. The number, not the act of asking, decides whether new work happens.</p>
+    <p data-test>Raise the retry rate. Suppose 3% of those 1,200 charges per second time out and retry, so 36 duplicate requests per second hit the server. Without idempotency keys that is 36 double-charges per second, roughly 3.1 million per day. With keys stored for 24 hours, every duplicate returns the cached result and the double-charge count drops to zero.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/03-apis.png" alt="A client posting a charge with an idempotency key to an API gateway, which checks an idempotency store before forwarding to the payments service and database">
+    <figcaption>A request path for an idempotent charge: the client sends an idempotency key, the gateway checks a key store, and only a first-seen key reaches the payments service and database.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How can a dropped charge response retry safely?</p>
+      <ul class="card-points">
+        <li>Retry risks double-bill; giving up loses payment.</li>
+        <li>Contract must survive any number of retries.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">State effects decide whether retries are safe.</p>
+      <ul class="card-points">
+        <li>GET reads; PUT and DELETE converge.</li>
+        <li>Naive POST stacks effects; dedupe with a key.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Retry-safe creation adds a client-generated key.</p>
+      <ul class="card-points">
+        <li>Resource URL: <code>/v1/charges/ch_123</code>; verb and JSON representation.</li>
+        <li>Atomic insert wins work; losing retry returns saved response.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Idempotency means applying the effect twice changes nothing.</p>
+      <ul class="card-points">
+        <li><code>f(f(x)) = f(x)</code>; GET, PUT, DELETE are idempotent.</li>
+        <li>Store <code>(key, request_fingerprint, response, status)</code>; fingerprint mismatch returns <code>422</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">One charge, two requests, one stored result.</p>
+      <ul class="card-points">
+        <li><code>POST /v1/charges</code> with amount 4200 USD and key <code>8f3a</code>.</li>
+        <li>Saved <code>{id: ch_9, status: paid}</code> returns after lost response.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Safe verbs and short key TTLs still fail.</p>
+      <ul class="card-points">
+        <li><code>GET /track?click=1</code> lets crawlers inflate counters.</li>
+        <li>Stale PUT needs <code>If-Match: "etag"</code>; 60-second TTL double-charges after 5 minutes.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why POST is not idempotent, how a client-generated key makes it retry-safe, what the server's atomic insert-if-absent step guarantees, and why the key store needs a TTL long enough to outlast realistic client retries. Sentence five names one case where idempotency alone is not enough, such as concurrent PUTs that need a version check.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Before you add a verb, classify it: does it read, replace, create, or remove, and is it safe to run twice?</p>
+        <p><strong>Representation:</strong> Write the request as <code>METHOD /path</code> plus the headers that carry contract semantics: <code>Idempotency-Key</code> for creates, <code>If-Match</code> for concurrent updates, and a cursor for paged reads.</p>
+        <p><strong>Evidence check:</strong> For any create endpoint, confirm there is a stored-key path that returns the original response on retry, and that a key reused with a different body is rejected.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: map each operation to an HTTP verb and check idempotency, design the pagination scheme for the largest collection, then version the contract and trace what an old client sees after a field is added.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh feature, design its endpoints, and name which ones need idempotency keys and which need version checks.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Four concepts carry the module: resource contract, idempotency, pagination, and versioning. Read them as a chain. Name the resources and verbs, make the unsafe verbs retry-safe, decide how clients walk large collections, then decide how the contract changes without breaking old clients.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>REST vs RPC</td><td>Choose resource-and-verb (REST) when clients do CRUD on nouns; choose named procedures (RPC, often gRPC) when calls are action-shaped and latency-sensitive at high QPS.</td><td>Confirm the style matches the access pattern: a binary protocol like gRPC saves bytes and parse time at 10k+ QPS; REST over JSON is easier to cache and debug.</td></tr>
+<tr><td>idempotency</td><td>Attach a client key to every create so a retry returns the original result instead of duplicating work.</td><td>Check the server does an atomic insert-if-absent on the key and stores the response under a TTL that outlasts client retries.</td></tr>
+<tr><td>pagination</td><td>Return a slice plus a cursor so a client can fetch the next slice without rescanning, even as rows are inserted.</td><td>Confirm the scheme is cursor-based for large or changing collections, since offset pagination skips or repeats rows when data shifts.</td></tr>
+<tr><td>versioning</td><td>Pin the contract with a version (<code>/v1/</code> or a header) so adding a field never breaks an old client.</td><td>Verify additive changes ship without a version bump and only breaking changes (removing a field, changing a type) force <code>/v2/</code>.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A logistics API lists shipments for a warehouse with 4 million active rows. The team first ships <code>GET /shipments?offset=200000&limit=50</code>, and the query takes 900 ms because the database scans and discards 200,000 rows before returning 50. Switching to <code>GET /shipments?after=ship_8821&limit=50</code> with a cursor on an indexed sort key drops the query to 4 ms, because the index seeks straight to the cursor and reads 50 rows. The same page size, a 200x latency cut, by changing how the contract addresses position.</p>
+    <p data-boundary>Cursor pagination holds only when the cursor sorts on a stable, indexed, unique key. If you paginate on <code>created_at</code> alone and two shipments share a millisecond timestamp, the cursor can skip one or loop. The fix is a compound cursor of <code>(created_at, id)</code>. And cursors break across schema changes: a cursor encoding an old sort order returns wrong slices after you re-sort, so cursors should be opaque and version-tagged, not raw offsets the client can edit.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A notes API must let a phone client create a note safely over a flaky connection and page through a user's 10,000 notes. Walk this case to make the contract, idempotency, and pagination concrete before designing the full surface.</p>
+      <ol>
+        <li>Name the resource and verbs: <code>POST /v1/notes</code> to create, <code>GET /v1/notes</code> to list, <code>GET /v1/notes/{id}</code> to read one.</li>
+        <li>Make create retry-safe: require an <code>Idempotency-Key</code> header, and have the server store the created note's response under that key for 24 hours.</li>
+        <li>Page the list with a cursor: return 50 notes plus <code>next_cursor</code>, and have the client pass <code>?after={cursor}</code> for the next page.</li>
+        <li>Trace a dropped response: the client posts a note, the reply is lost, the client retries with the same key, and the server returns the original note instead of creating a second one.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap treats "the client retried" as a rare edge case and ships a create endpoint with no idempotency key. At 1,200 requests per second with a 3% timeout-and-retry rate, that is 36 duplicate writes per second baked into normal operation, not an edge case.</p>
+    <p><strong>Correction move:</strong> For every create endpoint, ask what happens when the exact request arrives twice. If the answer is "two rows", add a client key and an atomic insert-if-absent path. If the answer is "the second errors out", confirm the error is the stored original response, not a fresh failure.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define idempotency from memory and explain why PUT qualifies but a naive POST does not.</li>
+      <li>Explain why offset pagination skips or repeats rows on a collection that grows during a scan, and how a cursor avoids it.</li>
+      <li>State which contract changes are additive and safe versus which force a new major version like <code>/v2/</code>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Design the endpoints for a single resource and mark each verb safe, idempotent, or non-idempotent with the header it needs.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why a retried payment must not double-charge and how the key store prevents it.</li>
+      <li><strong>Transfer:</strong> Original case: POST /charges uses a 24-hour idempotency key store. Changed surface case: POST /orders has mobile clients retrying two days later. Invariant: one logical create must have one server effect under retry. Broken assumption: the TTL outlasts realistic retries.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page contract for an API from a product you use. List the resources and verbs, mark which creates carry an idempotency key, choose offset or cursor pagination for the largest collection with a reason, and state your versioning rule. A strong artifact lets a reader send a retried create and predict the exact response.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Write a short design doc for one real API surface, including a capacity estimate for its idempotency key store, so a reader can size the storage and name the bottleneck.</p>
+    <ol>
+      <li>Pick a create-heavy endpoint you know, such as <code>POST /orders</code> or <code>POST /charges</code>. Estimate its peak write QPS (for example 1,200/s) and state the assumption behind the number.</li>
+      <li>Design the idempotency contract: client-generated key header, atomic insert-if-absent, stored response, and a TTL chosen to outlast realistic client retries (for example 24 hours).</li>
+      <li>Estimate the key store size: peak QPS times TTL in seconds times bytes per stored entry. At 1,200/s, 86,400 s, and 1 KB per entry, that is about 1,200 x 86,400 x 1,024 bytes, roughly 106 GB, before replication.</li>
+      <li>Name the bottleneck and one mitigation: if 106 GB of hot key-store memory is the limit, cut TTL to 1 hour (about 4.4 GB) or spill cold keys to disk.</li>
+      <li>Sanity-check a limiting case: drop QPS to zero and confirm the store size estimate goes to zero, and double the QPS and confirm the estimate doubles.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your peak-QPS estimate is within 2x of a defensible worked value, your key-store size estimate uses QPS x TTL x entry-size and lands in the right order of magnitude (tens to low hundreds of GB for the worked numbers), and your doc names the bottleneck with one mitigation.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add cursor pagination to the same surface and estimate the read QPS and index size needed to serve 50-row pages over a 4 million row collection at 4 ms per page.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Create contract</td><td>The endpoint names the idempotency key, fingerprint check, stored response, and atomic insert path.</td></tr>
+          <tr><td>Key-store sizing</td><td>Peak QPS, TTL seconds, entry size, and replication are multiplied into a storage estimate.</td></tr>
+          <tr><td>Read contract</td><td>Pagination and versioning rules match the collection size and client compatibility needs.</td></tr>
+          <tr><td>Failure case</td><td>A retry, changed body, or shortened TTL has a precise response and write effect.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including create contract and key-store sizing.</p>
+      <p><strong>Weak answer:</strong> "POST creates an order and clients can retry if it times out."</p>
+      <p><strong>Repair:</strong> If retries are ambiguous, specify the idempotency table behavior and rerun the QPS times TTL storage estimate.</p>
+    </div>
+  </section>
+</article>

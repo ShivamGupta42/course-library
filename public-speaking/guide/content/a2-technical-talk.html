@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="a2-technical-talk">
+  <h1>The Technical Talk</h1>
+  <p class="lede">A technical talk presents work to a room that holds both experts and beginners. You pick one abstraction level per moment, carry the audience up and down it on purpose, and lean on diagrams and demos only where they earn their risk. Record the talk, rewatch it, and score where the room got lost.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A technical talk lives on a ladder of abstraction. The top rung says what the work is for, the bottom rung shows the line of code or the equation. Every sentence you speak sits on one rung. The room follows when you announce each move up or down the ladder and stay long enough on each rung for the slowest person to catch the handhold.</p>
+    <p data-example>Record a five-minute version of your talk on your phone and rewatch the opening. You explain your caching layer by jumping from "this makes the app feel instant" straight to "we evict on an LRU policy with a 200ms TTL." The clip shows three faces going blank at second 40. You dropped four rungs in one sentence and named two terms you never defined.</p>
+    <p data-metaphor>Running a technical talk works like steering a conversation at a dinner where a doctor and a ten-year-old both sit at the table. You answer the ten-year-old first, then add the line the doctor wants, and you say out loud which person each sentence serves. Nobody feels talked down to because you signpost the move.</p>
+    <p data-test>Take the blank-face clip and rewrite the one sentence. Say the purpose, name one rung down, define the term, then show the detail across three sentences instead of one. Re-record those 30 seconds and check whether your own rewatch still flags a blank face at the same beat.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a2-technical-talk.png" alt="A stack of abstraction layers from purpose at the top to implementation detail at the bottom, with a marker showing where the speaker sits and arrows for each announced move up or down">
+    <figcaption>The abstraction ladder of a technical talk: purpose at the top, mechanism in the middle, raw detail at the bottom, with the speaker's position marked and each move signposted so a mixed-expertise room can follow.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How do experts and newcomers both leave with value?</p>
+      <ul class="card-points">
+        <li>12 minutes; two experts, twenty newcomers</li>
+        <li>Pitch high loses newcomers; low loses experts</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Move deliberately along the abstraction ladder</p>
+      <ul class="card-points">
+        <li>Purpose at top; mechanism at bottom</li>
+        <li>Define terms before using them</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Ladder, mixed audience, and time budget set each beat</p>
+      <ul class="card-points">
+        <li>Use diagrams for more than three moving parts</li>
+        <li>Live demo only when recording would not convince</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Score abstraction control, diagram load, and demo risk</p>
+      <ul class="card-points">
+        <li>No move skips more than one rung</li>
+        <li><code>risk = P(failure) x cost_of_failure</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Caching sentence descends from fast memory to LRU</p>
+      <ul class="card-points">
+        <li>Before: "evict on LRU with a 200ms TTL"</li>
+        <li>After: drop answer nobody asked for longest</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Simple explanations fail when experts or demos dominate</p>
+      <ul class="card-points">
+        <li>All-expert room wants mechanism fast</li>
+        <li>Conference wifi, cold cache, fresh laptop change risk</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain the abstraction ladder, how announcing each move keeps a mixed room together, when a diagram earns its place over spoken words, and how to weigh a live demo against a recording. Sentence five names a case where the simple-explanation default fails, such as an all-expert room or a demo that depends on a live network.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Map every beat of the talk to a rung on the abstraction ladder before you rehearse delivery.</p>
+        <p><strong>Representation:</strong> Write your outline as a column of rungs from purpose down to mechanism, and tag each line with the rung it sits on.</p>
+        <p><strong>Evidence check:</strong> Rewatch your recording and mark every spot where the room would lack a term or a handhold, then confirm each move crosses at most one rung.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: record the talk, rewatch and mark every blank-face beat with its rung jump, then rewrite the worst sentence and re-record those 30 seconds.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh technical idea, place it on the ladder, and deliver one minute that a non-expert and an expert both rate as clear.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: abstraction level, diagram, and live demo risk. Read them as a chain. Pick the abstraction level for each beat, add a diagram only where structure outruns memory, and run a demo live only when its proof beats its risk.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>abstraction level</td><td>Choose the highest rung that still answers why the room should care, then descend only as far as the least-expert listener can follow.</td><td>Confirm no spoken move skips more than one rung without a bridge sentence, and every term is defined before use.</td></tr>
+<tr><td>diagram</td><td>Replace a structure with more than three moving parts that the room cannot hold in spoken memory.</td><td>Check that every visible element on the diagram gets named aloud and nothing on screen goes unexplained.</td></tr>
+<tr><td>live demo risk</td><td>Weigh failure probability times failure cost against the proof a live run buys over a recording.</td><td>Verify a pre-recorded fallback exists and the live run earns its risk by proving something a video could not.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You volunteer to demo your team's new search feature at the Friday all-hands, where two engineers who built the indexer sit next to the sales lead and the office manager. You record your run-through Thursday night and rewatch it. The clip shows you opening with the inverted-index data structure, which loses the whole non-engineering half by second 20, while the two engineers already know it and check their phones. The rewatch tells you to open one rung up, on what the feature lets a user find that they could not find before, then drop to the index only when the engineers lean in with a question.</p>
+    <p data-boundary>The mixed-room rule stops applying when the room is uniform. At an internal architecture review with only senior engineers, opening on user-facing purpose wastes the slot they came to spend on the mechanism, and they will read the high-level frame as padding. Read the audience before you pick the opening rung, because the same opening that saves the all-hands sinks the architecture review.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> You will give a 3-minute talk on how your app sends a password-reset email. The room holds one backend engineer and four people who have never written code. Walk this case to make abstraction level, diagram, and demo risk concrete before you rehearse.</p>
+      <ol>
+        <li>Write the top rung: one sentence on what the feature does for a user who forgot their password.</li>
+        <li>List the rungs below it, from "we email a one-time link" down to "we sign a token with HMAC," and tag each with the lowest-expertise listener who can still follow.</li>
+        <li>Decide where one diagram replaces a structure the room cannot hold, such as the link-click-verify sequence, and name every box on it.</li>
+        <li>Decide whether to send a real reset email live or play a recording, and write the failure probability times cost that justifies your choice.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap treats "I rehearsed the demo and it worked" as proof the demo will work on stage. Rehearsal runs on your warm laptop and home network, so it hides the conditions that break live demos: a cold cache, conference wifi, a fresh machine, and a clock that adds pressure.</p>
+    <p><strong>Correction move:</strong> Estimate the live failure odds under stage conditions, multiply by the cost of a frozen screen in front of the room, and pre-record a fallback you can cut to in one click. Run live only when the live proof clears that bound.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define abstraction level from memory and place three sentences of your own talk on the correct rungs.</li>
+      <li>Explain why a diagram with every box named beats the same structure delivered as a spoken list.</li>
+      <li>State when a live demo's risk outweighs its proof value, and what fallback you keep ready.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Record a 5-minute technical talk and tag every sentence with its abstraction rung.</li>
+      <li><strong>Conceptual:</strong> Explain to a non-engineer why announcing each move up or down the ladder keeps a mixed room together.</li>
+      <li><strong>Transfer:</strong> Start from the mixed all-hands with a risky live demo, move the surface case to a senior architecture review on a stable internal network, keep the ladder and demo-risk calculation, and name the broken assumption: opening at the user-purpose rung is no longer useful.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Record a 6-minute talk on a piece of your own technical work and rewatch it once with the sound on. Tag each beat with its abstraction rung, mark every blank-face moment, name where one diagram would carry more than three spoken parts, and write the demo-risk number that justifies any live run. A strong artifact lets a stranger watch the recording and point to the exact rung where you lost the room.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Record a 6-minute technical talk for a mixed-expertise room, then score it against a named rubric and fix the lowest-scoring beat.</p>
+    <ol>
+      <li>Pick one piece of your technical work and write a rung map: purpose at the top, mechanism at the bottom, every planned sentence tagged with its rung and its least-expert listener.</li>
+      <li>Record the full 6 minutes on your phone with the slides or screen visible, then rewatch once and mark every beat where the room would lose a term or a handhold.</li>
+      <li>Score the recording on the three rubric axes, each 0 to 3: abstraction control (no unbridged rung jumps, terms defined before use), diagram load (every visible element named, used only where structure beats words), demo risk (a fallback exists and any live run clears its risk bound).</li>
+      <li>Take the lowest-scoring 30-second beat, rewrite its sentences, re-record only that clip, and confirm the axis score rises against the same rubric.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your recording scores at least 2 of 3 on each rubric axis, every term lands before its use on rewatch, and your re-recorded beat raises the axis it failed.</p>
+    <p class="project-stretch"><strong>Push further:</strong> hand the recording and the blank rubric to one expert and one non-expert, collect their independent scores, and reconcile any axis where their numbers differ by more than one point.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+        <tr><td>Audience ladder</td><td>The talk starts at the right rung for the room and announces each descent.</td></tr>
+        <tr><td>Diagram value</td><td>A diagram appears only where interacting parts would overload spoken memory.</td></tr>
+        <tr><td>Demo risk</td><td>The live-demo decision weighs proof value against failure odds and includes a fallback.</td></tr>
+        <tr><td>Dual scoring</td><td>An expert and non-expert can score the recording without a gap larger than one point on core axes.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "I started with the architecture because precision builds credibility."</p>
+      <p><strong>Repair:</strong> If the audience ladder fails, rewrite the opening one rung higher and define the first technical term when it appears.</p>
+    </div>
+  </section>
+</article>

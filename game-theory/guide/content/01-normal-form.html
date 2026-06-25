@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="01-normal-form">
+  <h1>Normal-Form Games</h1>
+  <p class="lede">A normal-form game lists the players, the actions each can pick at the same moment, and the payoff every player gets for each combination of actions. Lay it out as a matrix and you can read off who wants to deviate and where the stable outcomes sit.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A normal-form game packs three things into one table: the players, each player's action set, and a payoff pair for every cell. Each player picks a row or column without seeing the other's choice, and the cell where the choices meet fixes both payoffs.</p>
+    <p data-example>You and your roommate each decide tonight whether to wash the shared dishes. Washing costs you effort worth 2; a clean kitchen is worth 3 to whoever uses it. Put your two choices on the rows, your roommate's on the columns, and write both payoffs in each of the four cells. The table shows that each of you would rather the other person wash.</p>
+    <p data-metaphor>The payoff matrix is a scorecard for a single simultaneous round. Reading down a column holds your roommate's choice fixed and shows which row pays you more, which is exactly the deviation test that defines a best response.</p>
+    <p data-test>Raise the value of a clean kitchen from 3 to 6 while keeping the effort cost at 2. Recompute each cell and check whether washing becomes a best response no matter what your roommate does. The stable outcome shifts once the reward outweighs the effort.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/01-normal-form.png" alt="A two-by-two payoff matrix with row and column players, each cell holding a pair of payoffs, and arrows marking the profitable unilateral deviations">
+    <figcaption>A two-player normal-form game: rows are one player's actions, columns the other's, and each cell holds the payoff pair, with arrows showing which player gains by switching.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">What happens when two roommates choose dishes without coordinating?</p>
+      <ul class="card-points">
+        <li>Both prefer a clean kitchen.</li>
+        <li>Each wants the other to wash.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Actions combine into payoffs; stability means no solo switch.</p>
+      <ul class="card-points">
+        <li>Pick what pays best against the other.</li>
+        <li>No one raises payoff by switching alone.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Players, action sets, and payoffs define the normal form.</p>
+      <ul class="card-points">
+        <li>Two players, two actions: a 2x2 table.</li>
+        <li>Eight payoff numbers; timing and hidden moves excluded.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Normal form is <code>(N, {A_i}, {u_i})</code>.</p>
+      <ul class="card-points">
+        <li>Payoff <code>u_i(a_1, ..., a_n)</code> for each profile.</li>
+        <li><code>u_i(a_i, a_-i) >= u_i(a_i', a_-i)</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Dishes game: effort cost 2, clean value 3.</p>
+      <ul class="card-points">
+        <li>Washing loses 2; either wash earns 3.</li>
+        <li>Skipping dominates; the matrix predicts dirty kitchen.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Single-round matrix breaks under repetition, timing, or contracts.</p>
+      <ul class="card-points">
+        <li>One player moves first and is seen.</li>
+        <li>Binding agreement changes actions or payoffs.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a payoff matrix encodes players, actions, and payoffs, how a best response compares the payoffs in one column, and how a Nash equilibrium fixes a stable cell. Sentence five names a case where the one-shot matrix fails, such as a repeated or sequential game.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>List the players, each player's action set, and the full payoff matrix before you hunt for an equilibrium.</p>
+        <p><strong>Representation:</strong> Write the 2x2 payoff table with both payoffs in every cell so each column shows one player's choice fixed.</p>
+        <p><strong>Evidence check:</strong> For the candidate cell, confirm that no player earns more by switching to another row in their own column.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: build the matrix, solve for the equilibrium with a best-response check, then change one payoff and predict which cell becomes stable.</p>
+        <p><strong>Show you understand:</strong> You can model a fresh two-player situation as a matrix and name one assumption whose change moves the equilibrium.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: strategy, payoff matrix, and outcome. Read them as a chain. List each player's strategies, fill the payoff matrix, then find the outcome where every action is a best response.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>strategy</td><td>Name the action each player can choose, then list the full action set for the dishes game.</td><td>Confirm the set covers every choice the player can make at once.</td></tr>
+<tr><td>payoff matrix</td><td>Fill each cell with the payoff pair for that action profile, reading a column to compare your own rows.</td><td>Check that every cell holds one number per player and that a column fixes the other player's action.</td></tr>
+<tr><td>outcome</td><td>Mark the cell where neither player gains by switching alone, the Nash equilibrium.</td><td>For each player, verify no other row in their column pays more.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Two study groups can each post their notes to the shared class wiki or keep them private. Posting costs an hour but helps everyone, so each group earns more when the other posts and they free-ride. Laid out as a 2x2 matrix, both groups choosing private is the equilibrium, which explains why a shared wiki sits empty even when both groups would benefit from a full one.</p>
+    <p data-boundary>A payoff matrix predicts the one-shot outcome only when both players truly choose at the same time with no way to commit. If the groups meet every week and remember who posted, the repeated game supports cooperation that the single matrix rules out, so reading the one-shot equilibrium as the permanent result misleads.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Two teammates each decide whether to split a shared report or skip it. Splitting costs each 2 in effort; a finished report pays 3 to both. Walk this case to make the strategy sets, payoff matrix, and outcome concrete before solving.</p>
+      <ol>
+        <li>Name the players and write each one's action set: split or skip.</li>
+        <li>Build the 2x2 payoff matrix and write the payoff pair in all four cells.</li>
+        <li>For each player, read down a column and mark the row that pays more, the best response.</li>
+        <li>Find the cell where both marks land, then confirm neither player gains by switching alone.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap reads the outcome both players prefer as the outcome they will reach. In the dishes game both want a clean kitchen, yet each gains by skipping, so the equilibrium leaves it dirty.</p>
+    <p><strong>Correction move:</strong> For the tempting cell, check each player's column. If either player earns more by switching rows, that cell fails the best-response test and cannot be the equilibrium.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a best response from memory and apply it to one column of the dishes matrix.</li>
+      <li>Explain why both players skipping is a Nash equilibrium even though both prefer a clean kitchen.</li>
+      <li>State what happens to the equilibrium when the clean-kitchen value rises above twice the effort cost.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Fill the dishes matrix and mark Skip or Wash as each player's best response in both columns.</li>
+      <li><strong>Conceptual:</strong> Explain why simultaneous choice leaves timing outside the matrix and puts all strategic force in payoff comparisons.</li>
+      <li><strong>Transfer:</strong> Start from the one-shot dishes game, then raise the clean-kitchen value above the effort cost; the invariant is holding the other action fixed, while the broken assumption is that washing alone is too costly.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page analysis of a strategic situation from your own week. State the players and action sets, fill the payoff matrix with your own numbers, find the equilibrium with a best-response check, then say what one changed assumption would move it. A strong artifact lets a reader recompute every cell.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Model a real two-person standoff from your week as a normal-form game and find its equilibrium with your own payoff numbers.</p>
+    <ol>
+      <li>Pick a situation where you and one other person each made a simultaneous choice, such as both deciding whether to bring snacks to a study session. Write each player's two actions.</li>
+      <li>Assign a payoff number to every action profile and fill all four cells of the 2x2 matrix with the payoff pairs.</li>
+      <li>For each player, read down their columns to mark best responses, predict the equilibrium cell, then check whether either player gains by switching alone.</li>
+      <li>Sanity-check a limiting case: set one player's cost of acting to zero and confirm that acting becomes their best response in every column.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your matrix has a cell where neither player can raise their own payoff by switching rows, and your limiting-case check flips the equilibrium in the direction you predicted.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a third action to each player and find every pure-strategy Nash equilibrium in the 3x3 matrix.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Simultaneous setup</td><td>The situation has one round where both players choose without observing the other choice.</td></tr>
+          <tr><td>Complete matrix</td><td>All four action profiles contain payoff pairs with a short reason for each number.</td></tr>
+          <tr><td>Best-response marks</td><td>Each player's best response is read while the other player's action stays fixed.</td></tr>
+          <tr><td>Assumption change</td><td>Changing effort cost or benefit flips the predicted cell in the direction your numbers imply.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including Complete matrix.</p>
+      <p><strong>Weak answer:</strong> "Both people want the clean kitchen, so I said they wash."</p>
+      <p><strong>Repair:</strong> If Best-response marks is weak, reread one column at a time and compare only the current player's payoff numbers.</p>
+    </div>
+  </section>
+</article>

@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="i0-scalability-toolkit">
+  <h1 id="main-heading">Scalability Toolkit: Latency, Throughput, Little's Law</h1>
+  <p class="lede">Three quantities decide how a system scales: latency (how long one request takes), throughput (how many requests finish per second), and concurrency (how many requests sit in flight at once). Little's Law ties them together, and utilization tells you how close a resource sits to the cliff where latency explodes.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Picture a request flowing through a service. Throughput counts how many requests cross the finish line each second. Latency clocks how long a single request spends inside. Concurrency is the number of requests living in the system at any instant. Little's Law states that the average number in flight equals throughput times latency, so the three move together and you cannot change one without touching another.</p>
+    <p data-example>A checkout API serves 2,000 requests per second at a mean latency of 40 ms. Multiply 2,000/s by 0.040 s and you get 80 requests in flight on average. If a database slowdown pushes mean latency to 120 ms while traffic holds, the in-flight count climbs to 240, and the connection pool that capped at 100 starts queuing and shedding load.</p>
+    <p data-metaphor>A highway makes the law concrete. Cars per hour passing a point is throughput, minutes spent driving the stretch is latency, and the number of cars on the road right now is concurrency. Widen the road or speed up the cars and the count on the asphalt at any moment follows directly from how many enter per hour and how long each one stays.</p>
+    <p data-test>Hold throughput at 2,000/s and cut mean latency from 40 ms to 20 ms by adding a cache. Recompute the in-flight count: it halves from 80 to 40. Check that the connection pool now sits at 40 percent of its 100-slot capacity instead of 80, which buys headroom for a traffic spike before queuing begins.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i0-scalability-toolkit.png" alt="A request path through three services with latency added at each hop, throughput measured at the exit, and a box showing concurrency equals throughput times latency">
+    <figcaption>A request crosses load balancer, application service, and database; latency accumulates along the path, throughput is measured at the exit, and Little's Law fixes the number of requests in flight.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Why did 4,000 requests/sec explode latency before CPU saturation?</p>
+      <ul class="card-points">
+        <li>2,000 requests/sec held 40 ms.</li>
+        <li>Flash sale doubled traffic; latency reached 300 ms.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Concurrency equals throughput times time inside.</p>
+      <ul class="card-points">
+        <li>Throughput is leave rate; latency is time inside.</li>
+        <li>Near-full shared resources flatten throughput and raise waits.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Arrival rate, service, and in-system count obey conservation.</p>
+      <ul class="card-points">
+        <li>Stable window: arrivals equal departures, throughput <code>X</code>.</li>
+        <li>Average present <code>L</code> equals <code>X</code> times residence time <code>W</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Little's Law links concurrency, throughput, and latency.</p>
+      <ul class="card-points">
+        <li>Little's Law: <code>L = X * W</code>; single-server utilization: <code>rho = X / X_max</code>.</li>
+        <li><code>W = S / (1 - rho)</code>; keep <code>rho</code> below roughly 0.7.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">A 40 ms path at 2,000 RPS holds 80 requests.</p>
+      <ul class="card-points">
+        <li>Load balancer 1 ms, app 25 ms, DB 14 ms.</li>
+        <li>App tier holds 50; thread pool needs at least 50 workers.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Spikes and tail latency break steady averages.</p>
+      <ul class="card-points">
+        <li>Backlog grows when arrivals exceed departures.</li>
+        <li>p99 2s requests hold slots far longer than 40 ms mean.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how throughput counts departures per second, how latency measures time inside the system, and how Little's Law fixes the in-flight count as their product. Describe how utilization above 0.7 inflates the queuing wait. Sentence five names a case where the steady-state law misleads, such as a traffic spike or a heavy latency tail.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>State throughput, latency, and the resource you suspect is saturating before you reach for a fix.</p>
+        <p><strong>Representation:</strong> Write <code>L = X * W</code> with real numbers, then compute utilization as throughput over measured max capacity for the suspect tier.</p>
+        <p><strong>Evidence check:</strong> Confirm the in-flight count you computed matches the pool or thread limit that started queuing, so the bottleneck you name actually binds.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: estimate throughput and latency for a service, apply Little's Law to get concurrency, then raise utilization toward 1 and predict where latency breaks first.</p>
+        <p><strong>Show you understand:</strong> You can size a thread pool from a target QPS and latency, and name the one resource whose utilization sets the ceiling.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three quantities carry the module: throughput, latency, and utilization. Read them as a chain. Measure throughput and latency, multiply them with Little's Law to find concurrency, then check utilization to see how much headroom remains before latency climbs.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>throughput (X)</td><td>Count requests finishing per second at a tier, then read it as the departure rate for Little's Law.</td><td>Confirm you measured completed requests, not arrivals, so a backlog does not inflate the number.</td></tr>
+<tr><td>latency (W)</td><td>Record mean and p99 time a request spends inside, then feed mean into <code>L = X * W</code>.</td><td>Check that p99 is not far above the mean, or size pools from the tail instead of the average.</td></tr>
+<tr><td>utilization (rho)</td><td>Divide current throughput by the tier's max capacity to see the fraction of resource in use.</td><td>Verify rho stays below 0.7 on the bottleneck tier, since the wait term explodes near 1.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A photo-sharing app serves a feed endpoint at 5,000 requests per second with a mean latency of 60 ms. Little's Law puts 300 requests in flight, so the feed service runs on machines whose combined thread pools exceed 300 or it queues during normal load. When an image-resize dependency slows from 60 ms to 200 ms, the in-flight count triples to 1,000, threads exhaust, and the feed times out even though traffic never changed, which is the signature of a latency regression upstream rather than a capacity problem.</p>
+    <p data-boundary>Little's Law holds only over a window where arrivals equal departures, so it describes steady state, not the moment of a spike. A capacity plan built from mean latency also misleads when the tail is heavy: at p99 of 2 seconds a small slice of slow requests pins threads far longer than the mean of 60 ms suggests, so sizing pools off the average alone undercounts the resources you need.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A URL-shortener redirect service targets 10,000 requests per second. A redirect reads one key from a cache in 2 ms; on a cache miss it reads the database in 20 ms, and 10 percent of requests miss. Walk this case to make throughput, latency, and concurrency concrete before sizing the fleet.</p>
+      <ol>
+        <li>Compute mean latency as a weighted average: 0.9 X 2 ms plus 0.1 X 20 ms equals 3.8 ms.</li>
+        <li>Apply Little's Law: 10,000/s X 0.0038 s equals 38 requests in flight on average.</li>
+        <li>Size the thread pool above 38 with headroom, then check utilization if each server caps at 4,000 requests per second.</li>
+        <li>Raise the miss rate to 50 percent, recompute mean latency to 11 ms and concurrency to 110, and name the database as the bottleneck the cache was hiding.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap reads low CPU as proof of spare capacity. A service can sit at 30 percent CPU yet time out, because the bottleneck is a connection pool, a lock, or a downstream call, and Little's Law shows the in-flight count already exceeds the pool size.</p>
+    <p><strong>Correction move:</strong> Compute concurrency from throughput and latency, then compare it against every fixed limit on the path: thread count, connection pool, file handles. The first limit the in-flight count crosses is the bottleneck, whatever the CPU graph says.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>State Little's Law from memory and apply it to a service running 3,000 requests per second at 50 ms.</li>
+      <li>Explain why latency climbs sharply once utilization passes 0.7 on the bottleneck resource.</li>
+      <li>Describe what happens to the in-flight count when a downstream dependency triples its latency while traffic holds steady.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Size a thread pool for a service at a stated QPS and mean latency, showing the Little's Law step.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why adding servers did not fix slowness when the bottleneck was a shared database.</li>
+      <li><strong>Transfer:</strong> Original case: checkout path runs 4,000 requests per second across three hops. Changed surface case: datastore latency doubles and p99 is 10x the mean. Invariant: in-flight work still follows L = X * W per hop. Broken assumption: mean latency alone sizes the pools.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page capacity note for a service you use or build. State its target throughput and measured mean latency, apply Little's Law to get concurrency, divide by per-server capacity to get a machine count, and name the one resource whose utilization sets the ceiling. A strong note lets a reader recompute every number and find the bottleneck you named.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Write a short design doc that estimates capacity for a real three-service request path and names its bottleneck using Little's Law.</p>
+    <ol>
+      <li>Pick a real or realistic product endpoint and state its target throughput in requests per second, such as a 4,000/s checkout API. Write the three hops a request takes: load balancer, application service, data store.</li>
+      <li>Assign a mean latency to each hop and sum them for end-to-end latency. Apply Little's Law to get the total in-flight count and the per-hop in-flight count.</li>
+      <li>For each hop, divide its throughput by a per-server capacity to estimate machine count, and compare its in-flight count against the thread pool or connection limit at that hop.</li>
+      <li>Sanity-check a limiting case: hold throughput fixed and double the data-store latency, recompute the in-flight count, and confirm the data store is the hop whose limit binds first.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your throughput estimate sits within 2x of the worked checkout value, your doc names a single bottleneck hop, and your concurrency number matches the pool limit that would start queuing at that hop.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a p99 tail that is 10x the mean to one hop, resize that hop's pool from the tail rather than the mean, and show how the machine count changes.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Per-hop budget</td><td>Throughput and mean latency are listed for each hop in the path.</td></tr>
+          <tr><td>Little's Law</td><td>In-flight counts match throughput times latency and are compared with pool limits.</td></tr>
+          <tr><td>Bottleneck hop</td><td>One thread pool, connection pool, or downstream service is the first limit crossed.</td></tr>
+          <tr><td>Tail stress</td><td>A p99 or doubled-latency case resizes the affected pool.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including Little's Law.</p>
+      <p><strong>Weak answer:</strong> "CPU is low, so the service has capacity."</p>
+      <p><strong>Repair:</strong> If the bottleneck is CPU by default, compute in-flight work and compare it to each fixed pool first.</p>
+    </div>
+  </section>
+</article>

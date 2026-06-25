@@ -1,0 +1,165 @@
+<!doctype html>
+<article class="module-page" data-module="a1-wet-lab-design">
+  <h1>Wet-Lab Design Studio</h1>
+  <p class="lede">This module teaches you to plan a reproducible biological experiment, where a control, randomization, and blinding let you attribute a measured difference to the variable you changed.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A clean experiment isolates one cause. You hold every condition fixed, change one variable, and compare a treated group against a control group that differs in nothing else. Randomization and blinding strip out the bias that would otherwise leak into that comparison.</p>
+    <p data-example>You want to know whether a study playlist raises quiz scores. You recruit 40 dormmates, randomly assign half to study with the playlist and half in silence, keep the room, time limit, and material identical, and grade the quizzes without knowing which group each student was in. The score gap now points at the playlist, not at who happened to be a stronger student.</p>
+    <p data-metaphor>The control group plays the role of a vehicle injection in a drug trial: it carries everything except the active ingredient. When you subtract its outcome from the treated outcome, the carrier and background effects cancel and the active variable stands alone.</p>
+    <p data-test>Drop the control group and keep only the treated group. The quiz scores still rise, but you can no longer tell whether the playlist, a generous grader, or an easy quiz caused it. Adding the control back restores your ability to assign the cause.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a1-wet-lab-design.png" alt="An experimental pipeline running from a sample of subjects through random assignment into treatment and control groups, then blinded measurement, ending in a compared outcome">
+    <figcaption>An experiment flows from one sample to random assignment, to matched treatment and control groups, to blinded measurement, to a difference you can attribute to the changed variable.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Did treatment cause the two-group difference?</p>
+      <ul class="card-points"><li>Cells, plants, or people start unequal</li><li>Health, temperature, or scorer can explain it</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Match two groups, then change one variable.</p>
+      <ul class="card-points"><li>Reliable gap traces to that variable</li><li>Nothing else should differ between groups</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Experiments isolate one set variable from measured response.</p>
+      <ul class="card-points"><li>Independent, dependent, and controlled variables</li><li>Control, randomization, blinding, replication reduce rivals</li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Treatment effect is the treated-control mean difference.</p>
+      <ul class="card-points"><li><code>effect = mean(treated) - mean(control)</code></li><li>Replication shrinks standard error <code>s / sqrt(n)</code></li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Bean plants compare grow light against windowsill.</p>
+      <ul class="card-points"><li>10 per group; same soil, water, pot</li><li>18 cm versus 14 cm gives 4 cm effect</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Heating vents can confound the grow-light effect.</p>
+      <ul class="card-points"><li>Temperature rides along with light</li><li>Groups of 3 resist random balance</li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why a control group, randomization, and blinding each remove a specific source of bias, and how the difference in group means estimates the treatment effect. Sentence five names a confound that survives all three and breaks the conclusion.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>For any experiment, ask three questions at once: what single variable changed, what does the control group hold fixed, and who could have biased the measurement. The treatment effect equals <code>mean(treated) - mean(control)</code>, and it means nothing until those three answers check out.</p>
+        <p><strong>Representation:</strong> Sketch the design as treatment and control arms with the controlled variables listed between them.</p>
+        <p><strong>Evidence check:</strong> Confirm randomization, blinding, replication, and a held-fixed control before trusting the gap.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Take any claim of the form "X causes Y" and rebuild the experiment that would test it: name the independent variable, the control group, the controlled variables, and the blinding step. Then break one of them and predict how the conclusion fails.</p>
+        <p><strong>Show you understand:</strong> You can spot the missing control in a flawed study and say which rival cause it lets through.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The three controls of a clean experiment are protocol, randomization, and blinding. Each one removes a distinct source of bias from the difference between groups.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>protocol</td><td>Fix every condition, dose, timing, and measurement step so the only thing that varies between groups is the treatment.</td><td>A drifting protocol lets an uncontrolled variable shift with the treatment and confound the result.</td></tr>
+<tr><td>randomization</td><td>Assign subjects to groups by chance so unmeasured traits like prior health spread evenly across arms.</td><td>Without it, sicker or stronger subjects can cluster in one group and fake an effect.</td></tr>
+<tr><td>blinding</td><td>Hide group membership from subjects and scorers so expectation cannot tilt behavior or measurement.</td><td>An unblinded scorer can read borderline outcomes in the direction they hope for.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A campus clinical trial of a new flu vaccine assigns students at random to vaccine or saline shots, keeps the syringes identical, and tracks infections without telling students or nurses which shot was which. The infection-rate gap between arms estimates how well the vaccine works, with randomization balancing prior exposure and blinding removing the placebo response.</p>
+    <p data-boundary>A control group and randomization fail when groups are too small or when a hidden variable tracks the treatment. Three plants per group cannot balance soil quality, and if treated subjects also self-select healthier diets, the diet rides along and the measured effect blends two causes. The design isolates a variable only when sample size and held-fixed conditions actually hold.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> You suspect caffeine before bed shortens sleep. Design the experiment that would test it on 30 volunteers.</p>
+      <ol>
+        <li>Set the independent variable (200 mg caffeine vs a matched placebo capsule), the dependent variable (hours slept), and the controlled variables (bedtime, room, screen use).</li>
+        <li>Randomly assign 15 volunteers to caffeine and 15 to placebo, then blind both the volunteers and whoever logs the sleep data.</li>
+        <li>Compute the effect as <code>mean(sleep, caffeine) - mean(sleep, placebo)</code> and compare it to the spread within each group.</li>
+        <li>Audit for confounds: did the caffeine group also stay up studying? If a controlled variable slipped, the gap no longer isolates caffeine.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is reading a difference between two groups as a treatment effect when the groups also differed in something you never controlled. A "treated patients recovered faster" result means nothing if treated patients were also younger.</p>
+    <p><strong>Correction move:</strong> List every variable that differs between the groups, not just the one you set. If any uncontrolled variable tracks the treatment, name it as a confound before claiming the cause.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>What rival explanation does a control group rule out that a single treated group cannot?</li>
+      <li>Why does randomization let the difference in group means estimate a causal effect?</li>
+      <li>Name a study where the result flips once you learn the scorer was not blinded.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Given a described experiment, identify the independent variable, the control group, and the controlled variables.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why <code>mean(treated) - mean(control)</code> estimates the treatment effect only after randomization.</li>
+      <li><strong>Transfer:</strong> Take a flawed study, find the uncontrolled variable that confounds it, and redesign one step to remove it.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page design sheet for an experiment you could run this week: the question, the independent and dependent variables, the control group, the controlled variables, the randomization and blinding steps, and the effect you would compute. A strong sheet lets a classmate run your study and reach the same conclusion.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Design and run a two-group experiment, then compute the treatment effect as the difference in group means and decide whether it clears the noise.</p>
+    <ol>
+      <li>Pick a question you can test on at least 20 subjects, such as whether a 10-minute walk raises focus on a memory task, and write down the independent, dependent, and controlled variables.</li>
+      <li>Randomly assign subjects to treatment and control, hold every other condition fixed, and blind whoever scores the outcome.</li>
+      <li>Predict the sign and rough size of the effect, then collect data and compute <code>mean(treated) - mean(control)</code>.</li>
+      <li>Sanity-check against the limiting case: run the same protocol with both groups untreated and confirm the measured effect collapses toward zero.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your treatment-minus-control difference is larger than the spread within each group, and your no-treatment control run returns an effect near zero.</p>
+    <p class="project-stretch"><strong>Push further:</strong> double the sample size and watch the standard error <code>s / sqrt(n)</code> shrink, then report the smallest effect you could now detect.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+        <tr><td>Variables isolated</td><td>independent, dependent, controlled variables, and control group are explicit.</td></tr>
+        <tr><td>Assignment plan</td><td>randomization and blinding steps are practical enough for another student to follow.</td></tr>
+        <tr><td>Effect estimate</td><td>the planned result is mean(treated) minus mean(control) with a noise check.</td></tr>
+        <tr><td>Confound check</td><td>one likely confound is named with the step that prevents it.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including variables isolated.</p>
+      <p><strong>Weak answer:</strong> "I will test whether fertilizer helps plants by watering one plant."</p>
+      <p><strong>Repair:</strong> If the variables row is weak, add a matched control group and list what stays fixed before collecting data.</p>
+    </div>
+  </section>
+</article>

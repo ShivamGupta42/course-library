@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="07-databases">
+  <h1>Databases</h1>
+  <p class="lede">This module teaches you to model data as typed tables, query relational systems with SQL, and preserve consistency with transactions.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A schema fixes the shape of your data into typed tables and keys. SQL queries read and write that data, and a transaction wraps a set of writes so they all commit together or none do, which keeps the database consistent.</p>
+    <p data-example>The course-registration app stores students, courses, and an enrollments table linking the two by ID. When you register for a full class, one transaction checks the seat count and inserts your row together. If two students hit submit at the same instant for the last seat, the transaction lets exactly one commit and rolls the other back, so the table never shows 31 students in a 30-seat room.</p>
+    <p data-metaphor>A transaction works like a foreign-key constraint at the time axis instead of the data axis. A foreign key refuses an enrollment that points to a course that does not exist; a transaction refuses a partial write that would leave a row pointing at half-finished state. Both reject any update that violates an invariant the schema declares.</p>
+    <p data-test>Drop the uniqueness constraint on the seat count and run the two simultaneous registrations again. Both transactions now read 1 free seat, both insert, and the class overfills. The invariant lived in the constraint, so removing it breaks consistency even though every individual query still succeeds.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/07-databases.png" alt="A schema of typed tables and keys feeding a SQL query, wrapped by a transaction that commits all writes or rolls them back to preserve consistency">
+    <figcaption>From a typed schema through a SQL query to a transaction that commits every write together or rolls them all back, keeping the database consistent.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How does one student get the last 30-seat course spot?</p>
+      <ul class="card-points">
+        <li>Two register clicks arrive together</li>
+        <li>Never show 31 students in 30 seats</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Tables and transactions keep rows and counts consistent</p>
+      <ul class="card-points">
+        <li>Enrollment references real student and course</li>
+        <li>Registration reads count and inserts together</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Relation, key, constraint, and transaction build consistency</p>
+      <ul class="card-points">
+        <li>Unique and foreign keys enforce rules</li>
+        <li>Commit in full or abort in full</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Relational algebra plus ACID governs queries and writes</p>
+      <ul class="card-points">
+        <li>Selection, projection, join become SQL</li>
+        <li>Isolation levels trade throughput against anomalies</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Students, courses, enrollments keyed by student and course ID</p>
+      <ul class="card-points">
+        <li>Foreign key points enrollments to courses</li>
+        <li>Trace one success and one seat-constraint failure</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Weak isolation lets concurrent registrations overfill the class</p>
+      <ul class="card-points">
+        <li>Both transactions read the same seat count</li>
+        <li>Denormalized copies can drift from source</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain databases using schema, SQL, and transaction. Sentence five names a concurrency case where a weak isolation level breaks consistency.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Design schema and transactions around integrity, queries, indexes, and consistency.</p>
+        <p><strong>Representation:</strong> Build an interface contract, invariant, data layout, trace table, complexity proof, or threat model before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use tests, asymptotic analysis, profiling, invariants, failure cases, and clear tradeoff documentation.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach schema through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are schema, SQL, transaction. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>schema</td><td>Use schema to explain the campus example in plain language, then define it from memory.</td><td>tests, asymptotic analysis, profiling, invariants, failure cases, and clear tradeoff documentation</td></tr>
+<tr><td>SQL</td><td>Connect SQL to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if SQL were absent, reversed, or measured differently.</td></tr>
+<tr><td>transaction</td><td>Connect transaction to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if transaction were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>The campus registration system runs every add and drop as a transaction against tables for students, courses, and enrollments. A foreign key stops you from enrolling in a course that was canceled, and a unique constraint on the seat count stops a section from overfilling during the rush at registration open.</p>
+    <p data-boundary>ACID guarantees hold inside one database, so they stop covering you once data spans services. A registration that also charges a payment system through a separate API has no shared transaction, so a commit on one side and a failure on the other leaves the two stores inconsistent until a compensating step repairs them.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Use a 30-seat course-registration database with <code>courses</code>, <code>students</code>, and <code>enrollments</code> tables. Make schema, SQL constraints, and the transaction boundary visible before solving.</p>
+      <ol>
+        <li>Name the invariant: enrollment rows for a course must never exceed <code>seat_limit</code>, and every enrollment must reference an existing course and student.</li>
+        <li>Represent the case with table keys, foreign keys, a unique enrollment key, and a transaction that reads the count and inserts together.</li>
+        <li>Apply the model by tracing two concurrent register calls that both see one free seat under weak isolation.</li>
+        <li>Audit the result by attempting a foreign-key violation and a simultaneous final-seat registration, then checking that no partial row commits.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>A database schema is not just storage; it encodes constraints and access patterns.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate exactly which assumption, definition, or measurement invalidates it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define schema from memory and give one example.</li>
+      <li>Explain how the idea of SQL changes the solution strategy.</li>
+      <li>Describe a case where transaction would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Design and test a standard exercise on databases and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Start with the 30-seat registration transaction, change the surface case to also charging a payment API, keep the invariant inside the local database transaction, and name the broken assumption that ACID covers an external service.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Databases with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes schema operational in College Computer Science rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a three-table course-registration database in SQLite and use a transaction to enforce a seat limit under concurrent writes.</p>
+    <ol>
+      <li>Create a students table, a courses table with a seat_limit column, and an enrollments table with foreign keys to both. Insert a few students and one course with seat_limit set to 1.</li>
+      <li>Write a register routine inside a transaction: it counts current enrollments for the course, and inserts a new row only if the count is below seat_limit, then commits.</li>
+      <li>Predict what happens when two register calls run for the last seat. Then run them concurrently from two connections and check the enrollment count.</li>
+      <li>Sanity-check the limiting case: set seat_limit to 0 and confirm every registration rolls back and the enrollments table stays empty.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> the course never holds more rows than its seat_limit even under simultaneous register calls, and a foreign-key violation aborts the whole transaction instead of leaving a partial row.</p>
+    <p class="project-stretch"><strong>Push further:</strong> rerun the concurrent test at read-committed versus serializable isolation and record which level allows the overfill anomaly.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Schema invariant</td><td>Tables, keys, foreign keys, and the seat-limit invariant are stated.</td></tr>
+          <tr><td>Transaction boundary</td><td>The seat-count read and enrollment insert commit or abort together.</td></tr>
+          <tr><td>Concurrency test</td><td>Two final-seat registration attempts do not overfill the course.</td></tr>
+          <tr><td>Constraint failure</td><td>A foreign-key or unique-constraint violation rolls back without a partial row.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "I inserted rows and the table looked right."</p>
+      <p><strong>Repair:</strong> If the concurrency row is weak, rerun two simultaneous final-seat calls inside the transaction.</p>
+    </div>
+  </section>
+</article>

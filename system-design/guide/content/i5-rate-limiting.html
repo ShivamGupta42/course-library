@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="i5-rate-limiting">
+  <h1 id="main-heading">Rate Limiting and Backpressure</h1>
+  <p class="lede">A rate limiter caps how many requests a client or the whole system accepts per second, and backpressure pushes that cap upstream so callers slow down before queues overflow. Together they keep a service from accepting more load than it can serve, so latency stays bounded instead of collapsing under a flood.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A rate limiter sits in front of a service and counts arrivals. Each request either passes, waits, or gets rejected with a 429. The token bucket is the counter: tokens refill at a fixed rate, every accepted request spends one, and an empty bucket means the limit is hit. Backpressure carries that "full" signal back to the caller so it stops sending instead of piling work into a queue the service cannot drain.</p>
+    <p data-example>An API gateway fronts a checkout service that sustains 5,000 QPS at 40 ms p99. One client's retry loop misfires and sends 50,000 QPS. A per-client token bucket set to 500 QPS with a burst of 1,000 lets the first 1,000 requests through, then returns 429 on the rest. The checkout service never sees more than its share, so the other clients keep their 40 ms latency.</p>
+    <p data-metaphor>The bucket works like a highway on-ramp meter. The meter light drops one car onto the freeway every few seconds no matter how many wait at the ramp. The freeway stays at free-flow speed because arrivals match what the road can absorb, and the backup forms on the ramp where it costs only a wait, not a crash.</p>
+    <p data-test>Raise the burst size from 1,000 to 20,000 while keeping the 500 QPS refill. Trace what the checkout service receives in the first second. A burst that large lets the whole misfire through at once, so the limiter protects the steady rate but not the spike. The fix is to cap burst near the downstream's slack capacity.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i5-rate-limiting.png" alt="A client sending requests into a token bucket that refills at a fixed rate; passing requests reach the service while an empty bucket returns 429 and signals backpressure to the client">
+    <figcaption>A token bucket in front of a service: tokens refill at a fixed rate, each accepted request spends one, an empty bucket returns 429, and that rejection is the backpressure signal telling the client to slow down.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How do you refuse overload before the service falls over?</p>
+      <ul class="card-points">
+        <li>Normal load is 5,000 QPS with short spikes.</li>
+        <li>One buggy client sends 10x normal load.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Per-client budgets admit bursts and reject excess.</p>
+      <ul class="card-points">
+        <li>Refill steadily; spend one token per request.</li>
+        <li>Reject fast with 429 and Retry-After.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Token bucket needs rate, capacity, count, timestamp.</p>
+      <ul class="card-points">
+        <li>Add r*elapsed, cap at b, admit if c >= 1.</li>
+        <li>Redis shares count across gateways; reject 429 when c &lt; 1.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Token buckets bound long-run rate and burst size.</p>
+      <ul class="card-points">
+        <li>Admit request when <code>L(t) = min(b, L(t0) + r*(t - t0)) >= 1</code>; then set <code>L = L - 1</code>.</li>
+        <li>Window <code>T</code> admits at most <code>b + r*T</code>; global gates use <code>K</code> or <code>Q</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">A 50,000-request spike admits about 1,500.</p>
+      <ul class="card-points">
+        <li>r = 500 QPS, b = 1,000.</li>
+        <li>~48,500 get 429; service stays below 5,000 QPS and 40 ms p99.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Local counters, fixed windows, retries, and global surges fail.</p>
+      <ul class="card-points">
+        <li>Per-node limits multiply by gateway count.</li>
+        <li>No jitter recreates spike; global concurrency gate saves correlated load.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a token bucket tracks a refill rate and a burst capacity, how spending a token admits a request and an empty bucket returns 429, and how the bound b + r*T limits any window. Explain why the count must live in a shared store across gateway nodes. Sentence five names the case the per-client bucket misses, such as a thousand clients failing together, and says why a global concurrency limit catches it.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>State the protected resource and its safe sustained rate before you pick limiter numbers.</p>
+        <p><strong>Representation:</strong> Write r, b, and the store for the token bucket, plus the global concurrency limit K and queue depth Q for shedding, so each control names what it bounds.</p>
+        <p><strong>Evidence check:</strong> Confirm that worst-case admitted load b + r*T per client, summed across active clients, stays under the downstream's measured ceiling at target p99.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: size the bucket from the downstream ceiling, trace one burst through the bound b + r*T, then add a global shed gate and re-trace a correlated spike across many clients.</p>
+        <p><strong>Show you understand:</strong> You can set r and b for a new service from its measured QPS ceiling and name the one failure mode the per-client bucket cannot catch.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three controls carry the module: token bucket, throttling, and load shedding. Read them as a chain. The token bucket meters each client's rate, throttling slows or rejects callers over budget, and load shedding drops low-value work when the whole system runs hot.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>token bucket</td><td>Set a refill rate r and burst b per client, admit when a token is available, and reject with 429 otherwise.</td><td>Confirm b + r*T summed over active clients stays under the downstream ceiling at target p99.</td></tr>
+<tr><td>throttling</td><td>Return 429 with Retry-After and require jittered backoff so over-budget callers slow without synchronizing their retries.</td><td>Check that Retry-After plus jitter spreads retries instead of recreating the spike one window later.</td></tr>
+<tr><td>load shedding</td><td>Drop new work by priority when in-flight count exceeds K or queue depth exceeds Q, protecting committed requests.</td><td>Verify the shed gate triggers on global concurrency, not just per-client rate, so correlated spikes are caught.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A payments API publishes a 100 requests-per-second per-merchant limit with a burst of 200. During a flash sale one merchant's storefront retries aggressively and pushes 4,000 QPS at the gateway. The token bucket admits the 200-burst plus 100 per second and returns 429 with Retry-After on the rest, so the payment processor behind it stays at its 8,000 QPS ceiling and other merchants keep their 60 ms checkout latency. The limiter turns one merchant's bug into one merchant's slowdown instead of a platform outage.</p>
+    <p data-boundary>Per-client token buckets protect against one noisy client, not against many clients failing in the same instant. If a regional outage makes 3,000 healthy merchants retry at once, each stays under its own 100 QPS limit while the sum is 300,000 QPS. Only a global concurrency limit K and priority load shedding catch that, so treating per-client rate limiting as full overload protection leaves the correlated-failure case wide open.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A search service sustains 2,000 QPS at 80 ms p99 and you front it with a per-client token bucket. One client should get 200 QPS with a burst of 400. A 10,000-request spike arrives from that client in one second. Walk this case to make the bucket numbers and the admitted load concrete before adding a shed gate.</p>
+      <ol>
+        <li>Write the bucket: r = 200 tokens/sec, b = 400 tokens, starting full.</li>
+        <li>Apply the bound for T = 1 second: at most b + r*T = 400 + 200 = 600 requests admitted.</li>
+        <li>Compute what the search service receives: 600 QPS from this client against its 2,000 QPS ceiling, leaving headroom for other clients.</li>
+        <li>Confirm the 9,400 rejected requests return 429 with Retry-After, and check that jittered retries spread over the next several seconds rather than landing together.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap reads per-client rate limiting as overload protection. Each client respecting its 200 QPS budget feels safe, yet a thousand clients hitting their budgets at once delivers 200,000 QPS to a service built for 2,000.</p>
+    <p><strong>Correction move:</strong> Add a global gate independent of any client. Cap total in-flight requests at K near the downstream's measured concurrency, and when the system exceeds K, shed new low-priority work first. Sum the per-client worst cases and confirm the global gate, not the buckets, holds that sum under the ceiling.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define the token bucket bound b + r*T from memory and apply it to r = 200, b = 400, T = 1.</li>
+      <li>Explain why a fixed-window counter can admit twice the limit at a window boundary while a token bucket cannot.</li>
+      <li>State what saves the service when a thousand clients each stay under their per-client limit but hit you at the same instant.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Size a token bucket for a service with a known QPS ceiling and show the b + r*T check.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why 429 with Retry-After protects the platform better than silently queuing every request.</li>
+      <li><strong>Transfer:</strong> Original case: checkout has per-client token buckets and a 5,000 QPS downstream ceiling. Changed surface case: ten gateways see a correlated retry storm. Invariant: admitted load must stay below the downstream concurrency guard. Broken assumption: local per-client buckets protect the global service.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page design note for a service you use. State its sustained QPS ceiling and p99 target, pick r and b for a per-client token bucket, and show the b + r*T worst case summed across active clients. Add a global concurrency limit K and a load-shedding priority order, then name the bottleneck the design protects. A strong note lets a reader recompute the admitted load and check it against the ceiling.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Write a short design doc that sizes a rate limiter and shed gate for one real service, with a capacity estimate a reader can recompute.</p>
+    <ol>
+      <li>Pick a real service and state its sustained QPS ceiling and p99 latency target from real or estimated numbers, such as 5,000 QPS at 40 ms p99 for a checkout service.</li>
+      <li>Choose a per-client token bucket: set the refill rate r and burst b, and write the worst-case admitted load b + r*T for T = 1 second per client.</li>
+      <li>Estimate active clients and sum the per-client worst case, then add a global concurrency limit K and a load-shedding priority order for when total in-flight exceeds K.</li>
+      <li>Name the bottleneck the design protects (the downstream service, a database connection pool, a queue) and sanity-check a limiting case: set burst b near the downstream slack and confirm a single client's spike cannot push total load past the ceiling.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your summed worst-case QPS estimate is within 2x of the downstream ceiling you stated, your doc names the protected bottleneck, and your limiting-case check shows one client's burst staying under that ceiling.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a second tier of limiting at the load balancer and show how a distributed counter in Redis keeps the global cap correct across ten gateway nodes instead of letting each node enforce the limit ten times over.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Bucket parameters</td><td>Refill rate r, burst b, and the one-second worst case are shown per client.</td></tr>
+          <tr><td>Aggregate guard</td><td>Active clients are summed and compared with a global concurrency limit K.</td></tr>
+          <tr><td>Protected bottleneck</td><td>The downstream service, database pool, or queue being protected is named.</td></tr>
+          <tr><td>Distributed state</td><td>The design prevents ten gateway nodes from multiplying the intended limit.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including aggregate guard.</p>
+      <p><strong>Weak answer:</strong> "Limit each user to 200 requests per second."</p>
+      <p><strong>Repair:</strong> If per-client math exceeds the downstream ceiling in aggregate, add or resize the global gate before changing b.</p>
+    </div>
+  </section>
+</article>

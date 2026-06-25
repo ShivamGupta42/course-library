@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="i0-decision-uncertainty">
+  <h1>Decision Theory Under Uncertainty</h1>
+  <p class="lede">This module teaches you to separate risk, beliefs, expected utility, and value of information. You learn to score a choice by its expected utility, update beliefs with Bayes rule, and price a signal before you pay for it.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>You face a choice whose payoff depends on an unknown state. Attach a probability to each state, score each action by its expected utility <code>EU(a) = &Sigma;<sub>s</sub> p(s) u(a,s)</code>, and pick the action with the highest score. New evidence shifts <code>p(s)</code> through Bayes rule, which can flip the best action.</p>
+    <p data-example>You decide whether to bike or bus to a 9am exam. Rain is unknown. If you assign rain probability 0.3 and write payoffs for arriving dry, late, or soaked, expected utility ranks bus above bike. Check the sky and the forecast first, and that evidence updates the rain probability, which can move the ranking.</p>
+    <p data-metaphor>Expected utility is a weighted vote. Each state of the world casts a vote for an action, and its probability is the weight of that vote. The action that wins the weighted tally is the one you take.</p>
+    <p data-test>Raise the cost of arriving soaked while holding rain probability fixed. The expected utility of biking falls, and at some payoff the bus overtakes biking even though the probabilities never changed.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i0-decision-uncertainty.png" alt="A decision table with actions as rows and uncertain states as columns, each cell holding a payoff weighted by the state probability, summing to one expected-utility number per action">
+    <figcaption>From a payoff table over actions and uncertain states to one expected-utility number per action, with the highest-scoring action chosen.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How rank actions when states are hidden?</p>
+      <ul class="card-points">
+        <li>Commit to one action now.</li>
+        <li>Best-in-one-state may be reckless if unlikely.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Average payoffs across states using their probabilities.</p>
+      <ul class="card-points">
+        <li>Each action pays differently by state.</li>
+        <li>Highest weighted average wins.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">States, probabilities, actions, and utilities define expected utility.</p>
+      <ul class="card-points">
+        <li>Use <code>s</code>, <code>p(s)</code>, <code>a</code>, and <code>u(a,s)</code>.</li>
+        <li>Good-outcome probability mass raises the score.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Choose the action with highest expected utility.</p>
+      <ul class="card-points">
+        <li><code>EU(a) = &Sigma;<sub>s</sub> p(s) u(a,s)</code>; choose <code>argmax<sub>a</sub> EU(a)</code>.</li>
+        <li>Update with <code>p(s|signal) = p(signal|s) p(s) / p(signal)</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Rain-or-dry commute with bike versus bus.</p>
+      <ul class="card-points">
+        <li><code>p(rain) = 0.3</code>; bike pays 10 dry, -20 rain.</li>
+        <li><code>EU(bike) = 1</code>; <code>EU(bus) = 4</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Expected utility ranks means, not payoff spread.</p>
+      <ul class="card-points">
+        <li>Equal means can differ sharply in risk.</li>
+        <li>Risk aversion lives in the shape of <code>u</code>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how states and probabilities define the uncertainty, how expected utility scores each action, how Bayes rule updates the probabilities after a signal, and how value of information prices that signal. Sentence five names a case where ranking by expected utility hides a risk a chooser cares about.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>For any decision, read off four linked pieces: the states with their probabilities, the utility of each action in each state, the expected utility per action, and the action that maximizes it.</p>
+        <p><strong>Representation:</strong> Build a payoff table with actions as rows and states as columns, then add a probability row and an expected-utility column.</p>
+        <p><strong>Evidence check:</strong> Verify that probabilities sum to one, that each utility reflects the chooser's real preference, and that the posterior follows from Bayes rule before you re-rank.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Keep one worked decision in your head, the rain-or-dry commute, and recompute its expected utilities from memory each day. Then add a forecast signal, update the rain probability with Bayes rule, and re-score.</p>
+        <p><strong>Show you understand:</strong> You can price a forecast by the expected-utility gain it buys and say when that price exceeds what the forecast costs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The core concepts are belief, utility, and Bayes rule. Learn them as a chain: states and beliefs define the uncertainty, utility scores outcomes, expected utility ranks actions, and Bayes rule updates beliefs when evidence arrives.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>belief</td><td>Assign a probability to each state so the action scores have weights. A belief is a distribution over states, not a single guess.</td><td>Confirm the probabilities sum to one and come from a stated prior or evidence.</td></tr>
+<tr><td>utility</td><td>Score each action-state outcome on the chooser's own scale, then average with the beliefs. The shape of utility encodes risk attitude.</td><td>Ask whether utility is linear or curved, since a curve changes which equal-mean action wins.</td></tr>
+<tr><td>Bayes rule</td><td>Turn a prior plus a signal into a posterior, then re-score actions with the updated probabilities.</td><td>Check that the posterior weights each state by how well it predicted the signal it produced.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You choose whether to study one extra hour or sleep before an exam, uncertain whether the exam favors memory or rested focus. Put a probability on each exam type, write your utility for each study choice under each type, and the expected-utility table tells you which choice to make. A practice quiz acts as a signal: a low score raises the probability the exam is memory-heavy and updates the ranking through Bayes rule.</p>
+    <p data-boundary>Expected utility ranks by the average payoff, so it can pick an action that is best on average yet ruinous in one state. If one outcome is a hard failure you cannot accept, encode that aversion in the utility scale rather than reading the raw expected value, which treats a small chance of disaster as a small number.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> You decide whether to buy a cheap umbrella before a campus walk when rain is uncertain. Use this case to make belief, utility, and expected utility visible before you choose.</p>
+      <ol>
+        <li>Name the states (rain, dry), assign each a probability, and list the actions (carry umbrella, leave it).</li>
+        <li>Build the representation: a payoff table with actions as rows, states as columns, and a utility in each cell.</li>
+        <li>Apply the rule: compute <code>EU(a) = &Sigma;<sub>s</sub> p(s) u(a,s)</code> for each action and pick the maximum.</li>
+        <li>Audit the answer: check that probabilities sum to one, then update the rain probability with a forecast signal and re-rank.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is picking the action that wins in the most likely state and ignoring how badly it loses in the other states. Expected utility weights every state, so a rare state with a large loss can still flip the ranking.</p>
+    <p><strong>Correction move:</strong> Write the full expected-utility sum for each action, including the unlikely states, before you commit. Then confirm a large loss in a low-probability state did not get dropped.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define expected utility from memory and compute it for a two-state, two-action table.</li>
+      <li>Explain how a curved utility function changes which of two equal-mean actions a risk-averse chooser picks.</li>
+      <li>Describe how a signal updates beliefs through Bayes rule and how that can change the best action.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Solve a two-state decision by hand, showing the expected-utility sum for every action.</li>
+      <li><strong>Conceptual:</strong> Explain to a friend why the highest-probability state does not always decide the best action.</li>
+      <li><strong>Transfer:</strong> Add a noisy signal, update the state probabilities with Bayes rule, and report whether the best action changed and by how much expected utility.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page decision analysis with four parts: the states and beliefs, the payoff table, the expected-utility ranking, and a value-of-information estimate for one signal you could buy. A strong artifact prices the signal in utility before deciding whether to gather it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a small decision table for a real choice you face this week and use expected utility to rank your options, then price one signal that could change your mind.</p>
+    <ol>
+      <li>Pick a real decision with an uncertain outcome, list the states, and assign each a probability that sums to one.</li>
+      <li>Write your utility for each action in each state, then compute <code>EU(a) = &Sigma;<sub>s</sub> p(s) u(a,s)</code> for every action and choose the maximum.</li>
+      <li>Identify one signal you could gather, predict how it would shift your probabilities through Bayes rule, then gather it and re-score.</li>
+      <li>Sanity-check against a limiting case: set one state's probability to one and confirm expected utility collapses to that state's payoffs and picks the action best there.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your table ranks the actions by a single expected-utility number each, the value of your signal equals the expected-utility gain from acting on the posterior instead of the prior, and the certain-state check returns the obvious best action.</p>
+    <p class="project-stretch"><strong>Push further:</strong> curve your utility function to encode risk aversion and find a decision where the curved and linear utilities rank the actions differently.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>State table</td><td>The states are mutually exclusive, complete, and have probabilities summing to one.</td></tr>
+          <tr><td>Utility entries</td><td>Each action-state cell has a utility, not only a best-case payoff.</td></tr>
+          <tr><td>Expected utility</td><td>Every action is ranked by the full probability-weighted sum.</td></tr>
+          <tr><td>Signal value</td><td>The posterior decision is compared with the prior decision to price the information.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including Expected utility.</p>
+      <p><strong>Weak answer:</strong> "Dry weather is more likely, so biking wins."</p>
+      <p><strong>Repair:</strong> If State table is weak, add the missing state or normalize probabilities before calculating any EU score.</p>
+    </div>
+  </section>
+</article>

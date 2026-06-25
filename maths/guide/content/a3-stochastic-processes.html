@@ -1,0 +1,184 @@
+<!doctype html>
+<article class="module-page" data-module="a3-stochastic-processes">
+  <h1>Stochastic Processes</h1>
+  <p class="lede">A stochastic process is a family of random variables indexed by time. This module teaches you to model how a system evolves when each next state is drawn from a distribution that depends on where you are now.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A stochastic process <code>{X_t}</code> assigns a random variable to each time step. The simplest version is a Markov chain, where the distribution of the next state <code>X_{t+1}</code> depends only on the current state <code>X_t</code>, not on the full history. The transition matrix <code>P</code> holds every move probability, and powers of <code>P</code> push the state distribution forward in time.</p>
+    <p data-example>Track which dining hall a friend eats at each night. If "tonight depends only on last night" holds, two numbers describe the whole pattern: the chance of repeating a hall and the chance of switching. Multiply the starting distribution by the transition matrix once per night to predict where they eat a week out.</p>
+    <p data-metaphor>A Markov chain is a board game where the dice rule depends only on the square you stand on. The path that brought you there changes nothing about the next roll. The transition matrix is the full rulebook of square-to-square odds.</p>
+    <p data-test>Raise the chance of staying put toward 1 in the transition matrix. The chain now lingers in each state, mixing slows, and the time to forget the starting state grows. Push it to exactly 1 and the state freezes forever.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a3-stochastic-processes.png" alt="A two-state Markov chain with arrows labeled by transition probabilities feeding a transition matrix, whose powers converge to a stationary distribution">
+    <figcaption>From per-step transition probabilities to the matrix <code>P</code>, whose repeated powers drive the state distribution toward the stationary vector <code>&pi;</code>.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Where is a random snack choice one week later?</p>
+      <ul class="card-points">
+        <li>Tonight depends on last night's food</li>
+        <li>Avoid simulating every weeklong path</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Tomorrow's odds depend only on today's state</p>
+      <ul class="card-points">
+        <li>One matrix row per current state</li>
+        <li>The future is repeated grid lookup</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">A Markov chain uses <code>S</code>, <code>&mu;_0</code>, and <code>P</code></p>
+      <ul class="card-points">
+        <li><code>P_{ij}</code> is the move from <code>i</code> to <code>j</code></li>
+        <li>Rows sum to <code>1</code>; history past current state drops out</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">State distributions evolve by multiplying <code>P</code></p>
+      <ul class="card-points">
+        <li><code>&mu;_t=&mu;_0P^t</code>; stationary <code>&pi;P=&pi;</code></li>
+        <li>Irreducible aperiodic convergence; martingale <code>E[X_{t+1}|history]=X_t</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Two-state matrix converges to <code>[2/3, 1/3]</code></p>
+      <ul class="card-points">
+        <li>Transition matrix is <code>P=[[0.8,0.2],[0.4,0.6]]</code></li>
+        <li>Repeated multiplication approaches <code>[0.667,0.333]</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Period-2 alternation oscillates instead of settling</p>
+      <ul class="card-points">
+        <li>Convergence needs irreducible and aperiodic</li>
+        <li>Absorbing states trap probability</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain Stochastic Processes using the Markov property, the transition matrix, and the stationary distribution. State why <code>&mu;_t = &mu;_0 P^t</code> works. Sentence five names a chain where convergence to <code>&pi;</code> fails and says which condition it violates.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Read three linked objects at once: the transition matrix <code>P</code> and whether its rows sum to 1, the stationary vector <code>&pi;</code> solving <code>&pi; P = &pi;</code>, and the conditions (irreducible, aperiodic) that decide whether <code>&mu;_0 P^t</code> converges to <code>&pi;</code>.</p>
+        <p><strong>Representation:</strong> Draw the state graph with labeled edge probabilities, then write <code>P</code> and confirm each row sums to 1 before computing.</p>
+        <p><strong>Evidence check:</strong> Verify <code>&pi; P = &pi;</code> by direct multiplication, and check the period and reachability of states.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Keep one 2-state matrix in your head and recompute its stationary distribution from <code>&pi; P = &pi;</code> until it falls out fast. Then perturb one entry and predict whether <code>&pi;</code> shifts toward the stickier state before solving.</p>
+        <p><strong>Show you understand:</strong> You can derive the stationary distribution of a fresh 2-state chain and say how it moves when one transition probability changes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are the Markov property, the transition matrix, the stationary distribution, and the martingale. Learn them as a connected system: a rule that drops history, a grid that encodes it, a fixed point the grid converges to, and a drift-free companion process.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>Markov property</td><td>Decide whether next-step odds depend only on the current state, so you can collapse history into one state variable.</td><td>Confirm <code>P(X_{t+1} | X_t, past) = P(X_{t+1} | X_t)</code> holds for the modeled system.</td></tr>
+        <tr><td>Transition matrix <code>P</code></td><td>Encode every move probability and push the state distribution forward by <code>&mu;_t = &mu;_0 P^t</code>.</td><td>Check each row sums to 1 and every entry is nonnegative.</td></tr>
+        <tr><td>Stationary distribution <code>&pi;</code></td><td>Find the long-run share of time in each state by solving <code>&pi; P = &pi;</code>.</td><td>Verify <code>&pi; P = &pi;</code> and that the chain is irreducible and aperiodic before claiming <code>&mu;_t &rarr; &pi;</code>.</td></tr>
+        <tr><td>Martingale</td><td>Model a fair, drift-free process where the best forecast of the next value is the current value.</td><td>Confirm <code>E[X_{t+1} | history] = X_t</code> rather than assuming independence.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A campus shuttle bounces between three stops with fixed per-leg odds. The transition matrix predicts which stop the shuttle most likely sits at after many legs, and the stationary distribution tells you the long-run fraction of time it spends at each stop, which sets where you wait to cut your expected board time.</p>
+    <p data-boundary>The stationary distribution describes long-run averages, not the next move. A chain can have <code>&pi; = [0.5, 0.5]</code> yet strictly alternate states, so it spends half its time in each but is fully predictable step to step. Reading <code>&pi;</code> as a per-step forecast misleads whenever the chain is periodic or far from mixed.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A study group meets in either the library or the cafe each week. After a library week they return to the library 70% of the time. After a cafe week they go to the library 50% of the time. Use this case to make the transition matrix and stationary distribution visible before solving.</p>
+      <ol>
+        <li>Name the states (library, cafe) and write the transition matrix <code>P = [[0.7, 0.3], [0.5, 0.5]]</code>, confirming each row sums to 1.</li>
+        <li>Set up the stationary equations <code>&pi; P = &pi;</code> with <code>&pi;_L + &pi;_C = 1</code>, giving <code>&pi;_L = 0.7&pi;_L + 0.5&pi;_C</code>.</li>
+        <li>Solve to get <code>&pi; = [5/8, 3/8] = [0.625, 0.375]</code>, then predict the library share over a long semester.</li>
+        <li>Check by multiplying any start vector by <code>P</code> several times and confirm it approaches <code>[0.625, 0.375]</code>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is assuming every chain converges to its stationary distribution. A chain that strictly alternates states has a valid <code>&pi;</code> yet never settles, because its period is 2.</p>
+    <p><strong>Correction move:</strong> Before claiming <code>&mu;_t &rarr; &pi;</code>, verify the chain is irreducible (every state reaches every other) and aperiodic (no fixed cycle length forces the return times).</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>State the Markov property in your own words and give one process that violates it.</li>
+      <li>Explain why each row of a transition matrix must sum to 1.</li>
+      <li>Describe a chain that has a stationary distribution but does not converge to it, and name the condition it fails.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Given a 3-state transition matrix, compute <code>&mu;_2 = &mu;_0 P^2</code> and solve <code>&pi; P = &pi;</code> for the stationary distribution.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why <code>&mu;_t = &mu;_0 P^t</code> captures the whole future when the Markov property holds.</li>
+      <li><strong>Transfer:</strong> Add an absorbing state to a chain and explain which states still reach a stationary share and which probability gets trapped.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Stochastic Processes with four parts: the Markov property in one sentence, a labeled 2-state transition matrix, the stationary distribution you derived from it, and one chain where convergence fails. A strong artifact lets you compute <code>&pi;</code> for a fresh chain rather than just naming the term.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a 2-state Markov model of one daily habit and measure how well its stationary distribution predicts your real long-run split.</p>
+    <ol>
+      <li>Log a binary daily choice for two weeks, for example coffee vs tea or gym vs rest, recording each day's state.</li>
+      <li>Count transitions to estimate <code>P</code>: from the days you chose coffee, what fraction stayed coffee the next day, and likewise for tea. Confirm each row sums to 1.</li>
+      <li>Solve <code>&pi; P = &pi;</code> by hand for your matrix, predict the long-run fraction of coffee days, then compare it to the raw fraction in your log.</li>
+      <li>Sanity-check against a limiting case: set both stay-probabilities to 1 and confirm the chain freezes so the stationary share equals whatever start you choose.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your derived <code>&pi;</code> matches the observed long-run fraction within a few percent, and the frozen-chain check returns no movement.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a third state and find the mixing time, the number of steps until <code>&mu;_t</code> sits within 1% of <code>&pi;</code> from a worst-case start.</p>
+    <div class="self-check">
+        <h3>Self-check</h3>
+        <table class="rubric">
+          <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+          <tbody>
+            <tr><td>Transition matrix valid</td><td>Each row corresponds to one current state and sums to 1.</td></tr>
+            <tr><td>Stationary distribution solved</td><td><code>πP = π</code> is solved with entries summing to 1.</td></tr>
+            <tr><td>Mixing condition checked</td><td>Periodic or absorbing behavior is tested before claiming convergence to <code>π</code>.</td></tr>
+            <tr><td>Data comparison made</td><td>The predicted long-run split is compared with observed habit counts.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Pass:</strong> 3 of 4 rows met, including valid row sums.</p>
+        <p><strong>Weak answer:</strong> "I found a stationary distribution, so the chain must settle."</p>
+        <p><strong>Repair:</strong> If the mixing row fails, test a strict alternating chain and an absorbing chain before interpreting convergence.</p>
+      </div>
+  </section>
+</article>

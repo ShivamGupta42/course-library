@@ -1,0 +1,251 @@
+<header class="module-header">
+  <p class="module-eyebrow">Intermediate 6</p>
+  <h1 id="main-heading">Information Bottleneck</h1>
+  <p class="module-lede">
+    The information bottleneck formalizes a common goal: keep what predicts the
+    target and throw away irrelevant detail.
+  </p>
+</header>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>The chain runs X &rarr; T &rarr; Y. The link <code>I(X;T)</code> measures how much of the input the summary <code>T</code> holds, and you want it small. The link <code>I(T;Y)</code> measures how much <code>T</code> tells you about the target, and you want it large. The whole module lives in the fight between those two numbers.</p>
+    <p data-example>Build a one-line student profile <code>T</code> from a full activity log <code>X</code> to flag who needs tutoring <code>Y</code>. <code>I(X;T)</code> is how much of the log the profile copies, and <code>I(T;Y)</code> is how reliably the profile sorts students who need help from those who do not. The best profile is the shortest one that still sorts them correctly.</p>
+    <p data-metaphor>The summary <code>T</code> works like the index card you carry into an open-note exam. <code>I(X;T)</code> is how much you cram onto the card, and <code>I(T;Y)</code> is how many exam questions the card lets you answer. The bottleneck asks for the smallest card that still answers the questions.</p>
+    <p data-test>Raise <code>beta</code> in <code>I(X;T) - beta I(T;Y)</code> and prediction wins, so <code>T</code> starts copying <code>X</code> to keep every predictive bit. Lower it and compression wins, so <code>T</code> collapses toward a constant and forgets the input.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i6-information-bottleneck.png" alt="The Markov chain X to T to Y, with the link I(X;T) being squeezed smaller and the link I(T;Y) being held wide, plus a beta dial setting the trade-off">
+    <figcaption>The chain X &rarr; T &rarr; Y squeezes <code>I(X;T)</code> while holding <code>I(T;Y)</code>, and the <code>beta</code> dial sets how hard each side pulls.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>The objective</h2>
+  <p>
+    Given input <code>X</code>, representation <code>T</code>, and target
+    <code>Y</code>, bottleneck thinking wants:
+  </p>
+  <pre><code>minimize I(X;T) while preserving I(T;Y)</code></pre>
+  <p>
+    The representation should be compressed with respect to the input but
+    sufficient for the prediction task.
+  </p>
+  <p>
+    The Lagrangian form makes the trade-off explicit:
+  </p>
+  <pre><code>minimize I(X;T) - beta I(T;Y)</code></pre>
+  <p>
+    Large <code>beta</code> values reward prediction-relevant information more
+    strongly; small values prefer aggressive compression.
+  </p>
+</section>
+
+<section>
+  <h2>Engineering interpretation</h2>
+  <ul>
+    <li>Compression can improve robustness by removing nuisance variation.</li>
+    <li>Too much compression loses task-relevant signal.</li>
+    <li>The right bottleneck depends on the downstream variable <code>Y</code>.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Failure mode</h2>
+  <p>
+    A representation can be small and still preserve the wrong information. This
+    is why bottleneck claims should name the target variable and the operational
+    task.
+  </p>
+  <div class="quiz" data-quiz-id="i6-bottleneck">
+    <p class="quiz-q">What does the bottleneck try to preserve?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">All details of <code>X</code></li>
+      <li data-correct="true">Information in <code>X</code> that is relevant to <code>Y</code></li>
+      <li data-correct="false">Only the file size of the dataset</li>
+    </ul>
+    <div class="quiz-explain">The goal is compression with relevance, not compression alone.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Worked representation audit</h2>
+  <p>
+    Suppose <code>X</code> is a medical image, <code>Y</code> is a diagnosis,
+    and <code>T</code> is an embedding. A useful <code>T</code> keeps visual
+    patterns predictive of <code>Y</code> but should discard scanner serial
+    number, hospital watermark, and other nuisance variables that make the model
+    brittle.
+  </p>
+</section>
+
+<section>
+  <h2>Exercises</h2>
+  <ol>
+    <li>Name <code>X</code>, <code>T</code>, and <code>Y</code> for a spam classifier.</li>
+    <li>Give one example of information in <code>X</code> that should not be preserved in <code>T</code>.</li>
+    <li>Explain why compression without a target variable can destroy the wrong details.</li>
+  </ol>
+</section>
+
+
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>An advising office distills the full activity log <code>X</code> into a short student profile <code>T</code> to flag who needs tutoring <code>Y</code>. The bottleneck keeps the few signals that move that prediction and drops the rest, so the profile stays small and carries less sensitive detail to misuse.</p>
+    <p data-boundary>The profile is only as good as the target <code>Y</code> you picked. A tiny <code>T</code> can preserve <code>I(T;Y)</code> for "needs tutoring" yet hold almost nothing useful once the office switches to predicting graduation odds, because the bits that mattered for the new target were already thrown away.</p>
+  </section>
+
+<section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How small can summary <code>T</code> get before <code>Y</code> suffers?</p>
+      <ul class="card-points"><li>Rich input is <code>X</code></li><li>Target of interest is <code>Y</code></li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead"><code>T</code> is a compressed cheat-sheet for predicting <code>Y</code></p>
+      <ul class="card-points"><li>Small <code>I(X;T)</code> means little copying</li><li>Large <code>I(T;Y)</code> means useful answers</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Markov <code>X &rarr; T &rarr; Y</code> makes <code>T</code> depend only on <code>X</code></p>
+      <ul class="card-points"><li>Compression pressure lowers copied input <code>I(X;T)</code></li><li>Sufficiency raises <code>I(T;Y)</code>; beta balances them</li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">The bottleneck minimizes copied input minus rewarded target bits</p>
+      <ul class="card-points"><li>Bottleneck objective is <code>minimize I(X;T) - beta I(T;Y)</code></li><li>DPI caps <code>I(T;Y)</code> at <code>I(X;Y)</code></li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">When <code>Y=X</code>, copying or forgetting are the extremes</p>
+      <ul class="card-points"><li>Copy <code>X</code>: both informations are 1 bit</li><li>Constant <code>T</code>: both drop to 0</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Tiny representations can keep the wrong bits</p>
+      <ul class="card-points"><li>Nuisance detail can survive compression</li><li>No <code>T</code> beats <code>X</code> for predicting <code>Y</code></li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain that T compresses X by minimizing I(X;T) while staying predictive by preserving I(T;Y), and that beta in I(X;T) - beta I(T;Y) sets where on the trade-off you land. Name the Markov assumption X &rarr; T &rarr; Y and why I(T;Y) cannot exceed I(X;Y). Sentence five must say that a small T can still keep the wrong information if the target Y is poorly chosen.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+  <h2>How to reason about this</h2>
+  <div class="callout callout-note">
+    <p class="callout-title">Expert Check</p>
+    <p>
+      For <strong>Information Bottleneck</strong>, an expert can recite the objective minimize I(X;T) - beta I(T;Y),
+      explain that beta trades compression against prediction, and name the failure where a compact T preserves I(T;Y)
+      for the chosen target yet collapses the moment the target Y is swapped.
+    </p>
+  </div>
+  <div class="callout callout-tip">
+    <p class="callout-title">Study Move</p>
+    <p>
+      Pick one X, T, Y triple, then sweep beta from near zero to large and sketch the resulting curve of I(T;Y)
+      against I(X;T). Watching where the curve flattens shows you the point past which extra bits in T stop buying
+      any prediction of Y.
+    </p>
+  </div>
+  <h3>Check your understanding</h3>
+  <ul>
+    <li>Which input buckets <code>X</code>, compressed map <code>T</code>, and target <code>Y</code> define your bottleneck table?</li>
+    <li>How do <code>I(X;T)</code> and <code>I(T;Y)</code> move when you merge two <code>X</code> buckets?</li>
+    <li>What changes when the merged buckets are no longer irrelevant to <code>Y</code>?</li>
+  </ul>
+  <h3>Show you understand</h3>
+  <p>
+    Build a three-bucket <code>X</code> table, map two buckets into one <code>T</code>, and compute <code>I(X;T)</code> and <code>I(T;Y)</code> before and after the merge.
+    State the Markov assumption <code>X -> T -> Y</code> and the case where compressing <code>T</code> destroys target information.
+  </p>
+</section>
+
+<section class="build-project" data-build-project>
+  <h2>Build it yourself</h2>
+  <p class="project-goal">Collapse a real input into a tiny representation T and measure where I(X;T) and I(T;Y) land on the bottleneck trade-off.</p>
+  <ol>
+    <li>Pull 100 of your texts and tag each with a target Y you can label, for example "needs a reply: yes/no". Treat one cheap feature of the message as X, such as its length bucketed into short, medium, long, so X, T, and Y are each small discrete variables you can count.</li>
+    <li>Build T as a deterministic map from X, then count joint frequencies to estimate <code>I(X;T)</code> and <code>I(T;Y)</code> from <code>I(A;B) = Σ p(a,b) log2 [p(a,b) / (p(a) p(b))]</code>. Score the map by <code>I(X;T) - beta I(T;Y)</code> at a fixed beta.</li>
+    <li>Merge two X buckets into one T value to compress harder, predict that <code>I(X;T)</code> drops, then recount and check whether <code>I(T;Y)</code> held or fell with it.</li>
+    <li>Sanity-check against the cap: confirm every <code>I(T;Y)</code> you measured sits at or below <code>I(X;Y)</code>, the data-processing limit for the chain X &rarr; T &rarr; Y.</li>
+  </ol>
+  <p class="project-check"><strong>You have it when</strong> the identity map gives the largest <code>I(X;T)</code>, a merge that pools Y-irrelevant buckets cuts <code>I(X;T)</code> while leaving <code>I(T;Y)</code> nearly flat, and no measured <code>I(T;Y)</code> exceeds <code>I(X;Y)</code>.</p>
+  <p class="project-stretch"><strong>Push further:</strong> sweep beta from near zero to large, plot <code>I(T;Y)</code> against <code>I(X;T)</code> for the best map at each setting, and mark the point where the curve flattens and extra bits in T stop buying prediction of Y.</p>
+  <div class="self-check">
+    <h3>Self-check</h3>
+    <table class="rubric">
+      <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+      <tbody>
+        <tr><td>Mapping</td><td>The deterministic map from <code>X</code> buckets to <code>T</code> is explicit.</td></tr>
+        <tr><td>Compression cost</td><td><code>I(X;T)</code> drops when buckets are merged.</td></tr>
+        <tr><td>Target retention</td><td><code>I(T;Y)</code> stays flat only for Y-irrelevant merges.</td></tr>
+        <tr><td>Data processing</td><td>No measured <code>I(T;Y)</code> exceeds <code>I(X;Y)</code>.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+    <p><strong>Weak answer:</strong> "The smaller T kept the important information."</p>
+    <p><strong>Repair:</strong> If target retention fails, split the merged buckets back apart and compare their separate <code>Y</code> rates before choosing the compression.</p>
+  </div>
+</section>
+
+<section class="module-check-pack">
+  <h2>Module check</h2>
+  <p>These questions test why the bottleneck objective behaves the way it does and what each quantity means operationally.</p>
+  <div class="quiz" data-quiz-id="i6-information-bottleneck-q1">
+    <p class="quiz-q">As beta in <code>minimize I(X;T) - beta I(T;Y)</code> grows very large, what happens to the representation T?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">T collapses toward a constant because compression dominates the objective.</li>
+      <li data-correct="true">T is pushed to retain as much prediction of Y as possible, approaching a sufficient statistic for Y even at the cost of a larger I(X;T).</li>
+      <li data-correct="false">T becomes independent of both X and Y.</li>
+    </ul>
+    <div class="quiz-explain">Large beta weights the I(T;Y) reward heavily, so the optimizer prefers keeping predictive bits over compressing.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i6-information-bottleneck-q2">
+    <p class="quiz-q">Because the model assumes the Markov chain X &rarr; T &rarr; Y, what hard limit applies to I(T;Y)?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">I(T;Y) can exceed I(X;Y) if T is encoded cleverly enough.</li>
+      <li data-correct="true">I(T;Y) can never exceed I(X;Y), since T only sees Y's information through X.</li>
+      <li data-correct="false">I(T;Y) always equals I(X;T) regardless of the data.</li>
+    </ul>
+    <div class="quiz-explain">The data-processing inequality on X &rarr; T &rarr; Y caps I(T;Y) at I(X;Y).</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i6-information-bottleneck-q3">
+    <p class="quiz-q">A representation T has a very small I(X;T) yet still generalizes poorly on the task. What does the bottleneck framework say went wrong?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Small I(X;T) is impossible, so the measurement must be mistaken.</li>
+      <li data-correct="true">T is compact but kept the wrong bits, so I(T;Y) for the real target is low even though compression looks good.</li>
+      <li data-correct="false">Compression alone guarantees good prediction, so the data must be mislabeled.</li>
+    </ul>
+    <div class="quiz-explain">Minimizing I(X;T) does not by itself protect I(T;Y); a small T can preserve nuisance information instead of predictive information.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i6-information-bottleneck-q4">
+    <p class="quiz-q">In the medical-image audit (X = image, Y = diagnosis, T = embedding), why should a good T drop the scanner serial number?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">The serial number raises I(T;Y) and so makes the model more accurate.</li>
+      <li data-correct="true">It adds to I(X;T) without contributing to I(T;Y), so it costs compression while making the model brittle to nuisance shifts.</li>
+      <li data-correct="false">Dropping it is required to keep T larger than X.</li>
+    </ul>
+    <div class="quiz-explain">Nuisance variables inflate I(X;T) but carry no signal about Y, exactly the kind of information the bottleneck discards.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i6-information-bottleneck-q5">
+    <p class="quiz-q">You optimize T for target Y, then the team switches to predicting a different outcome Y'. Why might the same compact T now fail?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Mutual information is symmetric, so I(T;Y) automatically equals I(T;Y').</li>
+      <li data-correct="true">T was compressed to preserve only information relevant to Y, so bits predictive of Y' may have already been thrown away.</li>
+      <li data-correct="false">Switching targets always increases I(X;T) and fixes the problem.</li>
+    </ul>
+    <div class="quiz-explain">Sufficiency in the bottleneck is target-specific; discarding Y-irrelevant bits can also discard Y'-relevant bits.</div>
+  </div>
+</section>

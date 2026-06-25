@@ -1,0 +1,184 @@
+<!doctype html>
+<article class="module-page" data-module="a4-chemical-biology">
+  <h1>Chemical Biology Case Study</h1>
+  <p class="lede">This module teaches you to use chemistry to perturb or measure biological systems. You attach a small molecule probe to a target, let it react or bind, and read out where it went.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A chemical biology experiment runs in three moves: a <strong>probe</strong> carries a chemical handle into a living system, the handle <strong>binds or reacts</strong> with one target, and a <strong>bioorthogonal</strong> click reaction tags that target with a dye you can image without disturbing the cell.</p>
+    <p data-example>You want to know which proteins a new drug sticks to inside a cell. You feed cells a version of the drug carrying a tiny alkyne handle. The drug binds its targets, then you add an azide-linked fluorescent dye that clicks onto the alkyne. Under the microscope, the proteins the drug actually touched now glow.</p>
+    <p data-metaphor>A bioorthogonal handle behaves like a USB-C port machined onto one molecule. Nothing else in the cell carries the matching plug, so the dye snaps onto your probe and ignores the thousands of other molecules crowding around it.</p>
+    <p data-test>Swap the azide dye for one that needs a copper catalyst the cell cannot tolerate, and run the click inside a live animal. The reaction stalls because copper poisons the tissue, so you switch to a strained-alkyne handle that clicks without metal and the signal returns.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a4-chemical-biology.png" alt="A probe molecule with a chemical handle enters a cell, binds one target protein, then a bioorthogonal click reaction attaches a fluorescent dye for readout">
+    <figcaption>The chemical biology loop: a probe with a reactive handle binds its target, then a bioorthogonal click attaches a dye that makes the target visible.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Single target inside a crowded live cell: how report back?</p>
+      <ul class="card-points">
+        <li>Mark it, watch it move, or measure drug binding.</li>
+        <li>Do it without breaking the cell open.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Selective handles let probes bind then tag.</p>
+      <ul class="card-points">
+        <li>Probe finds target by shape and charge.</li>
+        <li>Dye or affinity tag fires only at handle.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Probe, target, and bioorthogonal pair enable click labeling.</p>
+      <ul class="card-points">
+        <li>Azide and alkyne are absent from biology.</li>
+        <li>Probe carries one group; dye carries the other.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Binding affinity and click rate govern labeling.</p>
+      <ul class="card-points">
+        <li><code>Kd = [P][T] / [PT]</code>; low <code>Kd</code> binds tightly.</li>
+        <li>Copper-free SPAAC runs at <code>k ≈ 1 M⁻¹s⁻¹</code> with no catalyst.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Alkyne fatty acid plus azide-rhodamine marks membrane proteins.</p>
+      <ul class="card-points">
+        <li>Cells build probe into membrane proteins.</li>
+        <li>Wash and image; fluorescence tracks bound probe.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Off-target binding, perturbed handles, or slow click break it.</p>
+      <ul class="card-points">
+        <li>Probe washing out can beat tag attachment.</li>
+        <li>Distorted high-affinity probe reports artifact, not biology.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain Chemical Biology Case Study using probe, binding, and bioorthogonal. Sentence five must say when the idea fails or needs a better model.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Separate three questions: does the probe bind the right target, does the bioorthogonal tag attach without side reactions, and does the readout report binding rather than a wash-out artifact.</p>
+        <p><strong>Representation:</strong> Draw the probe structure, mark the reactive handle, and write the click reaction with both functional groups before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use binding constants, a no-probe control, a competition assay with untagged ligand, and a signal that scales with probe dose.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach probe through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are probe, binding, bioorthogonal. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>probe</td><td>Use probe to explain the campus example in plain language, then define it from memory.</td><td>matter balance, charge balance, significant figures, spectra, controls, and yield or error estimates</td></tr>
+<tr><td>binding</td><td>Connect binding to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if binding were absent, reversed, or measured differently.</td></tr>
+<tr><td>bioorthogonal</td><td>Connect bioorthogonal to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if bioorthogonal were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Your campus health center runs a glucose meter that uses an enzyme probe binding glucose and reporting the amount as a current. The same logic scales up in research labs nearby, where students tag newly made proteins with a clickable amino acid and image which cells switched a gene on.</p>
+    <p data-boundary>A bright fluorescent signal proves the tag attached, not that the probe found the intended target. If the probe also binds a similar off-target protein, or the handle drags the target into the wrong location, the image looks clean while the conclusion is wrong. A competition control with untagged ligand separates real binding from decoration.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Start chemical biology case study with a buffer in blood, caffeine extraction, antacid neutralization, a phone battery, or a color-change titration. Use this small case to make probe, binding, bioorthogonal visible before solving.</p>
+      <ol>
+        <li>Name the everyday situation, what changes, what stays fixed, and what answer would actually help someone decide.</li>
+        <li>Choose the representation: balanced equation, molecular structure, mechanism arrow-pushing, spectrum, or calibration curve; then label it with the real objects from the scenario; then label it with the real objects from the scenario.</li>
+        <li>Apply the model: track particles and energy while separating structure, thermodynamics, kinetics, and measurement evidence for chemical biology case study.</li>
+        <li>Audit the result using matter balance, charge balance, significant figures, spectra, controls, and yield or error estimates.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>A common mistake is treating fluorescence as proof of target labeling. Diagnostic case: a bright image without a no-probe or competition control can come from off-target binding rather than the intended protein.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate exactly which assumption, definition, or measurement invalidates it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define probe from memory and give one example.</li>
+      <li>Explain how the idea of binding changes the solution strategy.</li>
+      <li>Describe a case where bioorthogonal would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Analyze a standard exercise on chemical biology case study and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Original case: an azide and strained alkyne label a target in cells. Changed surface case: use copper-catalyzed click chemistry in a live animal. Invariant: the handle must be absent from native biology. Broken assumption: the fastest click condition is safe in vivo.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Chemical Biology Case Study with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes probe operational in College Chemistry rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Design a bioorthogonal labeling experiment that marks one protein inside a live cell and proves the signal comes from real binding.</p>
+    <ol>
+      <li>Pick a target protein and a probe that recognizes it, then choose a clickable handle absent from biology, such as an azide or a strained alkyne, and decide where to attach it.</li>
+      <li>Apply the tool: write the binding step with its <code>Kd</code> and the copper-free click step with its rate constant <code>k</code>, then pick a dose and incubation time that let both finish.</li>
+      <li>Predict the image: estimate which cells light up and how brightness should scale with probe dose, then run the click and check the fluorescence.</li>
+      <li>Sanity-check against a limiting case: a no-probe control must stay dark, and adding excess untagged ligand must dim the signal by outcompeting the probe.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your no-probe control reads zero signal, brightness rises with probe dose, and excess untagged ligand competes the signal away.</p>
+    <p class="project-stretch"><strong>Push further:</strong> measure the click rate constant from a time course and compare copper-catalyzed against copper-free chemistry on the same probe.</p>
+
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Target and probe</td><td>The protein, binding probe, clickable handle, and dye are each specified.</td></tr>
+          <tr><td>Binding plus click</td><td>Kd governs target binding and the click rate constant governs dye attachment time.</td></tr>
+          <tr><td>Specificity controls</td><td>No-probe and excess-untagged-ligand controls predict dark and dimmer signals.</td></tr>
+          <tr><td>Biology boundary</td><td>The design states how the handle could perturb the target or cause off-target signal.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "Bright fluorescence proves the protein was labeled."</p>
+      <p><strong>Repair:</strong> If the controls row misses, add the no-probe and competition controls before interpreting brightness.</p>
+    </div>
+  </section>
+</article>

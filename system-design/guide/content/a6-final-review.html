@@ -1,0 +1,182 @@
+<!doctype html>
+<article class="module-page" data-module="a6-final-review">
+  <h1 id="main-heading">Final Design Review and Defense</h1>
+  <p class="lede">A final design review is the moment you present a complete system, defend every tradeoff out loud, and hunt for the one component that fails first under load. The reviewer probes three things: whether your numbers are real, whether you can name the bottleneck before they do, and whether your scaling story survives a 10x traffic jump.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A design defense walks a request from client to storage and back, naming the QPS, latency budget, and storage cost at each hop. You point to one component as the bottleneck, justify each tradeoff with a number, and finish with a story for how the system absorbs ten times the load.</p>
+    <p data-example>Take a URL shortener serving 10,000 redirect reads per second and 100 writes per second, with a 50 ms p99 latency budget. The read path hits a cache with a 95 percent hit rate, so the database sees 500 reads per second. You defend the cache by showing that without it the database would face 10,000 reads per second, past the 5,000 QPS a single primary handles. The bottleneck is the database write path, not reads.</p>
+    <p data-metaphor>A design review runs like a building inspection. The inspector traces water from the street main through every pipe to the tap, checking pressure at each joint, then names the one fitting that will burst first when every faucet opens at once. You walk your request the same way and name the fitting before the inspector taps it.</p>
+    <p data-test>Raise the read traffic from 10,000 to 100,000 QPS and keep the 95 percent cache hit rate. Recompute the database read load: it climbs from 500 to 5,000 reads per second, now at the single-primary ceiling. Check whether your scaling story already named read replicas, because the bottleneck moved from writes to reads once the cache miss volume crossed the primary's limit.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a6-final-review.png" alt="A request path from client through load balancer, cache, and database, with QPS and latency labels at each hop and the database write path circled as the bottleneck">
+    <figcaption>A defended request path: each hop carries its QPS and latency budget, the cache absorbs 95 percent of reads, and the database write path is marked as the component that saturates first.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How do you defend 50M DAU and 10x growth?</p>
+      <ul class="card-points">
+        <li>Reviewer questions single relational primary versus sharded cluster.</li>
+        <li>Five minutes and a whiteboard.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Defend by tracing, bottlenecking, then scaling.</p>
+      <ul class="card-points">
+        <li>Attach QPS, latency, and bytes to each hop.</li>
+        <li>Name first saturated component and the 10x lever.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Peak QPS, latency budget, and storage estimate drive proof.</p>
+      <ul class="card-points">
+        <li>DAU x actions / 86,400 x peak factor 2 to 3.</li>
+        <li>Divide incoming QPS by each per-node ceiling.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">QPS, capacity, storage, and tradeoffs prove the design.</p>
+      <ul class="card-points">
+        <li><code>QPS_peak = (DAU * actions_per_user) / 86400 * peak_factor</code>; storage includes replication factor.</li>
+        <li>Hold: <code>incoming_QPS &lt;= nodes * per_node_capacity</code>; headroom: <code>headroom = nodes * per_node_capacity / incoming_QPS</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">20M DAU messaging bottlenecks on database writes.</p>
+      <ul class="card-points">
+        <li>40 messages/day at peak factor 2.5 gives 23,148 writes/sec.</li>
+        <li>One primary: 0.22 headroom; 8 primaries raise it to 1.7.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Mean load, exact-one headroom, and cache steadiness mislead.</p>
+      <ul class="card-points">
+        <li>Peak factor 3x collapses mean-sized designs.</li>
+        <li>Headroom 1.0 fails; cold starts send all reads to DB.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a request trace attaches QPS and latency to each hop, how the headroom ratio finds the bottleneck, and how the scaling story orders the levers for 10x. Sentence four states one tradeoff you defended with a number, such as accepting 200 ms eventual-consistency lag to gain read scale. Sentence five names a case where the average QPS estimate misleads, such as a flash-sale traffic spike.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Trace one request end to end and write the QPS, latency, and byte budget at every hop before you defend a single choice.</p>
+        <p><strong>Representation:</strong> Draw the request path as a line of boxes with the incoming QPS above each box and its per-node capacity below, so the saturating component is the one where the top number exceeds the bottom.</p>
+        <p><strong>Evidence check:</strong> For the component you call the bottleneck, show the arithmetic that its incoming QPS exceeds its capacity, and confirm no upstream component saturates first.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Drill in three passes: estimate peak QPS and storage from DAU, compute headroom for each component to find the bottleneck, then raise traffic 10x and name which lever you pull and in what order.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh design, name its bottleneck with a headroom number, and state one tradeoff you would defend if a reviewer pushed back.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: tradeoff defense, bottleneck audit, and scaling story. Read them as a chain. Defend each tradeoff with a number, audit components to find the one that saturates first, then tell the ordered story of levers that survive 10x.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>tradeoff defense</td><td>State the metric you traded and the bound you accepted, such as 200 ms replication lag in exchange for serving reads from 5 replicas.</td><td>Confirm the defense names a concrete number and the alternative you rejected, not a slogan like "for scale".</td></tr>
+<tr><td>bottleneck audit</td><td>Compute the headroom ratio for each component and mark the one below 1.0 as the component that saturates first.</td><td>Check that the bottleneck's incoming QPS exceeds its capacity by arithmetic, and that no upstream hop saturates earlier.</td></tr>
+<tr><td>scaling story</td><td>List the levers in order, such as add read replicas, then shard writes, that push every headroom ratio back above 1.0 at 10x load.</td><td>Verify each lever raises the right component's capacity and that the story names the new bottleneck after each step.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A team ships a notification service at 5,000 sends per second and presents it to staff engineers for sign-off. They trace a send from API gateway through a Kafka queue with 3 partitions to a worker pool, attaching 5,000 QPS at the gateway and 1,700 messages per second per partition. The reviewer asks for the 10x story, and the team points at adding partitions and workers in step, because the queue absorbs bursts while workers scale horizontally. The sign-off lands once every headroom ratio clears 1.0 at 50,000 QPS.</p>
+    <p data-boundary>A headroom audit predicts the saturating component only when the per-node capacity numbers come from this system's measured limits, not generic figures. If you assume 5,000 writes per second for a primary that runs heavy multi-table transactions capping it at 800, the audit names the wrong bottleneck, and the defense collapses the moment a reviewer asks where the 5,000 came from. Capacity numbers must trace to a benchmark or a documented limit.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A link-preview service serves 8,000 reads per second with a 40 ms p99 budget and a 90 percent cache hit rate. One database primary handles 5,000 reads per second. Walk this case to make the request trace, headroom audit, and bottleneck concrete before defending it.</p>
+      <ol>
+        <li>Trace the read: client to load balancer to cache to database, and write the incoming QPS above each hop.</li>
+        <li>Compute the database read load: 10 percent of 8,000 misses the cache, so the primary sees 800 reads per second.</li>
+        <li>Compute headroom for the database: 5,000 capacity divided by 800 incoming equals 6.25, which holds with room to spare.</li>
+        <li>Drop the cache hit rate to 50 percent and recompute: the primary now sees 4,000 reads per second, headroom 1.25, and is the next component to watch.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap defends a design with average QPS and declares it safe. A feed service at 2,000 average writes per second looks comfortable against a 5,000-per-second primary, yet the busy evening hour runs at a 3x peak factor of 6,000 writes per second, past the limit.</p>
+    <p><strong>Correction move:</strong> Multiply average QPS by the peak factor before computing headroom. If the peak load exceeds the component's capacity, the design fails the audit even though the average passed, and the bottleneck is real.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define the headroom ratio from memory and apply it to a database seeing 4,000 reads per second against a 5,000 capacity.</li>
+      <li>Explain why a tradeoff defense must name a number, using the example of accepting 200 ms replication lag to serve reads from replicas.</li>
+      <li>State what happens to the bottleneck when read traffic rises 10x but the cache hit rate stays fixed at 95 percent.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Take a given design and compute peak QPS, storage per year, and the headroom ratio for each component, then name the bottleneck.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why one component saturates first and what tradeoff you accepted to keep latency inside budget.</li>
+      <li><strong>Transfer:</strong> Original case: URL shortener handles 10,000 reads and 100 writes per second. Changed surface case: traffic grows 10x after launch. Invariant: the bottleneck is the lowest headroom ratio after every lever. Broken assumption: the first scaling move leaves the same component as the limit.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page defense of a system you have built or studied. State the peak QPS and storage estimate with your own numbers, trace one request with a budget at each hop, name the bottleneck with a headroom ratio, then give the ordered scaling story for 10x. A strong artifact lets a reader recompute your peak QPS and confirm your named bottleneck from the numbers on the page.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Write a one-page design doc that defends a complete system, names its bottleneck with a capacity estimate, and tells a 10x scaling story.</p>
+    <ol>
+      <li>Pick a real product with known traffic, such as a URL shortener at 10,000 reads and 100 writes per second. State its peak QPS, latency budget in milliseconds, and storage per year in gigabytes, showing the arithmetic from DAU and actions per user.</li>
+      <li>Trace one request end to end through at least three services, such as load balancer to cache to database, and write the incoming QPS and latency budget at each hop.</li>
+      <li>Compute the headroom ratio for every component using its per-node capacity, then name the single component with the lowest ratio as the bottleneck.</li>
+      <li>Write the 10x scaling story: list the levers in order, such as add read replicas then shard writes, and after each lever state the new bottleneck and its headroom.</li>
+      <li>Sanity-check the peak QPS estimate against a back-of-envelope bound: confirm it lands within 2x of the worked figure for a comparable product, and flag the assumption that would move it most.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your peak QPS estimate is within 2x of the worked value for a comparable product, your design names one bottleneck with a headroom ratio below 1.0 at scale, and your 10x scaling story raises that ratio back above 1.0 with a named lever.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a second bottleneck that appears only after the first lever fires, and show the headroom math that reveals it as the new limiting component.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Defended numbers</td><td>Peak QPS, latency budget, and yearly storage are shown from first assumptions.</td></tr>
+          <tr><td>Headroom table</td><td>Every component has incoming QPS, per-node capacity, and a headroom ratio.</td></tr>
+          <tr><td>10x story</td><td>Scaling levers are ordered, and each one names the new bottleneck after it fires.</td></tr>
+          <tr><td>Assumption check</td><td>The one input that moves the estimate most is named and bounded.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including headroom table and 10x story.</p>
+      <p><strong>Weak answer:</strong> "At 10x we add replicas, caches, and shards."</p>
+      <p><strong>Repair:</strong> If the 10x story skips ratios, recompute headroom after each lever and stop at the next lowest ratio.</p>
+    </div>
+  </section>
+</article>

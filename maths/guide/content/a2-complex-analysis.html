@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="a2-complex-analysis">
+  <h1>Complex Analysis Case Study</h1>
+  <p class="lede">This module teaches you to use holomorphic structure, residues, and contour integration. A function that is complex-differentiable on an open set obeys the Cauchy-Riemann equations, and that single constraint lets you evaluate hard real integrals by summing residues inside a closed loop.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A holomorphic function is rigid. Knowing it on a tiny loop fixes its values everywhere inside. Contour integration cashes in that rigidity: integrate around a closed curve and the answer depends only on the singularities the curve encloses, each contributing its residue.</p>
+    <p data-example>You model the steady-state temperature on a circular dorm courtyard from sensors on its boundary fence. Because the harmonic temperature field is the real part of a holomorphic function, the boundary readings alone determine every interior value. Add one heat source inside, and its location and strength show up as a residue in the contour integral around the fence.</p>
+    <p data-metaphor>Residue theorem reads like a building fire-alarm panel. Walk one closed loop of the corridor and the panel reports the sum of alarms in the rooms you circled, weighted by how many times you looped each room. Rooms outside your path contribute nothing.</p>
+    <p data-test>Shrink the contour so a pole that was inside now sits outside it. The integral drops by exactly <code>2&#960;i</code> times that pole's residue, since the winding number around it falls from 1 to 0.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a2-complex-analysis.png" alt="A closed contour in the complex plane enclosing two poles, each labeled with its residue, with the integral equal to 2 pi i times the sum of enclosed residues">
+    <figcaption>A closed contour encircles two poles; the integral equals <code>2&#960;i</code> times the sum of the enclosed residues, and a pole outside the loop contributes nothing.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Can <code>&#8747; dx/(1+x&#178;)</code> become a pole count?</p>
+      <ul class="card-points">
+        <li>Real substitutions still resist the integral</li>
+        <li>Complex differentiability uses points inside a loop</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Residues record how a holomorphic function blows up</p>
+      <ul class="card-points">
+        <li>Holomorphic maps preserve angles</li>
+        <li>Loop integrals add enclosed residues</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Cauchy-Riemann equations make complex <code>f</code> holomorphic</p>
+      <ul class="card-points">
+        <li>Equations <code>u_x=v_y</code> and <code>u_y=-v_x</code> both hold</li>
+        <li>Residue: Laurent <code>1/(z-z&#8320;)</code> coefficient; no pole gives zero</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">A contour integral equals a local residue sum</p>
+      <ul class="card-points">
+        <li><code>&#8750; f(z) dz = 2&#960;i &#931; Res(f,z&#8342;)</code></li>
+        <li>Simple pole residue uses <code>Res(f,z&#8320;)=lim_{z&#8594;z&#8320;}(z-z&#8320;)f(z)</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead"><code>1/(z&#178;+1)</code> turns the real integral into <code>&#960;</code></p>
+      <ul class="card-points">
+        <li>Upper contour encloses only <code>z=i</code></li>
+        <li>Residue <code>1/(2i)</code>; integral <code>2&#960;i·1/(2i)=&#960;</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Conjugate <code>z&#772;</code> breaks the holomorphic assumption</p>
+      <ul class="card-points">
+        <li>Cauchy-Riemann equations fail everywhere</li>
+        <li>Closing arc must decay before discarding</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why Cauchy-Riemann makes a function holomorphic, what a residue measures, and how the residue theorem converts a contour integral into a sum. Sentence five names a function where the method fails because no holomorphic structure exists.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>State the definition, test examples, prove the claim under stated assumptions, then look for failure cases for complex analysis case study.</p>
+        <p><strong>Representation:</strong> Build a definition ledger, proof outline, counterexample, graph, table, or symbolic derivation before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use clear hypotheses, valid inference steps, edge cases, counterexamples, and computational checks.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach analytic through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are analytic, residue, conformal. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>analytic</td><td>Use analytic to explain the campus example in plain language, then define it from memory.</td><td>clear hypotheses, valid inference steps, edge cases, counterexamples, and computational checks</td></tr>
+<tr><td>residue</td><td>Connect residue to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if residue were absent, reversed, or measured differently.</td></tr>
+<tr><td>conformal</td><td>Connect conformal to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if conformal were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Your signals-and-systems lab asks for the impulse response of a campus audio filter. You read it off as the inverse Laplace transform, and the residue theorem turns that integral into a sum over the poles of the transfer function. Each pole contributes a decaying or oscillating term, so the residues are the response.</p>
+    <p data-boundary>The residue theorem counts only isolated singularities inside the loop, so it says nothing about a branch cut like the one in <code>&#8730;z</code> or <code>log z</code>. When the integrand has a branch point you must deform the contour around the cut, since a pole-counting formula misreads a multi-valued function.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Evaluate <code>∫ dx/(1+x²)</code> over the real line by closing a contour in the upper half-plane. Identify the pole at <code>i</code>, compute its residue, and check why the lower pole does not count.</p>
+      <ol>
+        <li>Name the everyday situation, what changes, what stays fixed, and what answer would actually help someone decide.</li>
+        <li>Choose the representation: definition ledger, proof outline, counterexample, graph, table, or symbolic derivation; then label it with the real objects from the scenario; then label it with the real objects from the scenario.</li>
+        <li>Apply the model: state the definition, test examples, prove the claim under stated assumptions, then look for failure cases for complex analysis case study.</li>
+        <li>Audit the result using clear hypotheses, valid inference steps, edge cases, counterexamples, and computational checks.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is applying the residue theorem after checking only real-variable differentiability. Diagnostic case: <code>z̄</code> has no isolated poles and violates the Cauchy-Riemann equations, so the contour argument has no holomorphic region to use.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate exactly which assumption, definition, or measurement invalidates it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define analytic from memory and give one example.</li>
+      <li>Explain how the idea of residue changes the solution strategy.</li>
+      <li>Describe a case where conformal would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Prove or compute a standard exercise on complex analysis case study and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Start with the <code>1/(1+x²)</code> upper-half-plane contour, then change the surface case to an integrand with <code>log z</code>. The invariant is contour bookkeeping around singular behavior; the broken assumption is that all singularities are isolated poles.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Complex Analysis Case Study with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes analytic operational in College Maths rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Evaluate a real definite integral by hand with the residue theorem, then confirm the answer numerically.</p>
+    <ol>
+      <li>Pick an integral that resists elementary methods, such as <code>&#8747; dx/(x&#8308;+1)</code> over the whole real line, and factor the denominator to locate its poles in the complex plane.</li>
+      <li>Close the contour with a large semicircle in the upper half-plane, keep only the poles with positive imaginary part, and compute each residue.</li>
+      <li>Predict the value as <code>2&#960;i</code> times the sum of those residues, then check it against a numerical integral from a short script or calculator.</li>
+      <li>Sanity-check against a limiting case: shrink the contour until one pole leaves it and confirm the integral drops by exactly that pole's <code>2&#960;i &#183; Res</code>.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your hand-computed residue sum matches the numerical integral to three decimals and the contour-shrink test changes the answer by the predicted residue.</p>
+    <p class="project-stretch"><strong>Push further:</strong> redo an integral with a branch point like <code>&#8747;&#8320;&#8734; x^{s-1}/(1+x) dx</code> using a keyhole contour and watch how the branch cut, not just poles, sets the value.</p>
+    <div class="self-check">
+        <h3>Self-check</h3>
+        <table class="rubric">
+          <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+          <tbody>
+            <tr><td>Contour chosen</td><td>The contour orientation and enclosed poles match the real integral being evaluated.</td></tr>
+            <tr><td>Residues computed</td><td>Each contributing pole has its residue calculated from the Laurent or simple-pole formula.</td></tr>
+            <tr><td>Arc decay checked</td><td>The large closing arc is shown to vanish before it is discarded.</td></tr>
+            <tr><td>Numerical confirmation</td><td>The residue answer is compared with a numerical integral to three decimals.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Pass:</strong> 3 of 4 rows met, including arc decay.</p>
+        <p><strong>Weak answer:</strong> "I added all poles of the function."</p>
+        <p><strong>Repair:</strong> If the contour row fails, redraw the contour and mark only poles inside it with their winding number.</p>
+      </div>
+  </section>
+</article>

@@ -1,0 +1,182 @@
+<!doctype html>
+<article class="module-page" data-module="i6-search-indexing">
+  <h1 id="main-heading">Search and Indexing</h1>
+  <p class="lede">An inverted index flips a document store inside out: instead of scanning every document for a word, you keep a map from each word to the list of documents that contain it. That one inversion turns a full-table scan over millions of documents into a few list lookups, which is why search boxes answer in tens of milliseconds while the corpus grows to terabytes.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A query for "fast coffee" needs the documents that contain both words, ranked so the best ones land on the first screen. The index stores a postings list per term: term to a sorted list of document IDs plus per-document data like term frequency and field. Answering the query means fetching the postings list for "fast" and the one for "coffee", intersecting the two sorted lists, then scoring the survivors.</p>
+    <p data-example>A product catalog holds 20 million listings averaging 60 words each. A scan reads all 1.2 billion words per query, so at 200 queries per second the box would touch 240 billion words a second and fall over. The inverted index for the term "wireless" points straight at the 90,000 listings that use it, so the query reads 90,000 postings instead of 1.2 billion words and returns in 15 ms.</p>
+    <p data-metaphor>The index is the card catalog at a library. Nobody walks every shelf to find books about espresso; they open the subject drawer for "espresso" and read off the shelf numbers. The postings list is that drawer, and intersecting two drawers gives the books filed under both subjects.</p>
+    <p data-test>Drop the term frequency out of each posting and keep only the document IDs. The query still finds the matching documents, but every result now scores the same, so a listing that mentions "wireless" once ranks level with one that sells wireless gear in the title. Ranking quality collapses while recall stays intact, which shows that frequency data buys relevance, not matching.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i6-search-indexing.png" alt="A query splitting into two postings lists for two terms, the lists intersecting into a set of matching document IDs, and a ranker ordering them by score before returning the top results">
+    <figcaption>A two-term query: each term maps to a sorted postings list, the lists intersect to the documents holding both terms, and a ranker orders the survivors by score before the top results return to the user.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How does 20M-listing search answer under 50 ms?</p>
+      <ul class="card-points">
+        <li>Free text can match any word.</li>
+        <li>Full scan costs billions of word reads.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Inverted lists replace document scans at query time.</p>
+      <ul class="card-points">
+        <li>Write time records word-to-document lists.</li>
+        <li>Query combines postings and ranks matches.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Analyzer, dictionary, postings list, query path.</p>
+      <ul class="card-points">
+        <li>Analyzer normalizes "Fast-Coffee!" and "fast coffee".</li>
+        <li>Postings hold docID, tf, field; price under 50 intersects.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Inverted index <code>term -&gt; [(docID, tf, field), ...]</code> stores sorted postings.</p>
+      <ul class="card-points">
+        <li>BM25 scoring formula: <code>score(q, d) = sum over terms t in q of IDF(t) * (tf(t,d) * (k1+1)) / (tf(t,d) + k1 * (1 - b + b * |d| / avgdl))</code>.</li>
+        <li>IDF: <code>IDF(t) = log((N - df(t) + 0.5) / (df(t) + 0.5))</code>; <code>k1</code> near 1.2, <code>b</code> near 0.75.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Wireless mouse AND returns only D1.</p>
+      <ul class="card-points">
+        <li>D1 "wireless mouse"; D2 "wireless keyboard wireless combo"; D3 "wired mouse".</li>
+        <li>OR returns D1, D2, D3; BM25 ranks D1 first.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Constant document changes break the tidy static index.</p>
+      <ul class="card-points">
+        <li>New listing invisible until index absorbs it.</li>
+        <li>Engines write immutable segments and merge in background.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how an analyzer turns a document into terms, how a postings list maps a term to the documents holding it, and how intersecting two sorted postings lists answers an AND query. Explain how BM25 scores a survivor using term frequency and inverse document frequency. Sentence five names why freshness lags writes when the engine uses immutable segments.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Name the corpus size, the query mix of text versus filter, and the freshness budget before you size an index or pick a ranker.</p>
+        <p><strong>Representation:</strong> Sketch the path query to analyzer to postings fetch to intersection to ranker to top-K, and mark which stage dominates latency for your query shape.</p>
+        <p><strong>Evidence check:</strong> Estimate the longest postings list a common term produces, because that list bounds the intersection cost and tells you whether a single shard can serve the query under budget.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: build a tiny index by hand for five documents, score a two-term query with BM25, then change the corpus to make one term rare and predict how its IDF and ranking shift.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh query and corpus, estimate the dominant postings list length, and name whether intersection, scoring, or freshness is the bottleneck.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: inverted index, ranking, and freshness. Read them as a pipeline. Build the inverted index at write time, use ranking to order matches at query time, and manage freshness so the index reflects recent writes.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>inverted index</td><td>Map each term to a sorted postings list of document IDs with term frequency and field, so a query reads short lists instead of scanning documents.</td><td>Confirm postings sort by docID so two lists intersect in linear time with a merge walk.</td></tr>
+<tr><td>ranking</td><td>Score each matching document with BM25 so rare-term matches and dense matches rise above incidental ones, then return the top K.</td><td>Check that a rarer query term raises a document's score through higher IDF.</td></tr>
+<tr><td>freshness</td><td>Absorb new and changed documents into searchable segments within the freshness budget, accepting a few seconds of lag.</td><td>Verify a document written N seconds ago appears in results, where N is your stated refresh interval.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A support desk holds 4 million past tickets and agents search them while a customer waits. An inverted index on ticket body and tags answers "refund declined card" in 20 ms by intersecting four short postings lists, where a raw scan of 4 million tickets at 80 words each would read 320 million words per query and miss the latency budget. Ranking by BM25 floats the tickets where those terms appear in the title above ones where they appear once in a long thread.</p>
+    <p data-boundary>The inverted index wins for keyword and filter queries where terms match exactly after analysis. It fails for "tickets about angry customers who never said angry", because the index matches tokens, not meaning. Semantic search over vector embeddings handles that case, so reading every search problem as a keyword-index problem sends you to the wrong tool when the query needs meaning rather than words.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A news site indexes 50 million articles, runs 500 queries per second, and wants results within 100 ms with new articles searchable in under 60 seconds. Walk this case to make the index, the query path, and the freshness budget concrete before sizing hardware.</p>
+      <ol>
+        <li>Estimate the index size: 50 million articles at 400 words each gives 20 billion tokens, and a compressed inverted index runs near 20 to 30 percent of raw text, so plan for roughly 200 to 400 GB of index.</li>
+        <li>Pick a shard count: hold each shard near 30 to 50 GB so a single query fans out to about 8 to 12 shards in parallel, each scanning its slice of the postings lists.</li>
+        <li>Trace one query: the coordinator sends "election results" to every shard, each intersects two postings lists and returns its local top 10, and the coordinator merges shard tops into the global top 10.</li>
+        <li>Set freshness: route new articles into a small in-memory segment refreshed every 30 seconds, well inside the 60-second budget, and merge segments in the background.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap treats the inverted index as a structure you update in place like a row in a table. Postings lists are large sorted structures, and editing one document's entry across thousands of terms in place would thrash the whole index on every write.</p>
+    <p><strong>Correction move:</strong> Write changes into small immutable segments and let a background merge fold them together. A delete marks a tombstone rather than rewriting a list, and the merge drops tombstoned documents later, which keeps writes cheap at the cost of a few seconds of freshness lag.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a postings list from memory and apply it to the query "wireless mouse" over a three-document corpus.</li>
+      <li>Explain why intersecting two sorted postings lists costs time proportional to their lengths rather than to the corpus size.</li>
+      <li>State what happens to a document's BM25 score when a query term that matched 5 million documents is swapped for a synonym that matches only 5,000.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Build an inverted index by hand for six short documents and answer one AND query and one OR query, showing the postings intersection.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why search stays fast as the catalog grows tenfold, and where the index size and shard count must grow with it.</li>
+      <li><strong>Transfer:</strong> Original case: catalog search refreshes segments every 60 seconds. Changed surface case: listings must be searchable within 1 second and filter by price. Invariant: postings are still intersected and shard size follows corpus size. Broken assumption: slow refresh keeps merge load cheap enough.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page design for search over a corpus you know, such as your email or a wiki. State the document count and average length, estimate the index size and shard count, trace one text query and one filter query through the index, and name the freshness budget. A strong artifact lets a reader recompute your index size estimate and name the bottleneck stage.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Write a short design doc for a search system over a real corpus, with a capacity estimate for index size and query throughput, and name the bottleneck stage.</p>
+    <ol>
+      <li>Pick a corpus you can size, such as a product catalog or a ticket archive. State the document count, average words per document, query rate in QPS, and the freshness budget in seconds.</li>
+      <li>Estimate the index size: multiply documents by average words to get total tokens, then take 20 to 30 percent of the raw text size as the compressed inverted index size, and show the arithmetic.</li>
+      <li>Pick a shard count by dividing index size by a 30 to 50 GB target per shard, then describe the query path: coordinator fans out to shards, each intersects postings and returns a local top-K, and the coordinator merges to a global top-K.</li>
+      <li>Name the freshness design: in-memory segment refreshed on an interval inside your budget, with background merges, and a tombstone strategy for deletes.</li>
+      <li>Sanity-check a limiting case: shrink the corpus tenfold and confirm your index size and shard count drop by roughly the same factor, which shows the estimate scales with corpus size rather than query rate.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your index size estimate is within 2x of a worked value for a corpus of that token count, your design names whether intersection, scoring, or freshness is the bottleneck, and your shard count keeps each shard inside the 30 to 50 GB target.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a numeric filter like "price under 50" and a sort by recency, then describe how the filter postings list intersects with the text postings and how the ranker blends BM25 score with recency.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Corpus estimate</td><td>Document count, words per document, raw tokens, compressed index size, and shard count are computed.</td></tr>
+          <tr><td>Query path</td><td>Coordinator fan-out, postings intersection, local top-K, and merge are described.</td></tr>
+          <tr><td>Freshness plan</td><td>Refresh interval, segment merge, and tombstone handling fit the stated freshness budget.</td></tr>
+          <tr><td>Bottleneck stage</td><td>Intersection, scoring, or freshness merge load is named as the limiting stage.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including corpus estimate.</p>
+      <p><strong>Weak answer:</strong> "Use Elasticsearch and shard the index for scale."</p>
+      <p><strong>Repair:</strong> If shard count is guessed, compute compressed index size and divide by the target shard size.</p>
+    </div>
+  </section>
+</article>

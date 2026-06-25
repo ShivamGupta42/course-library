@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="00-orientation">
+  <h1 id="main-heading">How to Think About System Design</h1>
+  <p class="lede">System design runs as a fixed sequence: pin the requirements, estimate the load, choose the data model, sketch the services, then find the bottleneck. Each step feeds numbers into the next, so a design becomes a chain of decisions you can defend with QPS, latency, and storage figures instead of taste.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>The method moves through five stations in order. Requirements name what the system must do and how fast. Estimation turns those into numbers: requests per second, bytes stored, bandwidth. The data model picks what gets written and read. The design lays out services and their connections. The bottleneck step finds the one resource that caps throughput and decides where to spend money.</p>
+    <p data-example>Design a URL shortener that serves 100 million redirects per day. Divide by 86,400 seconds to get about 1,160 reads per second average, with a 5x peak near 5,800 QPS. Each short code maps to roughly 500 bytes of stored URL plus metadata, so 100 million new links per month reaches 50 GB monthly. Those two numbers, 5,800 read QPS and 50 GB per month, drive every later choice about caching and database sizing.</p>
+    <p data-metaphor>The method works like a post office sorting line. The front counter sets the service rules, the scale weighs each parcel to predict the day's volume, the sorting bins decide how mail gets grouped, the conveyor layout connects the stations, and the slowest belt fixes how many parcels clear per hour. You speed up the line by widening that one slow belt, not by polishing the fast ones.</p>
+    <p data-test>Push the redirect traffic from 100 million to 1 billion per day and rerun the estimate. Average read QPS climbs to about 11,600 and peak to 58,000. A single database that handled 5,800 QPS now needs a read replica fleet or a cache hit rate above 95 percent. The bottleneck moves from disk to network, and the design must name which one it now defends.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/00-orientation.png" alt="A five-step pipeline showing requirements feeding into estimation, then data model, then design, then bottleneck analysis, with numbers passed between each stage">
+    <figcaption>The repeatable method as a pipeline: requirements set the targets, estimation produces QPS and storage numbers, the data model and design consume them, and bottleneck analysis loops back when a number exceeds a component's limit.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How does a 10-million-user photo feed become defensible?</p>
+      <ul class="card-points">
+        <li>Avoid jumping straight to databases and queues.</li>
+        <li>Name components, defended numbers, and the weakest point.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Five ordered steps hand concrete outputs forward.</p>
+      <ul class="card-points">
+        <li>Requirements set targets; estimation makes load numbers.</li>
+        <li>Data model, design, bottleneck set capacity additions.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">QPS and storage drive caches, replicas, and shards.</p>
+      <ul class="card-points">
+        <li>Functional requirement, scale number, latency target.</li>
+        <li>Daily requests / 86,400; peak factor 3 to 5; object size x count.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Storage is <code>= object_size * objects_per_period</code> while QPS sizes throughput.</p>
+      <ul class="card-points">
+        <li>Average: <code>QPS = daily_requests / 86,400</code>; peak: <code>QPS = average_QPS * peak_factor</code>.</li>
+        <li>Headroom: <code>rated_throughput >= peak_QPS * 1.3</code>; bottleneck: <code>rated_throughput / peak_QPS</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">A 20-million-call limiter peaks near 925 QPS.</p>
+      <ul class="card-points">
+        <li>Average: 20,000,000 / 86,400, near 231 QPS.</li>
+        <li>Redis ratio 108; app servers at 2,000 QPS set scaling.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Averages fail when fan-out or write amplification hides load.</p>
+      <ul class="card-points">
+        <li>"100 QPS" feed with 50 lookups drives 5,000 backend QPS.</li>
+        <li>Five synchronous replicas cost 5x the read budget.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, name the five steps in order and say what each one produces. Sentence two shows how a daily-request count becomes a peak QPS number. Sentence three states how object size and count become a storage figure. Sentence four explains how the bottleneck is the component with the smallest throughput-to-demand ratio. Sentence five names one case, such as fan-out, where the raw user-request count understates true backend load.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Write the requirements, the peak QPS, and the storage estimate before drawing a single box.</p>
+        <p><strong>Representation:</strong> State the design as a short table: each component, its rated throughput, and its ratio to peak QPS, so the bottleneck is the row with the smallest ratio.</p>
+        <p><strong>Evidence check:</strong> For the named bottleneck, confirm that adding capacity there raises total throughput and that every upstream component still clears the new peak with 30 percent headroom.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: extract requirements and compute peak QPS and storage, lay out services and rate each one, then change one requirement and recompute which component saturates first.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh prompt, produce a peak QPS within 2x of a reference estimate, and name the component that caps throughput.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: requirements, estimation, and tradeoffs. Read them as a chain. Pin the requirements, turn them into load and storage numbers, then weigh the tradeoff that the tightest number forces.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>requirements</td><td>List the functional behavior, the scale in requests per day, and the latency target in milliseconds before any component appears.</td><td>Confirm each requirement is a number or a testable behavior, not a wish like "fast" or "scalable".</td></tr>
+<tr><td>estimation</td><td>Divide daily requests by 86,400 and apply a peak factor for QPS; multiply object size by count for storage.</td><td>Check that fan-out and write amplification are counted, so backend QPS reflects true load, not raw user requests.</td></tr>
+<tr><td>tradeoffs</td><td>For the tightest number, weigh the cost of the obvious fix against its penalty, such as a cache cutting read load while risking stale data.</td><td>Confirm the chosen tradeoff names what it gives up: consistency, cost, latency, or operational complexity.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A team designs a notification service that sends 30 million push messages per day. Average QPS is near 347, but the marketing blast at 9 AM compresses 8 million of those into 10 minutes, driving a real peak above 13,000 QPS. The team that estimated from the daily average sized one worker and watched the queue back up for 40 minutes; the team that estimated from the burst window sized a buffer and 12 workers and cleared the blast in 90 seconds. The method caught the gap because the estimate step asked for peak, not average.</p>
+    <p data-boundary>The five-step method assumes you can get a credible scale number and a latency target up front. When the product is brand new with no traffic history, the estimate rests on a guess, so the design must stay cheap to change: a single managed database and a stateless service beat a 20-shard cluster you sized for traffic that may never arrive. Read a back-of-envelope estimate as a planning bound, not a commitment to build at that scale on day one.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Design a paste-bin service that stores 5 million new text snippets per day, each averaging 10 KB, read 4 times on average within a week. Walk the method to make the QPS, storage, and bottleneck concrete before sketching components.</p>
+      <ol>
+        <li>State the requirements: store a snippet, return it by ID under 200 ms, retain for 30 days.</li>
+        <li>Estimate write QPS: 5,000,000 / 86,400 is near 58, peak at factor 4 is about 232. Estimate read QPS: 4x writes, so near 232 average, peak near 928.</li>
+        <li>Estimate storage: 5,000,000 * 10 KB is 50 GB per day, 1.5 TB over the 30-day retention window.</li>
+        <li>Rate the components and mark the smallest throughput-to-peak ratio, then confirm that component is where added capacity raises total throughput.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap sizes a system from the daily average and ignores the peak. A feed at "100 million reads per day" reads as 1,160 average QPS, which a single node handles, yet the 6 PM peak at factor 5 reaches 5,800 QPS and overruns it. Designing for the average ships a system that falls over every evening.</p>
+    <p><strong>Correction move:</strong> Always carry a peak factor through the estimate. Multiply average QPS by 3 to 5 for consumer traffic, then size each component against that peak with 30 percent headroom. If the design only survives the average, it is undersized.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Convert 50 million requests per day to average and peak QPS from memory, stating the peak factor you used.</li>
+      <li>Explain why the bottleneck is the component with the smallest ratio of rated throughput to peak QPS, not the slowest absolute component.</li>
+      <li>State what changes in the estimate when each user request fans out to 20 backend calls, and which step of the method catches it.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Take a standard prompt like "design a URL shortener" and produce peak QPS, storage, and the named bottleneck with every division shown.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why the design adds a cache, in terms of read QPS and the database's rated limit.</li>
+      <li><strong>Transfer:</strong> Original case: paste-bin with 30-day retention. Changed surface case: campus RSVP keeps attendance scans for one year. Invariant: daily requests still become average and peak QPS before any boxes are drawn. Broken assumption: storage no longer stays near the 30-day bound, so capacity may replace throughput as the bottleneck.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page design doc for a system you use this week, such as a class scheduling tool or a group expense splitter. State the requirements as numbers, compute peak QPS and storage with the divisions shown, sketch three services, then name the bottleneck and the tradeoff you accept to relieve it. A strong artifact lets a reader recompute every number and agree on the weakest component.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Produce a one-page design doc with a capacity estimate for a small real system, ending with a named bottleneck and the tradeoff you accept to relieve it.</p>
+    <ol>
+      <li>Pick a concrete system with a scale you can guess, such as a campus event RSVP service for 40,000 students with one major event week per month. Write three requirements as numbers: a behavior, a daily request count, and a latency target in milliseconds.</li>
+      <li>Compute the capacity estimate: average QPS as daily requests over 86,400, peak QPS with a stated factor between 3 and 5, and storage as object size times object count over your retention window. Show every division.</li>
+      <li>Sketch three services and rate each one's throughput, then mark the component with the smallest ratio of rated throughput to peak QPS as the bottleneck.</li>
+      <li>Sanity-check a limiting case: set the peak factor to 1 (flat traffic) and confirm your bottleneck still clears demand, then raise the factor to 5 and confirm the same component saturates first.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your peak QPS estimate sits within 2x of a worked reference for a similar system, your design names exactly one bottleneck, and your limiting-case check shows that component saturating first as the peak factor rises.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a second region and recompute the storage and bandwidth estimate under a replication factor of 3, then state how the bottleneck moves from disk to cross-region network.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Numeric requirements</td><td>The behavior, daily request count, and latency target have units a reader can check.</td></tr>
+          <tr><td>Capacity arithmetic</td><td>Average QPS, peak QPS, and storage are shown with the actual divisions and multiplications.</td></tr>
+          <tr><td>Named bottleneck</td><td>Three services have rated throughput and the smallest throughput-to-peak ratio is marked.</td></tr>
+          <tr><td>Limiting case</td><td>Peak factor 1 and peak factor 5 are rerun and the saturation story still makes sense.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including capacity arithmetic and named bottleneck.</p>
+      <p><strong>Weak answer:</strong> "It will be popular, so I add a cache and shards."</p>
+      <p><strong>Repair:</strong> If the arithmetic or bottleneck row is weak, redo the QPS and component-ratio table before changing the architecture.</p>
+    </div>
+  </section>
+</article>

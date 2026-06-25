@@ -1,0 +1,165 @@
+<!doctype html>
+<article class="module-page" data-module="a2-data-analysis">
+  <h1>Biological Data Analysis Project</h1>
+  <p class="lede">This module teaches you to clean, visualize, and interpret biological datasets. You normalize raw counts onto a comparable scale, attach metadata so each sample carries its conditions, and report uncertainty so a reader knows how far to trust the result.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Raw biological measurements arrive on uneven scales and carry noise. You pull them onto one footing through normalization, label each one with metadata so its conditions stay attached, and then quantify uncertainty so the figure reports a range instead of a single tidy number.</p>
+    <p data-example>You count fluorescent cells across six dorm-study volunteers, but one slide held twice as many cells in frame. Divide each count by its cell total, and now the treated and control groups sit on the same scale and the real difference becomes visible.</p>
+    <p data-metaphor>Normalization works like grading on counts per student rather than raw points. A 40 out of 50 quiz and a 70 out of 100 exam only compare once you convert both to the same denominator, the way you divide gene reads by library size before comparing samples.</p>
+    <p data-test>Strip the metadata that records which samples were treated and which were controls. The numbers stay identical, yet the difference you measured loses its meaning, because you can no longer say which condition produced which value.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a2-data-analysis.png" alt="Raw biological counts on uneven scales passing through normalization, gaining metadata labels, then emerging as a value with an uncertainty range">
+    <figcaption>Raw counts enter on mismatched scales, normalization puts them on one footing, metadata keeps each sample's conditions attached, and the result carries an uncertainty range.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Did 200 versus 400 RNA reads mean doubled expression?</p>
+      <ul class="card-points"><li>Samples have 2 million and 5 million reads</li><li>Second sample may just be sequenced deeper</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Scale counts, label conditions, and report replicate spread.</p>
+      <ul class="card-points"><li>Each count becomes a sample-total fraction</li><li>Replicate spread beats a single number</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Raw counts need library size and condition metadata.</p>
+      <ul class="card-points"><li>Normalization divides count by library size</li><li>Uncertainty captures replicate variation</li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">CPM puts sequencing samples on one scale.</p>
+      <ul class="card-points"><li><code>cpm = count / library_size * 1e6</code></li><li>95% interval: <code>mean ± 1.96 * SE</code></li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Gene X reverses after CPM normalization.</p>
+      <ul class="card-points"><li>A: 200 reads in 2 million total gives 100 CPM</li><li>B: 400 reads in 8 million total gives 50 CPM</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">CPM fails when a few genes dominate one condition.</p>
+      <ul class="card-points"><li>Inflated library size shrinks other normalized values</li><li>Median-of-ratios handles that case</li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why raw counts mislead, how CPM normalization fixes the scale, why metadata makes a difference interpretable, and how a replicate interval separates signal from noise. Sentence five names a case where total-read normalization fails.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Connect structure to function, mechanism to evidence, and individual observations to population or system context for biological data analysis project.</p>
+        <p><strong>Representation:</strong> Use a count table that keeps raw reads, library size, sample metadata, normalized value, and replicate interval together.</p>
+        <p><strong>Evidence check:</strong> Use controls, replicates, scale, mechanism, uncertainty, and alternative explanations.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach normalization through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are normalization, metadata, uncertainty. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>normalization</td><td>Use normalization to explain the campus example in plain language, then define it from memory.</td><td>controls, replicates, scale, mechanism, uncertainty, and alternative explanations</td></tr>
+<tr><td>metadata</td><td>Connect metadata to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if metadata were absent, reversed, or measured differently.</td></tr>
+<tr><td>uncertainty</td><td>Connect uncertainty to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if uncertainty were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Your intro-bio lab hands every group a different microscope and slide batch, so raw cell counts swing by a factor of three between benches. Normalizing each count to cells per field puts all groups on one scale, and the treatment effect that looked like noise across benches becomes a clean signal once the metadata tags which slides were treated.</p>
+    <p data-boundary>Normalization corrects for sampling depth, not for a broken experiment. If you forgot a control or contaminated half the plates, CPM still returns tidy numbers and a confident-looking interval. The math assumes your conditions were labeled and your replicates were independent, so a normalized value inherits every flaw in the design that produced it.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Sample A has 200 reads for gene X in 2 million total reads, while sample B has 400 reads in 8 million. Use this case to make normalization, metadata, and uncertainty visible before solving.</p>
+      <ol>
+        <li>Name the everyday situation, what changes, what stays fixed, and what answer would actually help someone decide.</li>
+        <li>Choose the representation: build a count-and-metadata table with sample, condition, library size, raw count, CPM, replicate, and interval.</li>
+        <li>Apply the model: connect structure to function, mechanism to evidence, and individual observations to population or system context for biological data analysis project.</li>
+        <li>Audit the result using controls, replicates, scale, mechanism, uncertainty, and alternative explanations.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating normalized numbers as self-explaining. CPM corrects sequencing depth, but it cannot restore missing metadata, missing controls, or a condition where a few genes dominate the library.</p>
+    <p><strong>Correction move:</strong> Keep raw count, library size, and condition label on the same row. If a conclusion changes when metadata disappears, the normalized value was never enough by itself.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define normalization from memory and give one example.</li>
+      <li>Explain how the idea of metadata changes the solution strategy.</li>
+      <li>Describe a case where uncertainty would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Interpret a standard exercise on biological data analysis project and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Start with the RNA-seq CPM example, then change the surface case to qPCR expression in treated cells. The invariant is compare on a normalized scale with uncertainty; the broken assumption is that normalization fixes missing controls.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Biological Data Analysis Project with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes normalization operational in College Biology rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Normalize a small real count dataset, attach metadata, and report each group's value with an uncertainty interval that decides whether the difference is real.</p>
+    <ol>
+      <li>Gather counts you can record: tally something across two conditions you control, for example steps per hour on weekdays versus weekends, or seeds that sprout on a sunny sill versus a shaded one, with at least three replicates per condition and a different total for each.</li>
+      <li>Normalize every count by dividing it by its own total, then scale to a common base such as per 1000, so the two conditions sit on one footing regardless of sample size.</li>
+      <li>Compute each condition's mean and a 95% interval as <code>mean ± 1.96 * sd / sqrt(n)</code>, then predict whether the two intervals overlap before you plot them.</li>
+      <li>Sanity-check against a limiting case: feed in two conditions with identical normalized counts and confirm your interval straddles zero difference, so the method reports no effect when none exists.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your normalized values no longer track raw sample size, your two intervals correctly overlap on the identical-data check, and you can state for your real data whether the difference clears zero.</p>
+    <p class="project-stretch"><strong>Push further:</strong> replace total-count normalization with the median-of-ratios method and check whether a single dominant category changes which condition reads higher.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+        <tr><td>Raw data retained</td><td>raw counts and library sizes are shown before normalized values.</td></tr>
+        <tr><td>Metadata attached</td><td>each sample is tied to its treatment, control, batch, and replicate label.</td></tr>
+        <tr><td>Normalization shown</td><td>CPM or the chosen normalization is computed for at least one gene step by step.</td></tr>
+        <tr><td>Uncertainty reported</td><td>group differences include replicate intervals and a control-based interpretation.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including metadata attached.</p>
+      <p><strong>Weak answer:</strong> "Sample B has more reads, so gene X is higher in B."</p>
+      <p><strong>Repair:</strong> If the normalization row is weak, recompute one gene per million reads and compare only after the metadata labels are restored.</p>
+    </div>
+  </section>
+</article>

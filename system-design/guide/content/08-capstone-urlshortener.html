@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="08-capstone-urlshortener">
+  <h1 id="main-heading">Foundations Capstone: Design a URL Shortener</h1>
+  <p class="lede">A URL shortener takes a long link, mints a short key for it, and serves a redirect when anyone visits the short key. The whole product fits in two paths: a write path that generates a key and stores the mapping, and a read path that looks up the key and returns a 301. This capstone wires the foundations together: key generation, the redirect path, and read scaling.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>The system holds one core fact: short key maps to long URL. A client posts a long URL, the service generates a unique key, writes the row, and returns the short link. Later a browser hits the short link, the service reads the row, and answers with a 301 redirect to the original URL. Reads dominate writes by a wide margin, so the read path gets a cache in front of the database.</p>
+    <p data-example>Take real Bitly-scale numbers. The service creates around 100 million new links per month, which averages 40 writes per second. Each created link gets clicked many times over its life, so reads run near 4,000 per second with peaks above 10,000. A 7-character key over a 62-symbol alphabet yields 62^7, about 3.5 trillion distinct keys, enough to mint links for decades at that write rate.</p>
+    <p data-metaphor>Think of a coat check at a busy theater. The attendant takes your coat, writes a number on a ticket, and hangs the coat on that hook. Later you show the ticket and get your coat back fast because the number points straight to one hook. The ticket number is the short key, the hook is the long URL, and the wall of numbered hooks is the lookup table.</p>
+    <p data-test>Push reads from 4,000 per second to 40,000 per second and ask what breaks first. A single database serving every lookup saturates its disk and connection pool well before 40,000 QPS, so the cache hit rate and the number of read replicas become the levers that decide whether the redirect path holds.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/08-capstone-urlshortener.png" alt="A request-flow diagram showing a client posting a long URL to an API service that generates a key and writes to a database, and a browser hitting a short key that reads through a cache and database to return a 301 redirect">
+    <figcaption>The two paths of a URL shortener: the write path mints a key and stores the mapping, and the read path resolves a short key through a cache to a 301 redirect.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How do 7-character links stay unique and fast?</p>
+      <ul class="card-points">
+        <li>Concurrent submitters must receive different keys.</li>
+        <li>Popular short links get thousands of clicks/sec.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Store key-to-URL rows; cache the read-heavy path.</p>
+      <ul class="card-points">
+        <li>Create: generate unused key, write row, return link.</li>
+        <li>Resolve: lookup key and redirect to original.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Generator, store, and redirect handler form the service.</p>
+      <ul class="card-points">
+        <li>Counter plus base-62, or hash with collision checks.</li>
+        <li>Handler returns HTTP 301 Location; cache once reads climb.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Base-62 length <code>L</code> sets key space.</p>
+      <ul class="card-points">
+        <li>Base-62 alphabet <code>[a-zA-Z0-9]</code>; seven chars cover <code>62^7 ≈ 3.5 × 10^12</code>.</li>
+        <li>Storage: <code>writes/sec × seconds/year × bytes/row</code>; reads: <code>served_QPS = origin_QPS / (1 − cache_hit_rate)</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">100M monthly links over 5 years fit in 3 TB.</p>
+      <ul class="card-points">
+        <li>Writes ≈ 39/sec, rounded to 40.</li>
+        <li>6B rows; 4,000 read QPS; 90% cache leaves 400 DB QPS.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Hash collisions, counters, and redirect codes all bite.</p>
+      <ul class="card-points">
+        <li>7-character hash still needs collision check.</li>
+        <li>301 caches forever; 302 preserves analytics and target changes.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain the write path that generates a unique key and stores the mapping, the read path that resolves a key to a 301 redirect, and why a cache fronts the database. Cover how base-62 over 7 characters yields trillions of keys. Sentence five names the tradeoff between counter-based keys and hash-based keys.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>State the read-to-write ratio and the QPS estimate before you choose any component, because the ratio decides where the cache and replicas go.</p>
+        <p><strong>Representation:</strong> Draw the two paths as separate flows, write path on top with the key generator, read path below with cache then database, and label each edge with its QPS.</p>
+        <p><strong>Evidence check:</strong> For the redirect path, confirm the cache hit rate you assumed brings database QPS under the single-node limit you claimed, around 5,000 reads/sec for a typical key-value store.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: estimate write QPS and storage, design the key generator and resolve path, then raise read traffic 10x and name the first bottleneck.</p>
+        <p><strong>Show you understand:</strong> You can size a fresh shortener from a monthly-link number and name which component caps throughput at 10x load.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: key generation, the redirect path, and read scaling. Read them as a chain. Generate a unique key on write, resolve that key to a 301 on read, then put a cache and replicas on the read path so clicks scale past what one database serves.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>key generation</td><td>Mint a 7-character base-62 key per link, either by base-62 encoding a counter ID or by hashing the URL with a collision check.</td><td>Confirm 62^7 exceeds your total link count over the system lifetime and that two concurrent writes cannot get the same key.</td></tr>
+<tr><td>redirect path</td><td>Look up the key, return HTTP 301 with a Location header for permanent links or 302 when you need to track clicks or change targets.</td><td>Check that the status code matches the product need: 301 caches in the browser, 302 forces every click back to your service.</td></tr>
+<tr><td>read scaling</td><td>Front the database with a cache holding hot keys and add read replicas so most lookups never touch the primary.</td><td>Verify the assumed cache hit rate drops database QPS under one node's limit at peak traffic.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A campus event team posts one short link in a flyer for a concert. The flyer goes up Monday, and 30,000 students scan it over the next hour when tickets drop, which spikes that single key to thousands of reads per second while every other key stays quiet. A cache holding the hottest few thousand keys absorbs the spike, so the database sees almost none of it and the redirect still resolves in single-digit milliseconds.</p>
+    <p data-boundary>The cache-fronted read path holds only when traffic concentrates on a small set of hot keys, which click distributions usually do. If every key were equally likely, the working set would exceed cache memory, the hit rate would collapse toward the cache-size-over-key-count fraction, and the database would take the full read load. At that point you scale by sharding the store on the key, not by adding more cache.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A shortener gets 10 million new links per month and each link averages 50 clicks over its life. Walk this case to make the write QPS, storage, and read QPS concrete before choosing components.</p>
+      <ol>
+        <li>Write QPS: divide 10,000,000 by the seconds in a month (about 2.6 million) to get roughly 4 writes per second.</li>
+        <li>Storage per year: 10M links × 12 months × 500 bytes per row, about 60 GB per year.</li>
+        <li>Read QPS: 4 writes/sec × 50 clicks per link gives about 200 reads per second average, with peaks several times higher.</li>
+        <li>Database reads after caching: at a 90 percent hit rate the database serves 20 reads per second, which a single node handles without replicas.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap treats the shortener as a write-heavy system and over-builds the create path. Clicks outnumber creates by 50:1 or 100:1, so the create path at 40 writes per second is trivial while the read path at thousands of QPS is the real engineering problem.</p>
+    <p><strong>Correction move:</strong> Compute the read-to-write ratio first. If reads dominate, spend your design budget on the cache, the replicas, and the redirect latency, and keep the write path as a simple key generator plus one indexed insert.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Explain from memory why 62^7 keys suffice for a service creating 100 million links per month for a decade.</li>
+      <li>State why a 301 redirect helps latency but hurts click analytics, and when a 302 fits better.</li>
+      <li>Describe what happens to database read QPS when the cache hit rate drops from 90 percent to 50 percent at 4,000 incoming reads per second.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Size a shortener from a given monthly-link count: compute write QPS, storage per year, and read QPS, showing each arithmetic step.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why the redirect path needs a cache while the create path does not.</li>
+      <li><strong>Transfer:</strong> Original case: marketing shortener with 5 million links per month and ordinary redirects. Changed surface case: vanity campaign links are editable and every click writes analytics. Invariant: keyspace, read QPS, and cache-hit math still size the path. Broken assumption: redirects can be permanently cached and writes are only link creates.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page design doc for a shortener sized to a product you use. State the assumed monthly links and read-to-write ratio, compute write QPS and 5-year storage, design the key generator and redirect path, and name the bottleneck at 10x read traffic. A strong artifact lets a reader recompute every number from your stated assumptions.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Produce a one-page design doc for a URL shortener with a capacity estimate and a named bottleneck, sized from your own traffic assumptions.</p>
+    <ol>
+      <li>State your assumptions: monthly new links and average clicks per link. Pick a real product as your anchor, such as a marketing team minting 5 million links per month.</li>
+      <li>Compute the capacity estimate: write QPS from monthly links over seconds per month, 5-year storage from rows times bytes per row, and read QPS from write QPS times clicks per link.</li>
+      <li>Design the key generator and the redirect path: choose counter-based or hash-based keys with a collision check, pick 301 or 302 with a one-line reason, and place a cache and read replicas on the resolve path.</li>
+      <li>Name the bottleneck and a sanity bound: identify the first component to saturate at 10x read traffic, and check a limiting case by setting the cache hit rate to zero to confirm the database alone cannot serve peak QPS.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your write-QPS estimate is within 2x of the worked value for your stated monthly-link count, your storage estimate lands in the right order of magnitude, and your doc names one bottleneck component with the cache-hit-rate assumption that keeps the database under a single node's read limit.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add link expiry and analytics, then re-estimate storage and write QPS when every click also records an event row, and decide whether the analytics writes now exceed the link creates.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Traffic assumptions</td><td>Monthly links, clicks per link, write QPS, read QPS, and five-year storage are recomputable.</td></tr>
+          <tr><td>Key and redirect choice</td><td>Key generation, collision handling, and 301 versus 302 are justified from product needs.</td></tr>
+          <tr><td>Read-path pressure</td><td>Cache hit rate converts redirect QPS into database read QPS.</td></tr>
+          <tr><td>10x bottleneck</td><td>The first component to fail at 10x reads is named with the hit-rate assumption.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including traffic assumptions and read-path pressure.</p>
+      <p><strong>Weak answer:</strong> "Generate short codes and put Redis in front of the database."</p>
+      <p><strong>Repair:</strong> If the bottleneck is generic, set cache hit rate to zero and recompute database QPS before choosing replicas or shards.</p>
+    </div>
+  </section>
+</article>

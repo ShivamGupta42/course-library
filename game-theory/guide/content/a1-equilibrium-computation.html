@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="a1-equilibrium-computation">
+  <h1>Equilibrium Computation Project</h1>
+  <p class="lede">This module teaches you to compute equilibria and sensitivity for finite games. Every claim names incentives, beliefs, deviations, and welfare implications.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A finite game is a payoff matrix. An equilibrium is a pair of mixed strategies where each player picks the actions that earn the most against the other player's mix, so neither player gains by switching. Support enumeration finds it by guessing which actions each player uses with positive probability, then solving the indifference equations that hold them in balance.</p>
+    <p data-example>Two roommates each decide whether to clean the kitchen tonight. Each prefers a clean kitchen but prefers the other person to do the work. Neither pure plan is stable: if you know your roommate will clean, you skip it, and if you know they will skip, you clean. The equilibrium mixes both actions so each roommate stays indifferent and neither regrets their choice.</p>
+    <p data-metaphor>An equilibrium mix is a balance point on a scale. The probabilities your opponent plays set the weights, and you tune your own weights until both of your actions earn the same expected payoff. At that setting nothing tips, which is why no player wants to move.</p>
+    <p data-test>Raise one payoff in a player's row by a large amount. The opponent must shift their mix to restore the indifference that holds the equilibrium, so the opponent's probabilities move while the player whose payoff you changed often holds steady.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a1-equilibrium-computation.png" alt="A 2-by-2 payoff matrix feeding support enumeration, which solves indifference equations to return a mixed-strategy equilibrium and its sensitivity to payoff changes">
+    <figcaption>From a payoff matrix to a mixed-strategy equilibrium: support enumeration solves the indifference equations that keep each player from deviating, and sensitivity reads how the mix moves when a payoff changes.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">What kitchen-cleaning play does nobody abandon?</p>
+      <ul class="card-points">
+        <li>Each wants the kitchen clean.</li>
+        <li>Each wants the other to clean.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Equilibrium is self-consistent best response in probabilities.</p>
+      <ul class="card-points">
+        <li>Each player chooses probabilities over actions.</li>
+        <li>Best response matches opponent probabilities.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Guess support, equalize used-action payoffs, solve weights.</p>
+      <ul class="card-points">
+        <li>Support means positive-probability actions.</li>
+        <li>Probabilities sum to one in the linear system.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Mixed equilibrium solves two indifference equations.</p>
+      <ul class="card-points">
+        <li>A's mix makes B indifferent.</li>
+        <li>B's mix makes A indifferent; Nash guarantees existence.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Matching pennies: each player picks heads or tails.</p>
+      <ul class="card-points">
+        <li>Matcher wins match; mismatcher wins mismatch.</li>
+        <li>Heads probability <code>0.5</code>; value zero.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Support enumeration fails if guessed support is wrong.</p>
+      <ul class="card-points">
+        <li>Candidate can yield negative probability.</li>
+        <li>Unused action may earn more than used ones.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain Equilibrium Computation Project using support enumeration, fixed point, and sensitivity. Sentence five must say when the idea fails or needs a better model.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>For each candidate equilibrium, name the support, the indifference equations, and the resulting mix for both players.</p>
+        <p><strong>Representation:</strong> Build the payoff matrix, then write one indifference equation per player and the probability-sum constraint before solving.</p>
+        <p><strong>Evidence check:</strong> Confirm every probability lands in <code>[0,1]</code>, every used action ties for the best payoff, and no excluded action beats the support.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: write the matrix, solve the indifference equations for the mix, then change one payoff and predict which player's probabilities move.</p>
+        <p><strong>Show you understand:</strong> You can solve a fresh 2-by-2 game by support enumeration and explain why a wrong support produces a probability outside <code>[0,1]</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The core concepts are support enumeration, fixed point, and sensitivity. Learn them as a chain: write the payoff matrix, guess a support, solve the indifference equations, and read how the mix responds to a payoff change.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>support enumeration</td><td>List candidate supports, then solve the indifference equations for the mixing weights inside each one.</td><td>Confirm every used action ties for the best payoff and no excluded action beats it.</td></tr>
+<tr><td>fixed point</td><td>Read an equilibrium as a profile where each best-response map returns the same mix it received.</td><td>Check that each player's mix is already a best response to the others, so nothing moves.</td></tr>
+<tr><td>sensitivity</td><td>Perturb one payoff and recompute the equilibrium to see which probabilities shift.</td><td>Verify the opponent's mix absorbs the change through the indifference equation, not the player whose payoff moved.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Two clubs each pick a Friday or Saturday slot for an event, and each loses attendance if both pick the same night. No fixed pair of choices is stable, since whoever expects a clash will switch nights. The equilibrium mixes nights so each club stays indifferent, and you compute it by writing the attendance payoffs and solving for the mix that keeps the other club from deviating.</p>
+    <p data-boundary>A computed equilibrium predicts behavior only when both players reason to it and share the payoff matrix. Change who moves first, what each side knows, or let the game repeat, and the one-shot mixed equilibrium can stop describing play, because commitment and reputation create new profitable deviations the static matrix does not capture.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Two clubs each choose Friday or Saturday for an event and lose attendance on a clash. Use this small case to make support enumeration, fixed point, and sensitivity visible before solving.</p>
+      <ol>
+        <li>Write the 2-by-2 payoff matrix with each club's attendance for the four night combinations.</li>
+        <li>Guess the support: both clubs mix Friday and Saturday with positive probability.</li>
+        <li>Set each club's mix so the other club is indifferent between Friday and Saturday, then solve the two indifference equations.</li>
+        <li>Check the answer: confirm both probabilities sit in <code>[0,1]</code> and neither club gains by switching to a pure night.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is reading the equilibrium mix as a player's preference rather than as the weights that make the opponent indifferent.</p>
+    <p><strong>Correction move:</strong> Recall that a player's own mix is pinned by the opponent's indifference equation, so it answers "what keeps my opponent from deviating," not "what do I prefer."</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define support enumeration from memory and solve one 2-by-2 game with it.</li>
+      <li>Explain why every action inside a player's support must earn equal expected payoff.</li>
+      <li>Describe what a negative probability in a candidate solution tells you about the guessed support.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Solve a standard 2-by-2 game by support enumeration and show every indifference equation and deviation check.</li>
+      <li><strong>Conceptual:</strong> Explain to a product designer why a mixed equilibrium means each player stays indifferent across the actions they use.</li>
+      <li><strong>Transfer:</strong> Change one payoff, recompute the equilibrium, and predict which player's probabilities shift before solving.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page strategic analysis with four parts: the payoff matrix, the support and indifference equations, the misconception correction, and a sensitivity check. A strong artifact solves the equilibrium and shows which payoff change moves the mix.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Compute the mixed-strategy equilibrium of a real two-person standoff on your campus and measure how the mix responds to a payoff change.</p>
+    <ol>
+      <li>Pick a real standoff, such as two clubs choosing event nights or two roommates choosing who cleans, and write its 2-by-2 payoff matrix from the actual stakes each side faces.</li>
+      <li>Guess the support and solve the two indifference equations for each player's mixing probabilities.</li>
+      <li>Raise one payoff in the matrix, predict which player's mix shifts, then recompute and check your prediction.</li>
+      <li>Sanity-check against matching pennies: a symmetric zero-sum standoff must return the <code>(0.5, 0.5)</code> mix and zero expected value.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your equilibrium gives both probabilities in <code>[0,1]</code>, no player gains by switching to a pure action, and your symmetric test case returns the <code>(0.5, 0.5)</code> mix.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a third action to one player and use support enumeration over every candidate support to find which actions survive in equilibrium.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Support guess</td><td>The candidate support is stated before equations are solved.</td></tr>
+          <tr><td>Indifference solve</td><td>Each player's probabilities come from the opponent's equal-payoff equation.</td></tr>
+          <tr><td>Feasibility check</td><td>All probabilities are in [0, 1] and excluded actions do not pay more.</td></tr>
+          <tr><td>Sensitivity check</td><td>Changing one payoff identifies which opponent mix must move.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including Feasibility check.</p>
+      <p><strong>Weak answer:</strong> "I solved the equations and got q = -0.2, so the game has no equilibrium."</p>
+      <p><strong>Repair:</strong> If Support guess is wrong, drop the negative-probability action and rerun support enumeration.</p>
+    </div>
+  </section>
+</article>

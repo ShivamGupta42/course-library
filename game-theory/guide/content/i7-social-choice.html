@@ -1,0 +1,182 @@
+<!doctype html>
+<article class="module-page" data-module="i7-social-choice">
+  <h1>Social Choice and Voting</h1>
+  <p class="lede">A voting rule takes everyone's ranked preferences and returns one group decision. This module shows how to test a rule for fairness, why cycles appear in majority votes, and when a voter gains by ranking a candidate dishonestly.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A voting rule maps a profile of individual rankings to one social ranking. Compare candidates pairwise by majority and you sometimes find a <span class="term" data-term="condorcet-winner">Condorcet winner</span> who beats everyone head to head, and sometimes a cycle where A beats B, B beats C, and C beats A.</p>
+    <p data-example>Three roommates rank where to order dinner. Ann ranks tacos over pizza over sushi, Ben ranks pizza over sushi over tacos, Cara ranks sushi over tacos over pizza. Majority prefers tacos to pizza, pizza to sushi, and sushi to tacos. No option wins, so the rule you pick to break the loop decides dinner.</p>
+    <p data-metaphor>A voting rule works like a round-robin tournament that has to crown one champion. When one team beats every other team you trust the result. When the wins form a rock-paper-scissors loop, ranking the teams forces an arbitrary tie-break, and whoever sets the bracket controls who wins.</p>
+    <p data-test>Move Cara to rank tacos over sushi over pizza. Now tacos beat both rivals head to head, the cycle disappears, and tacos become the Condorcet winner. One voter's reorder converts a tie-break fight into a clear group choice.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i7-social-choice.png" alt="Three candidates connected by majority-preference arrows forming a cycle: A beats B, B beats C, C beats A, with no Condorcet winner">
+    <figcaption>Pairwise majority votes among three candidates form a cycle (A beats B, B beats C, C beats A), so no candidate beats all others and the group ranking has no Condorcet winner.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Which event wins when majority preferences cycle?</p>
+      <ul class="card-points">
+        <li>Tacos beat pizza; pizza beats sushi.</li>
+        <li>Sushi beats tacos as well.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Voting rules aggregate individual rankings into social rankings.</p>
+      <ul class="card-points">
+        <li>Each voter has a strict candidate ranking.</li>
+        <li>Test unanimity, IIA, and non-dictatorship.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Voters, candidates, rankings, and aggregation rule.</p>
+      <ul class="card-points">
+        <li>Compare candidates by pairwise counts.</li>
+        <li>Watch majority cycles contradict social preference.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Arrow forbids three fairness properties together.</p>
+      <ul class="card-points">
+        <li>Three-plus candidates: unanimity, IIA, non-dictatorship.</li>
+        <li>Condorcet fails when pairwise majorities cycle.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Three voters rank A, B, C cyclically.</p>
+      <ul class="card-points">
+        <li>Rankings: A>B>C, B>C>A, C>A>B.</li>
+        <li>Each pair wins two to one; no Condorcet winner.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Honest ranking is not always dominant.</p>
+      <ul class="card-points">
+        <li>Gibbard-Satterthwaite: non-dictatorial 3+ rules can be gamed.</li>
+        <li>Some voter improves through a false ranking.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain preference aggregation using a Condorcet comparison and Arrow's three conditions. Sentence five names a profile where majority rule cycles and the Condorcet winner fails to exist.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>For any voting rule, name the candidates, the voter rankings, and the pairwise majority counts before declaring a winner.</p>
+        <p><strong>Representation:</strong> Build the pairwise majority table or the cycle diagram, then read off whether a Condorcet winner exists.</p>
+        <p><strong>Evidence check:</strong> Test the rule against unanimity, independence of irrelevant alternatives, non-dictatorship, and whether an honest ranking is the voter's best response.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Work in three passes: write the preference profile, compute every pairwise majority, then change one voter's ranking and predict whether the Condorcet winner appears or vanishes.</p>
+        <p><strong>Show you understand:</strong> You can build a profile that cycles, a profile with a clear Condorcet winner, and a profile where one voter gains by voting strategically.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Four concepts carry this module. Learn them as a chain: aggregate rankings, test for a pairwise winner, check the fairness conditions, then ask whether honesty pays.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>Preference aggregation</td><td>Combine individual rankings into one group ranking and state which rule you used.</td><td>Confirm the rule reads only the submitted rankings and returns a complete social order.</td></tr>
+<tr><td>Condorcet winner</td><td>Find the candidate who beats every other in a head-to-head majority, or show none exists.</td><td>Check every pairwise majority count and look for a cycle that blocks a winner.</td></tr>
+<tr><td>Arrow's theorem</td><td>Argue that no rule meets unanimity, independence, and non-dictatorship together for three or more candidates.</td><td>Name which of the three conditions the rule under study gives up.</td></tr>
+<tr><td>Strategic voting</td><td>Find a voter who improves the outcome by submitting a false ranking.</td><td>Compare the voter's honest result with the result after a profitable misreport.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A student government election with three candidates uses ranked-choice ballots. When one candidate beats both rivals head to head, every reasonable rule agrees and the result feels fair. When the three candidates split the campus into a cycle, the order in which ballots eliminate the trailing candidate decides the winner, and supporters of an eliminated candidate sometimes regret ranking honestly.</p>
+    <p data-boundary>A Condorcet winner existing does not mean the popular plurality rule selects it. Plurality counts only first-place votes, so a candidate who beats everyone head to head can still lose if first-place support splits. Reading a plurality result as the group's true preference misleads whenever the pairwise champion differs from the most-first-place candidate.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Five club members rank three event ideas, hackathon (H), mixer (M), and talk (T). Use this case to make preference aggregation and the Condorcet test visible before declaring a winner.</p>
+      <ol>
+        <li>Write each member's strict ranking of H, M, and T, and list the five rankings as the profile.</li>
+        <li>Build the pairwise majority table: for each pair, count how many members rank one above the other.</li>
+        <li>Read the table for a Condorcet winner, the candidate that wins both of its pairwise contests.</li>
+        <li>Change one member's ballot and recompute, then state whether the Condorcet winner appeared, vanished, or switched.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is assuming that majority preference is transitive, so a winner always exists. Pairwise majorities can cycle, leaving no candidate who beats all others.</p>
+    <p><strong>Correction move:</strong> Write the tempting claim "the majority favorite must exist," then build a three-voter profile whose pairwise majorities form a loop and break it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a Condorcet winner from memory and give a profile where one exists.</li>
+      <li>Explain how a majority cycle blocks the existence of a Condorcet winner.</li>
+      <li>Describe a case where a voter gains by submitting a ranking that reverses two candidates.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Given a five-voter profile over three candidates, compute every pairwise majority and report the Condorcet winner or the cycle.</li>
+      <li><strong>Conceptual:</strong> Explain to a club officer why ranked-choice voting can still produce a winner the head-to-head champion would beat.</li>
+      <li><strong>Transfer:</strong> Add a fourth candidate and predict how it changes the pairwise table and any strategic incentive to misreport.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page analysis of one voting rule with four parts: the aggregation rule, a worked Condorcet test, which Arrow condition the rule sacrifices, and one profile where a voter gains by voting strategically. A strong artifact makes the cycle and the strategic incentive concrete instead of naming them.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a pairwise-majority calculator and use it to find Condorcet winners and cycles in real ranked ballots you collect.</p>
+    <ol>
+      <li>Collect ranked ballots from at least seven people over three options, for example three weekend trips or three group-project topics. Record each person's full strict ranking.</li>
+      <li>For each of the three candidate pairs, count how many ballots rank one above the other, and mark the pairwise majority winner of each contest.</li>
+      <li>Predict from the rankings whether a Condorcet winner exists, then check the table: a candidate that wins both its contests is the Condorcet winner, and a loop of wins means none exists.</li>
+      <li>Sanity-check against a limiting case: if everyone submits the identical ranking, the top choice must win every pairwise contest and be the Condorcet winner.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your calculator reports the unanimous favorite as the Condorcet winner on identical ballots, and flags a no-winner cycle on the three-voter profile A&gt;B&gt;C, B&gt;C&gt;A, C&gt;A&gt;B.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a strategic-voting check that searches each voter's alternative rankings for one that yields a personally better outcome, revealing where honest reporting fails.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Ballot profile</td><td>At least seven complete strict rankings over the same options are recorded.</td></tr>
+          <tr><td>Pairwise table</td><td>Each candidate pair has a majority count in both directions.</td></tr>
+          <tr><td>Winner or cycle</td><td>The output names a Condorcet winner or identifies the majority loop.</td></tr>
+          <tr><td>Manipulation check</td><td>One voter's alternate ranking is tested for a personally better outcome.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including Pairwise table.</p>
+      <p><strong>Weak answer:</strong> "Tacos had the most first-place votes, so tacos are the Condorcet winner."</p>
+      <p><strong>Repair:</strong> If Winner or cycle is weak, ignore first-place totals and recompute every head-to-head contest.</p>
+    </div>
+  </section>
+</article>

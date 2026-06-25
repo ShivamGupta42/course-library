@@ -1,0 +1,182 @@
+<!doctype html>
+<article class="module-page" data-module="a1-news-feed">
+  <h1 id="main-heading">Design a News Feed</h1>
+  <p class="lede">A news feed shows each user a timeline of posts from the accounts they follow. The core design choice is when to assemble that timeline: at write time, when an author posts, or at read time, when a viewer opens the app. This choice sets your write amplification, read latency, and storage bill, and it decides how you survive a celebrity with 90 million followers.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Every follow edge is a delivery route. When an author posts, fan-out on write copies that post into each follower's mailbox right away, so a read is one fast lookup. Fan-out on read skips the copying and instead gathers posts from all followed authors at view time, so a write is cheap but a read does many lookups and a merge.</p>
+    <p data-example>An author with 200 followers posts once. Fan-out on write performs 200 inserts into 200 follower timelines, then each of those followers reads their feed with a single range scan. Fan-out on read performs 0 inserts on the post, then a follower who follows 300 accounts issues 300 lookups and merges the results by timestamp before the feed renders. The work moves between writers and readers, and your traffic mix decides which side you want to pay on.</p>
+    <p data-metaphor>Fan-out on write is a post office that sorts mail into every recipient's box the moment a letter arrives, so pickup is instant. Fan-out on read is a poste restante counter that holds nothing in boxes and instead runs to every sender's shelf when you ask for your mail. The first pays the sorter; the second pays the person at the window.</p>
+    <p data-test>Take a user who follows 500 accounts and opens the app 20 times a day, and an author who posts 3 times a day to 400 followers. Count the writes and reads each model costs for one such author and one such reader, then flip the ratio so authors post 50 times a day to 2 million followers. The cheaper model changes once the fan-out cost on write outruns the read cost it saves.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a1-news-feed.png" alt="A post flowing from an author through a fan-out service that writes into many per-follower timeline caches, alongside a read path that merges precomputed timelines with a separate pull for hot-user posts">
+    <figcaption>The write path fans a new post into each follower's precomputed timeline in a cache, while the read path serves that timeline directly and merges in posts pulled live from hot users who are excluded from fan-out.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">When should a news feed do follower work?</p>
+      <ul class="card-points">
+        <li>Need latest followed posts under 200 ms.</li>
+        <li>50 followers versus 90 million changes the answer.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Feeds trade write work against read work.</p>
+      <ul class="card-points">
+        <li>Per-viewer timeline makes reads cheap, writes expensive.</li>
+        <li>On-demand merge makes writes cheap, reads expensive.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Posts, follow graph, and timeline define fan-out.</p>
+      <ul class="card-points">
+        <li>Fan-out-on-write pushes post IDs to newest 800 entries.</li>
+        <li>Fan-out-on-read gathers followed authors' recent posts and merges.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Compare write fan-out <code>p * R</code> with read fan-out <code>q * F</code>.</p>
+      <ul class="card-points">
+        <li>Write fan-out: <code>O(R)</code> per post, <code>O(1)</code> per read.</li>
+        <li>Read fan-out: <code>O(1)</code> per post, <code>O(F)</code> per read.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">300M DAU makes the read path run hot.</p>
+      <ul class="card-points">
+        <li>10 feed opens/day gives 3B reads/day.</li>
+        <li>Peak ~70,000 reads/sec; 30 posts at 1 KB.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Celebrity authors and dormant readers break pure fan-out.</p>
+      <ul class="card-points">
+        <li>90M followers means 90M timeline inserts per post.</li>
+        <li>Skip hot authors; pull and merge at read time.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a feed is a time-ordered merge of a followed set, how fan-out on write trades expensive writes for cheap reads, and how fan-out on read does the reverse. State the per-user comparison of <code>p * R</code> against <code>q * F</code>. Sentence five names the hot-user case where pure fan-out on write fails and the hybrid pull fixes it.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Before choosing a fan-out model, write the read-to-write ratio and the follower-count distribution, because those two numbers decide the answer.</p>
+        <p><strong>Representation:</strong> Sketch the write path and read path as two flows and label each with its cost in terms of <code>R</code> followers and <code>F</code> followed accounts.</p>
+        <p><strong>Evidence check:</strong> For your chosen default, confirm the worst-case author does not generate a write storm, and confirm the busiest reader still hits one timeline scan plus a bounded hot-user pull.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Work in three passes: estimate read and write QPS from user counts, pick a default fan-out model from the ratio, then patch the hot-user case with a pull threshold and re-derive the worst-case write count.</p>
+        <p><strong>Show you understand:</strong> You can size a feed for a given user base, name the bottleneck resource, and state the follower threshold above which an author is excluded from fan-out.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three ideas carry the module: fan-out, feed ranking, and hot users. Read them as a chain. Choose where fan-out happens, decide how the merged posts are ordered, then carve out the hot users that break the default.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>fan-out</td><td>Decide whether a post is copied into follower timelines on write or gathered from authors on read, based on the read-to-write ratio.</td><td>Confirm the worst-case author's follower count does not create a write storm that lags delivery.</td></tr>
+<tr><td>feed ranking</td><td>Order the merged posts by recency, or by a score that blends recency, affinity, and predicted engagement, and cap the timeline at the newest 800 entries.</td><td>Check that ranking reads from a bounded candidate set and that the score is recomputed without rescanning the full post history.</td></tr>
+<tr><td>hot users</td><td>Exclude accounts above a follower threshold from fan-out and pull their recent posts at read time, merging them into the precomputed timeline.</td><td>Verify a celebrity post triggers no per-follower writes and that the read-time merge stays bounded by the count of followed hot users.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A campus events app lists posts from every club a student follows. Most clubs have 30 to 200 followers, so the app fans out on write and each club post lands in a few hundred student timelines. The campus-wide announcements account has 40,000 followers, so the app excludes it from fan-out and pulls its posts at read time, which keeps a single announcement from triggering 40,000 timeline writes during orientation week.</p>
+    <p data-boundary>Fan-out on write only pays off when reads outnumber writes and most authors have modest follower counts. If the app is write-heavy, such as a live-blogging tool where authors post far more often than viewers read, precomputing timelines wastes work on posts no one fetches, and fan-out on read becomes the cheaper default even for ordinary authors.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A photo app has 10 million daily users who each open the feed 8 times a day and follow 250 accounts. The median author posts twice a day to 180 followers. Walk this case to make the read QPS, write QPS, and fan-out choice concrete before committing to a design.</p>
+      <ol>
+        <li>Compute daily reads: 10 million users times 8 opens, then divide by 86,400 seconds to get the average read QPS and double it for peak.</li>
+        <li>Compute fan-out writes: estimate posts per day across the user base, multiply by the median 180 followers, and divide by 86,400 to get fan-out write QPS.</li>
+        <li>Compare read QPS against fan-out write QPS and pick the default model that pays on the cheaper side.</li>
+        <li>Identify the largest authors, set a follower threshold near 50,000, and route those authors to read-time pull so the write QPS stays bounded.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap treats fan-out on write as always faster because reads become a single lookup. That ignores the write amplification: one post to a million followers is a million writes, and during a spike those writes queue and the feed lags by minutes.</p>
+    <p><strong>Correction move:</strong> For the largest author in your system, multiply their follower count by their post rate to get the per-author write load. If that number dominates your write budget, exclude them from fan-out and pull their posts at read time.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define fan-out on write and fan-out on read from memory, and state which one makes reads a single timeline scan.</li>
+      <li>Explain why a hot user with 90 million followers breaks pure fan-out on write and how the read-time pull fixes it.</li>
+      <li>State what happens to the default model when the workload flips from read-heavy to write-heavy.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Size the read and write QPS for a given user base and choose a fan-out default with the cost comparison shown.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why the celebrity case needs a different path than an ordinary author.</li>
+      <li><strong>Transfer:</strong> Original case: 50-million-user feed with a 50,000-follower hot threshold. Changed surface case: live-blog authors post far more often than readers open feeds. Invariant: compare p times followers against q times followed accounts. Broken assumption: the workload is read-heavy enough to precompute ordinary timelines.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page design doc for a feed in a product you use. State the daily user count and opens per day, estimate read and write QPS, choose a fan-out default from the ratio, set a hot-user threshold, and name the bottleneck resource. A strong doc lets a reader recompute your QPS numbers from the stated assumptions.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Write a short design doc for a news feed that includes a capacity estimate and names the bottleneck, then defend your fan-out choice with numbers.</p>
+    <ol>
+      <li>State your assumptions: daily active users, feed opens per user per day, average accounts followed, and posts per user per day. Use round numbers you can defend, such as 50 million users at 10 opens a day.</li>
+      <li>Estimate read QPS and fan-out write QPS from those assumptions, showing the arithmetic, and double each for a peak factor.</li>
+      <li>Choose a default fan-out model from the read-to-write comparison, then set a follower threshold near 50,000 above which authors are pulled at read time, and recompute the worst-case write load for your largest author.</li>
+      <li>Name the bottleneck resource (cache write throughput, timeline storage, or read fan-in) and write one sentence on how you would scale it.</li>
+      <li>Sanity-check a limiting case: set every author's follower count below your threshold and confirm the read-time pull contributes zero extra lookups, so the design collapses to pure fan-out on write.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your read QPS estimate is within 2x of a worked value of roughly 6,000 reads per second for a 50 million user base at 10 opens a day, your doc names a single bottleneck resource, and your hot-user threshold keeps the largest author's write load bounded below your stated write budget.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add feed ranking by an engagement score over the newest 800 timeline entries and estimate the extra read-time CPU it costs per feed open.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Feed assumptions</td><td>DAU, opens, followed accounts, and posts per user are stated.</td></tr>
+          <tr><td>Fan-out math</td><td>Read QPS and fan-out write QPS are both computed with a peak factor.</td></tr>
+          <tr><td>Hot-user threshold</td><td>The threshold caps the largest author and shows read-time pull cost.</td></tr>
+          <tr><td>Bottleneck resource</td><td>Cache writes, timeline storage, or read fan-in is named with a scaling move.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including fan-out math.</p>
+      <p><strong>Weak answer:</strong> "Use fan-out on write because feeds should be fast."</p>
+      <p><strong>Repair:</strong> If the threshold is arbitrary, recompute the largest author write load and set the cutoff from the write budget.</p>
+    </div>
+  </section>
+</article>

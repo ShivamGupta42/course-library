@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="i8-streaming-ux">
+  <h1 id="main-heading">Streaming and UX</h1>
+  <p class="lede">A streaming API sends tokens as the model generates them instead of holding the whole answer until the end. The first token arrives in a few hundred milliseconds while the full answer takes seconds, so showing partial output as it lands cuts the wait the user feels even when total compute stays fixed.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A streamed completion is a sequence of small events over one open connection. The model emits token chunks as it decodes them, the server forwards each chunk, and the client paints each chunk on arrival. Two clocks run at once: total latency (request sent to last token) and time-to-first-token (request sent to first visible chunk). Streaming shrinks the second clock without changing the first.</p>
+    <p data-example>Send the prompt "Summarize this 800-word incident report in three bullets" to a chat model. The full response is 90 output tokens. Non-streamed, the connection stays silent for 2.1 seconds, then dumps all 90 tokens at once. Streamed, the first token paints at 280 ms and the rest flow in at about 45 tokens per second, so the user reads bullet one while bullet three is still decoding.</p>
+    <p data-metaphor>Streaming works like a progress-rendering web page that paints the header and first paragraph before the images finish loading. The page is not done, the bytes are still arriving, yet the reader starts reading. A blank screen until full load and a screen that fills top-down deliver the same final pixels at the same final time and feel completely different.</p>
+    <p data-test>Add a 30-token preamble the user does not need ("Certainly, here is the summary you requested:") before the three bullets. Measure time-to-first-useful-token instead of time-to-first-token. The preamble pushes the first useful content later, so a prompt change that trims the preamble improves perceived latency even though raw time-to-first-token stayed flat.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i8-streaming-ux.png" alt="A sequence diagram showing a client sending one prompt to a server, the server opening a stream to the model, and token chunks flowing back to the client one at a time with timestamps">
+    <figcaption>A streaming request: the client opens one connection, the model decodes token by token, and each chunk is forwarded and painted on arrival, so the user sees the first words long before the last.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Why can identical model output feel twice as fast?</p>
+      <ul class="card-points">
+        <li>Same tokens, cost, and total compute</li>
+        <li>User clock differs from server clock</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Forward tokens immediately instead of buffering.</p>
+      <ul class="card-points">
+        <li>User starts reading at first token</li>
+        <li>Judges speed by start and motion</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Token stream, transport, renderer create first paint.</p>
+      <ul class="card-points">
+        <li>Sequential decode: <code>k</code> exists before <code>k+1</code></li>
+        <li>Removing buffer; no new model or hardware</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">TTFT controls perceived wait; <code>T</code> controls total latency.</p>
+      <ul class="card-points">
+        <li>Total latency <code>T = TTFT + (N - 1) / r</code></li>
+        <li>Buffered wait equals <code>T</code>; streamed wait equals <code>TTFT</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">90-token summary streams after 0.28 seconds.</p>
+      <ul class="card-points">
+        <li><code>T</code> = 0.28 + 89/45 = 2.26 s</li>
+        <li>Buffered waits 2.26 s; streamed waits 0.28 s, eightfold faster</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Streaming fails when partial output is useless.</p>
+      <ul class="card-points">
+        <li>JSON useless until closing brace arrives</li>
+        <li>Tool call or moderation needs whole answer</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a streamed completion sends tokens as they decode, how time-to-first-token and total latency are different clocks, and why painting partial output cuts the wait a user feels. Define perceived latency in terms of when readable content starts. Sentence five names one case where streaming gives no benefit, such as a response the client must parse as whole JSON.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Separate the two clocks before you tune anything: measure time-to-first-token and total latency as distinct numbers on the same request.</p>
+        <p><strong>Representation:</strong> Log a timestamp at request send, at first chunk received, and at last chunk received, then report TTFT, total latency, and tokens per second as three columns.</p>
+        <p><strong>Evidence check:</strong> Confirm the first chunk a user sees is useful content, not a fixed preamble, by measuring time-to-first-useful-token on a sample of real prompts.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: instrument one prompt to capture TTFT and total latency, switch it from buffered to streamed and re-measure the felt wait, then change the output shape to JSON and watch the streaming benefit disappear.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh endpoint, predict whether streaming will help its UX, and name the one output property that decides the answer.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: streaming, perceived latency, and partial output. Read them as a chain. Stream tokens as they decode, measure perceived latency by when readable content starts, then check that the partial output is usable at every point in the stream.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>streaming</td><td>Forward each token chunk over one open connection the moment the model decodes it, instead of buffering the whole answer.</td><td>Confirm chunks arrive in order and the first chunk lands near TTFT, not near total latency.</td></tr>
+<tr><td>perceived latency</td><td>Measure the wait as time-to-first-useful-token, the moment the user can start reading content that matters.</td><td>Check that the metric counts useful content, so a fixed preamble does not hide a late start.</td></tr>
+<tr><td>partial output</td><td>Decide whether the half-finished response is readable, and design the render to show it safely if it is.</td><td>Verify a mid-stream snapshot makes sense to the user and does not expose a broken JSON object or an unfinished tool call.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You ship a support-reply assistant that drafts a 200-token answer from a customer ticket. The model takes 3.4 seconds end to end. Agents complained the tool felt slow and stopped using it. You switch the endpoint to stream and paint tokens into the draft box as they arrive. The first words now show at 310 ms, agents start reading and editing while the rest generates, and adoption recovers, with no change to the model, the prompt, or the per-call cost.</p>
+    <p data-boundary>Streaming helps only when the user reads the output as it forms. If the same assistant instead returns a JSON object that your code parses to auto-fill three form fields, the user never sees tokens, and a half-streamed object is unparseable. There the right move is to optimize total latency and time-to-first-token of the whole payload, and reading the streamed-UX win as universal would waste effort on a path no human watches.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A model returns a 120-token answer. Time-to-first-token is 0.30 s and throughput is 40 tokens per second. Walk this case to make total latency, perceived latency, and the streaming gain concrete before you decide whether to stream.</p>
+      <ol>
+        <li>Compute total latency: T = 0.30 + 119/40 seconds. Write the number.</li>
+        <li>State the perceived wait under buffered delivery (the user sees nothing until T) and under streamed delivery (the user sees content at TTFT).</li>
+        <li>Subtract to get the streaming gain in the felt wait, then express it as a ratio of buffered wait to streamed wait.</li>
+        <li>Check the partial-output condition: confirm the answer is plain prose a user can read mid-stream, so streaming the partial output is safe.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap reads streaming as a way to make the model faster. Streaming changes when output appears, not how long generation takes. Total latency and per-call cost stay fixed; only the wait before the first readable token drops.</p>
+    <p><strong>Correction move:</strong> For any streaming claim, ask which clock moved. If total latency or token count is unchanged and only time-to-first-useful-token fell, the win is perceived latency, and it vanishes for outputs the user never reads in pieces.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define perceived latency from memory and apply it to the 90-token summary with TTFT 0.28 s.</li>
+      <li>Explain why streaming leaves total latency and per-call cost unchanged while still cutting the felt wait.</li>
+      <li>State one output shape where streaming gives the user no benefit, and say why partial output fails there.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Instrument one prompt, report TTFT, total latency, and tokens per second, then switch buffered to streamed and re-measure.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why a streamed reply feels faster when the total time is identical.</li>
+      <li><strong>Transfer:</strong> Original case: a 120-token prose answer streams readable chunks. Changed case: the output is one whole JSON object. Invariant: streaming can lower time-to-first-token without changing total cost. Broken assumption: partial output is useful before the response is complete.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page analysis of a model-backed feature from your own work. State the prompt, the output token count, the measured TTFT and total latency, and whether the user reads the output as it forms. Decide whether to stream, give the perceived-latency number it would save, and name the one output property that justifies your call. A strong artifact lets a reader recompute the felt wait from your numbers.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a small streaming script for one real prompt and prove, with measured numbers, that streaming cuts the perceived wait while leaving total latency and cost unchanged.</p>
+    <ol>
+      <li>Pick one real prompt that returns readable prose of at least 80 output tokens. Call the model twice for it: once buffered (read the full response), once streamed (read chunk by chunk).</li>
+      <li>For each call, log a timestamp at send, at first content received, and at completion. Compute TTFT, total latency, and tokens per second for both runs.</li>
+      <li>Write a short eval rubric scoring the streamed run on three named criteria: time-to-first-useful-token below 500 ms, total latency within 10 percent of the buffered run, and identical output text. Score each criterion pass or fail.</li>
+      <li>Sanity-check the partial-output property: capture a mid-stream snapshot and confirm a reader can understand it. Then swap the prompt to one that returns whole JSON and confirm the mid-stream snapshot is unparseable, showing where the benefit ends.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your eval rubric scores the streamed run as passing on all three criteria (TTFT under 500 ms, total latency within 10 percent of buffered, identical text), and your JSON swap fails the partial-output criterion, matching your prediction.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a streamed tool-call path where the model emits a function name and arguments, and measure how time-to-first-useful-token behaves when the client must buffer the full arguments object before acting.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Timestamp log</td><td>Buffered and streamed runs record send time, first content time, and completion time.</td></tr>
+          <tr><td>Latency metrics</td><td>TTFT, total latency, and tokens per second are computed for both runs.</td></tr>
+          <tr><td>UX rubric</td><td>The streamed run scores TTFT under 500 ms, total latency within 10 percent, and identical text.</td></tr>
+          <tr><td>Boundary case</td><td>A prose mid-stream snapshot is readable while the whole-JSON swap fails partial parsing.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "Streaming felt faster when I watched it."</p>
+      <p><strong>Repair:</strong> If only total time is logged, add a first-content timestamp and rerun before judging the UX gain.</p>
+    </div>
+  </section>
+</article>

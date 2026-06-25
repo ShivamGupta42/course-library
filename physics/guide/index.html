@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>College Physics Course</title>
+    <link rel="stylesheet" href="./css/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="topbar">
+      <button class="icon-button sidebar-toggle" type="button" aria-label="Toggle course outline" aria-expanded="false" aria-controls="course-sidebar" data-sidebar-toggle>
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+      <a class="brand" href="./" data-home-link>
+        <span class="brand-mark" aria-hidden="true">CP</span>
+        <span><strong data-course-title>College Physics</strong></span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a href="./" data-home-link>Outline</a>
+        <a href="#labs" data-home-section="labs">Labs</a>
+        <a href="#glossary" data-home-section="glossary">Glossary</a>
+      </nav>
+      <div class="progress-pill" aria-label="Course completion" data-progress-pill>0/25 done</div>
+    </header>
+    <div class="course-layout">
+      <aside class="course-sidebar" id="course-sidebar" aria-label="Course outline">
+        <nav class="outline-nav" data-outline-nav></nav>
+        <div class="sidebar-foot">
+          <progress value="0" max="1" aria-label="Course completion progress" data-progress></progress>
+          <p data-progress-text>0 modules complete</p>
+          <a class="continue-link" href="./" data-continue-link>Continue course</a>
+        </div>
+      </aside>
+      <div class="sidebar-scrim" hidden data-sidebar-scrim></div>
+      <main class="content" id="content" tabindex="-1" aria-live="polite" data-module-content></main>
+    </div>
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

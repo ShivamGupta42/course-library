@@ -1,0 +1,235 @@
+<header class="module-header">
+  <p class="module-eyebrow">Module 6</p>
+  <h1 id="main-heading">Error-Correcting Codes</h1>
+  <p class="module-lede">
+    Error correction adds structured redundancy so a receiver can detect or fix
+    corruption introduced by a noisy channel.
+  </p>
+</header>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Valid codewords sit as scattered points, and the Hamming distance between any two is how many bit positions separate them. Draw a sphere of correctable corruption around each point. As long as a flipped message stays inside one sphere, the decoder snaps it back to the codeword at the center.</p>
+    <p data-example>You text a friend the room number for a study group, but the connection garbles one character. If the rooms in play are 101, 202, and 303, a received 102 is still closest to 101, so your friend reconstructs the right room. Spacing the valid numbers far apart is what lets a single slip get corrected instead of misread.</p>
+    <p data-metaphor>Spelling a name over a bad phone line as "B as in Boston, D as in Delta" works because the code words sit far apart in sound. A garbled syllable still lands nearest one intended letter. That acoustic separation is minimum distance, and it is what buys correction.</p>
+    <p data-test>Push the channel bit-flip rate up until typical corruption exceeds <code>floor((d-1)/2)</code>. Predict the moment decoding flips from reliable to silently wrong, because a corrupted word now lands nearer a different codeword.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/06-error-correcting-codes.png" alt="Three valid codewords drawn as separated points, each ringed by a decoding sphere, with the Hamming distance marked between neighboring points">
+    <figcaption>Codewords as spaced-out points with the Hamming distance marked between them and a decoding sphere around each. Corruption that stays inside a sphere decodes back to the correct codeword.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Distance creates protection</h2>
+  <p>
+    <span class="term" data-term="hamming distance">Hamming distance</span>
+    counts positions where two codewords differ. If valid codewords are far
+    apart, a corrupted message can still be closer to the intended codeword than
+    to any other.
+  </p>
+  <table>
+    <thead><tr><th>Minimum distance</th><th>Detects</th><th>Corrects</th></tr></thead>
+    <tbody>
+      <tr><td><code>d</code></td><td>Up to <code>d-1</code> errors</td><td>Up to <code>floor((d-1)/2)</code> errors</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Parity as the first code</h2>
+  <p>
+    A parity bit makes the number of ones even or odd. It detects any single-bit
+    error but cannot identify where the error happened. More advanced codes use
+    multiple parity checks to localize corruption.
+  </p>
+  <pre><code>message: 1011
+even parity bit: 1
+codeword: 10111</code></pre>
+</section>
+
+<section>
+  <h2>The core trade-off</h2>
+  <p>
+    An <span class="term" data-term="error-correcting code">error-correcting
+    code</span> spends extra bits to buy reliability. Shannon's channel coding
+    theorem says that if your communication rate is below
+    <span class="term" data-term="channel capacity">channel capacity</span>,
+    there exist codes that make error probability arbitrarily small for long
+    blocks.
+  </p>
+  <div class="callout callout-warning">
+    <p class="callout-title">The theorem is existential</p>
+    <p>
+      Shannon proved reliable codes exist below capacity. Engineering then asks
+      how to build practical codes with acceptable latency and decoding cost.
+    </p>
+  </div>
+  <div class="quiz" data-quiz-id="m6-distance">
+    <p class="quiz-q">A code with minimum distance 3 can correct how many errors?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">1 error</li>
+      <li data-correct="false">2 errors</li>
+      <li data-correct="false">3 errors</li>
+    </ul>
+    <div class="quiz-explain"><code>floor((3-1)/2)=1</code>, so one error can be corrected by nearest-codeword decoding.</div>
+  </div>
+</section>
+
+
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>The QR code on your student ID and the scannable bubbles on an exam answer sheet carry extra check symbols. A coffee stain or a torn corner flips some of what the optical reader sees, yet the code still scans to the right value. That recovery is a Hamming-distance code fixing the reader's flips.</p>
+    <p data-boundary>The "always recoverable" feeling collapses once errors exceed <code>floor((d-1)/2)</code>, or once your transmission rate crosses channel capacity. Past either limit, a corrupted word can sit nearer a wrong codeword, and no amount of cleverness in the code restores reliable decoding.</p>
+  </section>
+
+<section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How can received bits reveal and repair flipped errors?</p>
+      <ul class="card-points"><li>Receiver has no original copy</li><li>Use only the received bits themselves</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Valid codewords sit far apart in bit-pattern space</p>
+      <ul class="card-points"><li>Small corruption stays nearest original codeword</li><li>Decoder snaps to nearest legal pattern</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Message strings, noisy channel, and nearest-codeword decoder</p>
+      <ul class="card-points"><li>Codewords differ in at least <code>d</code> positions</li><li>Fewer than <code>d/2</code> flips remain recoverable</li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Minimum distance <code>d</code> sets detection and correction guarantees</p>
+      <ul class="card-points"><li>Detect <code>d-1</code>; correct <code>floor((d-1)/2)</code></li><li>Below capacity <code>C</code>, long codes approach zero error</li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Triple repetition has minimum distance 3</p>
+      <ul class="card-points"><li><code>010</code> majority-votes back to <code>000</code></li><li>Formula confirms <code>floor((3-1)/2)=1</code> correctable error</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Nearest-codeword decoding fails past its distance boundary</p>
+      <ul class="card-points"><li>More than <code>floor((d-1)/2)</code> flips can miscorrect</li><li><code>011</code> decodes confidently to <code>111</code></li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how minimum Hamming distance turns into detection and correction guarantees, why a distance-<code>d</code> code corrects <code>floor((d-1)/2)</code> errors, and how Shannon's channel coding theorem promises reliable codes exist below capacity. Sentence five must say when the guarantee fails: too many flips for the distance, or a rate above capacity.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+  <h2>How to reason about this</h2>
+  <div class="callout callout-note">
+    <p class="callout-title">Expert Check</p>
+    <p>
+      For <strong>Error-Correcting Codes</strong>, name the minimum distance <code>d</code> of a code, then immediately state what it buys: detection of up to <code>d-1</code> errors, correction of up to <code>floor((d-1)/2)</code>. The expert move is separating the existential promise of Shannon's theorem (good codes exist below capacity) from the engineering problem of constructing and decoding them cheaply.
+    </p>
+  </div>
+  <div class="callout callout-tip">
+    <p class="callout-title">Study Move</p>
+    <p>
+      Drill the distance-to-capability map until it is automatic: pick a few values of <code>d</code> and recite detect = <code>d-1</code>, correct = <code>floor((d-1)/2)</code>. Then take the repetition or parity code and deliberately exceed its correction limit by one flip, watching the decoder confidently produce the wrong message.
+    </p>
+  </div>
+  <h3>Check your understanding</h3>
+  <ul>
+    <li>Given a code's minimum distance <code>d</code>, how many errors can it detect, and how many can it correct?</li>
+    <li>Why does correction stop at half the distance while detection reaches <code>d-1</code>?</li>
+    <li>What changes when the channel's bit-flip rate rises while the code stays fixed?</li>
+  </ul>
+  <h3>Show you understand</h3>
+  <p>
+    Take the triple-repetition code (<code>000</code>/<code>111</code>, distance 3). Show one received word it corrects and one it mis-corrects, name the number of flips in each case, and state the correction limit <code>floor((d-1)/2)</code> that separates them.
+  </p>
+</section>
+
+<section class="build-project" data-build-project>
+  <h2>Build it yourself</h2>
+  <p class="project-goal">Build a tiny repetition-code channel that flips bits at a rate you control, then watch the decoder hold the line until corruption outruns the minimum distance.</p>
+  <ol>
+    <li>Take a short real message you can type, for example your dorm room number or a four-letter nickname, and write each character as bits. Encode every bit with the triple-repetition code: send <code>000</code> for 0 and <code>111</code> for 1.</li>
+    <li>Run the bits through a channel that flips each one with probability <code>p</code>, then decode every triple by majority vote, which is the nearest-codeword rule for distance <code>d = 3</code>. Do one block by hand, then with a short script.</li>
+    <li>Predict the flip count where decoding breaks: a triple survives one flip but fails on two, since correction stops at <code>floor((d-1)/2) = 1</code>. Raise <code>p</code> and check that the first wrong character appears right when a triple takes two flips.</li>
+    <li>Sanity-check against the anchor cases: with <code>p = 0</code> the message must come back exact, and feeding <code>011</code> must decode to <code>1</code> while <code>010</code> decodes to <code>0</code>, matching the by-hand majority vote.</li>
+  </ol>
+  <p class="project-check"><strong>You have it when</strong> your decoder returns the original message untouched at low <code>p</code>, every single-flip triple still decodes correctly, and the first decoding error lands exactly on a triple that took two or more flips.</p>
+  <p class="project-stretch"><strong>Push further:</strong> swap in a 5-repetition code (<code>d = 5</code>), confirm it now corrects two flips per block, and plot decoded error rate against <code>p</code> for both codes to see the wider distance buy a flatter curve.</p>
+  <div class="self-check">
+    <h3>Self-check</h3>
+    <table class="rubric">
+      <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+      <tbody>
+        <tr><td>Encoder</td><td>Every message bit becomes exactly three transmitted bits.</td></tr>
+        <tr><td>Decoder</td><td>Majority vote maps all one-flip triples back to the original bit.</td></tr>
+        <tr><td>Distance claim</td><td>The first failure is tied to two or more flips in one triple.</td></tr>
+        <tr><td>Rate tradeoff</td><td>The report names the reliability gain and the <code>1/3</code> rate cost.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+    <p><strong>Weak answer:</strong> "Triple repetition fixes errors."</p>
+    <p><strong>Repair:</strong> If the distance row fails, enumerate all eight received triples and label which decode correctly before running the simulation again.</p>
+  </div>
+</section>
+
+<section class="module-check-pack">
+  <h2>Module check</h2>
+  <p>These questions test why the distance bounds hold, what they mean operationally, and what changes when the channel or rate assumptions shift.</p>
+
+  <div class="quiz" data-quiz-id="06-error-correcting-codes-q1">
+    <p class="quiz-q">Why does a code with minimum distance <code>d</code> correct only <code>floor((d-1)/2)</code> errors rather than <code>d-1</code>?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Because detection and correction are the same operation, so the limit is identical.</li>
+      <li data-correct="true">Because a received word must stay strictly closer to the true codeword than to any other; beyond half the distance it can fall nearer a wrong codeword.</li>
+      <li data-correct="false">Because parity bits can only ever flag an even number of errors.</li>
+    </ul>
+    <div class="quiz-explain">Correction needs the corrupted word to remain the unique nearest codeword, which fails once errors exceed half the minimum distance.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="06-error-correcting-codes-q2">
+    <p class="quiz-q">A single even-parity bit detects any single-bit error but cannot correct it. Why?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Because parity codes have minimum distance 3, which is too small to locate errors.</li>
+      <li data-correct="true">Because the failed parity check reveals that the count of ones is wrong but not which position flipped.</li>
+      <li data-correct="false">Because parity bits are discarded by the receiver before decoding.</li>
+    </ul>
+    <div class="quiz-explain">A single parity check has minimum distance 2: it flags that an error occurred without identifying its location.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="06-error-correcting-codes-q3">
+    <p class="quiz-q">Shannon's channel coding theorem guarantees codes with arbitrarily small error probability below capacity. What does "existential" mean for an engineer here?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">It proves good codes exist for long blocks but does not hand you a code that is practical to construct or decode.</li>
+      <li data-correct="false">It gives an explicit construction that any receiver can decode in constant time.</li>
+      <li data-correct="false">It guarantees zero errors at every rate, including rates above capacity.</li>
+    </ul>
+    <div class="quiz-explain">The theorem promises existence below capacity; building low-latency, cheaply decodable codes is a separate engineering problem.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="06-error-correcting-codes-q4">
+    <p class="quiz-q">In the triple-repetition code (<code>000</code>/<code>111</code>, distance 3), the receiver gets <code>011</code>. What does majority-vote decoding output, and is it correct if <code>111</code> was sent?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">It outputs <code>111</code>, which is correct here because only one bit flipped, within the one-error correction limit.</li>
+      <li data-correct="false">It outputs <code>000</code>, silently mis-correcting the message.</li>
+      <li data-correct="false">It refuses to decode because <code>011</code> is not a valid codeword.</li>
+    </ul>
+    <div class="quiz-explain">Two of three bits are 1, so majority vote yields <code>111</code>; one flip is within <code>floor((3-1)/2)=1</code> correctable errors.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="06-error-correcting-codes-q5">
+    <p class="quiz-q">You hold a code fixed but raise the channel's bit-flip rate so typical corruption now exceeds <code>floor((d-1)/2)</code>. What happens to nearest-codeword decoding?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">It still corrects every error because the minimum distance is unchanged.</li>
+      <li data-correct="true">It begins confidently decoding some received words to the wrong codeword, since they now land nearer a different valid word.</li>
+      <li data-correct="false">It switches automatically to detection-only mode and reports every error.</li>
+    </ul>
+    <div class="quiz-explain">Once errors outrun half the distance, a corrupted word can be closest to a wrong codeword, producing silent mis-corrections.</div>
+  </div>
+</section>

@@ -1,0 +1,250 @@
+<header class="module-header">
+  <p class="module-eyebrow">Advanced 5</p>
+  <h1 id="main-heading">Communication Systems Case Study</h1>
+  <p class="module-lede">
+    Map a real system into source, encoder, channel, decoder, and reliability
+    budget.
+  </p>
+</header>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Any real system splits into five boxes: a source that generates messages, an encoder that compresses them, a channel that damages them in transit, a decoder that rebuilds them, and a reliability target that says how few errors the system can tolerate. Label each arrow with the source rate, the redundancy the encoder removes, the noise the channel adds, and the error rate the decoder must hit.</p>
+    <p data-example>Trace the course registration system on enrollment morning. Each student's clicks are the source, the overloaded server queue is a lossy and delayed channel, sequence numbers let the server tell a dropped request from a quiet moment, and "did my seat actually get reserved" is the reliability target the whole map exists to protect.</p>
+    <p data-metaphor>The system runs like a relay race where the baton is the message. The encoder hands off a compact baton, the channel is a windy track that can drop it, and the decoder is the anchor runner who reconstructs the lap even after a fumbled handoff. Each runner maps to one box, and the dropped baton maps to channel noise.</p>
+    <p data-test>Raise the channel's burst-loss rate while the source and decoder stay fixed. The bottleneck shifts from the encoder toward the channel, and a tighter entropy code stops helping while retries and sequence numbers start to matter.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a5-systems-case-study.png" alt="A communication pipeline drawn as five boxes, source, encoder, channel, decoder, and reliability target, with the source rate, removed redundancy, burst-loss channel, and target error rate labelled on the arrows between them">
+    <figcaption>A metrics-ingestion pipeline drawn as five stages, with the source rate, removed redundancy, burst-loss channel, and reliability target labelled at each handoff.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>System map</h2>
+  <p>Pick one system: push notifications, telemetry, video calls, database logs,
+    metrics ingestion, satellite links, or model-serving traces. Fill this map:</p>
+  <table>
+    <thead><tr><th>Component</th><th>Question</th></tr></thead>
+    <tbody>
+      <tr><td>Source</td><td>What distribution produces messages?</td></tr>
+      <tr><td>Encoder</td><td>How are messages represented or compressed?</td></tr>
+      <tr><td>Channel</td><td>What noise, loss, delay, or corruption occurs?</td></tr>
+      <tr><td>Decoder</td><td>How is the intended message recovered?</td></tr>
+      <tr><td>Reliability target</td><td>What error rate matters operationally?</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Trade-off report</h2>
+  <p>
+    Write a short report explaining how the system balances rate, latency,
+    redundancy, reliability, and observability. Include at least one failure mode
+    where the information-theory model is useful but incomplete.
+  </p>
+</section>
+
+<section>
+  <h2>Example claim</h2>
+  <div class="callout callout-note">
+    <p>
+      "Our telemetry source is highly redundant, so compression is cheap; the
+      risk is not capacity but burst loss, so we need batching, retry, and
+      sequence numbers rather than only a better entropy code."
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2>Worked case: metrics ingestion</h2>
+  <p>
+    A metrics pipeline has a redundant source because many counters repeat or
+    change slowly. Delta encoding and compression reduce source rate. The
+    channel risk is burst loss or delayed delivery, so sequence numbers, retry,
+    and buffering matter more than a tighter entropy code. The decoder must
+    reconstruct order and detect missing intervals.
+  </p>
+</section>
+
+<section>
+  <h2>Review checklist</h2>
+  <ol>
+    <li>Does the system fail because of source rate, channel loss, latency, or decoder ambiguity?</li>
+    <li>Which redundancy is useful and which redundancy is waste?</li>
+    <li>What information is dropped intentionally?</li>
+    <li>What monitoring signal would reveal that the channel model is wrong?</li>
+  </ol>
+</section>
+
+
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>The campus dining-hall app streams live wait times to every phone. Sensors at each station are the source, the wifi uplink is a lossy channel that drops bursts at peak hours, and the reliability target is "show a wait time that is at most a minute stale." When you watch a number freeze and then jump, you are seeing the decoder reconstruct intervals after a burst of dropped updates.</p>
+    <p data-boundary>The five-box map hides time. When the real failure is latency or a thundering-herd retry storm rather than raw capacity, a tighter entropy code buys nothing, and you have to model queueing and delay instead of bits. The map also assumes losses spread evenly, so it misleads the moment drops arrive in correlated clusters.</p>
+  </section>
+
+<section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Why do dashboard gaps appear every afternoon?</p>
+      <ul class="card-points"><li>Messages too fast, link too lossy</li><li>Receiver may confuse dropped intervals with quiet ones</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Map pipelines into five communication roles</p>
+      <ul class="card-points"><li>Generator, compressor, channel, decoder, tolerance</li><li>Then use source rate and capacity</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Five primitives expose fixed parts, choices, and costs</p>
+      <ul class="card-points"><li>Source entropy, encoder, channel distribution</li><li>Decoder plus decoded-error ceiling</li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Compare source entropy <code>H</code> with channel capacity <code>C</code></p>
+      <ul class="card-points"><li>Source rate cannot drop below <code>H</code></li><li>Reliable code rate must stay under <code>C</code></li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Thermostat sends "ok" 90% over a 1% flip link</p>
+      <ul class="card-points"><li>Source rate is about 0.47 bits</li><li>Compare parity bit against sequence number</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Bursty correlated losses break the clean source-channel split</p>
+      <ul class="card-points"><li>Capacity looks fine while intervals vanish</li><li>Fix with batching, retries, sequence numbers</li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, pick one real system and walk a message through all five boxes, naming the source rate, the redundancy removed, the channel's dominant failure, and the reliability target. Sentence five must name the operating regime (e.g., bursty loss or latency-bound) where the source-channel map alone stops being enough.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+  <h2>How to reason about this</h2>
+  <div class="callout callout-note">
+    <p class="callout-title">Expert Check</p>
+    <p>
+      Pick a system and locate its true bottleneck. Name whether it is bound by source rate, channel capacity,
+      latency, or decoder ambiguity, then state one monitoring signal that would prove your channel model wrong,
+      such as loss that clusters instead of spreading.
+    </p>
+  </div>
+  <div class="callout callout-tip">
+    <p class="callout-title">Study Move</p>
+    <p>
+      Keep a one-page system map for three different pipelines (a chat app, a sensor network, a video call) and
+      fill the same five rows for each. Comparing them side by side trains you to spot which box dominates before
+      you reach for any formula.
+    </p>
+  </div>
+  <h3>Check your understanding</h3>
+  <ul>
+    <li>Which source, encoder, channel, decoder, and reliability target did your system map label?</li>
+    <li>Which measured number identifies the bottleneck: source rate, failure rate, latency, or retry cost?</li>
+    <li>What changes when you tighten the reliability target to allow no out-of-order messages?</li>
+  </ul>
+  <h3>Show you understand</h3>
+  <p>
+    Map a group-chat send into the five boxes, estimate message bits per second and observed failures, then throttle the channel for one run.
+    State the units, the fixed-channel assumption, and which symptom should move if your bottleneck claim is right.
+  </p>
+</section>
+
+<section class="build-project" data-build-project>
+  <h2>Build it yourself</h2>
+  <p class="project-goal">Map one real system you use onto the five boxes and measure which box is its true bottleneck.</p>
+  <ol>
+    <li>Pick a system you can observe, for example your phone's group chat or a file sync app. Collect real inputs: time 20 message sends with a stopwatch, count how many fail or arrive out of order, and note the message sizes the app reports.</li>
+    <li>Fill the five-box map for it. Estimate the source rate in bits per second from your sizes and timings, label the channel's failure mode from your fail count, and state the reliability target the app implicitly promises.</li>
+    <li>Predict the bottleneck box from your numbers, then check it: throttle the channel (turn on airplane mode for 2 seconds mid-send, or switch from wifi to cellular) and watch whether failures or latency move, confirming which box you were pressing against.</li>
+    <li>Sanity-check against the limiting case from the worked metrics pipeline: a highly redundant source whose rate sits far below channel capacity must be channel-bound, so a tighter source code buys nothing and retries plus sequence numbers carry the load.</li>
+  </ol>
+  <p class="project-check"><strong>You have it when</strong> your map names one bottleneck box, your measured source rate and observed failure mode agree on that box, and your throttle test moves the symptom you predicted.</p>
+  <p class="project-stretch"><strong>Push further:</strong> tighten the reliability target by demanding zero out-of-order messages, then measure the added latency or retry cost the map predicts you must spend.</p>
+  <div class="self-check">
+    <h3>Self-check</h3>
+    <table class="rubric">
+      <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+      <tbody>
+        <tr><td>Five-box map</td><td>Source, encoder, channel, decoder, and reliability target are all labeled.</td></tr>
+        <tr><td>Measurements</td><td>Rate, failure count, latency, or retry cost is reported with units.</td></tr>
+        <tr><td>Bottleneck claim</td><td>One box is named and tied to the measured symptom.</td></tr>
+        <tr><td>Perturbation</td><td>The throttle or stricter target moves the symptom the map predicted.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+    <p><strong>Weak answer:</strong> "The app is probably channel-bound."</p>
+    <p><strong>Repair:</strong> If the bottleneck row fails, add one direct measurement for each candidate box and rerun the perturbation tied to your claim.</p>
+  </div>
+</section>
+
+<section class="module-check-pack">
+  <h2>Module check</h2>
+  <p>These questions test whether you can map a real system onto source, encoder, channel, decoder, and reliability target, and reason about which box constrains it.</p>
+  <div class="quiz" data-quiz-id="a5-systems-case-study-q1">
+    <p class="quiz-q">The worked metrics pipeline has a highly redundant source. Why does the case study conclude that a tighter entropy code is not the priority?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Redundant sources cannot be compressed at all, so coding effort is wasted.</li>
+      <li data-correct="true">The dominant risk is burst loss and delay in the channel, so sequence numbers, retry, and buffering protect the reliability target more than fewer bits do.</li>
+      <li data-correct="false">Entropy coding would increase the source rate and overload the channel further.</li>
+    </ul>
+    <div class="quiz-explain">When the bottleneck lives in the channel rather than the source rate, channel-side redundancy beats source-side compression.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a5-systems-case-study-q2">
+    <p class="quiz-q">A binary source emits "ok" with probability 0.9 and "alert" with probability 0.1. What does its entropy of about 0.47 bits per symbol tell you operationally?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Each symbol must occupy at least one full bit on the wire because there are two outcomes.</li>
+      <li data-correct="true">A good code can represent the stream using roughly 0.47 bits per symbol on average, so most of a raw one-bit-per-symbol encoding is removable redundancy.</li>
+      <li data-correct="false">The channel must add 0.47 bits of error correction to every symbol.</li>
+    </ul>
+    <div class="quiz-explain">Entropy is the average bits per symbol an ideal source code needs, which is why a skewed source compresses well below one bit.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a5-systems-case-study-q3">
+    <p class="quiz-q">Your channel model assumes independent packet drops, but a monitor shows losses arriving in tight clusters. Which assumption has failed and what follows?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">Independence has failed; losses are correlated, so per-packet redundancy underperforms and you need interleaving, batching, or sequence-aware retry instead.</li>
+      <li data-correct="false">Stationarity has failed; the only fix is to lower the source rate.</li>
+      <li data-correct="false">Nothing has failed; clustered loss is identical to independent loss for coding purposes.</li>
+    </ul>
+    <div class="quiz-explain">Bursty correlated loss defeats codes tuned for independent errors, so the remedy spreads risk across time rather than per packet.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a5-systems-case-study-q4">
+    <p class="quiz-q">In the five-box map, what specifically does the decoder in the metrics pipeline have to recover beyond the values themselves?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">The original compression ratio used by the encoder.</li>
+      <li data-correct="true">The correct ordering and which time intervals are missing, so a dropped interval is not mistaken for a genuinely quiet one.</li>
+      <li data-correct="false">The channel's exact noise distribution at each instant.</li>
+    </ul>
+    <div class="quiz-explain">Sequence numbers let the decoder reconstruct order and flag gaps, which is the decoder's real job here.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a5-systems-case-study-q5">
+    <p class="quiz-q">Why does the case study warn that an information-theory model of a system can be "useful but incomplete"?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Because entropy and capacity are only approximations that are always wrong by a constant factor.</li>
+      <li data-correct="true">Because the bits-and-capacity view can ignore latency, queueing, and retry-storm dynamics that decide whether a system actually meets its target.</li>
+      <li data-correct="false">Because real systems never have a measurable error rate.</li>
+    </ul>
+    <div class="quiz-explain">Capacity says what is achievable in the limit, but operational failures often come from timing and load the static model omits.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a5-systems-case-study-q6">
+    <p class="quiz-q">You tighten the reliability target from 1% to 0.01% errors while the source and channel stay fixed. What does the map predict you must spend?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">More redundancy or retransmission, trading rate or latency for the lower error rate the new target demands.</li>
+      <li data-correct="false">Nothing extra; reliability targets are independent of the rest of the system.</li>
+      <li data-correct="false">A smaller source alphabet, since fewer messages automatically means fewer errors.</li>
+    </ul>
+    <div class="quiz-explain">Pushing error rate down without changing the channel costs added redundancy or repeats, which shows up as lower throughput or higher latency.</div>
+  </div>
+</section>

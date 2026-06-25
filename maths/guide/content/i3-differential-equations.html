@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="i3-differential-equations">
+  <h1>Differential Equations</h1>
+  <p class="lede">This module teaches you to model change with exact, numerical, and qualitative methods. You read a differential equation as a rule that fixes the slope at every point, then recover the curve that obeys it.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A differential equation gives you the slope <code>dy/dx = f(x, y)</code> at every point in the plane. A solution is a curve whose tangent matches that prescribed slope everywhere it passes. You build the curve by following the arrows.</p>
+    <p data-example>Your dorm room cools toward the hallway temperature. Newton's law of cooling says <code>dT/dt = -k(T - 70)</code>: the hotter the room above 70 degrees, the faster it drops. At 90 degrees it falls fast, at 72 degrees it barely moves, and the room eases toward 70 without ever crossing it.</p>
+    <p data-metaphor>A direction field is a meadow of tiny arrows, one slope at each point. Solving the equation means dropping a marble and tracing the path that always runs tangent to the local arrow. Different starting spots trace different curves through the same field.</p>
+    <p data-test>Flip the sign of <code>k</code> in the cooling law to <code>dT/dt = +k(T - 70)</code>. Now any gap from 70 grows instead of shrinking, so the equilibrium at 70 turns from an attractor into a repeller and the room runs away from it.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i3-differential-equations.png" alt="A direction field of slope arrows with a solution curve threading tangent to them, easing toward a horizontal equilibrium line">
+    <figcaption>A direction field fixes a slope at every point; a solution curve threads tangent to those slopes and eases toward the equilibrium line where the slope is zero.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How does a cooling-rate rule become a temperature curve?</p>
+      <ul class="card-points">
+        <li>Coffee loses heat proportional to temperature gap</li>
+        <li>Predict the next hour</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">A differential equation ties quantity to its rate</p>
+      <ul class="card-points">
+        <li><code>dT/dt</code> equals <code>-k</code> times the gap</li>
+        <li>Solution's derivative obeys the rule every moment</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Separate variables when the rate rule factors</p>
+      <ul class="card-points">
+        <li>Use <code>dy/g(y)=h(x) dx</code>, then integrate</li>
+        <li>Initial condition <code>y(x_0)=y_0</code> selects one curve</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Integrating factors solve first-order linear equations</p>
+      <ul class="card-points">
+        <li><code>y' + p(x)y = q(x)</code>; <code>μ=e^(∫p dx)</code></li>
+        <li><code>(μy)'</code> collapses to <code>μy=∫μq dx+C</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Solve <code>dy/dx = 2x</code> with initial value <code>y(0)=1</code></p>
+      <ul class="card-points">
+        <li>Integrate once to <code>y=x^2+C</code></li>
+        <li><code>C=1</code>, so <code>y=x^2+1</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">The rate <code>e^(-x^2)</code> has no elementary antiderivative</p>
+      <ul class="card-points">
+        <li>Switch to Euler steps or phase lines</li>
+        <li><code>y'=y^2</code> can blow up in finite time</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a differential equation fixes a slope field, what a solution curve is, how an initial condition selects one curve, and how the integrating factor solves the linear case. Sentence five names an equation with no closed-form solution and says what you do instead.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Classify the equation first: order, linear or nonlinear, separable or not. Pick the matching tool, solve, then verify by substituting the solution back into the equation and checking the initial condition.</p>
+        <p><strong>Representation:</strong> Sketch the direction field, mark equilibria where <code>f = 0</code>, and read stability from the sign of <code>f</code> on each side before trusting a formula.</p>
+        <p><strong>Evidence check:</strong> Confirm the candidate solution satisfies the equation, honors the initial value, and behaves correctly in the long-time limit.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in short cycles: classify one equation, solve it, then change one term and predict how the solution curve shifts before you resolve it.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh rate rule, name its type, and sketch the solution's shape before computing the formula.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are ODE, equilibrium and stability, and the phase portrait. Learn them as a connected system: the rule for the rate, the curve that obeys it, the points where change stops, and the long-run behavior around them.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>ODE</td><td>Read <code>dy/dx = f(x, y)</code> as a slope rule, then recover the solution curve by separation or an integrating factor.</td><td>Substitute your solution back and confirm both the equation and the initial condition hold.</td></tr>
+<tr><td>equilibrium and stability</td><td>Set <code>f(y) = 0</code> to find equilibria, then read the sign of <code>f</code> nearby to label each as attracting or repelling.</td><td>Ask whether a small nudge off the equilibrium decays or grows, and whether flipping a sign reverses that.</td></tr>
+<tr><td>phase portrait</td><td>Plot the direction field and equilibrium lines to see every solution's fate without solving the equation.</td><td>Ask whether the long-run limit you read off the portrait matches the closed-form solution where one exists.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A lecture hall fills with people during a popular class, and the headcount obeys logistic growth <code>dN/dt = rN(1 - N/K)</code> where <code>K</code> is the room capacity. Early on the crowd grows almost exponentially, then the rate slows as seats fill, and <code>N</code> levels off at <code>K</code>. The same equation tracks how a rumor spreads through a dorm.</p>
+    <p data-boundary>A direction field tells you the shape of every solution but not its formula, and an exact formula exists only for separable or linear forms. For <code>y' = e^(-x^2)</code> or most nonlinear systems, reading the equation as solvable in closed form misleads, so you turn to Euler's method or qualitative phase-line analysis.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A 90-degree room cools toward a 70-degree hallway under <code>dT/dt = -k(T - 70)</code> with <code>k = 0.1</code> per minute. Use this case to make the solution curve and its equilibrium visible before reaching for the general formula.</p>
+      <ol>
+        <li>Name the state and what stays fixed: <code>T</code> changes over time, the hallway holds at 70, and the rate constant <code>k</code> is set by the room's insulation.</li>
+        <li>Choose the representation: separate variables to get <code>dT/(T - 70) = -k dt</code>, ready to integrate both sides.</li>
+        <li>Apply the model: integrate to <code>T - 70 = (T_0 - 70) e^(-kt)</code>, so <code>T = 70 + 20 e^(-0.1t)</code> starting from 90 degrees.</li>
+        <li>Audit the result: at <code>t = 0</code> it reads 90 degrees, as <code>t</code> grows it eases toward 70, and the slope is steepest at the start where the gap is largest.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is forgetting the constant of integration, which collapses a whole family of curves into one and loses the initial condition. A related trap is reading every equation as solvable in closed form.</p>
+    <p><strong>Correction move:</strong> Write the general solution with its <code>+ C</code> first, then apply the initial condition to solve for <code>C</code>, and substitute the result back to confirm both the equation and the starting value.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Explain why an initial condition is needed to pin down a single solution from the general family.</li>
+      <li>Explain how the sign of <code>f(y)</code> near an equilibrium decides whether it attracts or repels nearby solutions.</li>
+      <li>Describe a case where a direction field guides you correctly even though no closed-form solution exists.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Solve <code>y' + 2y = 4</code> with <code>y(0) = 0</code> using the integrating factor, then verify by substitution.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why the cooling curve approaches the hallway temperature but never crosses it.</li>
+      <li><strong>Transfer:</strong> Flip the sign of the rate constant in the cooling law and explain which behavior reverses, which equilibrium changes character, and why.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Differential Equations with four parts: the slope rule, a worked separable solution with its constant fixed by an initial condition, the equilibrium and its stability, and a phase-line sketch. A strong artifact lets you predict a solution's long-run shape before you compute its formula.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Measure a real cooling process and fit Newton's law of cooling to predict its future temperature.</p>
+    <ol>
+      <li>Pour a hot drink, record its temperature every two minutes for half an hour with a kitchen thermometer, and note the room temperature.</li>
+      <li>Fit the model <code>T = T_room + (T_0 - T_room) e^(-kt)</code>: plot <code>ln(T - T_room)</code> against time and read <code>k</code> off the slope.</li>
+      <li>Predict the temperature at a future time from your fitted <code>k</code>, then measure it and compare.</li>
+      <li>Sanity-check against the limiting case: as <code>t</code> grows the model must approach room temperature, and at <code>t = 0</code> it must return your starting reading.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your fitted curve predicts a held-out reading within a degree or two and flattens toward room temperature instead of crossing it.</p>
+    <p class="project-stretch"><strong>Push further:</strong> solve the same equation with Euler's method by hand for the first few steps and compare the numerical curve to your exact fit.</p>
+    <div class="self-check">
+        <h3>Self-check</h3>
+        <table class="rubric">
+          <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+          <tbody>
+            <tr><td>Initial condition used</td><td>The fitted cooling curve includes the measured starting temperature, not only the differential equation.</td></tr>
+            <tr><td>Parameter estimated</td><td>The rate constant <code>k</code> is computed from data with units per time.</td></tr>
+            <tr><td>Equilibrium behavior checked</td><td>The curve moves toward room temperature and flattens rather than crossing past it.</td></tr>
+            <tr><td>Prediction validated</td><td>At least one held-out temperature reading is compared with the model.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Pass:</strong> 3 of 4 rows met, including the equilibrium row.</p>
+        <p><strong>Weak answer:</strong> "I solved the cooling equation but did not use my data."</p>
+        <p><strong>Repair:</strong> If the initial-condition row fails, plug the first temperature reading into the general solution and solve for the constant.</p>
+      </div>
+  </section>
+</article>

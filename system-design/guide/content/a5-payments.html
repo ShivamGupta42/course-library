@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="a5-payments">
+  <h1>Design a Payment System</h1>
+  <p class="lede">A payment system moves money from one account to another exactly once, records every cent in an append-only ledger, and survives retries, crashes, and duplicate requests without ever double-charging. Idempotency keys, double-entry ledgers, and a state machine for each transfer carry the whole design.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A transfer is one request that touches three services in order: an idempotency layer that recognizes repeats, a ledger that writes two balanced rows inside one database transaction, and a state machine that drives the transfer from PENDING to SETTLED. The client sends an idempotency key, and the system promises that a thousand identical retries debit the payer once.</p>
+    <p data-example>A rider taps Pay on a $24.50 ride. The phone loses signal mid-request and retries four times with the same key <code>pay-7f3a-2026</code>. The payment service looks up that key, finds the first attempt already committed, and returns the stored result for attempts two through four. The ledger holds one debit of $24.50 against the rider's wallet and one credit to the driver's payout balance, totaling zero, and the rider sees a single charge.</p>
+    <p data-metaphor>The idempotency key works like the tracking number on a parcel at the post office. Scan a parcel that already cleared the counter and the clerk reads back the same receipt instead of charging postage again. The number, not the act of handing over the parcel, decides whether money moves.</p>
+    <p data-test>Replay the same key after the first attempt committed but before the response reached the client. Check that the second attempt returns the stored response and writes zero new ledger rows. If a retry ever produces a second debit, the idempotency layer failed and the ledger no longer balances to the real money moved.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a5-payments.png" alt="A request flow where a client sends a payment with an idempotency key, the payment service checks for a duplicate, writes two balanced ledger rows in one transaction, advances a state machine, and returns one result">
+    <figcaption>A single transfer: the client sends an idempotency key, the payment service deduplicates, the ledger writes a balanced debit and credit in one transaction, and the state machine moves the transfer to SETTLED.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How does one transfer move money exactly once?</p>
+      <ul class="card-points">
+        <li>Messages can be lost, delayed, or delivered twice.</li>
+        <li>Server may crash after DB write before reply.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Idempotency key plus ledger makes retries harmless.</p>
+      <ul class="card-points">
+        <li>Reuse client key; stored result skips movement.</li>
+        <li>Two balanced append-only entries keep books at zero.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Idempotency table, ledger rows, transfer status.</p>
+      <ul class="card-points">
+        <li>Ledger tuple: transfer_id, account, amount, direction.</li>
+        <li>One transaction commits key, two rows, status update.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Exactly-once effect comes from at-least-once plus dedupe.</p>
+      <ul class="card-points">
+        <li><code>apply(k, req)</code> returns stored <code>r(k)</code> or commits ledger.</li>
+        <li>Ledger invariant: <code>sum(debits) = sum(credits)</code> per transfer.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Five million transfers/day create 10M ledger rows/day.</p>
+      <ul class="card-points">
+        <li>2 rows/transfer at 120 bytes each.</li>
+        <li>1.2 GB/day; 440 GB/year; replication factor 3 gives 1.3 TB/year.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Concurrent keys and changed payloads break naive idempotency.</p>
+      <ul class="card-points">
+        <li>Unique constraint prevents two same-millisecond inserts.</li>
+        <li>Fingerprint rejects reused key with different amount.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why exactly-once delivery is impossible and how at-least-once plus deduplication reaches exactly-once effect. Describe how the idempotency table stores a key and its committed result. Show how double-entry ledger rows sum to zero per transfer. Explain why the idempotency write and the ledger writes share one transaction. Sentence five names a failure the design survives, such as a server crash between commit and reply.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Trace one transfer end to end and name the transaction boundary before you reason about scale.</p>
+        <p><strong>Representation:</strong> Draw the three services in order and mark the single database transaction that wraps the idempotency insert, both ledger rows, and the status update.</p>
+        <p><strong>Evidence check:</strong> Confirm the idempotency key column has a unique constraint and that the debit and credit for any transfer sum to zero in the ledger.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: trace the happy path, replay a retry after a crash, then estimate ledger storage at the target transfer volume.</p>
+        <p><strong>Show you understand:</strong> You can describe what a retried key returns and produce a storage estimate that names the write-volume bottleneck.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: idempotency, ledger, and state machine. Read them as a chain. Deduplicate the request with an idempotency key, record the money as balanced ledger entries, then advance the transfer's status so every transfer ends in exactly one terminal state.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>idempotency key</td><td>Generate one unique key per logical transfer on the client and reuse it on every retry so the server returns the stored result instead of charging again.</td><td>Confirm the key column has a unique constraint and that a reused key with a changed amount is rejected.</td></tr>
+<tr><td>double-entry ledger</td><td>Write two immutable rows per transfer, a debit and a credit, so the books always sum to zero and audits replay every cent.</td><td>Check that debits and credits for one transfer sum to zero and that no row is ever updated in place.</td></tr>
+<tr><td>state machine</td><td>Move each transfer through PENDING then SETTLED or FAILED so a crashed transfer resumes from its last committed status.</td><td>Verify every transfer reaches exactly one terminal state and no transition skips the ledger write.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A food-delivery app charges a $32 order at checkout and pays the courier $7 after delivery. The checkout request carries an idempotency key, so a flaky mobile network that retries the tap three times still debits the diner once. The ledger holds the diner's debit and the platform's credit at order time, then a second pair of rows when the courier payout settles, and a nightly job sums all rows to reconcile against the bank statement.</p>
+    <p data-boundary>The exactly-once guarantee holds only when the idempotency key is unique per logical operation and persisted before the response returns. If the client generates a fresh key on each retry, the server sees four distinct requests and charges four times. If the idempotency record expires after an hour but the client retries the next day, the design treats the late retry as new money and double-charges, so key lifetime must exceed the longest plausible retry window.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A wallet service processes 2,000 transfers per second at peak, each writing 2 ledger rows. Walk this case to make the idempotency check, ledger write, and capacity estimate concrete before designing the schema.</p>
+      <ol>
+        <li>Trace one transfer: client sends key <code>k</code> and amount, the service looks up <code>k</code>, finds nothing, and proceeds.</li>
+        <li>In one transaction, insert the idempotency row, write the debit and credit, and set status to SETTLED.</li>
+        <li>Compute the write rate: 2,000 transfers per second times 2 rows gives 4,000 ledger writes per second at peak.</li>
+        <li>Estimate daily storage: if peak is 5x the average, the daily average near 400 transfers per second yields roughly 34.5 million transfers per day, about 8.3 GB of ledger rows per day before indexes.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap treats a retry as a new payment because the network hid the first response. The client never saw the result, assumes failure, and resends. Without an idempotency key the server happily charges again, and the ledger now records two debits for one ride.</p>
+    <p><strong>Correction move:</strong> Make the client generate one key per logical transfer and persist the idempotency record inside the same transaction as the ledger write. On any repeat of that key, return the stored response and write zero new ledger rows, so the books still match the one real charge.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define idempotency from memory and explain what a retried payment key returns after the first attempt committed.</li>
+      <li>Explain why the idempotency insert and the two ledger rows must commit in one database transaction.</li>
+      <li>State what breaks when the idempotency record expires before the client's retry window closes.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Write the schema for the idempotency, ledger, and transfers tables and show the one transaction that commits a transfer.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why retries never double-charge and how an auditor replays the ledger to verify a balance.</li>
+      <li><strong>Transfer:</strong> Original case: same-currency wallet transfer writes one debit and one credit. Changed surface case: cross-currency transfer adds foreign-exchange legs. Invariant: idempotency still gives one effect and each ledger group must balance. Broken assumption: two rows in one currency are enough schema.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page design doc for a payment flow you use, such as paying a friend in a wallet app. Name the three services in the request path, write the idempotency key scheme, sketch the ledger rows for one transfer, and produce a capacity estimate at your target transfer rate. A strong artifact lets a reader recompute your storage number and name the bottleneck you chose.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Write a short design doc for a peer-to-peer wallet transfer that moves money exactly once, with a capacity estimate and a named bottleneck.</p>
+    <ol>
+      <li>State the request path: client, payment service with an idempotency layer, and ledger database. Write the idempotency key scheme and where the key is persisted.</li>
+      <li>Sketch the schema: an idempotency table keyed by request key, a double-entry ledger table, and a transfers table with a status column. Mark the single transaction boundary.</li>
+      <li>Pick a target volume, such as 3 million transfers per day, and estimate ledger storage per day and per year at 2 rows per transfer and roughly 120 bytes per row, then multiply by a replication factor of 3.</li>
+      <li>Sanity-check a limiting case: set the retry count to 1,000 for one key and confirm your design writes exactly 2 ledger rows and returns the stored response for the other 999 attempts.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your QPS and storage estimates land within 2x of the worked values, your doc names ledger write volume as the bottleneck, and your retry limiting-case produces exactly one debit and one credit.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a second currency and design the cross-currency ledger so each leg still balances to zero, then estimate the extra storage from the foreign-exchange rows.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Idempotency boundary</td><td>The key record, transfer row, and ledger rows commit in one transaction.</td></tr>
+          <tr><td>Ledger invariant</td><td>Each transfer has matching debit and credit rows that net to zero.</td></tr>
+          <tr><td>Storage estimate</td><td>Transfers per day, two ledger rows, bytes per row, and replication produce daily and yearly storage.</td></tr>
+          <tr><td>Retry case</td><td>A repeated key writes exactly zero extra ledger rows and returns the stored response.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including idempotency boundary and retry case.</p>
+      <p><strong>Weak answer:</strong> "Retry payments until one succeeds and reconcile later."</p>
+      <p><strong>Repair:</strong> If the retry writes again, redesign the idempotency insert and ledger append inside one transaction.</p>
+    </div>
+  </section>
+</article>

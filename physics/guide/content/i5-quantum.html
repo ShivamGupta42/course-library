@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="i5-quantum">
+  <h1>Quantum Foundations</h1>
+  <p class="lede">This module teaches you to reason with wavefunctions, operators, and measurement. It treats the topic as a usable expert habit rather than a vocabulary list.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A quantum system lives in a state <code>|ψ⟩</code>. An operator like position, momentum, or energy acts on that state, and measuring it returns one eigenvalue with probability <code>|⟨a|ψ⟩|²</code>. The state holds every possible outcome at once; measurement forces a single value.</p>
+    <p data-example>Send single photons one at a time through a double slit in the lab. Each photon lands as one dot on the detector, yet the pattern that builds up over thousands of dots is an interference fringe. The wavefunction passes through both slits; the measurement records one position.</p>
+    <p data-metaphor>The state vector behaves like a musical chord, and an operator picks out which notes you can hear. A chord holds several pitches together; striking a tuning fork tuned to one pitch reveals how strongly that note was present. Measuring an observable projects <code>|ψ⟩</code> onto one eigenvector the same way.</p>
+    <p data-test>Add a which-path detector at one slit so you learn which slit each photon used. The interference fringes vanish and the screen shows two plain bands, because measuring position collapses the superposition that produced the fringes.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i5-quantum.png" alt="A state vector projected onto operator eigenstates, with measurement outcomes weighted by squared amplitudes">
+    <figcaption>A state <code>|ψ⟩</code> projects onto an operator's eigenstates; each measurement returns one eigenvalue with probability set by the squared amplitude.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Single electron, two slits: why interference and one click?</p>
+      <ul class="card-points">
+        <li>Which-slit watching destroys the pattern.</li>
+        <li>Math must predict wave and hit.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Electron amplitudes spread; measurements localize one outcome.</p>
+      <ul class="card-points">
+        <li>Adding paths makes bright regions.</li>
+        <li>Canceling paths leave dark screen.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">State vector, operators, and Born rule define quantum predictions.</p>
+      <ul class="card-points">
+        <li>Smooth Schrödinger evolution: <code>iℏ ∂|ψ⟩/∂t = Ĥ|ψ⟩</code>.</li>
+        <li>Measurement projects onto an eigenstate.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Hermitian operators return eigenvalues with Born-rule probabilities.</p>
+      <ul class="card-points">
+        <li>Born-rule outputs: <code>P(a) = |⟨a|ψ⟩|²</code>; <code>⟨Â⟩ = ⟨ψ|Â|ψ⟩</code>.</li>
+        <li>Noncommuting operators obey <code>σ_x σ_p ≥ ℏ/2</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">One particle in a 1D box of width <code>L</code>.</p>
+      <ul class="card-points">
+        <li>Walls at <code>0</code> and <code>L</code> give <code>E_n = n²h²/(8mL²)</code>.</li>
+        <li>Ground energy <code>E_1 = h²/(8mL²)</code>, never fully at rest.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Classical value assumptions or real-cloud pictures break the model.</p>
+      <ul class="card-points">
+        <li>Shrinking box makes ground energy blow up.</li>
+        <li>Macroscopic boxes merge levels into continuum.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain Quantum Foundations using state, operator, and uncertainty. Sentence five must say when the idea fails or needs a better model.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Model the system boundary, choose the conserved quantity or governing law, then validate the scale for quantum foundations.</p>
+        <p><strong>Representation:</strong> Build a state vector in a chosen basis, an operator/eigenvalue table, an amplitude-to-probability ledger, or an energy spectrum before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use dimensions, limiting cases, sign conventions, and agreement with measurable behavior.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach state through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are state, operator, uncertainty. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>state</td><td>Use state to explain the campus example in plain language, then define it from memory.</td><td>dimensions, limiting cases, sign conventions, and agreement with measurable behavior</td></tr>
+<tr><td>operator</td><td>Connect operator to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if operator were absent, reversed, or measured differently.</td></tr>
+<tr><td>uncertainty</td><td>Connect uncertainty to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if uncertainty were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>The LED in your phone screen and the laser pointer in a lecture hall both run on quantized energy levels: electrons drop between discrete states and emit photons of a fixed color set by the gap <code>E = hf</code>. The sharp single color of a laser is direct evidence that energy comes in steps, not a continuous range.</p>
+    <p data-boundary>The wavefunction predicts probabilities, so a single run never confirms it; only a large ensemble of identical measurements reveals the <code>|ψ|²</code> distribution. Reading <code>|ψ⟩</code> as a literal physical substance the particle is made of, or expecting one measurement to pin down both position and momentum, leads you wrong. The amplitude is a bookkeeping device for outcome odds, and the uncertainty bound <code>σ_x σ_p ≥ ℏ/2</code> caps how sharp a joint reading can be.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Model a single electron spin measured along z and then x, a photon passing a double slit, or an electron confined in a nanometer well before touching a formal problem set. Use this small case to make state vector, basis choice, measurement projection, amplitude, probability, and spectrum visible before solving.</p>
+      <ol>
+        <li>Name the everyday situation, what changes, what stays fixed, and what answer would actually help someone decide.</li>
+        <li>Choose the representation: state vector in a basis, measurement tree, amplitude/probability table, or energy-level spectrum; then label amplitudes, eigenvalues, probabilities, and the measurement being made.</li>
+        <li>Apply the model: model the system boundary, choose the conserved quantity or governing law, then validate the scale for quantum foundations.</li>
+        <li>Audit the result using dimensions, limiting cases, sign conventions, and agreement with measurable behavior.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is picturing the wavefunction as a physical cloud of stuff, or assuming measurement reveals a value the particle already carried. In a double-slit diagnostic, which-path detection removes interference; in a spin-z then spin-x diagnostic, the second measurement changes the state instead of reading a hidden x value.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate exactly which assumption, definition, or measurement invalidates it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define state from memory and give one example.</li>
+      <li>Explain how the idea of operator changes the solution strategy.</li>
+      <li>Describe a case where uncertainty would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Solve a standard exercise on quantum foundations and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Original case: a double-slit state with no which-path detector. Changed surface case: a spin state measured first along z and then along x. Invariant: amplitudes in a chosen basis give probabilities through the Born rule. Broken assumption: measurement reveals a pre-existing path or spin value.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Quantum Foundations with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes state operational in College Physics rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Predict and measure the energy levels of a particle in a 1D box, then test the quantized spectrum against the formula <code>E_n = n²h²/(8mL²)</code>.</p>
+    <ol>
+      <li>Pick a confined electron model: choose a box width <code>L</code> in the nanometer range (for example <code>L = 1 nm</code>) and record the constants <code>h = 6.63×10⁻³⁴ J·s</code> and the electron mass <code>m = 9.11×10⁻³¹ kg</code>.</li>
+      <li>Apply the energy-level law <code>E_n = n²h²/(8mL²)</code> to compute the first three levels and the photon energy <code>E = hf</code> released in an <code>n=2 → n=1</code> drop.</li>
+      <li>Predict the wavelength <code>λ = hc/ΔE</code> of that emitted photon, then check it against a tabulated quantum-dot emission spectrum for a dot of the same size.</li>
+      <li>Sanity-check the limiting case: double <code>L</code> and confirm every level drops by a factor of four, and let <code>L</code> grow large to see the spacing shrink toward a classical continuum.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your computed <code>n=2 → n=1</code> wavelength lands within an order of magnitude of a real quantum-dot color and the <code>1/L²</code> scaling holds across your trials.</p>
+    <p class="project-stretch"><strong>Push further:</strong> swap the hard-walled box for a finite well and show that tunneling lets the wavefunction leak past the walls, lowering each energy level below the infinite-well prediction.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Constants and units</td><td><code>L</code>, <code>h</code>, <code>m</code>, joules, and electron volts are stated consistently.</td></tr>
+          <tr><td>Energy spectrum</td><td>The first three <code>E_n</code> values and the <code>n=2</code> to <code>n=1</code> gap are computed.</td></tr>
+          <tr><td>Probability link</td><td>The emitted photon wavelength is tied to <code>Delta E = hf</code> and an amplitude-to-probability calculation.</td></tr>
+          <tr><td>Scaling check</td><td>Doubling <code>L</code> lowers levels by a factor of four and larger <code>L</code> shrinks spacing.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "A bigger box has lower quantum energy because it has more room."</p>
+      <p><strong>Repair:</strong> If your answer treats the wavefunction as material spread in the box, redo the amplitude, probability, and spectrum steps before moving on.</p>
+    </div>
+  </section>
+</article>

@@ -1,0 +1,182 @@
+<!doctype html>
+<article class="module-page" data-module="i3-consistency-consensus">
+  <h1 id="main-heading">CAP, Consistency Models, and Consensus</h1>
+  <p class="lede">When a network partition splits your replicas, you keep serving requests or you keep replicas in lockstep, and you cannot do both. CAP names that forced choice, consistency models grade what reads can return, and consensus protocols let a majority of nodes agree on one ordering of writes even while some nodes are unreachable.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Three replicas hold a copy of one account balance. A write lands on the leader, which forwards it to the followers. A read can hit any replica. CAP says that while the link between replicas is down, the system either refuses the read to avoid serving a stale balance, or answers from whatever copy it can reach and accepts that the copy may lag. Consensus is how the replicas pick one leader and one write order so the system stays correct once the link heals.</p>
+    <p data-example>A payments service runs 3 replicas of a wallet table across 3 availability zones, replication factor 3, writes at 4,000 QPS. The leader in zone A commits a 50 dollar debit at 09:00:00.120. The link to zone C drops for 800 ms. A read for that wallet hits zone C and sees the pre-debit balance. A CP system rejects that read with a 503; an AP system returns the stale 50 dollar-higher balance and reconciles later.</p>
+    <p data-metaphor>Think of a warehouse with three loading docks sharing one inventory clipboard. The foreman at dock A writes "12 pallets shipped" on the master clipboard and runners carry the update to docks B and C. When a hallway floods and a runner cannot reach dock C, dock C either stops quoting stock counts until the runner gets through, or keeps quoting its older count and risks promising pallets that already left.</p>
+    <p data-test>Drop the replication factor from 3 to 5 and require a write quorum of 3 and a read quorum of 3. Recompute whether a read can ever miss a committed write. Because 3 plus 3 exceeds 5, every read quorum overlaps every write quorum in at least one node, so a strict-quorum read returns the latest committed value. Shrink the read quorum to 2 and the overlap guarantee disappears.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i3-consistency-consensus.png" alt="A leader replica forwarding a committed write to two followers across availability zones, with a write quorum and read quorum overlapping on one shared node, and a partition cutting off the third replica">
+    <figcaption>One leader replicates a write to two followers across three zones; a partition cuts the third zone, and the overlap between the write quorum and the read quorum guarantees a fresh read.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Can wallet reads stay fresh and always available during partition?</p>
+      <ul class="card-points">
+        <li>Two-zone link drops for 800 ms.</li>
+        <li>Debits continue at 4,000 QPS.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Network partitions force a freshness-versus-answer choice.</p>
+      <ul class="card-points">
+        <li>Lagging replicas must refuse or serve stale data.</li>
+        <li>Consistency forbids older-than-latest committed reads.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Read and write quorum overlap gives freshness.</p>
+      <ul class="card-points">
+        <li>W writes, R reads, N replicas.</li>
+        <li>If W plus R exceeds N, quorums share a node.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">CAP and quorum math define the partition tradeoff.</p>
+      <ul class="card-points">
+        <li><code>W + R &gt; N</code> gives intersecting quorums when reachable.</li>
+        <li>Raft majority <code>floor(N/2) + 1</code>; N=5 tolerates 2 failures.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">N=3, W=2, R=2 returns post-debit balance.</p>
+      <ul class="card-points">
+        <li>2 plus 2 exceeds 3, so quorums overlap.</li>
+        <li>Drop R to 1; balance can read 50 dollars high.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Latency, clocks, and minority writes break simple quorum thinking.</p>
+      <ul class="card-points">
+        <li>Nearby follower reads in 2 ms but may lag.</li>
+        <li>Clock skew and minority writes force reconciliation.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why a partition forces a choice between consistency and availability, how a write quorum and a read quorum overlap when W plus R exceeds N, why that overlap makes a read see the latest write, and how a majority of nodes commits one log order under Raft. Sentence five names a case where the quorum guarantee fails, such as a minority partition that keeps accepting writes.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>State N, W, R, and the consistency model you need before you reason about the partition behavior.</p>
+        <p><strong>Representation:</strong> Write the cluster as N replicas with a labeled leader, then write W plus R and compare it to N to read off whether reads can miss a committed write.</p>
+        <p><strong>Evidence check:</strong> For the partition you fear, name which side holds a quorum and confirm the other side either rejects writes or risks divergence.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: draw the replica set and label the leader, trace one write and one read through their quorums, then drop a replica or cut a link and predict whether the read goes stale or the write stalls.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh cluster spec with its own N, W, R and say whether a read can return stale data and how many node failures the cluster survives.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: the CAP choice, the consistency model, and the quorum. Read them as a chain. Decide what the partition forces you to give up, pick the consistency model that read freshness demands, then set the quorum sizes that deliver it.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>CAP choice</td><td>Decide whether a partitioned replica rejects requests to stay consistent or answers to stay available.</td><td>Confirm the choice applies only during a partition; a healthy network trades latency against staleness instead.</td></tr>
+<tr><td>consistency model</td><td>Name how fresh a read must be: linearizable for a wallet balance, eventual for a like count.</td><td>Check that the model matches the cost of a stale read for that specific data.</td></tr>
+<tr><td>quorum</td><td>Set W and R so W plus R exceeds N, giving every read quorum a node from every write quorum.</td><td>Verify the overlap holds and that a reachable quorum survives your target node-failure count.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A ride-hailing app stores driver locations in a 5-replica datastore across 3 regions, replication factor 5, location writes near 20,000 QPS. The match service reads driver positions to pair a rider with a car. The team sets it AP with eventual consistency, because a location stale by 300 ms moves a car half a block and the rider still gets matched, while the wallet that charges the fare runs a separate CP store with W equal to 3 and R equal to 3 so no rider is double-charged.</p>
+    <p data-boundary>The AP choice holds only where a stale read costs little. Point the same eventual-consistency store at the wallet and a rider whose payment replicates late can trigger a second charge, because two reads on different replicas disagree about whether the first charge committed. Reading "AP scaled to 20,000 QPS" as proof that AP fits the wallet ignores that the model is chosen per data type by the cost of staleness, not per cluster.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A session store runs N equal to 3 replicas, write quorum W equal to 2, read quorum R equal to 2, at 8,000 read QPS and 1,000 write QPS. A login writes a session token. Walk this case to make the quorum overlap and the partition behavior concrete before deciding the model.</p>
+      <ol>
+        <li>Write N, W, R and compute W plus R; confirm 2 plus 2 exceeds 3, so quorums overlap in at least one node.</li>
+        <li>Trace the login write: it commits once 2 of 3 replicas acknowledge the token, roughly 5 ms at p50.</li>
+        <li>Trace a later read: it contacts 2 replicas and returns the token because at least one of them was in the write quorum.</li>
+        <li>Cut the link to one replica and confirm a 2-of-2 read still succeeds on the majority side while the isolated replica cannot form a quorum.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap reads CAP as a permanent pick of two letters out of three, as if a system is always CP or always AP. The choice binds only while a partition is active. With a healthy network the same system answers fast from a follower or waits for the leader, which is a latency-versus-staleness decision, not a CAP one.</p>
+    <p><strong>Correction move:</strong> For the system in question, separate the partition case from the healthy case. State what happens to a read during a partition, then state the latency and staleness of a read when every replica is reachable, and confirm they are different decisions.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define linearizability from memory and apply it to a read of a wallet balance right after a debit commits.</li>
+      <li>Explain why W plus R greater than N forces every read quorum to overlap every write quorum, and what that overlap guarantees.</li>
+      <li>State how many node failures a 5-replica Raft cluster survives and why the majority is 3.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Given N equal to 5 and a required read quorum that overlaps every write quorum, solve for the smallest W and R and show the overlap check.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why the like count can be eventually consistent while the payment balance must be linearizable.</li>
+      <li><strong>Transfer:</strong> Original case: wallet uses N = 3, W = 2, R = 2 inside one region. Changed surface case: one quorum member moves to a region 70 ms away. Invariant: quorum overlap is still required for strong reads. Broken assumption: quorum latency stays local.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page analysis of a replicated datastore you rely on. State its N, W, R or its consensus protocol, name the consistency model it gives reads, and compute whether a read can miss a committed write. Then say what one changed constraint, a new region or a higher write rate, would do to its partition behavior. A strong artifact lets a reader recompute the quorum overlap from your numbers.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Write a short design doc for the replicated storage layer of one feature, with a capacity estimate, the consistency model, and the quorum sizes that deliver it.</p>
+    <ol>
+      <li>Pick one feature with replicated state, such as a wallet balance or a session store. State the read QPS and write QPS you expect; for a mid-size wallet assume 4,000 write QPS and 12,000 read QPS at peak.</li>
+      <li>Choose the replication factor N and the consistency model, then set W and R so that W plus R exceeds N. For N equal to 3 a linearizable wallet uses W equal to 2 and R equal to 2.</li>
+      <li>Estimate the per-write commit latency: a write must reach W replicas, so its latency is roughly the W-th fastest replica acknowledgment, near 6 ms at p50 for 2-of-3 inside one region and near 80 ms once a quorum member sits in a far region.</li>
+      <li>Name the bottleneck and the partition behavior: state whether the leader or the cross-region acknowledgment caps throughput, and whether a partition makes the system reject writes (CP) or serve stale reads (AP).</li>
+      <li>Sanity-check a limiting case: set R to 1 and confirm in your doc that a read can now miss a committed write, which shows your overlap reasoning is doing the work.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your write-QPS estimate sits within 2x of the worked 4,000 figure for a comparable feature, your doc names the single bottleneck that caps throughput, and your quorum sizes satisfy W plus R greater than N for the consistency model you chose.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a second region with a 70 ms round trip and re-estimate the commit latency when one quorum member must sit across that link, then decide whether to relax the wallet to a read-your-writes model to claw the latency back.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Quorum settings</td><td>N, W, and R are stated and W plus R exceeds N for strong reads.</td></tr>
+          <tr><td>Latency estimate</td><td>Commit latency follows the required acknowledgment path, including any far replica.</td></tr>
+          <tr><td>Partition behavior</td><td>The design says whether it blocks, rejects, or serves stale data during a partition.</td></tr>
+          <tr><td>Broken quorum case</td><td>Lowering R to 1 is tested and the stale-read risk is explained.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including quorum settings.</p>
+      <p><strong>Weak answer:</strong> "Use three replicas so the wallet is consistent."</p>
+      <p><strong>Repair:</strong> If consistency is asserted without W and R, write the quorum overlap math and rerun the R equals 1 case.</p>
+    </div>
+  </section>
+</article>

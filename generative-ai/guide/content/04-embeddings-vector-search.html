@@ -1,0 +1,182 @@
+<!doctype html>
+<article class="module-page" data-module="04-embeddings-vector-search">
+  <h1 id="main-heading">Embeddings and Vector Search</h1>
+  <p class="lede">An embedding turns a piece of text into a list of numbers that places similar meanings near each other in space. Store those vectors, then answer a query by finding the stored vectors closest to the query's vector. This is how a chatbot pulls the three relevant paragraphs out of a thousand-page manual before it writes an answer.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Semantic search runs as a pipeline. An embedding model reads text and emits a fixed-length vector, say 1536 numbers. You run every document chunk through the model once and keep the vectors in a vector store. At query time you embed the user's question with the same model, then ask the store for the chunks whose vectors point most nearly the same direction as the question's vector.</p>
+    <p data-example>You embed the support article "Reset your password from the login screen" and the user types "I forgot my login and can't get in." The two strings share almost no words, yet their vectors sit close because the model learned that "forgot my login" and "reset your password" describe the same situation. A keyword index misses this; the embedding retrieves the article and the model answers from it.</p>
+    <p data-metaphor>The embedding model works like a hash function that groups by meaning instead of scattering by bytes. A normal hash sends "cat" and "cats" to unrelated buckets. This function sends them to neighboring addresses, so "near in address space" reads as "near in meaning," and lookup becomes a nearest-neighbor query.</p>
+    <p data-test>Embed "How do I cancel my subscription?" and "How do I sign up?" and check their similarity score. The words overlap heavily, so a keyword match rates them close, but the meanings oppose, so a good embedding rates them far apart. If your store returns the sign-up page for a cancellation query, the embedding or the chunking is the fault, not the prompt.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/04-embeddings-vector-search.png" alt="A retrieval pipeline: documents flow through an embedding model into a vector store, a query is embedded by the same model, and a nearest-neighbor search returns the top matching chunks">
+    <figcaption>The semantic-search pipeline: documents and the query pass through the same embedding model, vectors land in a store, and a nearest-neighbor lookup returns the closest chunks to feed the answer.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How find a refund window without shared keywords?</p>
+      <ul class="card-points">
+        <li>Answer hides in a 200-page policy PDF</li>
+        <li>Keyword search returns the wrong sections</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Nearest vectors become meaning-based search results.</p>
+      <ul class="card-points">
+        <li>Chunk text and query map to points</li>
+        <li>Nearest chunks feed the language model</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Embedding, distance, and store make a retriever.</p>
+      <ul class="card-points">
+        <li>Embedding maps text to fixed length <code>d</code></li>
+        <li>Store returns the <code>k</code> nearest vectors</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Cosine similarity ranks query and document vectors.</p>
+      <ul class="card-points">
+        <li><code>f: text -> R^d</code>; <code>cos(q, x) = (q . x) / (||q|| ||x||)</code></li>
+        <li><code>argmax_x</code> returns top <code>k</code>; 1 identical, 0 unrelated, negative opposed</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Three support chunks answer <code>I can't log in</code>.</p>
+      <ul class="card-points">
+        <li>Password 0.82, billing 0.31, shipment 0.18</li>
+        <li>Top-1 returns "reset your password"</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Cosine finds topics, not stance or negation.</p>
+      <ul class="card-points">
+        <li>Refund chunk may say refunds are not offered</li>
+        <li>Split answers and mixed intents miss clusters</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how an embedding maps text to a vector, why cosine similarity measures meaning by angle, and how a vector store returns the top k nearest chunks. Sentence four describes the index step versus the query step. Sentence five names one case where high similarity still retrieves the wrong chunk, such as a passage that shares the topic but states the opposite.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Confirm the query and the documents pass through the exact same embedding model before you trust any similarity score.</p>
+        <p><strong>Representation:</strong> Log the query vector, the top-k chunk texts, and their cosine scores so you can read why each chunk was returned.</p>
+        <p><strong>Evidence check:</strong> For a returned chunk, verify the chunk actually contains the answer; a high score on an off-target chunk means your chunking or model choice is wrong, not the prompt.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: embed two strings and compute their cosine by hand, build a 10-chunk store and inspect the top-3 for five queries, then change the chunk size and watch retrieval quality move.</p>
+        <p><strong>Show you understand:</strong> You can take a failing retrieval, point to whether the embedding, the chunking, or the k value caused it, and fix the right one.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: embedding, similarity, and vector store. Read them as a chain. Embed each chunk into a vector, measure similarity between the query vector and each chunk vector, then let the vector store return the nearest chunks.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>embedding</td><td>Run text through a model like text-embedding-3-small to get a fixed-length vector that places similar meanings nearby.</td><td>Confirm the same model and dimension embed both documents and queries, since vectors from different models are not comparable.</td></tr>
+<tr><td>similarity</td><td>Score query against chunk with cosine similarity to rank chunks by how nearly their vectors point the same way.</td><td>Check that scores fall in a sane range and that an unrelated query scores low, not uniformly high.</td></tr>
+<tr><td>vector store</td><td>Keep all chunk vectors with their source text and return the top k nearest to a query vector.</td><td>Verify the store returns the correct neighbors on a known query and that latency stays under your budget as the index grows.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You build a help-desk assistant over 1,200 support articles. A user types "the app keeps crashing when I open my photos." You embed the query with text-embedding-3-small, the store returns the top 4 chunks at cosine scores of 0.71, 0.66, 0.60, and 0.55, and you paste those four chunks into the prompt. The model answers in 900 milliseconds and cites the "media library memory" article, which never shares the word "crash" with the query. Retrieval cost runs about 0.00002 dollars per query for the embedding call, far below the generation cost.</p>
+    <p data-boundary>Semantic retrieval helps only when the answer exists in your indexed text and sits inside a single retrievable chunk. If the answer requires combining a number from page 3 with a rule from page 80, top-k retrieval pulls one or the other and the model fabricates the link. If the user asks for the latest figure and your index is a week stale, the store happily returns the old chunk with a high score, so freshness and chunk boundaries bound what retrieval can do.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> You index four FAQ chunks: "change your email address," "delete your account," "export your data," "recover a deleted account." A user asks "I removed my profile by mistake, can I get it back?" Walk this case to make embedding, similarity, and the vector-store lookup concrete before you trust the result.</p>
+      <ol>
+        <li>Embed all four chunks and the query with one model, producing five vectors of the same length.</li>
+        <li>Compute cosine similarity between the query vector and each of the four chunk vectors.</li>
+        <li>Rank the chunks by score and read off the top result, which should be "recover a deleted account."</li>
+        <li>Check the runner-up: "delete your account" shares words with the query, so confirm it scores below the recover chunk and explain why the meaning, not the words, decides.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap treats word overlap as semantic match. A query "how do I stop emails?" and a chunk "how do I start emails?" share four words, so keyword scoring rates them near-identical, yet they ask for opposite actions. Learners assume a high keyword overlap guarantees a good embedding match and skip checking what the vector actually retrieved.</p>
+    <p><strong>Correction move:</strong> For a returned chunk, read it and ask whether it answers the query, not whether it shares words. If a high-overlap chunk states the opposite of what the user wants, the embedding caught the topic but missed the intent, and you need reranking or a tighter chunk, not a longer prompt.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define cosine similarity from memory and explain why it ignores vector length when comparing a short query to a long chunk.</li>
+      <li>Explain why the query and the documents must use the same embedding model for the scores to mean anything.</li>
+      <li>State what goes wrong when chunks are too large, and what goes wrong when chunks are too small, for retrieval quality.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Embed five chunks and three queries, compute the cosine scores, and report the top match for each query with its score.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why semantic search finds an article that shares no keywords with the user's question.</li>
+      <li><strong>Transfer:</strong> Original case: the deleted-account query should retrieve the recovery FAQ. Changed case: a stop-email query competes with a start-email chunk sharing most words. Invariant: retrieval is measured by labeled recall on the fixed queries. Broken assumption: word overlap preserves user intent.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page analysis of a retrieval task from your own work. Name the documents, state the chunk size and embedding model, list five real queries with the top-3 chunks each returned, and mark each retrieval as a hit or a miss against the answer you expected. A strong artifact lets a reader see which queries failed and whether the embedding, the chunking, or k caused each miss.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a working semantic-search script over a small document set and score its retrieval quality with a named-criteria eval instead of eyeballing it.</p>
+    <ol>
+      <li>Collect 15 to 30 text chunks from real documents you use, such as your team's FAQ or a product manual, and embed each with one embedding model, saving the vector next to its source text.</li>
+      <li>Write a query function that embeds an input question with the same model and returns the top 3 chunks by cosine similarity, printing each chunk's score.</li>
+      <li>Write 10 test queries by hand and label the chunk that should win each one, building a tiny gold set.</li>
+      <li>Run the eval: for each query, check whether the correct chunk appears in the top 3, and compute recall@3 as the fraction of queries that pass.</li>
+      <li>Sanity-bound the result: a query that quotes a chunk almost verbatim must score above 0.9 and rank first; if it does not, your embedding or normalization is broken before any chunking tuning matters.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your eval reports recall@3 against the 10-query gold set, the verbatim-quote sanity query ranks first above 0.9, and you can name whether the embedding, the chunk size, or k caused each query that missed.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a reranker that re-scores the top 10 retrieved chunks with a cross-encoder, then re-run the eval and report how much recall@3 and the average rank of the correct chunk improve.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Single vector space</td><td>Documents and queries use the same embedding model and saved vector dimensions match.</td></tr>
+          <tr><td>Ranked output</td><td>Each query prints the top 3 chunks with cosine scores and source text.</td></tr>
+          <tr><td>Gold recall</td><td>The 10-query gold set computes recall@3 from labeled correct chunks.</td></tr>
+          <tr><td>Sanity query</td><td>A near-verbatim query ranks its source chunk first above 0.9 or triggers a pipeline fix.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The top chunks looked related to the question."</p>
+      <p><strong>Repair:</strong> If gold recall is missing, label the expected chunk for ten queries and recompute recall@3 before tuning k.</p>
+    </div>
+  </section>
+</article>

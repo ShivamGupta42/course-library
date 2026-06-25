@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="06-structured-output-tools">
+  <h1 id="main-heading">Structured Output and Tool Calling</h1>
+  <p class="lede">A structured-output call forces the model to emit JSON that matches a schema you declare, so the next program step parses it without guessing. A tool call extends the loop: the model names a function and its arguments, your code runs the function, and you feed the result back so the model can finish the answer.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A plain chat call returns prose your code has to scrape. Two upgrades fix that. A JSON schema constrains the output to named fields with set types, so a parser reads it directly. A tool definition hands the model a function signature; the model returns a tool call, your runtime executes it, and the tool result goes back into the conversation for a grounded final answer.</p>
+    <p data-example>You send the prompt "Extract the order id and total from: Order A-1932 shipped, charged $48.50" with a schema requiring <code>{order_id: string, total_number: number}</code>. The model returns <code>{"order_id":"A-1932","total_number":48.5}</code> in 180 output tokens at roughly 240 ms. Your code calls <code>json.loads</code> on it and reads <code>total_number</code> with no regex.</p>
+    <p data-metaphor>A schema works like a typed API contract between two services. The caller publishes the response shape, the responder must honor every field and type, and a validator rejects any payload that drifts. The model becomes a service that signed the same contract.</p>
+    <p data-test>Drop the schema and resend the same extraction prompt. The model now replies "The order id is A-1932 and the total was $48.50." Run your <code>json.loads</code> parser on that string and watch it raise, which shows the schema, not the prompt wording, is what makes the output machine-readable.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/06-structured-output-tools.png" alt="A sequence diagram showing a prompt going to the model, the model returning a tool call, the runtime executing the tool, the tool result returning to the model, and the model emitting schema-valid JSON">
+    <figcaption>The tool-calling loop: the model requests a function with arguments, the runtime executes it, the result returns to the model, and a final schema-constrained JSON answer leaves the loop.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How force refund output and fetch live order total?</p>
+      <ul class="card-points">
+        <li>Friendly prose breaks parser on third request</li>
+        <li>Model lacks the live order total</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Schema fixes shape; tool calls fetch missing data.</p>
+      <ul class="card-points">
+        <li>Fields have names, types, required flags</li>
+        <li>Runtime executes typed function and returns result</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Schema, tool definition, and loop are enough.</p>
+      <ul class="card-points">
+        <li>Branch on tool call or final message</li>
+        <li>Validate final answer against schema</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Constrained decoding plus typed tool calls define the loop.</p>
+      <ul class="card-points">
+        <li><code>S</code> fields: <code>{f_i: type_i, required_i}</code></li>
+        <li><code>(name, args)</code> -> <code>result = fn(args)</code>, then repeat</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Three-step weather schema plus <code>get_weather</code> for Oslo.</p>
+      <ul class="card-points">
+        <li><code>{city: string, temp_c: number}</code>; <code>get_weather(city: string)</code></li>
+        <li><code>{"temp_c":4}</code> returns <code>{"city":"Oslo","temp_c":4}</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Valid JSON still can contain invented values.</p>
+      <ul class="card-points">
+        <li><code>{"order_id":"A-0000","total_number":0}</code> passes schema</li>
+        <li>Wrong tool, malformed args, or infinite loop</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a JSON schema forces the output shape, how constrained decoding keeps every token a valid prefix, how a tool definition lets the model request a function, how the tool result returns into the loop, and how the model produces a final schema-valid answer. Sentence five names one case where a schema-valid output is still wrong.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Write the schema and the tool signatures before you write the prompt, then trace one full loop by hand.</p>
+        <p><strong>Representation:</strong> List each schema field with its type and required flag, and each tool as <code>(name, args_schema, returns)</code>, so the contract is explicit before any call.</p>
+        <p><strong>Evidence check:</strong> Run ten prompts and confirm every output parses against the schema and every tool call carries arguments valid under its args schema.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: declare a schema and parse the output, add one tool and trace the send-branch-repeat loop, then write an eval that scores value correctness, not just shape.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh extraction task, write its schema and one tool, and name a value that passes the schema yet fails your eval.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: JSON schema, function calling, and tool result. Read them as a chain. Declare the schema to fix the output shape, declare a function so the model can request work it cannot do, then feed the tool result back so the model finishes with a schema-valid answer.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>JSON schema</td><td>Declare field names, types, and required flags so the output parses with <code>json.loads</code> and no string scraping.</td><td>Confirm every field has a type and that running the parser on ten outputs never raises.</td></tr>
+<tr><td>function calling</td><td>Give the model a named function with an argument schema so it can request live data or an action it cannot perform itself.</td><td>Check that each emitted tool call names a defined function and passes arguments valid under its args schema.</td></tr>
+<tr><td>tool result</td><td>Append the function's return value as a tool-result message and call the model again so it grounds the final answer.</td><td>Verify the final answer uses the returned value and still validates against the output schema.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You run a nightly script that turns 400 support emails into ticket rows. Last week the model wrote each summary as a paragraph, your CSV writer choked on commas inside the prose, and the load failed at 2 a.m. You switch to a schema requiring <code>{category: string, priority: number, summary: string}</code> and add a <code>lookup_account(email)</code> tool so the model fills the account tier from your database. Now every row parses, the account field is grounded in real data, and the cost holds near 150 output tokens per email.</p>
+    <p data-boundary>The schema guarantees the shape, never the content. If the model assigns priority 1 to a routine password reset, the row still validates and still loads, so the bad triage reaches the queue. Reading "it parsed" as "it is correct" is the trap. You need an eval that scores priority against a labeled set, separate from the parser that only checks the shape.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> You extract a flight booking from "Confirm seat 14C on flight QF12 to Sydney, $612 fare." You want <code>{flight: string, seat: string, fare_number: number}</code> and a <code>check_gate(flight)</code> tool that returns the gate. Walk this case to make the schema, the tool call, and the tool result concrete before you code it.</p>
+      <ol>
+        <li>Write the output schema with three fields and their types, marking all three required.</li>
+        <li>Define the tool <code>check_gate(flight: string)</code> returning <code>{gate: string}</code>, then trace the model emitting a tool call for QF12.</li>
+        <li>Return <code>{"gate":"D7"}</code> as the tool result and append it to the message list.</li>
+        <li>Confirm the final answer parses against the schema and that <code>fare_number</code> reads as 612, not the string "$612".</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap treats a schema-valid output as a correct output. A response that matches every field and type can still carry an invented order id, a wrong priority, or a fare the model rounded. Validation checks the form and stays silent about the value.</p>
+    <p><strong>Correction move:</strong> For the tempting "it parsed, ship it" output, run a value eval. Score each field against a labeled reference, such as ten known bookings, and require the values to match, not just the shape. A schema check and a value eval are two separate gates.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a JSON schema from memory and apply it to force a two-field output for an extraction prompt.</li>
+      <li>Explain why a tool result has to return into the message list before the model can produce a grounded final answer.</li>
+      <li>State what a passing schema validation does and does not guarantee about the output, and name the gate that covers the rest.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Write a schema for an extraction task and show that ten model outputs all parse with <code>json.loads</code>.</li>
+      <li><strong>Conceptual:</strong> Explain to a teammate why the send-branch-repeat loop, not a single call, is what lets the model use a live data source.</li>
+      <li><strong>Transfer:</strong> Original case: the flight booking extracts <code>flight</code>, <code>seat</code>, and <code>fare_number</code>, then calls <code>check_gate</code>. Changed case: fare becomes optional and a baggage tool is added. Invariant: schema validation and value eval remain separate gates. Broken assumption: parseable JSON proves every field and branch is correct.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page spec for a structured extraction from your own work. State the output schema with field names and types, define one tool with its argument schema, trace a full send-branch-repeat loop with a sample prompt and a sample tool result, then name one schema-valid output that would still be wrong. A strong artifact lets a reader rerun your loop and reproduce both the parse and the eval.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a working extraction pipeline that forces a JSON schema, wires in one tool call, and scores its output with an eval against a labeled set.</p>
+    <ol>
+      <li>Pick a real text source from your week, such as ten support emails or ten receipts, and label the correct field values by hand to make a reference set.</li>
+      <li>Write the output schema with field names, types, and required flags, then send all ten prompts and confirm every output parses with <code>json.loads</code>.</li>
+      <li>Add one tool, such as <code>lookup_account(email)</code> or <code>check_gate(flight)</code>, and run the send-branch-repeat loop so the model calls it, you return a result, and the model finishes.</li>
+      <li>Write an eval that compares each extracted field to your reference labels and reports an accuracy score, then sanity-check a bound: a schema-valid output with one wrong field should still lower the score.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> all ten outputs parse against the schema, the tool result appears in the final answer, and your eval reports a field-accuracy score that drops when you inject one wrong value, proving it measures content and not just shape.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a second tool and a retry branch, then measure how the eval score, token cost, and latency change when the model chains two tool calls before answering.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Schema enforcement</td><td>All ten outputs parse and satisfy required field names and JSON types.</td></tr>
+          <tr><td>Tool loop</td><td>The model calls the declared tool, receives the result, and uses it in the final answer.</td></tr>
+          <tr><td>Value eval</td><td>Extracted fields are compared against hand-labeled references, not just schema validity.</td></tr>
+          <tr><td>Wrong-value test</td><td>Injecting one wrong field lowers the field-accuracy score while the schema still passes.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The JSON parsed, so the extraction works."</p>
+      <p><strong>Repair:</strong> If value checking is missing, label ten source texts by hand and rescore each field before adding more tools.</p>
+    </div>
+  </section>
+</article>

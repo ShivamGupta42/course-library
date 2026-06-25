@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="01-logic-sets">
+  <h1>Logic, Sets, and Proof Patterns</h1>
+  <p class="lede">This module teaches you to use quantifiers, implications, contradiction, and induction as working tools. You will read a claim, name its logical form, and pick the proof move that settles it.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>An implication <code>P =&gt; Q</code> claims every case where <code>P</code> holds also makes <code>Q</code> hold. To test it you hunt for one counterexample: a case where <code>P</code> is true and <code>Q</code> is false. Find none and the claim survives; find one and it falls.</p>
+    <p data-example>The registrar rule "if you enrolled in the lab, then you cleared the prerequisite" is the implication <code>P =&gt; Q</code>. A student who took the lab without the prerequisite is the single counterexample that breaks it. A student who skipped the lab tells you nothing, since <code>P</code> is false and the rule stays intact.</p>
+    <p data-metaphor>A set is a guest list and a quantifier is the door check. <code>&forall;x</code> means every guest passes; <code>&exist;x</code> means at least one guest passes. The negation of "everyone passes" is "someone fails", which is why <code>&not;&forall;x\,P(x)</code> rewrites as <code>&exist;x\,&not;P(x)</code>.</p>
+    <p data-test>Swap "every" for "some" in a claim and the counterexample test inverts. To break <code>&forall;x\,P(x)</code> you need one failing <code>x</code>; to break <code>&exist;x\,P(x)</code> you must show every <code>x</code> fails.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/01-logic-sets.png" alt="An implication P implies Q tested by searching for a case where P holds but Q fails, with quantifier negation flipping forall to exists">
+    <figcaption>An implication <code>P =&gt; Q</code> survives until one case makes <code>P</code> true and <code>Q</code> false, and negating a quantifier flips <code>&forall;</code> to <code>&exist;</code> while negating the inside.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How can one proof cover infinitely many integers?</p>
+      <ul class="card-points">
+        <li><code>6 | n</code> should force <code>3 | n</code></li>
+        <li>Lucky examples are not certainty</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Prove by arbitrary <code>n</code>; disprove by one counterexample</p>
+      <ul class="card-points">
+        <li><code>&forall;n</code>: <code>6 | n =&gt; 3 | n</code></li>
+        <li>Counterexample satisfies hypothesis, fails conclusion</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Claims are symbols arranged over a stated domain</p>
+      <ul class="card-points">
+        <li>Symbols: <code>&not;</code>, <code>&and;</code>, <code>&or;</code>, <code>=&gt;</code>, <code>&forall;</code>, <code>&exist;</code>, <code>&isin;</code></li>
+        <li>Proof steps preserve truth</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Choose the proof template from the claim's logical shape</p>
+      <ul class="card-points">
+        <li>Direct, contrapositive, contradiction, induction</li>
+        <li><code>P(0)</code> and <code>P(k) =&gt; P(k+1)</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Induct on <code>1 + ... + n = n(n+1)/2</code></p>
+      <ul class="card-points">
+        <li>Base <code>n = 1</code> gives <code>1 = 1</code></li>
+        <li>Add <code>k+1</code> to get <code>(k+1)(k+2)/2</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">A true induction step proves nothing without a base</p>
+      <ul class="card-points">
+        <li>The chain never starts</li>
+        <li>Horse-color proof fails from <code>k=1</code> to <code>k=2</code></li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how an implication, a quantifier negation, and an induction differ as proof tasks. Sentence five names a claim where induction looks valid but the base case or the inductive step quietly fails.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Translate the English claim into quantifiers and connectives first, then read its shape to pick the proof move. An "every" claim invites direct proof or one counterexample; an "if-then" with an awkward hypothesis invites the contrapositive; a "no such thing exists" claim invites contradiction.</p>
+        <p><strong>Representation:</strong> Write the formal statement, mark the domain, and name the hypothesis and conclusion before you write a single inference step.</p>
+        <p><strong>Evidence check:</strong> Confirm each step preserves truth, the base case holds for induction, and a counterexample search turns up nothing.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Take one claim a day, write its negation, and decide whether the claim or its negation is the one you can prove. Negating forces the quantifiers and connectives into the open.</p>
+        <p><strong>Show you understand:</strong> You can state the negation of <code>&forall;x\,&exist;y\,P(x,y)</code> as <code>&exist;x\,&forall;y\,&not;P(x,y)</code> without hesitating.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three primitives carry the module: logical form, sets, and induction. Each turns an English claim into something you can prove or break.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>Logical form</td><td>Rewrite a claim with <code>&forall;</code>, <code>&exist;</code>, and <code>=&gt;</code>, then negate it to expose what a counterexample must look like.</td><td>The negation of <code>&forall;</code> is <code>&exist;</code> with the inside flipped, and the negation of <code>P =&gt; Q</code> is <code>P &and; &not;Q</code>.</td></tr>
+        <tr><td>Sets</td><td>Express membership and subset claims so that <code>A &sube; B</code> reads as <code>&forall;x\,(x &isin; A =&gt; x &isin; B)</code>.</td><td>To disprove <code>A &sube; B</code> you exhibit one element in <code>A</code> that is not in <code>B</code>.</td></tr>
+        <tr><td>Induction</td><td>Prove a claim over all naturals by anchoring a base case and chaining <code>P(k) =&gt; P(k+1)</code>.</td><td>A missing or false base case voids the proof even when the step is valid.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A graduation audit is a stack of implications: each requirement reads "if you graduate, then you completed this course." The audit fails the moment one record makes the hypothesis true and a conclusion false, which is the registrar finding the single counterexample that blocks your degree.</p>
+    <p data-boundary>A true implication <code>P =&gt; Q</code> says nothing when <code>P</code> is false. Reading "if you skip the final, you fail" as proof that attending guarantees a pass inverts the implication into its converse, and the converse can be false even when the original holds.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Test the claim "for every integer <code>n</code>, if <code>n</code> is odd then <code>n&sup2;</code> is odd." Decide whether to prove it or break it.</p>
+      <ol>
+        <li>Write the formal statement: <code>&forall;n\,(n\text{ odd} =&gt; n&sup2;\text{ odd})</code>, with the domain set to the integers.</li>
+        <li>Pick the proof move from the shape. A universal "if-then" over odd <code>n</code> suits a direct proof, so assume <code>n = 2k+1</code>.</li>
+        <li>Run the step: <code>n&sup2; = 4k&sup2; + 4k + 1 = 2(2k&sup2; + 2k) + 1</code>, which is odd, so the conclusion holds.</li>
+        <li>Audit by hunting a counterexample. No odd <code>n</code> produces an even square, so the claim survives and the proof stands.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is proving the converse and thinking you proved the claim. Showing <code>Q =&gt; P</code> never establishes <code>P =&gt; Q</code>, and the two can have different truth values.</p>
+    <p><strong>Correction move:</strong> Write both <code>P =&gt; Q</code> and its converse <code>Q =&gt; P</code> side by side, then test each with a counterexample search so you prove the direction the claim actually states.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>State the negation of <code>&forall;x\,(x &isin; A =&gt; x &isin; B)</code> and say what it claims about the two sets.</li>
+      <li>Explain why proving the contrapositive <code>&not;Q =&gt; &not;P</code> settles the original <code>P =&gt; Q</code>.</li>
+      <li>Describe an induction that fails because its base case is false even though the step holds.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Prove by induction that <code>n&sup2; + n</code> is even for every natural <code>n</code>, showing the base case and the step.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why a single counterexample defeats a universal claim while a single example never proves one.</li>
+      <li><strong>Transfer:</strong> Take the proof that <code>&radic;2</code> is irrational and name the exact step that uses contradiction, then say what the proof would lose without it.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Build a one-page proof-move card with four columns: direct, contrapositive, contradiction, and induction. In each column write the claim shape it fits and one worked claim you proved with it. A strong card lets you pick the move from a claim's logical form alone.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a counterexample tester for universal claims and use it to sort true claims from false ones before you attempt a proof.</p>
+    <ol>
+      <li>Collect five claims of the form <code>&forall;n &isin; S\,P(n)</code> from your coursework, each with a stated domain <code>S</code>, for example "every prime above 2 is odd" or "every multiple of 4 is a multiple of 8."</li>
+      <li>For each claim, write its negation <code>&exist;n &isin; S\,&not;P(n)</code> and search <code>S</code> for a witness that makes <code>P(n)</code> false.</li>
+      <li>Predict which claims survive, then check: a found witness marks the claim false, and an exhausted search over a small domain or a short argument marks it provable.</li>
+      <li>Sanity-check against a limiting case: a claim quantified over the empty domain is vacuously true, since no <code>n</code> can serve as a counterexample.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> every claim you label false comes with an explicit witness <code>n</code>, and every claim you label true survives a counterexample search or carries a one-line proof.</p>
+    <p class="project-stretch"><strong>Push further:</strong> take one surviving claim and prove it by induction, then confirm the proof and the failed counterexample search agree.</p>
+    <div class="self-check">
+        <h3>Self-check</h3>
+        <table class="rubric">
+          <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+          <tbody>
+            <tr><td>Claim translated</td><td>Each statement is written with its quantifier, hypothesis, and conclusion before proof or disproof begins.</td></tr>
+            <tr><td>Counterexample tested</td><td>False universal claims include a specific witness that satisfies the hypothesis and breaks the conclusion.</td></tr>
+            <tr><td>Proof route named</td><td>True claims state whether the proof is direct, contrapositive, contradiction, or induction.</td></tr>
+            <tr><td>Converse avoided</td><td>Your notes separate <code>P =&gt; Q</code> from <code>Q =&gt; P</code> and test the direction actually asked.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Pass:</strong> 3 of 4 rows met, with no converse/proof-direction error.</p>
+        <p><strong>Weak answer:</strong> "It seems true because all my examples worked."</p>
+        <p><strong>Repair:</strong> If the witness row fails, search for one element in the hypothesis set but outside the conclusion set before writing a proof.</p>
+      </div>
+  </section>
+</article>

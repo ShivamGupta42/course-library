@@ -1,0 +1,260 @@
+<header class="module-header">
+  <p class="module-eyebrow">Module 0</p>
+  <h1 id="main-heading">Orientation &amp; Mathematical Setup</h1>
+  <p class="module-lede">
+    Information theory gives you a quantitative language for uncertainty,
+    compression, communication, and inference. This module sets the mental model,
+    notation, and workflow for the course.
+  </p>
+</header>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>The diagram traces the chain this module sets up: a random variable <code>X</code> with distribution <code>p(x)</code> feeds an entropy sum that returns a bit count <code>H(X)</code>. Watch how that one number moves as the distribution changes shape.</p>
+    <p data-example>A professor logs which of four review rooms each student walks into. When attendance splits evenly, locating a random student costs <code>log2 4 = 2</code> bits. Once almost everyone crowds one room, the choice is nearly settled in advance, and <code>H(X)</code> drops toward 0.</p>
+    <p data-metaphor>Entropy is the average length of a smart game of twenty questions against the source. A balanced roster forces more questions per student; a roster with one dominant name resolves in a question or two, so the per-student average falls.</p>
+    <p data-test>In Lab 0.1, push the four weights from <code>10, 10, 10, 10</code> toward something lopsided like <code>97, 1, 1, 1</code>. Entropy slides from its 2-bit maximum toward 0 as the source becomes predictable.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/00-orientation.png" alt="A random variable X with distribution p(x) feeding an entropy sum that returns a bit count H(X)">
+    <figcaption>From a random variable <code>X</code> and its probabilities <code>p(x)</code> to the entropy sum <code>H(X) = -&Sigma; p(x) log2 p(x)</code>, measured in bits.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>What information theory is about</h2>
+  <p>
+    Information theory asks practical questions with mathematical precision:
+    how many bits are needed to describe a source, how much signal survives a
+    noisy channel, how much evidence changes a belief, and what information a
+    representation keeps or discards.
+  </p>
+  <p>
+    The central object is a random variable. Instead of asking whether one
+    outcome is meaningful in a human sense, we ask how much uncertainty a
+    distribution creates before the outcome is known.
+  </p>
+  <div class="callout callout-note">
+    <p class="callout-title">Operational meaning first</p>
+    <p>
+      Every formula in this course is tied to an operation: coding, predicting,
+      transmitting, decoding, or updating beliefs. If a symbol feels abstract,
+      ask what decision or engineering limit it controls.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2>Notation you will use constantly</h2>
+  <table>
+    <thead><tr><th>Notation</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><code>X</code></td><td>A random variable.</td></tr>
+      <tr><td><code>x</code></td><td>One possible outcome of <code>X</code>.</td></tr>
+      <tr><td><code>p(x)</code></td><td>The probability of outcome <code>x</code>.</td></tr>
+      <tr><td><code>log2</code></td><td>Logarithm base 2, so information is measured in bits.</td></tr>
+      <tr><td><code>H(X)</code></td><td><span class="term" data-term="entropy">Entropy</span>, the expected surprise of <code>X</code>.</td></tr>
+      <tr><td><code>I(X;Y)</code></td><td><span class="term" data-term="mutual information">Mutual information</span> between <code>X</code> and <code>Y</code>.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Try the core instrument</h2>
+  <p>
+    The course uses small browser labs. This first one computes entropy for a
+    distribution. You can enter probabilities or raw counts; the lab normalizes
+    them.
+  </p>
+  <div class="lab">
+    <p class="lab-title">Lab 0.1 - Entropy from weights <span class="tag tag-lab">Browser lab</span></p>
+    <p class="objective">Goal: see how uncertainty changes when a source becomes more or less balanced.</p>
+    <div class="entropy-lab" data-values="10, 10, 10, 10"></div>
+  </div>
+</section>
+
+<section>
+  <h2>How to study this course</h2>
+  <ol>
+    <li>Read the lesson once without stopping at every formula.</li>
+    <li>Run the lab and change one input at a time.</li>
+    <li>Answer the quiz before checking notes.</li>
+    <li>Write one sentence for the operational meaning of the module.</li>
+  </ol>
+  <div class="quiz" data-quiz-id="m0-operational">
+    <p class="quiz-q">Which question is most information-theoretic?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Is this message emotionally important?</li>
+      <li data-correct="true">How many bits are needed to encode this source on average?</li>
+      <li data-correct="false">Which programming language should implement the encoder?</li>
+    </ul>
+    <div class="quiz-explain">Information theory quantifies uncertainty, coding limits, and reliable communication.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Module checkpoint</h2>
+  <ul>
+    <li>You can explain why probability distributions, not individual messages, are the starting point.</li>
+    <li>You know the symbols <code>H(X)</code>, <code>I(X;Y)</code>, and <code>p(x)</code>.</li>
+    <li>You have run the entropy lab and seen maximum entropy at a uniform distribution.</li>
+  </ul>
+</section>
+
+
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Course registration tracks which of four lab sections students enroll in. When seats fill evenly, predicting a random student's section costs <code>log2 4 = 2</code> bits. Once one section becomes the obvious pick, enrollment concentrates there, and <code>H(X)</code> drops because most guesses are right before you ask.</p>
+    <p data-boundary>Entropy describes the whole distribution, so a single rare enrollment is high surprise, not high entropy. The bit count also assumes you know <code>p(x)</code>: estimate the section probabilities from a handful of students and the entropy you compute is biased, even though the formula looks exact.</p>
+  </section>
+
+<section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How many yes/no questions locate eight possible study spots?</p>
+      <ul class="card-points"><li>Equally likely roommate across eight spots</li><li>Usual haunt lowers the average questions</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Entropy is the weighted average of outcome surprise</p>
+      <ul class="card-points"><li>Unlikely outcomes carry large surprise</li><li>Expected outcomes carry small surprise</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Use <code>p(x)</code> to weight each spot's surprise</p>
+      <ul class="card-points"><li><code>-log2 p(x)</code> is large for unlikely spots</li><li>Independent draws require additive surprises</li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead"><code>H(X) = -&Sigma; p(x) log2 p(x)</code> gives bits with base-2 logs</p>
+      <ul class="card-points"><li><code>H = 0</code> when one spot is certain</li><li><code>H = log2 k</code> for <code>k</code> equally likely spots</li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Fair coin entropy is exactly 1 bit</p>
+      <ul class="card-points"><li>Fair <code>1/2, 1/2</code> coin gives <code>H(X) = 1</code></li><li><code>p(heads) = 0.99</code> collapses entropy to about 0.08 bits</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Entropy measures distributions, not one shocking draw</p>
+      <ul class="card-points"><li>"this one tweet was shocking" is not <code>H(X)</code></li><li>Too little data biases estimated <code>p(x)</code></li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, define <code>H(X) = -&Sigma; p(x) log2 p(x)</code>, say why log base 2 gives bits, explain why a uniform distribution maximizes entropy and a certain one gives zero, and connect the number to average yes/no questions. Sentence five must name one assumption (such as known probabilities) whose failure breaks the bit count.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+  <h2>How to reason about this</h2>
+  <div class="callout callout-note">
+    <p class="callout-title">Expert Check</p>
+    <p>
+      For <strong>Orientation &amp; Mathematical Setup</strong>, be able to write <code>H(X) = -&Sigma; p(x) log2 p(x)</code> from memory, say in one line that it is the average number of bits needed to describe one draw of <code>X</code>, and name the condition for its maximum (a uniform distribution over <code>k</code> outcomes gives <code>log2 k</code> bits).
+    </p>
+  </div>
+  <div class="callout callout-tip">
+    <p class="callout-title">Study Move</p>
+    <p>
+      Compute entropy by hand for three distributions today (a fair coin, a fair four-sided die, and a heavily biased coin), then tomorrow predict the entropy of a new weight set in Lab 0.1 before running it and check whether your number lands between 0 and <code>log2 k</code> bits.
+    </p>
+  </div>
+  <h3>Check your understanding</h3>
+  <ul>
+    <li>Which four-category daily source did you tally, and what raw counts define <code>p(x)</code>?</li>
+    <li>What entropy should those counts give in bits by hand and in Lab 0.1?</li>
+    <li>What changes when the same probabilities are recomputed with natural logs instead of base 2?</li>
+  </ul>
+  <h3>Show you understand</h3>
+  <p>
+    Work the one-app case and the four-equal-app case from raw counts to entropy, then recompute one of them in nats.
+    State the log base, the assumption that each tally is a draw from the same source, and what near 0 bits or near 2 bits means.
+  </p>
+</section>
+
+<section class="build-project" data-build-project>
+  <h2>Build it yourself</h2>
+  <p class="project-goal">Turn a slice of your own daily life into a distribution <code>p(x)</code> and compute its entropy in bits with this module's formula.</p>
+  <ol>
+    <li>Pick a four-category source you can tally, such as which of four apps you opened first across your last 40 phone unlocks. Record a raw count for each category.</li>
+    <li>Normalize the counts into probabilities <code>p(x)</code>, then compute <code>H(X) = -&Sigma; p(x) log2 p(x)</code> in bits, by hand or with a few lines of code.</li>
+    <li>Predict whether <code>H(X)</code> lands closer to 0 or to 2 bits based on how lopsided your tallies look, then type the raw counts into Lab 0.1 and read its number.</li>
+    <li>Check your value against the anchors: a single-app run must read 0 bits, and four equal tallies must read <code>log2 4 = 2</code> bits.</li>
+  </ol>
+  <p class="project-check"><strong>You have it when</strong> your hand-computed <code>H(X)</code> matches Lab 0.1 to two decimals, reads 0 bits for one dominant category, and reads 2 bits for four equal counts.</p>
+  <p class="project-stretch"><strong>Push further:</strong> recompute the same tallies with natural log and confirm the number changes from bits to nats while the ranking of two sources by uncertainty stays fixed.</p>
+  <div class="self-check">
+    <h3>Self-check</h3>
+    <table class="rubric">
+      <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+      <tbody>
+        <tr><td>Counts</td><td>Four categories have raw counts that sum to your sample size.</td></tr>
+        <tr><td>Normalization</td><td>Probabilities sum to 1 before entropy is computed.</td></tr>
+        <tr><td>Entropy</td><td>Hand-computed bits match Lab 0.1 to two decimals.</td></tr>
+        <tr><td>Anchors</td><td>One category gives 0 bits and four equal categories give 2 bits.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+    <p><strong>Weak answer:</strong> "My phone apps have about 1 bit of entropy."</p>
+    <p><strong>Repair:</strong> If counts or anchors fail, rebuild the tally and rerun the one-category and uniform cases before moving on.</p>
+  </div>
+</section>
+
+<section class="module-check-pack">
+  <h2>Module check</h2>
+  <p>These questions test reasoning about entropy, the bit, and the distribution-first viewpoint this module establishes.</p>
+  <div class="quiz" data-quiz-id="00-orientation-q1">
+    <p class="quiz-q">For a source with four equally likely outcomes, why does <code>H(X)</code> equal exactly 2 bits?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Because there are four outcomes and entropy always equals the outcome count minus two.</li>
+      <li data-correct="true">Because each outcome has probability 1/4, and <code>-&Sigma; (1/4) log2(1/4) = log2 4 = 2</code>.</li>
+      <li data-correct="false">Because two bits can store any number, regardless of the probabilities.</li>
+    </ul>
+    <div class="quiz-explain">A uniform distribution over <code>k</code> outcomes has entropy <code>log2 k</code>, and <code>log2 4 = 2</code> bits.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="00-orientation-q2">
+    <p class="quiz-q">In Lab 0.1, you change the weights from <code>10, 10, 10, 10</code> to <code>97, 1, 1, 1</code>. What happens to <code>H(X)</code> and why?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">It drops well below 2 bits, because one outcome now dominates and most draws carry little surprise.</li>
+      <li data-correct="false">It rises above 2 bits, because the larger weight adds more total information.</li>
+      <li data-correct="false">It stays at 2 bits, because there are still four outcomes.</li>
+    </ul>
+    <div class="quiz-explain">Entropy is maximized by the uniform distribution; concentrating probability on one outcome reduces average surprise.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="00-orientation-q3">
+    <p class="quiz-q">A friend says a single rare tweet "has high entropy." What is wrong with that statement?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Nothing; a rare event always has the highest entropy of any in its distribution.</li>
+      <li data-correct="true">Entropy is a property of the whole distribution, not of one outcome; a single rare outcome has high surprise, not high entropy.</li>
+      <li data-correct="false">Entropy only applies to coins, so it cannot describe tweets at all.</li>
+    </ul>
+    <div class="quiz-explain"><code>H(X)</code> averages surprise over all outcomes; the surprise <code>-log2 p(x)</code> of one outcome is a different quantity.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="00-orientation-q4">
+    <p class="quiz-q">You recompute the entropy of the same coin using natural log instead of <code>log2</code>. What changes?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">The coin becomes more uncertain because natural log is larger.</li>
+      <li data-correct="true">Only the unit changes, from bits to nats; the underlying uncertainty of the coin is identical.</li>
+      <li data-correct="false">The entropy becomes negative because natural log of a probability is negative.</li>
+    </ul>
+    <div class="quiz-explain">Switching the log base only rescales the number; bits and nats describe the same uncertainty in different units.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="00-orientation-q5">
+    <p class="quiz-q">Why does this course start from a distribution <code>p(x)</code> rather than from the meaning of one particular message?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">Because the quantities like <code>H(X)</code> depend on how probability is spread across outcomes, not on what any one outcome means to a human.</li>
+      <li data-correct="false">Because individual messages are impossible to write down mathematically.</li>
+      <li data-correct="false">Because distributions are easier to draw than messages.</li>
+    </ul>
+    <div class="quiz-explain">Information-theoretic quantities are functions of the distribution; human-level meaning of a single outcome is outside the model.</div>
+  </div>
+</section>

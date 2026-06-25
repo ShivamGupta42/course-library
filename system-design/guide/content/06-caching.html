@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="06-caching">
+  <h1 id="main-heading">Caching Strategies</h1>
+  <p class="lede">A cache is a small, fast store that holds copies of data your service reads often, so most requests skip the slow source behind it. Pick what to cache, how long to keep it, and what to throw out when the cache fills, and you cut both tail latency and load on your database.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Cache-aside puts the application in charge of three steps: read from the cache first, fall back to the database on a miss, then write the fetched value back into the cache for next time. The cache holds a copy keyed by something like <code>user:8412:profile</code>, and a time-to-live decides when that copy goes stale.</p>
+    <p data-example>A product-detail service serves 12,000 reads per second. A Postgres read of one product row takes 8 ms; a Redis GET takes 0.4 ms. With a 95% hit rate, 11,400 of those reads per second land in Redis and only 600 reach Postgres. Average read latency drops from 8 ms to about 0.78 ms, and the database load falls 20x.</p>
+    <p data-metaphor>A cache works like the order-pickup shelf behind a coffee counter. Drinks made minutes ago sit ready up front, so most customers grab and go; only the rare unusual order sends the barista back to brew from scratch. The shelf holds a fixed number of cups, so an old one gets cleared to make room for a fresh one.</p>
+    <p data-test>Drop the hit rate from 95% to 80% and recompute. Now 2,400 reads per second reach Postgres instead of 600, a 4x jump in database load, and average latency rises to about 1.92 ms. A small change in hit rate moves the load on the slow store by a large factor.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/06-caching.png" alt="A request flowing from a client to an application server, which checks Redis first, falls back to Postgres on a miss, and writes the value back into Redis before replying">
+    <figcaption>The cache-aside read path: the application checks Redis, returns the value on a hit, and on a miss reads Postgres then writes the value back into Redis with a TTL before replying to the client.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How do 12,000 reads/sec avoid melting a 2,000-read DB?</p>
+      <ul class="card-points">
+        <li>Database latency climbs past 50 ms.</li>
+        <li>Need single-digit milliseconds and fresh product data.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Cache hits keep most reads off the database.</p>
+      <ul class="card-points">
+        <li>Read fast store first; return hit immediately.</li>
+        <li>On miss, load database, cache with expiry.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">A bounded key-value cache uses TTL and eviction.</p>
+      <ul class="card-points">
+        <li>Miss path calls <code>SET key value EX 300</code>.</li>
+        <li>LRU keeps hot keys; cold keys leave.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Hit rate controls latency, DB load, and staleness.</p>
+      <ul class="card-points">
+        <li>Latency formula: <code>L = h * L_cache + (1 - h) * (L_cache + L_db)</code>; DB-load formula: <code>Q_db = R * (1 - h)</code>.</li>
+        <li>TTL bounds stale reads unless invalidation deletes the key.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">A 95% hit rate cuts DB load to 600 QPS.</p>
+      <ul class="card-points">
+        <li><code>R = 12,000</code>, <code>h = 0.95</code>, <code>L_cache = 0.4</code> ms, <code>L_db = 8</code> ms.</li>
+        <li>Average latency: <code>L = 0.4 + 0.05 * 8 = 0.8</code> ms.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Hot-key expiry and missing invalidation break cache math.</p>
+      <ul class="card-points">
+        <li>Thousands of misses stampede the database at once.</li>
+        <li>Stale cache can persist for full TTL.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how cache-aside reads check the cache before the database, how a hit rate of 95% cuts database load to 5% of the read traffic, and how a TTL bounds how stale a cached value can get. Sentence four states what eviction does when the cache fills. Sentence five names one failure, such as a stampede when a hot key expires under load.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>State the read rate, the cache hit rate, and the source latency before you claim a cache helps.</p>
+        <p><strong>Representation:</strong> Draw the three-node path client to app to cache, with the database hanging off the miss branch, and label each edge with its latency.</p>
+        <p><strong>Evidence check:</strong> Compute <code>Q_db = R * (1 - h)</code> and confirm it sits below the database's measured read ceiling, then check the TTL against how fresh the data must be.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: trace one read through the hit path and the miss path, compute database load and average latency from the hit rate, then change the hit rate or TTL and predict load and staleness.</p>
+        <p><strong>Show you understand:</strong> You can size a cache for a fresh service and name one assumption, such as smooth miss arrival, whose change breaks the estimate.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: cache-aside, eviction, and invalidation. Read them as a chain. The application reads cache-aside, the cache evicts cold entries when memory fills, and invalidation removes stale entries when the source changes.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>cache-aside</td><td>On a read, check the cache, fall back to the database on a miss, then write the value back with a TTL.</td><td>Confirm the application owns all three steps and the cache never reads the database on its own.</td></tr>
+<tr><td>eviction</td><td>When the cache hits its memory limit, drop entries by a policy such as LRU so hot keys stay and cold keys leave.</td><td>Check that the working set fits in memory at the chosen eviction policy, or the hit rate collapses.</td></tr>
+<tr><td>invalidation</td><td>On a write to the source, delete or update the cached key so readers stop seeing the old value.</td><td>Verify every write path that changes the data also touches the cache, or staleness lasts a full TTL.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A session service stores 50 million active sessions of 2 KB each, which is 100 GB, more than one Redis node holds. The team shards by session ID across 8 nodes with a replication factor of 2, so each node carries 25 GB of primaries plus replicas. A read for one session hits a single shard in about 0.5 ms, and the database behind it sees only the 3% of reads that miss after a node restart drains its memory.</p>
+    <p data-boundary>Cache-aside with a TTL holds only when the data tolerates bounded staleness. A 300-second TTL on a product price means a customer can see a price up to 5 minutes old after a change. For an account balance or an inventory count that must never read stale, cache-aside alone fails, and the design needs write-through with explicit invalidation or no cache on that field at all.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A news-feed service serves 30,000 reads per second of article metadata. A database read takes 12 ms, a cache read takes 0.5 ms, and the database holds at 4,000 reads per second before latency spikes. Walk this case to make hit rate, database load, and average latency concrete before choosing a TTL.</p>
+      <ol>
+        <li>Write the read rate, the cache latency, the database latency, and the database ceiling.</li>
+        <li>Find the minimum hit rate that keeps <code>Q_db = R * (1 - h)</code> below 4,000 queries per second.</li>
+        <li>Compute average latency <code>L = L_cache + (1 - h) * L_db</code> at that hit rate.</li>
+        <li>Pick a TTL and state the worst-case staleness a reader can see after an article edits.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap treats a cache as a source of truth and forgets that a write to the database leaves the cache stale. A team updates a product price in Postgres, the cached copy keeps the old price for the full 300-second TTL, and customers check out at the wrong price.</p>
+    <p><strong>Correction move:</strong> For every write path, trace whether it deletes or updates the cached key. If a write changes data that a cached key holds and nothing touches the cache, that path serves stale reads until the TTL expires.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define cache-aside from memory and trace one read through both the hit path and the miss path.</li>
+      <li>Explain why a hit rate of 90% versus 95% doubles the database load even though it looks like a small change.</li>
+      <li>State what worst-case staleness a 60-second TTL allows after the source data changes.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Size a cache for a given read rate and database ceiling, showing the hit rate, database load, and average latency.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why the cache cuts cost and latency and where it risks serving stale data.</li>
+      <li><strong>Transfer:</strong> Original case: product reads tolerate a 300-second cache-aside TTL. Changed surface case: account balances must never show stale values. Invariant: database load still follows Q_db = R * (1 - h). Broken assumption: TTL-only freshness is acceptable for every cached field.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page caching plan for a read-heavy endpoint you have seen. State the read rate, the source latency, and the source's read ceiling, estimate the hit rate from how concentrated the traffic is, then compute database load and average latency. Name the TTL, the eviction policy, and the invalidation rule for each write path. A strong artifact lets a reader recompute the database load and check it against the ceiling.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Write a one-page design doc that adds a cache-aside layer to a read-heavy service and proves with a capacity estimate that the database survives the load.</p>
+    <ol>
+      <li>Pick a read-heavy endpoint and write its traffic: read rate in QPS, source read latency in ms, and the source's read ceiling in QPS before latency degrades. Use real or realistic numbers, such as 12,000 reads per second against a 2,000-QPS database.</li>
+      <li>Estimate the cache hit rate from how concentrated the reads are, then compute database load <code>Q_db = R * (1 - h)</code> and average latency <code>L = L_cache + (1 - h) * L_db</code>.</li>
+      <li>Choose a TTL and an eviction policy, size the memory from the number of hot keys times the value size, and write the invalidation rule for every write path that changes cached data.</li>
+      <li>Sanity-check a limiting case: drop the hit rate by 15 points and confirm the database load stays under its ceiling, or name the bottleneck that breaks first.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your computed database load <code>Q_db</code> sits below the source ceiling at your estimated hit rate, your QPS estimate is within 2x of the worked value for a comparable load, and your doc names the bottleneck that fails first when the hit rate drops.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a write-heavy field that cannot tolerate staleness, switch it to write-through with explicit invalidation, and estimate the extra write load the cache now absorbs.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Read pressure</td><td>Read QPS, source latency, and the database read ceiling are listed.</td></tr>
+          <tr><td>Cache math</td><td>Hit rate produces database load and average latency with the formulas from the module.</td></tr>
+          <tr><td>Freshness rule</td><td>TTL, eviction policy, and invalidation behavior are stated for every write path.</td></tr>
+          <tr><td>Drop test</td><td>A hit-rate drop is rerun and the first failing component is named.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including cache math.</p>
+      <p><strong>Weak answer:</strong> "Add Redis with a five-minute TTL so reads are faster."</p>
+      <p><strong>Repair:</strong> If staleness is vague, trace one write path to the cached key and add explicit delete or update behavior.</p>
+    </div>
+  </section>
+</article>

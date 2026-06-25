@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="06-networking">
+  <h1>Computer Networks</h1>
+  <p class="lede">This module teaches you to trace a message through protocol layers and reason about latency, throughput, and reliability. You will read a network the way an engineer does: as layers that each solve one job and hand off to the next.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A message travels down a stack of layers, each wrapping the data from the layer above in its own header. The application hands bytes to TCP, TCP hands a segment to IP, IP hands a packet to the link layer, and the receiver peels the headers off in reverse. Each layer solves one job and trusts the layer below to deliver.</p>
+    <p data-example>You open the course portal on campus Wi-Fi. Your browser sends an HTTP request, TCP splits it into numbered segments and waits for acknowledgments, IP routes each packet across the campus network to the server, and the link layer moves frames over the air to the access point. The reply climbs back up the same stack and the page renders.</p>
+    <p data-metaphor>The layers work like the postal system. You write a letter (application data), seal it in an envelope with an address (IP), the post office batches envelopes into a truck route (link layer), and the recipient opens only the layer meant for them. Each layer reads its own header and ignores the contents inside.</p>
+    <p data-test>Drop one TCP segment in transit. The receiver withholds its acknowledgment, the sender's timer expires, and that single segment retransmits while the rest of the stream waits. Predict how the round-trip time and the loss rate together set how long the stall lasts.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/06-networking.png" alt="A message passing down through application, transport, network, and link layers, each adding a header, then back up the stack at the receiver">
+    <figcaption>Data descends the layered stack, gaining a TCP, IP, and link header at each step, then ascends at the receiver as each layer strips its own header.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How do unreliable packets become an ordered byte stream?</p>
+      <ul class="card-points">
+        <li>No shared memory or clock</li>
+        <li>Wire drops, reorders, and delays packets</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Layers add guarantees from frames to reliable TCP bytes</p>
+      <ul class="card-points">
+        <li>IP gives best-effort routing across hops</li>
+        <li>TCP numbers, acknowledges, and retransmits bytes</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Packet, address, acknowledgment, sequence number, window, timeout</p>
+      <ul class="card-points">
+        <li>Ack slides the window forward</li>
+        <li>Timer expiry triggers resend</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Throughput is capped by window over RTT</p>
+      <ul class="card-points">
+        <li><code>throughput &le; window / RTT</code></li>
+        <li>Congestion control halves <code>W</code> on loss</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Four segments over a 100 ms RTT</p>
+      <ul class="card-points">
+        <li>Window 1 costs 400 ms</li>
+        <li>Window 4 costs 100 ms; dropped segment 2 resends</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Latency and bandwidth move independently on long paths</p>
+      <ul class="card-points">
+        <li>Long RTT needs bandwidth-delay product window</li>
+        <li>Satellite hop or congestion makes fat links sluggish</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how layering turns an unreliable channel into a reliable byte stream, name what TCP adds over IP, and state why throughput obeys <code>window / RTT</code>. Sentence five names a case where adding bandwidth fails to speed up a transfer.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Trace data through layers while accounting for latency, loss, and reliability.</p>
+        <p><strong>Representation:</strong> Build an interface contract, invariant, data layout, trace table, complexity proof, or threat model before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use tests, asymptotic analysis, profiling, invariants, failure cases, and clear tradeoff documentation.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach protocol through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are protocol, TCP/IP, latency. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>protocol</td><td>Use protocol to explain the campus example in plain language, then define it from memory.</td><td>tests, asymptotic analysis, profiling, invariants, failure cases, and clear tradeoff documentation</td></tr>
+<tr><td>TCP/IP</td><td>Connect TCP/IP to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if TCP/IP were absent, reversed, or measured differently.</td></tr>
+<tr><td>latency</td><td>Connect latency to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if latency were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>When you stream a lecture recording over dorm Wi-Fi and it buffers, you are watching congestion control work. TCP probed the path, hit the bottleneck where dozens of students share one access point, saw loss, and halved its window. The video stalls while the window grows back, which is why the picture freezes and then recovers in steps rather than smoothly.</p>
+    <p data-boundary>High bandwidth does not guarantee a fast transfer. A gigabit link with a 200 ms round-trip time still crawls if the window stays small, because throughput caps at <code>window / RTT</code>, not at the link's raw speed. Reading a connection's speed from the advertised bandwidth alone misleads you whenever the round-trip time or the window is the real limit.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Use a dorm Wi-Fi upload of an 80 Mbit project video to a server with known RTT and bandwidth. Make protocol layering, TCP window size, and latency visible before solving.</p>
+      <ol>
+        <li>Name the payload size, RTT, window, and advertised bandwidth, then decide whether the user waits on latency or transfer volume.</li>
+        <li>Represent TCP as reliability over IP: sequence numbers, acknowledgments, retransmission, and a window of unacknowledged bytes.</li>
+        <li>Apply the model with <code>throughput <= window / RTT</code>, then compare it with the raw link bandwidth.</li>
+        <li>Audit the result by dropping one segment and tracing how retransmission and congestion control change the visible transfer rate.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>Bandwidth and latency are different; improving one does not automatically fix the other.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate exactly which assumption, definition, or measurement invalidates it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define protocol from memory and give one example.</li>
+      <li>Explain how the idea of TCP/IP changes the solution strategy.</li>
+      <li>Describe a case where latency would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Design and test a standard exercise on computer networks and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Start with the dorm video upload, change the surface case to a long-distance code backup, keep the invariant that throughput is capped by window over RTT, and name the broken assumption that a gigabit link alone guarantees speed.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Computer Networks with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes protocol operational in College Computer Science rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Measure the round-trip time and throughput of a real connection, then check that the data obeys the <code>throughput &le; window / RTT</code> bound.</p>
+    <ol>
+      <li>Run <code>ping</code> to a server you use, like your campus portal or a video host, and record the round-trip time over 20 packets. Then download a large file and record the steady transfer rate.</li>
+      <li>Estimate the in-flight window: multiply your measured throughput by the round-trip time to get the bytes the connection keeps unacknowledged at once.</li>
+      <li>Predict, then check: ping a server on another continent so the round-trip time triples, and forecast how much the throughput drops before you download from it.</li>
+      <li>Sanity-check against a limiting case: a transfer over a near-zero round-trip path, like <code>localhost</code>, should hit the link speed, since <code>window / RTT</code> grows without the round-trip bottleneck.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your measured throughput stays at or below <code>window / RTT</code> for every connection, and the distant server is slower in the ratio your round-trip times predict.</p>
+    <p class="project-stretch"><strong>Push further:</strong> capture the transfer in Wireshark and watch the congestion window climb, halve on a lost segment, and climb again, matching the stepwise recovery you measured.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Connection facts</td><td>Payload size, RTT, window, and bandwidth are recorded for each connection.</td></tr>
+          <tr><td>Bound calculation</td><td><code>window / RTT</code> is computed and compared with measured throughput.</td></tr>
+          <tr><td>Latency distinction</td><td>You identify whether latency or bandwidth dominates each run.</td></tr>
+          <tr><td>Loss case</td><td>A dropped segment or congestion-control explanation accounts for stepped recovery.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The faster Wi-Fi should always upload faster."</p>
+      <p><strong>Repair:</strong> If the bound row is weak, recompute throughput from window and RTT before changing bandwidth.</p>
+    </div>
+  </section>
+</article>

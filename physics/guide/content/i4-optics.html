@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="i4-optics">
+  <h1>Optics and Interference</h1>
+  <p class="lede">This module trains you to predict where light bends, focuses, and adds to bright or dark bands. Light travels as waves, and two waves that overlap combine by their phase difference.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Two light waves from the same source travel different path lengths and arrive with a phase difference set by that extra distance. When the path difference is a whole number of wavelengths the crests line up and the light brightens; when it is a half-wavelength off the crest of one fills the trough of the other and the light cancels.</p>
+    <p data-example>Hold two pencils against each other to make a thin slit and look at a distant streetlight through it. The light spreads into a row of bright and dark bars instead of a single point. Narrow the gap between the pencils and the bars spread wider apart, because a smaller slit width <code>a</code> pushes the first dark fringe out to a larger angle in <code>a sin θ = λ</code>.</p>
+    <p data-metaphor>Two overlapping waves act like two people pushing a child on a swing. Push in step with the swing and the arcs grow; push half a cycle off and you stall the swing. Constructive and destructive interference are the same timing rule applied to wave crests instead of pushes.</p>
+    <p data-test>Send red light (long <code>λ</code>) through a double slit, then switch to blue light (short <code>λ</code>). Predict the fringe spacing using <code>d sin θ = mλ</code>: blue fringes sit closer together, because a smaller wavelength needs a smaller angle to reach the same path difference.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i4-optics.png" alt="Two coherent wavefronts from a double slit overlapping on a screen, with path-difference arrows marking bright fringes where paths differ by a whole wavelength and dark fringes where they differ by a half wavelength">
+    <figcaption>Light from two slits overlaps on a screen: where the two path lengths differ by a whole wavelength the waves add to a bright fringe, and where they differ by a half wavelength they cancel to a dark one.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">One laser, two slits: why many bright bars?</p>
+      <ul class="card-points">
+        <li>More openings still create dark gaps.</li>
+        <li>Explain gaps before formulas.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Two slit waves arrive with different path lengths.</p>
+      <ul class="card-points">
+        <li>Crests can align or oppose.</li>
+        <li>Path gap sets phase offset.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Wavelength <code>λ</code>, phase, path length, and superposition define fringes.</p>
+      <ul class="card-points">
+        <li>Slit separation is <code>d</code>.</li>
+        <li>Screen position changes path-length difference.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Path difference <code>d sin θ</code> sets bright and dark fringes.</p>
+      <ul class="card-points">
+        <li>Bright: <code>d sin θ = mλ</code>; dark: <code>d sin θ = (m + ½)λ</code>.</li>
+        <li>Single-slit minima obey <code>a sin θ = mλ</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Double-slit numbers: <code>d = 0.1 mm</code>, red light <code>λ = 650 nm</code>.</p>
+      <ul class="card-points">
+        <li>First-fringe angle: <code>sin θ = 6.5 × 10⁻³</code>, so <code>θ ≈ 0.37°</code>.</li>
+        <li>At 2 m, fringes sit about <code>13 mm</code> apart.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Incoherent broad-spectrum light or wide angles break clean fringes.</p>
+      <ul class="card-points">
+        <li>Desk lamp phases wash fringes out.</li>
+        <li>Small-angle spacing drifts from <code>sin θ</code>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why two slits make many fringes, using wavelength, path difference, and superposition. Sentence five names a condition, such as white light or a wide angle, where the simple fringe rule fails.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Find the path-length difference between the interfering routes, convert it to phase, then apply superposition to read bright or dark.</p>
+        <p><strong>Representation:</strong> Sketch the two wavefronts and mark the extra path one travels before reaching for <code>d sin θ = mλ</code>.</p>
+        <p><strong>Evidence check:</strong> Verify the fringe order with units, check the small-angle limit, and confirm shorter wavelengths give tighter fringes.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Work in short cycles: state the path-difference condition, solve one fringe-spacing case, then change <code>λ</code> or <code>d</code> and predict how the pattern shifts.</p>
+        <p><strong>Show you understand:</strong> You can explain a CD's rainbow sheen as diffraction-grating interference without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are lenses, phase, and diffraction. They connect through one chain: a wave carries a phase, phase differences govern interference and diffraction, and a lens steers the wave by changing path length across its width.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>lenses</td><td>Predict where rays focus and how an image forms with the thin-lens equation <code>1/f = 1/d_o + 1/d_i</code>, then read magnification from <code>m = -d_i/d_o</code>.</td><td>Check the sign of <code>d_i</code>: a positive image distance means a real, inverted image; a negative one means a virtual, upright image.</td></tr>
+<tr><td>phase</td><td>Track how far a wave has advanced in its cycle, since the phase difference between two waves decides whether they add or cancel.</td><td>Confirm that a path difference of <code>λ</code> maps to a full <code>2π</code> phase shift, so a half-wavelength gap means cancellation.</td></tr>
+<tr><td>diffraction</td><td>Predict how a wave spreads after a slit of width <code>a</code> using the minima condition <code>a sin θ = mλ</code>.</td><td>Check that a narrower slit spreads light wider: shrinking <code>a</code> raises <code>sin θ</code> for the first minimum.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>The rainbow sheen on a soap bubble or an oil film in a parking-lot puddle is thin-film interference. Light reflecting off the top surface and light reflecting off the bottom travel paths that differ by twice the film thickness, so each wavelength brightens or cancels depending on that thickness. As the bubble drains and thins, the bright color you see shifts, which is the same path-difference rule you use for double slits.</p>
+    <p data-boundary>The fringe rules assume coherent, monochromatic light. Anti-reflection lens coatings exploit the same physics, yet they cancel only a chosen wavelength near the middle of the spectrum, so a coated lens still reflects faint purple and green at the edges. Reading "destructive interference" as "no reflection at all" misses that the cancellation is wavelength-specific.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A green laser pointer (<code>λ = 532 nm</code>) shines through a double slit with separation <code>d = 0.20 mm</code> onto a wall <code>3.0 m</code> away. Find where the first bright fringe lands.</p>
+      <ol>
+        <li>Name what varies and what stays fixed: <code>λ</code>, <code>d</code>, and screen distance <code>L</code> are fixed; the fringe order <code>m</code> and angle <code>θ</code> vary across the wall.</li>
+        <li>Write the bright-fringe condition <code>d sin θ = mλ</code> and set <code>m = 1</code> for the first bright fringe beside the center.</li>
+        <li>Solve for the angle, then the position: <code>sin θ = λ/d = 532×10⁻⁹ / 2.0×10⁻⁴ = 2.66×10⁻³</code>, so the fringe sits at <code>y = L tan θ ≈ L sin θ ≈ 8.0 mm</code> from center.</li>
+        <li>Audit the result: the angle is tiny, so the small-angle step holds; swapping in a shorter wavelength would pull the fringe closer to center, matching <code>y ∝ λ</code>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is reading <code>d sin θ = mλ</code> as if <code>d</code> were the slit width. In the double-slit formula <code>d</code> is the spacing between the two slits, while the single-slit diffraction formula <code>a sin θ = mλ</code> uses the width <code>a</code> of one slit, and a smaller <code>a</code> spreads light wider while a smaller <code>d</code> spreads the bright fringes farther apart.</p>
+    <p><strong>Correction move:</strong> Before plugging in, label every length in the setup as either a slit width or a slit separation, and confirm which formula owns that symbol.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>State the path-difference condition for a bright fringe and explain why a half-wavelength gap gives a dark one instead.</li>
+      <li>Explain how doubling the wavelength changes the spacing of double-slit fringes, and why.</li>
+      <li>A lens forms a real image when the object sits beyond the focal point. Describe what changes when the object moves inside the focal length.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Given <code>d</code>, <code>λ</code>, and screen distance, compute the position of the second bright fringe and check the small-angle step.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why narrowing a single slit makes its central bright band wider, using path difference rather than the formula.</li>
+      <li><strong>Transfer:</strong> Take the double-slit setup and replace the laser with white light. Predict which fringe stays white and why the higher-order fringes spread into spectra.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Build a one-page sheet for Optics and Interference with four parts: the path-difference condition for bright and dark fringes, a worked double-slit fringe-spacing case, the slit-width versus slit-separation correction, and one transfer variant such as a thin film or diffraction grating. A strong sheet lets you predict a fringe position from memory rather than only naming the formula.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Measure the wavelength of a laser pointer using a double slit or diffraction grating and your own ruler.</p>
+    <ol>
+      <li>Shine a laser pointer through a double slit (or a CD used as a reflection grating) onto a wall, and measure the slit separation <code>d</code> and the distance <code>L</code> to the wall.</li>
+      <li>Measure the spacing <code>y</code> between adjacent bright fringes, then apply <code>λ = d y / L</code>, which follows from <code>d sin θ = mλ</code> in the small-angle limit.</li>
+      <li>Predict the wavelength before computing, then compare your measured <code>λ</code> to the pointer's rated color: red near 650 nm, green near 532 nm.</li>
+      <li>Sanity-check against a limiting case: move the wall twice as far away and confirm the fringe spacing <code>y</code> roughly doubles, since <code>y ∝ L</code>.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your measured wavelength lands within about 10 percent of the rated value, and the fringe spacing scales with screen distance as predicted.</p>
+    <p class="project-stretch"><strong>Push further:</strong> repeat with two colors of laser and confirm the shorter-wavelength beam produces the tighter fringe pattern.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Geometry</td><td>Slit spacing or grating spacing, wall distance, and fringe spacing are measured.</td></tr>
+          <tr><td>Wavelength</td><td><code>lambda = d y / L</code> is computed with units converted to meters or nanometers.</td></tr>
+          <tr><td>Color check</td><td>The result is compared with the laser color's expected wavelength range.</td></tr>
+          <tr><td>Scaling check</td><td>Doubling screen distance roughly doubles fringe spacing.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The pattern had stripes, so interference happened."</p>
+      <p><strong>Repair:</strong> If <code>d</code> and <code>L</code> are mixed up, redraw the geometry before computing wavelength.</p>
+    </div>
+  </section>
+</article>

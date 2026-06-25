@@ -1,0 +1,242 @@
+<header class="module-header">
+  <p class="module-eyebrow">Advanced 0</p>
+  <h1 id="main-heading">Paper Reading Playbook</h1>
+  <p class="module-lede">
+    Advanced information theory is symbol dense. A repeatable reading method
+    keeps you anchored to variables, assumptions, and operational claims.
+  </p>
+</header>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A dense paper is a claim, a proof, and a system model stacked together. The five-pass method peels those layers apart in order, and the diagram traces that pipeline from the abstract down to one reproduced example feeding a reading template.</p>
+    <p data-example>You get a paper assigned for Thursday's seminar. Tonight you read only the abstract and conclusion and write the operational claim on the template. Tomorrow you list the random variables and draw their dependency arrows. By Thursday you have reproduced one tiny calculation, so you walk in able to defend the claim rather than recite it.</p>
+    <p data-metaphor>The five passes work like reading a topographic map before a hike. The abstract is the trailhead summary, the variable list is the legend, and you refuse to commit to a route through the proof until every symbol on the page maps to a marked feature on your map.</p>
+    <p data-test>Add one symbol to a later equation that never appeared in your variable map. The map is now incomplete, and the missing entry points straight at an assumption the paper introduced without announcing it.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a0-reading-playbook.png" alt="A five-step reading loop flowing from abstract and conclusion through variable map, term translation, and proof tools to a reproduced example feeding a reading template">
+    <figcaption>The five-pass reading loop: abstract and conclusion, variable map, term translation, proof tools, and the smallest reproduced example, all feeding the reading template.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>The five-pass method</h2>
+  <ol>
+    <li>Skim the abstract and conclusion for the operational claim.</li>
+    <li>List the random variables and draw arrows for dependencies.</li>
+    <li>Translate each entropy, KL, or mutual-information term into words.</li>
+    <li>Identify the proof tools: typicality, convexity, random coding, or variational bounds.</li>
+    <li>Reproduce the smallest nontrivial example.</li>
+  </ol>
+  <p>
+    Stop after each pass and write down what changed. If a later equation does
+    not connect to one of the named variables, your variable map is incomplete.
+    An unmapped symbol is the quickest signal that the paper introduced an
+    assumption without stating it.
+  </p>
+</section>
+
+<section>
+  <h2>Reading template</h2>
+  <pre><code>Paper:
+Problem:
+Random variables:
+Assumptions:
+Main information quantity:
+Theorem or claim:
+Operational meaning:
+One reproduced calculation:
+Open questions:</code></pre>
+</section>
+
+<section>
+  <h2>Common traps</h2>
+  <ul>
+    <li>Confusing entropy with semantic meaning.</li>
+    <li>Ignoring whether variables are discrete or continuous.</li>
+    <li>Forgetting that a bound may be loose even when it is valid.</li>
+    <li>Reading a Markov assumption as a conclusion rather than a premise.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Mini assignment</h2>
+  <p>
+    Read the introduction of Shannon's 1948 paper and fill only the first four
+    lines of the template. Do not read the proof yet. The goal is to identify
+    the system model before symbols accumulate.
+  </p>
+</section>
+
+
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A journal-club paper lands in your inbox the night before the meeting. Reading it front to back leaves you lost by page three, so you run the passes. You skim the abstract for the operational claim, list the random variables with their dependency arrows, translate each entropy and mutual-information term into a sentence, and reproduce the smallest example. The next morning you can say what the paper claims and where its proof leans.</p>
+    <p data-boundary>The method assumes the abstract states the real operational claim. When a paper hides its load-bearing assumption in a "Remark," or treats a Markov premise as if the proof had derived it, a clean five-pass skim leaves you confidently wrong. The variable map has to record assumptions, not symbols alone, or the boundary case slips through.</p>
+  </section>
+
+<section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How do you read symbol-dense papers without losing variables?</p>
+      <ul class="card-points"><li>Random variables and fixed parameters blur</li><li>Inequalities stop connecting to named objects</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Read claim, proof, and system model in separate passes</p>
+      <ul class="card-points"><li>Operational claim, variables, arrows, proof tools</li><li>Entropy and mutual-information terms become words</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Variable maps anchor every later equation</p>
+      <ul class="card-points"><li>Tag random variables, fixed parameters, codes, channels</li><li>Dependency arrows are the system model</li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Nine template lines expose the paper's operational claim</p>
+      <ul class="card-points"><li>Problem through open questions, one line each</li><li>Unfilled lines reveal skimmed assumptions</li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Single theorem statement is the smallest paper</p>
+      <ul class="card-points"><li>Fill Problem, Random variables, Assumptions, Main information quantity</li><li>Use Shannon's 1948 introduction before proofs</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Overloaded variables and loose bounds break the loop</p>
+      <ul class="card-points"><li>Same letter can switch roles</li><li>State every symbol as discrete or continuous</li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, walk a classmate through reading one unfamiliar paper: name the five passes in order, say what each pass writes down, and explain why the variable map must include assumptions. Sentence five must name one trap the method does not protect against, such as a loose bound read as tight or a Markov premise mistaken for a conclusion.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+  <h2>How to reason about this</h2>
+  <div class="callout callout-note">
+    <p class="callout-title">Expert Check</p>
+    <p>
+      An expert reader does not read linearly. For any paper, state the operational claim from the abstract first, then build the
+      variable map and check it against the equations. If a later term uses a symbol your map does not contain, stop and find the
+      assumption you missed before continuing.
+    </p>
+  </div>
+  <div class="callout callout-tip">
+    <p class="callout-title">Study Move</p>
+    <p>
+      Run the template on one real paper this week and fill every line, including "One reproduced calculation" and "Open questions."
+      Then revisit your variable map a day later and try to recreate it from memory. The gaps you cannot rebuild are the
+      assumptions you skimmed past on the first read.
+    </p>
+  </div>
+  <h3>Check your understanding</h3>
+  <ul>
+    <li>Which theorem, objective, or bound did your paper worksheet reconstruct?</li>
+    <li>Which symbols in the paper are random variables, fixed parameters, code objects, or channel objects?</li>
+    <li>Which line of the reproduced calculation changes if the paper's independence assumption is removed?</li>
+  </ul>
+  <h3>Show you understand</h3>
+  <p>
+    Reconstruct a binary symmetric channel example from the paper with <code>p=0.1</code> and compute <code>C=1-H(p)</code>.
+    Then test <code>p=0.5</code> as the edge case, naming the log base and the memoryless-channel assumption.
+  </p>
+</section>
+
+<section class="build-project" data-build-project>
+  <h2>Build it yourself</h2>
+  <p class="project-goal">Produce a completed nine-line reading template plus a variable map for one real information-theory paper, ending in a calculation you reproduced by hand.</p>
+  <ol>
+    <li>Pick a paper you can open today: the first three pages of Shannon's 1948 paper, or any single-theorem paper from a class reading list or arXiv. Copy the nine template lines into a note and skim only the abstract and conclusion.</li>
+    <li>Run the five passes on it. Fill every template line, draw the variable map with dependency arrows, and tag each letter as random variable, fixed parameter, or code/channel. Translate the main entropy, KL, or mutual-information term into one plain sentence.</li>
+    <li>Predict where the proof leans before reading it: name the proof tool you expect (typicality, convexity, random coding, or a variational bound). Then read the proof and check whether your prediction held.</li>
+    <li>Reproduce the smallest nontrivial example and sanity-check it against a known anchor: a uniform source must give <code>H = log2 k</code>, and a certain outcome must give <code>H = 0</code>. If your reproduced number violates the anchor, a symbol is mistagged.</li>
+  </ol>
+  <p class="project-check"><strong>You have it when</strong> all nine template lines are filled, every symbol in the main theorem lands on a tagged entry in your variable map, and your reproduced calculation matches the paper's stated value and respects the uniform and certain-outcome anchors.</p>
+  <p class="project-stretch"><strong>Push further:</strong> hand your filled template to a classmate who has not read the paper and have them flag any line they cannot reconstruct the meaning of. Each flagged line marks an assumption you skimmed past.</p>
+  <div class="self-check">
+    <h3>Self-check</h3>
+    <table class="rubric">
+      <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+      <tbody>
+        <tr><td>Template</td><td>All nine reading lines are filled with paper-specific content.</td></tr>
+        <tr><td>Variable map</td><td>Every symbol in the theorem is tagged as random variable, parameter, code, or channel.</td></tr>
+        <tr><td>Reproduced number</td><td>The small calculation matches the paper and its stated units.</td></tr>
+        <tr><td>Anchor checks</td><td>Uniform and certain-outcome cases return the expected entropy values.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+    <p><strong>Weak answer:</strong> "The paper proves a coding theorem using entropy."</p>
+    <p><strong>Repair:</strong> If the map or number fails, retag the theorem's symbols and redo the smallest example before reading deeper.</p>
+  </div>
+</section>
+
+<section class="module-check-pack">
+  <h2>Module check</h2>
+  <p>These questions test how the five-pass method and reading template work on a dense information-theory paper.</p>
+  <div class="quiz" data-quiz-id="a0-reading-playbook-q1">
+    <p class="quiz-q">Why does the method tell you to read the abstract and conclusion before listing the random variables?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Because the abstract usually contains the full proof in compressed form</li>
+      <li data-correct="true">Because the operational claim tells you which variables matter, so you map dependencies with a purpose rather than cataloguing every symbol</li>
+      <li data-correct="false">Because the conclusion lists the random variables in dependency order</li>
+    </ul>
+    <div class="quiz-explain">Knowing the operational claim first lets the variable-map pass focus on the symbols the claim constrains.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a0-reading-playbook-q2">
+    <p class="quiz-q">During pass two you reach an equation whose symbol is not on your variable map. What does the playbook say this means?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">Your variable map is incomplete and a hidden assumption is sitting between the named variables and that symbol</li>
+      <li data-correct="false">The equation is wrong and the paper should be discarded</li>
+      <li data-correct="false">The symbol is decorative and can be safely ignored for the rest of the paper</li>
+    </ul>
+    <div class="quiz-explain">An unmapped symbol is the playbook's fastest signal that an assumption was introduced silently.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a0-reading-playbook-q3">
+    <p class="quiz-q">The mini assignment says to fill only the first four template lines from Shannon's introduction and not read the proof. What is the point of that restriction?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Proofs in 1948 papers are too informal to be worth reading</li>
+      <li data-correct="false">It saves time because the proof never changes the system model</li>
+      <li data-correct="true">It forces you to pin down the system model before accumulating symbols, so the model is anchored before the algebra arrives</li>
+    </ul>
+    <div class="quiz-explain">Capturing problem, variables, assumptions, and main quantity first prevents the model from being lost once symbols pile up.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a0-reading-playbook-q4">
+    <p class="quiz-q">One common trap is reading a Markov assumption as a conclusion rather than a premise. Why is that confusion dangerous?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">A premise constrains when the result applies; treating it as a derived conclusion makes you apply the theorem where its assumption does not hold</li>
+      <li data-correct="false">Markov chains are never premises in information theory, so any such reading is a typo</li>
+      <li data-correct="false">It changes the log base used in the entropy calculation</li>
+    </ul>
+    <div class="quiz-explain">Mistaking a premise for a conclusion drops the very condition that bounds the theorem's validity.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a0-reading-playbook-q5">
+    <p class="quiz-q">The traps list warns that "a bound may be loose even when it is valid." What practical mistake does this caution against?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Assuming a valid bound must be false because real systems are noisy</li>
+      <li data-correct="true">Treating an inequality as if it were achieved with equality, and concluding the system operates at the bound when it may sit far from it</li>
+      <li data-correct="false">Believing a loose bound is mathematically incorrect and rejecting the proof</li>
+    </ul>
+    <div class="quiz-explain">Validity guarantees the inequality holds, not that it is tight, so a loose bound need not describe achievable performance.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a0-reading-playbook-q6">
+    <p class="quiz-q">Why does the fifth pass ask you to reproduce the smallest nontrivial example rather than re-read the general proof?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">A concrete worked case exposes whether you understand how the quantities combine, which silent re-reading of a general proof can hide</li>
+      <li data-correct="false">Small examples are required by the operational definition of entropy</li>
+      <li data-correct="false">The general proof is always identical to the small case, so either one suffices</li>
+    </ul>
+    <div class="quiz-explain">Computing a tiny case by hand checks that your reading translated into actual operational understanding.</div>
+  </div>
+</section>

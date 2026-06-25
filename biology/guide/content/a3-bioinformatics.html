@@ -1,0 +1,165 @@
+<!doctype html>
+<article class="module-page" data-module="a3-bioinformatics">
+  <h1>Bioinformatics Studio</h1>
+  <p class="lede">This module teaches you to read DNA and protein sequences as data: line them up, find where they differ, and chain the steps into a pipeline that turns raw reads into a variant call you can trust.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A bioinformatics pipeline is a fixed order of steps. Raw sequencing reads enter, an aligner places each read against a reference genome, and a variant caller reports every position where your sample differs from that reference.</p>
+    <p data-example>You swab your cheek and send the DNA for sequencing. The lab returns millions of 150-letter reads, each a short fragment of your genome in no particular order. Alignment slides each read along the reference until the letters match, which fixes its position. At a spot where your read says A and the reference says G, the variant caller records a single-nucleotide variant.</p>
+    <p data-metaphor>Alignment works like assembling a shredded book against an intact master copy. Each shred is a read, the master is the reference genome, and you find each shred's page and line by matching its words. A typo that shows up on most shreds covering one line is a real variant, not a shredding error.</p>
+    <p data-test>Cut the read length from 150 letters to 30. Short reads match many spots in a repetitive genome, so alignment grows ambiguous, mapping confidence drops, and the variant caller reports more false positives in repeat regions.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a3-bioinformatics.png" alt="A pipeline carrying raw sequencing reads through an aligner that places them on a reference genome, then a variant caller that flags positions where the sample differs">
+    <figcaption>The pipeline carries raw reads into the aligner, which maps each read onto the reference, then into the variant caller, which flags every position where the sample and reference disagree.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Which reads mark real mutations versus sequencing errors?</p>
+      <ul class="card-points"><li>Millions of short reads, one reference genome</li><li>Shuffled noisy reads need inferred positions</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Slide each read to its best reference match.</p>
+      <ul class="card-points"><li>Count agreeing reads at each spot</li><li>Trust differences with many independent votes</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Alignment scores reads against a reference sequence.</p>
+      <ul class="card-points"><li>Reward matches; penalize mismatches and gaps</li><li>High-depth disagreement marks a variant</li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Dynamic programming fills the alignment scoring matrix.</p>
+      <ul class="card-points"><li><code>score(i,j) = max(diagonal + match/mismatch, up + gap, left + gap)</code></li><li>Trace back the highest-scoring path</li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Read <code>ACGT</code> mismatches reference <code>ACTT</code> at position 3.</p>
+      <ul class="card-points"><li>Ten reads, eight G calls: variant</li><li>One G read: likely sequencing error</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Single-reference alignment fails when the sample diverges.</p>
+      <ul class="card-points"><li>Repeats or insertions cause multi-mapping or no mapping</li><li>Graph or long-read references recover calls</li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how alignment places a read, how depth separates a variant from an error, and how the pipeline chains reads to a call. Sentence five names a case, such as a repeat region, where alignment to one reference fails and says what fixes it.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Read three numbers off any variant call at once: the alignment score that placed the reads, the read depth at the base, and the fraction of reads supporting the alternate allele. A confident call needs unique mapping, high depth, and a clear allele fraction near 0.5 for a heterozygous site or near 1.0 for a homozygous one.</p>
+        <p><strong>Representation:</strong> View the aligned reads as a pileup stacked under the reference, with each read's bases lined up by position, before trusting any call.</p>
+        <p><strong>Evidence check:</strong> Confirm mapping quality, coverage depth, allele fraction, strand balance, and whether the site sits in a known repeat or low-complexity region.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in short cycles: align one short read by hand, mark the mismatch, then change one base or the depth and predict whether the call survives.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh pileup, point to the variant base, and justify the call from depth and allele fraction without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are alignment, variant, and pipeline. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>alignment</td><td>Place a read on the reference by maximizing match score, then read its mapping position and quality.</td><td>Mapping quality, score gap to the second-best position, and behavior in repeats.</td></tr>
+<tr><td>variant</td><td>Flag a base where aligned reads disagree with the reference, then classify it as a real mutation or an error from depth and allele fraction.</td><td>Ask what the call becomes if depth drops to one read or the allele fraction falls to 5 percent.</td></tr>
+<tr><td>pipeline</td><td>Chain reads, alignment, and variant calling so each step's output is the next step's input.</td><td>Ask what fails downstream if alignment misplaces a read upstream.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A campus health study sequences 200 students for a flu-susceptibility variant. The pipeline aligns each student's reads to the human reference, calls variants, and counts who carries the risk allele. A student whose variant base sits at 50 percent allele fraction across 40 reads carries one copy; a student at 100 percent across 40 reads carries two.</p>
+    <p data-boundary>A clean variant call does not prove the variant causes a trait. Alignment confirms the base differs from the reference, but linkage, population frequency, and a functional study decide whether that base matters. Treat the call as a located difference, not a verdict on biology.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> You have five reads covering one genome position. Four read C, one reads T, and the reference is C. Use this case to make alignment, variant, and pipeline visible before deciding.</p>
+      <ol>
+        <li>Name what changes and what stays fixed: the reads vary, the reference base C is fixed, and you decide whether T is a real variant.</li>
+        <li>Build the representation: stack the five aligned reads under the reference as a pileup and mark the disagreeing base.</li>
+        <li>Apply the model: one read in five supporting T gives a 20 percent allele fraction at depth five, which is consistent with a sequencing error.</li>
+        <li>Audit the result: raise depth to 50 reads. If 25 now read T, the 50 percent fraction calls a heterozygous variant; if still only one reads T, it stays an error.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is reading any mismatch between a read and the reference as a real variant. A single mismatched read at low depth usually reflects a sequencing error, not your genome.</p>
+    <p><strong>Correction move:</strong> Write the tempting call first, then annotate the depth and allele fraction that would have to hold for the call to survive, and check whether they do.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define alignment from memory and give one example of a read placed on a reference.</li>
+      <li>Explain how read depth changes whether you call a mismatch a variant or an error.</li>
+      <li>Describe a case, such as a repetitive region, where alignment to a single reference would mislead you.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Align a 6-base read to a reference by hand, mark the mismatch, and report its position.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why a variant call needs both high depth and a clear allele fraction, without using the scoring formula.</li>
+      <li><strong>Transfer:</strong> Move the same variant into a repeat region and explain which part of the call still holds and which fails.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Bioinformatics Studio with four parts: the alignment definition, a worked pileup with one variant call, the depth-versus-error correction, and a transfer case in a repeat region. A strong artifact makes alignment and variant calling operational rather than naming them.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Align short reads to a reference by hand and call the variants, then check your calls against read depth.</p>
+    <ol>
+      <li>Write a 20-base reference sequence, then write eight 8-base reads that mostly match it but introduce one consistent mismatch at one position and one lone mismatch at another.</li>
+      <li>Slide each read along the reference and place it where the most bases match, then stack the placed reads as a pileup under the reference.</li>
+      <li>Predict which position is a real variant and which is an error from depth and allele fraction, then check by counting how many reads support each disagreeing base.</li>
+      <li>Sanity-check against a limiting case: drop coverage to one read at the consistent site and confirm the call collapses to an unsupported error.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your pileup calls the high-depth consistent mismatch a variant, calls the lone mismatch an error, and the variant call disappears once you cut its coverage to a single read.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a 3-base insertion to half your reads and watch how gap penalties in the alignment shift the placement and the calls.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+        <tr><td>Alignment shown</td><td>reads are placed against the reference with mismatches and gaps marked.</td></tr>
+        <tr><td>Depth counted</td><td>each candidate variant lists read depth and allele fraction.</td></tr>
+        <tr><td>Call justified</td><td>the artifact separates likely heterozygous calls from likely sequencing errors.</td></tr>
+        <tr><td>Repeat warning</td><td>short-read ambiguity or missing-reference insertion is named where it could change the call.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including depth counted.</p>
+      <p><strong>Weak answer:</strong> "This base differs from the reference, so it is a mutation."</p>
+      <p><strong>Repair:</strong> If the depth row is weak, build a pileup at the position and count reference and alternate reads before calling it.</p>
+    </div>
+  </section>
+</article>

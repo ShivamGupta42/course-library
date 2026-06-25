@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="04-data-modeling">
+  <h1 id="main-heading">Data Modeling and Access Patterns</h1>
+  <p class="lede">A data model is the set of entities, their fields, and the relationships you store so the database can answer the queries your product actually runs. Start from the read and write patterns the product must serve, then shape the entities and indexes so the hot queries touch one place instead of fanning out across the cluster.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A data model holds three things at once: the entities you store, the fields on each entity, and the access patterns that read or write them. You design the entities backward from the queries. List the queries the product must answer, count how often each one runs, then group fields so a single hot query reads one row or one partition.</p>
+    <p data-example>A ride-hailing app needs to answer "show this rider their last 20 trips" at about 4,000 QPS and "settle a driver's weekly payout" once per driver per week. The trip entity carries rider_id, driver_id, fare, and timestamp. Partition trips by rider_id so the trip-history query reads one partition and returns in under 15 ms. The weekly payout reads a different grouping, so you keep a second copy of trip rows keyed by driver_id and week.</p>
+    <p data-metaphor>An access pattern is a delivery route through a warehouse. If every order pulls items from one aisle, a picker fills it in one pass. If you scatter a single order's items across forty aisles, every order becomes a forty-stop walk. Partitioning by the field the query filters on puts each order's items in one aisle.</p>
+    <p data-test>Raise the trip-history read rate from 4,000 QPS to 40,000 QPS and keep the per-query latency budget at 15 ms. Check whether a single partition keyed by rider_id still serves the load, or whether one popular rider's partition becomes a hot shard that one node cannot hold. The model that survives at 4,000 QPS can fail at 40,000 QPS when the key distribution is skewed.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/04-data-modeling.png" alt="Two query paths into a partitioned trip store: a rider-history query reading one partition keyed by rider_id, and a payout query reading a second copy keyed by driver_id and week">
+    <figcaption>Two access patterns over the same trip data: the rider-history read hits one rider_id partition, while the weekly payout reads a second copy keyed by driver_id and week, so each hot query touches one place.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How should trips support history and weekly payout?</p>
+      <ul class="card-points">
+        <li>Last 20 trips read thousands of times/second.</li>
+        <li>Weekly driver payout runs once a week.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Model storage around each hot access pattern.</p>
+      <ul class="card-points">
+        <li>Partition by the field a hot query filters.</li>
+        <li>Different filters require duplicate rows per access pattern.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Entity, access pattern, and partition key choose layout.</p>
+      <ul class="card-points">
+        <li>List filter field, result size, QPS, latency budget.</li>
+        <li>Different keys duplicate rows; hot reads avoid scans.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Single-partition queries trade read fan-out for write fan-out.</p>
+      <ul class="card-points">
+        <li><code>q = (filter, project, rate, latency)</code>; filter equals partition key <code>k_e</code>.</li>
+        <li>Derived copy <code>e'</code> adds write amplification <code>r</code> physical writes.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Two million daily trips still fit after duplication.</p>
+      <ul class="card-points">
+        <li>2e6 x 400 x 90 = 72 GB.</li>
+        <li>Replication factor 3: 216 GB; payout copy: 432 GB.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Skewed keys and new filters break single-partition reads.</p>
+      <ul class="card-points">
+        <li>Celebrity rider: 200,000 trips, 10,000x median partition.</li>
+        <li>Fix with composite key, secondary copy, or analytics store.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a schema lists entities and fields, how an access pattern names a filter field and a rate, and how the partition key sends a hot query to one node. Explain why two queries on different fields make you store the entity twice. Sentence five names a case where the single-partition plan fails, such as a skewed key or a brand-new filter field.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>List every access pattern with its filter field, result size, QPS, and latency budget before you draw a single table.</p>
+        <p><strong>Representation:</strong> Write a query-to-key table: one row per access pattern, columns for filter field, rate, and the partition key that serves it single-shard.</p>
+        <p><strong>Evidence check:</strong> For each hot pattern, confirm its filter field equals a partition key so the query reads one partition, and confirm no single key holds more than a few times the median row count.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: list the access patterns, assign a partition key per pattern, then add a write that the model must absorb and trace how many physical writes it triggers.</p>
+        <p><strong>Show you understand:</strong> You can model a fresh product's entities from its queries and name one access pattern whose key choice forces a second copy of the data.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: entity, access pattern, and normalization. Read them as a chain. List the entities, list the access patterns that read them, then decide where normalization keeps one copy and where denormalization stores a second copy for a second query.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>entity</td><td>Name a row type and its fields, such as trip with rider_id, driver_id, fare, and timestamp.</td><td>Confirm every field on the entity is read or written by at least one access pattern.</td></tr>
+<tr><td>access pattern</td><td>Write each query as a filter field, result size, QPS, and latency budget, then pick the partition key that serves it from one node.</td><td>Check that each hot pattern's filter field equals a partition key so the read stays single-partition.</td></tr>
+<tr><td>normalization</td><td>Keep one authoritative copy of an entity to avoid update anomalies, then denormalize a second copy only where a second access pattern needs a different key.</td><td>For each duplicated entity, confirm the write path updates every copy and you can name which query each copy serves.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A food-delivery app stores an order entity read by three patterns: the customer's "track my order" poll at 8,000 QPS keyed by order_id, the restaurant's "open tickets" view keyed by restaurant_id, and the courier's "my assigned drops" view keyed by courier_id. One normalized order table serves the order_id reads in under 10 ms, but the restaurant and courier views would scan the whole table, so you maintain two denormalized copies keyed by restaurant_id and courier_id. The same order row lives in three places, and one order write fans out to three updates.</p>
+    <p data-boundary>The denormalized copies hold only while the write path updates every copy and the extra write rate stays inside your throughput budget. If orders write at 8,000 per second and each fans out to three copies, the store absorbs 24,000 writes per second; cross that node's write ceiling and the copies fall behind, so the courier view shows a drop that the order table already cancelled. Treating denormalization as free read speed misleads once write amplification saturates the cluster.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A messaging app stores a message entity with sender_id, channel_id, body, and timestamp. Two access patterns matter: "load a channel's last 50 messages" at 12,000 QPS, and "show a user every channel they have unread messages in" at 2,000 QPS. Walk this case to make the entities, access patterns, and key choices concrete before settling the model.</p>
+      <ol>
+        <li>Name the entity and its fields, then write each access pattern as a filter field, result size, and QPS.</li>
+        <li>For the channel-history read, pick channel_id as the partition key so the query reads one partition.</li>
+        <li>For the per-user unread read, note that messages keyed by channel_id cannot answer it cheaply, so add a second entity (an unread-counter row) keyed by user_id.</li>
+        <li>Trace one incoming message: it appends to the channel_id partition and increments an unread counter for every other member, and confirm both reads stay single-partition.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap models the entities from how the data "naturally" relates and assumes the queries will follow. A fully normalized schema looks clean, yet the channel-history query joins messages, users, and channels across three partitions and blows the 10 ms budget at 12,000 QPS.</p>
+    <p><strong>Correction move:</strong> For each hot query, trace how many partitions it touches. If a query reads more than one partition on the hot path, change the model: pick a partition key matching its filter field, or store a denormalized copy that collapses the read to one partition.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define an access pattern from memory and apply it to the channel-history query, naming its filter field, rate, and partition key.</li>
+      <li>Explain why two queries that filter on different fields push you to store the same entity twice.</li>
+      <li>State what happens to the write rate when one order entity is denormalized into three copies and orders arrive at 8,000 per second.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Model the entities for a given product from a list of its queries and show the partition key for every hot access pattern.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why one query forces a second copy of the data and what the extra writes cost.</li>
+      <li><strong>Transfer:</strong> Original case: channel history is keyed by channel_id. Changed surface case: an unread dashboard asks for every channel for one user. Invariant: each hot read should route to one partition. Broken assumption: the existing partition key serves every important filter.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page data model for a product feature you use this week. List the entities and fields, write each access pattern as a filter field, QPS estimate, and latency budget, then assign a partition key to every hot query. Name one query that forces a denormalized copy and estimate the write amplification it adds. A strong artifact lets a reader trace each hot read to a single partition.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Write a short design doc that models the entities for one real product feature from its queries, with a capacity estimate that names the bottleneck.</p>
+    <ol>
+      <li>Pick a feature with at least two distinct reads, such as a social feed that serves "my home timeline" and "a single user's profile posts." List the post entity and its fields.</li>
+      <li>Write each access pattern as a filter field, result size, QPS estimate, and latency budget, then assign the partition key that serves each hot read from one partition.</li>
+      <li>Estimate storage and write load: rows per day, bytes per row, retention, replication factor, and the write amplification from any denormalized copy. Carry the arithmetic so a reader can recompute it.</li>
+      <li>Name the bottleneck the estimate exposes (a hot partition, the write ceiling, or total storage) and the one change that relieves it, such as a composite key or a separate copy.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your QPS and storage estimates are within 2x of a worked value (for example, a 400-byte row times your daily rows times retention times replication factor 3), every hot read in your doc traces to a single partition, and your doc names the bottleneck the numbers expose.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a third access pattern that filters on a field with no existing key, decide whether to add a secondary index, a third denormalized copy, or a separate analytics store, and justify the choice from the read rate and write cost.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Entities and fields</td><td>The core entity has fields needed by the stated product feature and no mystery columns.</td></tr>
+          <tr><td>Access patterns</td><td>Each hot read names its filter field, QPS, result size, latency budget, and partition key.</td></tr>
+          <tr><td>Write cost</td><td>Storage and write amplification include retention, replication, and every denormalized copy.</td></tr>
+          <tr><td>Model bottleneck</td><td>A hot partition, write ceiling, or total storage limit is named with the relieving change.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including access patterns.</p>
+      <p><strong>Weak answer:</strong> "I will normalize the tables and add indexes later."</p>
+      <p><strong>Repair:</strong> If a hot read crosses partitions, redesign the key or add a specific copy before adding more entities.</p>
+    </div>
+  </section>
+</article>

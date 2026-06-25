@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="i2-bayesian-games">
+  <h1>Bayesian Games</h1>
+  <p class="lede">A Bayesian game models players who hold private information. Each player has a type drawn from a known prior, and a strategy maps each type to an action. A Bayesian Nash equilibrium picks strategies so that every type plays a best response given its beliefs about the other players' types.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A player who knows something the others do not has a <code>type</code>. The prior tells everyone how likely each type is. A strategy says what each type does, and equilibrium holds when no type wants to switch given what it expects the others to do.</p>
+    <p data-example>Two students bid for the last single dorm room in a sealed auction. Each knows how much the room is worth to them but not to the other. Your bid maps your private value to a number, and you shade it below your value because winning matters only when the other bidder values the room less than you do.</p>
+    <p data-metaphor>A Bayesian game is a sealed-bid auction run in the dark. You never see the other players' cards, so you play against a weighted average of every hand they could hold, and your best response is one strategy that covers all of your own possible hands at once.</p>
+    <p data-test>Shift the prior so the rival is far more likely to hold a high value. Your equilibrium bid rises, because the average opponent you face is now stronger and shading less protects you from losing a room you want.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i2-bayesian-games.png" alt="A prior over an opponent's types feeding each type's payoff row, with the best-response action that survives every type marked as the Bayesian Nash equilibrium">
+    <figcaption>From a prior over the opponent's types to each type's payoffs, with the strategy that best-responds across all types marked as the Bayesian Nash equilibrium.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How do hidden cleaning costs shape each roommate's choice?</p>
+      <ul class="card-points">
+        <li>Each privately knows cleaning dislike.</li>
+        <li>Each decides before learning the other's tolerance.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Types turn private information into action plans.</p>
+      <ul class="card-points">
+        <li>Private value or private cost becomes type.</li>
+        <li>Prior assigns probabilities to types.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Bayesian games use players, types, priors, actions, payoffs.</p>
+      <ul class="card-points">
+        <li>Prior covers full type profiles.</li>
+        <li>Strategy maps type to action.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Bayesian Nash maximizes each type's expected payoff.</p>
+      <ul class="card-points">
+        <li>Expectation uses priors over others' types.</li>
+        <li><code>s_i(t_i)</code> maximizes <code>E[u_i | t_i]</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Two first-price bidders draw values uniform on <code>[0,1]</code>.</p>
+      <ul class="card-points">
+        <li>Bayesian Nash bid: <code>s(v) = v/2</code>.</li>
+        <li>No type deviates when rival matches.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Equilibrium shifts when prior, bidders, or rule changes.</p>
+      <ul class="card-points">
+        <li>Second-price auction removes shading.</li>
+        <li>Same private information, different best response.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain a Bayesian game using type, prior, and Bayesian Nash equilibrium. Sentence five names a case where the prior is wrong and the equilibrium prediction fails.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>For any Bayesian game, read off four linked pieces at once: the type space, the prior over types, each player's strategy as a function from type to action, and the expected payoff that strategy earns against the others.</p>
+        <p><strong>Representation:</strong> Build a type-by-action payoff table or write the best-response condition <code>s_i(t_i) = argmax E[u_i | t_i]</code> before solving.</p>
+        <p><strong>Evidence check:</strong> Confirm each type best-responds under the prior and that no single type wants to deviate while the others hold their strategies fixed.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Work the sealed first-price auction with uniform values from memory each day: derive <code>s(v) = v/2</code>, verify no type deviates, then perturb one input and predict the new bid.</p>
+        <p><strong>Show you understand:</strong> You derive the equilibrium bid, then switch to a second-price rule and explain why truthful bidding takes over.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts build on each other: type, prior, and Bayesian Nash equilibrium. A type carries a player's private information, the prior weights how likely each type is, and the equilibrium picks strategies that best-respond under that prior.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>type</td><td>Encode each player's private information as a type, such as a private value in the dorm-room auction.</td><td>Confirm the type captures every payoff-relevant fact the player knows and others do not.</td></tr>
+<tr><td>prior</td><td>Assign a probability to each type profile so every player can take expectations over rivals.</td><td>Check that the prior is shared and common knowledge, then ask how the equilibrium moves if it shifts.</td></tr>
+<tr><td>Bayesian Nash equilibrium</td><td>Pick a strategy per type so each type maximizes expected payoff against the others.</td><td>Verify no single type gains by deviating while the rivals hold their strategies fixed.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Your campus housing lottery runs as a sealed auction of preference points. You bid points on the rooms you want without seeing how others rank them. Your bid maps your private ranking to a number, and you reason about the prior over how many classmates also chase the corner double before deciding how aggressively to spend.</p>
+    <p data-boundary>The model assumes everyone shares the same prior over types and treats it as common knowledge. When bidders hold different beliefs about the value distribution, the equilibrium computed from one shared prior misreads behavior, so a Bayesian Nash equilibrium can mispredict bids whenever beliefs themselves diverge.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Two bidders compete for one dorm single in a sealed first-price auction. Each draws a private value uniform on <code>[0,1]</code> and submits a bid. The high bid wins and pays its own bid. Make type, prior, and Bayesian Nash equilibrium visible before solving.</p>
+      <ol>
+        <li>Name the primitives: two players, type equals private value, prior equals uniform on <code>[0,1]</code>, action equals a bid, payoff equals value minus bid if you win and zero otherwise.</li>
+        <li>Write the strategy as a function from value to bid, <code>s(v)</code>, and guess a linear form <code>s(v) = a v</code>.</li>
+        <li>Solve for the best response: against a rival who bids <code>a v</code>, maximizing expected payoff gives <code>a = 1/2</code>, so <code>s(v) = v/2</code>.</li>
+        <li>Audit the answer by checking that no value wants to bid higher or lower given the rival plays <code>v/2</code>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>Learners often pick the action that would be best if they already knew the rival's type. A Bayesian strategy commits to one action per type before the rival's type is revealed, so it must perform well on average across the whole prior.</p>
+    <p><strong>Correction move:</strong> Write the action you would play against a known opponent, then take its expectation over the prior and check whether a different action raises that expected payoff.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a type from memory and name the private information it carries in the dorm-room auction.</li>
+      <li>Explain why a player takes the expectation over rivals' types using the prior when picking a best response.</li>
+      <li>Describe how the equilibrium bid changes when the auction switches from first-price to second-price rules.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Solve the two-bidder first-price auction with uniform values and show that <code>s(v) = v/2</code> admits no profitable deviation.</li>
+      <li><strong>Conceptual:</strong> Explain to a club treasurer why sealed bidders shade below their values and how the prior sets the amount of shading.</li>
+      <li><strong>Transfer:</strong> Add a third bidder, recompute the equilibrium bid, and predict how shading changes as the field grows.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page analysis of a sealed auction you have seen, such as a housing lottery or a club budget bid. Name the type space, state the prior, write each player's strategy as a function of type, and verify the equilibrium with a deviation check.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Compute and test the Bayesian Nash equilibrium of a sealed first-price auction, then measure how shading responds to the number of bidders.</p>
+    <ol>
+      <li>Gather real inputs: run a mock sealed auction among friends for a small prize and record each person's private value and the bid they submitted.</li>
+      <li>Apply the tool: model the auction as a Bayesian game with values uniform on <code>[0,1]</code> and <code>n</code> bidders, and derive the equilibrium bid <code>s(v) = v (n-1)/n</code>.</li>
+      <li>Predict then check: forecast each friend's equilibrium bid from their value, then compare it to the bid they actually submitted.</li>
+      <li>Sanity-check against a limiting case: as <code>n</code> grows large, the multiplier <code>(n-1)/n</code> approaches 1, so bids should converge toward true values.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your formula returns <code>v/2</code> for two bidders, rises toward <code>v</code> as bidders are added, and ranks your friends' predicted bids in the same order as the values they reported.</p>
+    <p class="project-stretch"><strong>Push further:</strong> switch the rule to a second-price auction, show that bidding your true value becomes a best response for every type, and compare seller revenue across the two formats.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Type space</td><td>Each bidder's private value range and common prior are stated.</td></tr>
+          <tr><td>Strategy by type</td><td>The bid rule maps every value to a bid, not one bid for all bidders.</td></tr>
+          <tr><td>Expected payoff check</td><td>A deviation is tested by integrating over rival types under the prior.</td></tr>
+          <tr><td>Bidder-count change</td><td>The shading formula moves toward truthful bidding as n increases.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including Strategy by type.</p>
+      <p><strong>Weak answer:</strong> "My friend values it at 0.8, so everyone should bid 0.4."</p>
+      <p><strong>Repair:</strong> If Expected payoff check is weak, redo one type's deviation test against the full distribution of rival values.</p>
+    </div>
+  </section>
+</article>

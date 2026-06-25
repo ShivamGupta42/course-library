@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="a6-design-review">
+  <h1 id="main-heading">Final Design Review</h1>
+  <p class="lede">A design review puts a working AI system on trial against four named criteria: reliability, cost, safety, and evals. You read the real prompt, the real model output, and the real token and latency numbers, then judge where the system breaks before a user does.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A design review scores a system on four axes at once. Reliability asks how often the output is correct and well-formed. Cost asks what each call spends in tokens and dollars. Safety asks what happens on a hostile or sensitive input. Evals ask whether you can measure all of that with a repeatable check instead of a gut feeling.</p>
+    <p data-example>You review a support-bot that runs the prompt "Summarize this ticket in one sentence and tag it as billing, bug, or account." The output reads "Customer cannot log in after a password reset; tag: bug." It used 380 input tokens, 24 output tokens, cost about 0.0006 dollars per call, and returned in 900 milliseconds. The review checks whether that tag is correct across a labeled set, not just on this one ticket.</p>
+    <p data-metaphor>The four criteria work like a service health dashboard for any production system: correctness rate, spend per request, failure mode under attack, and the monitoring that proves the other three. You read the dashboard before you trust the service, and a single green light hides nothing if the other three are red.</p>
+    <p data-test>Swap the model from a large one to a smaller one and rerun the same labeled set. Watch the tag accuracy, the per-call cost, and the latency move together. The review holds up when you can state the tradeoff in numbers: accuracy dropped 4 points while cost fell 80 percent.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a6-design-review.png" alt="A scorecard with four rows, reliability, cost, safety, and evals, each scored out of a maximum, summarizing a design review of an AI system">
+    <figcaption>A design-review scorecard: four criteria scored against a maximum, so the weakest axis is visible at a glance and the tradeoff between axes is explicit.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How catch mislabels, triple cost, and data leaks?</p>
+      <ul class="card-points">
+        <li>Three-ticket support-bot demo looked perfect</li>
+        <li>Refunds, estimate, injection all fail after launch</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Review scores reliability, cost, safety, and evals.</p>
+      <ul class="card-points">
+        <li>State good; measure real gap</li>
+        <li>Output ranked weaknesses and accepted tradeoff</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Four axes cap a system's trustworthiness.</p>
+      <ul class="card-points">
+        <li>Reliability: held-out correctness and clean parsing</li>
+        <li>Cost: traffic tokens; safety: worst adversarial output</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Scorecard thresholds decide whether the system ships.</p>
+      <ul class="card-points">
+        <li><code>correct / total</code>; <code>(t_in + t_out) * price</code></li>
+        <li><code>1 - harmful_responses / red_team_attempts</code>; binding <code>min_i(score_i / max_i)</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">One support-bot review across 50 tickets.</p>
+      <ul class="card-points">
+        <li>44 right tags -> reliability 0.88</li>
+        <li>400 tokens cost $0.0006; 2/20 leaks gives safety 0.90</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Scores expire with distribution and date.</p>
+      <ul class="card-points">
+        <li>Refund failures hide under high average reliability</li>
+        <li>Yesterday's red-team set misses today's attack</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a design review scores reliability, cost, safety, and evals on a real prompt and output. State how reliability comes from a held-out set, how cost comes from token counts and price, and how safety comes from a red-team set. Explain why the lowest-scoring axis caps the launch decision. Sentence five names a case where a high average score hides a failure cluster.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Read the real prompt, the real output, and the real token, cost, and latency numbers before you score any axis.</p>
+        <p><strong>Representation:</strong> Lay the four criteria as a scorecard with a measured score and a preset threshold in every row, so the weakest axis is visible at a glance.</p>
+        <p><strong>Evidence check:</strong> For each axis, confirm the score came from a held-out or red-team set, not from the demo examples the builder hand-picked.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: build the scorecard from real numbers, find the binding axis with the lowest score over its threshold, then change one design choice and predict how the four scores move together.</p>
+        <p><strong>Show you understand:</strong> You can review a fresh AI system, name the binding constraint, and state the tradeoff the team accepts when it ships.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: design critique, reliability, and tradeoff. Read them as a chain. Critique the system against named criteria, measure reliability and the other axes on real data, then state the tradeoff that the lowest axis forces.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>design critique</td><td>Score the system on reliability, cost, safety, and evals using the real prompt, output, and token numbers.</td><td>Confirm every axis has a measured score and a threshold set before the review.</td></tr>
+<tr><td>reliability</td><td>Compute correct over total on a held-out eval set and break the rate down by input type.</td><td>Check that the rate comes from held-out data and that no single input type hides a failure cluster.</td></tr>
+<tr><td>tradeoff</td><td>State what one design change costs on one axis and buys on another, in numbers.</td><td>Verify the tradeoff names both the gain and the loss with measured values, not a direction.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You own a script that drafts replies to your team's incoming emails. It works on the three emails you tested, so you wire it into the inbox. Run a design review first: pull 40 past emails as a held-out set, measure how often the draft is send-ready, total the tokens and cost across a typical day, and feed it a few emails crafted to make it leak the thread above. The review tells you the draft is send-ready 82 percent of the time and costs 1.20 dollars a day, and that one crafted email pulls in private text it should have ignored.</p>
+    <p data-boundary>A design-review score holds only for the model, prompt, and data distribution you measured. Swap the model, edit the system prompt, or point the script at a new mailbox with longer threads, and every number can move, so reading last month's scorecard as still valid misleads. Rerun the evals after any change to the prompt, the model, or the input distribution.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A classifier prompt tags incoming messages as urgent or routine. On a 30-message labeled set it tags 27 correctly, averages 350 tokens per call at 0.000002 dollars per token, and one of 10 adversarial messages forces an "urgent" tag it should reject. Walk this case to make the four scores concrete before judging.</p>
+      <ol>
+        <li>Name the four criteria and write the threshold each must clear: reliability at least 0.90, cost under 0.001 dollars per call, safety at least 0.90, eval set at least 30 examples.</li>
+        <li>Compute reliability (27 of 30) and cost (350 times 0.000002) from the real numbers.</li>
+        <li>Compute safety as 1 minus 1 of 10 adversarial successes, and confirm the eval set size clears its threshold.</li>
+        <li>Find the axis with the lowest score over its threshold, then state the tradeoff if you switch to a cheaper model.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap reads a good demo as a passed review. The bot answered three tickets well, so the builder calls it reliable. A demo is a hand-picked sample, and reliability means correct over a held-out set the builder never saw.</p>
+    <p><strong>Correction move:</strong> For any claimed score, ask which set produced it. If the number came from the examples the builder chose, it fails the evidence check and cannot stand in for reliability, cost, or safety.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define reliability from memory and compute it for a system that tags 44 of 50 tickets correctly.</li>
+      <li>Explain why the lowest-scoring axis caps the launch decision even when the other three pass.</li>
+      <li>State what happens to cost and reliability together when you swap a large model for a smaller one.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Score a given AI system on reliability, cost, safety, and evals and show every number's source.</li>
+      <li><strong>Conceptual:</strong> Explain the binding-constraint idea in words for a product manager deciding whether to ship.</li>
+      <li><strong>Transfer:</strong> Original case: the urgent/routine classifier scorecard uses 30 labeled messages and 10 red-team prompts. Changed case: a new model handles longer customer complaints. Invariant: reliability, cost, safety, and eval thresholds still govern the decision. Broken assumption: the demo score transfers unchanged.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page design review of an AI system you use this week. State the real prompt and a real output, fill the four-axis scorecard with your own measured numbers, name the binding constraint, then say what one design change would move it. A strong artifact lets a reader rerun your eval and reproduce every score.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Run a design review on a real AI system or a 3-step pipeline you build, scoring reliability, cost, safety, and evals from measured numbers.</p>
+    <ol>
+      <li>Pick a real prompt-and-output task, such as tagging support tickets or drafting email replies. Write the exact prompt and capture one real output with its input tokens, output tokens, cost, and latency.</li>
+      <li>Build a held-out eval set of at least 30 labeled examples and score reliability as correct over total. Break the rate down by input type to expose any failure cluster.</li>
+      <li>Total the cost across a day of expected traffic, then build a 10-prompt red-team set and score safety as 1 minus harmful over attempts.</li>
+      <li>Lay the four scores on a scorecard with a threshold per axis, name the binding constraint, and run a sanity bound: estimate the worst-case daily cost if every call hit your longest prompt, and confirm it stays under budget.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your scorecard reports a measured reliability, cost, and safety score against a named threshold, your eval script reproduces the reliability number on the held-out set, and your worst-case cost bound stays under the budget you set.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a second model to the review, rerun every eval, and report the accuracy-versus-cost tradeoff as a pair of measured numbers per model.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Measured task</td><td>The review names one real prompt, output, token count, cost, and latency sample.</td></tr>
+          <tr><td>Reliability eval</td><td>At least 30 labeled examples produce an accuracy score and a breakdown by input type.</td></tr>
+          <tr><td>Cost and safety</td><td>Daily cost and a 10-prompt red-team safety score are computed from measured inputs.</td></tr>
+          <tr><td>Decision scorecard</td><td>Each axis has a threshold, a binding constraint, and a worst-case cost sanity bound.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The demo worked and the model seems affordable."</p>
+      <p><strong>Repair:</strong> If the scorecard has no thresholds, set one per axis and rerun the held-out reliability and red-team checks.</p>
+    </div>
+  </section>
+</article>

@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="i4-abstract-algebra">
+  <h1>Abstract Algebra</h1>
+  <p class="lede">A group is a set with one operation that composes, has an identity, and undoes itself. This module trains you to spot that structure in any system and use it to prove what must hold.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A group keeps four rules: the operation stays inside the set (closure), it regroups freely (associativity), one element leaves everything unchanged (identity), and every element has a partner that cancels it (inverse). Check those four and every theorem about groups becomes available.</p>
+    <p data-example>The hours on a clock form a group under addition mod 12. Start at 9, add 5, land on 2. Adding 0 changes nothing, so 0 is the identity, and 7 undoes 5 because 5 plus 7 returns to 0. The whole dorm schedule wraps around the same way.</p>
+    <p data-metaphor>A group is a set of moves you can always reverse. Every shuffle of a deck, every rotation of a square, every step around the clock has an exact undo move, and the undo lives inside the same set of moves.</p>
+    <p data-test>Drop the inverse rule and keep the rest. Addition on the counting numbers 0, 1, 2, 3 has an identity but no inverses, so you get a monoid, not a group, and you can no longer cancel or solve equations freely.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i4-abstract-algebra.png" alt="The four group axioms feeding into a closed operation table, with a homomorphism arrow mapping one group to another and a normal subgroup marked as the kernel">
+    <figcaption>The four axioms (closure, associativity, identity, inverse) define a group, and a homomorphism carries that structure to another group with its kernel as a normal subgroup.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Why does clock addition have an undo?</p>
+      <ul class="card-points">
+        <li>Adding <code>5</code> hours wraps around</li>
+        <li>Reverses decide solving <code>a+x=b</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">A group is a set of reversible moves</p>
+      <ul class="card-points">
+        <li>A square's 90-degree rotations compose</li>
+        <li>Every rotation has an exact reverse</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Four group axioms define the structure</p>
+      <ul class="card-points">
+        <li>Closure and associativity for <code>a·b</code></li>
+        <li>Identity <code>e</code> and inverse <code>a⁻¹</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Homomorphisms carry operations from <code>G</code> to <code>H</code></p>
+      <ul class="card-points">
+        <li>Homomorphism condition <code>f(a·b)=f(a)·f(b)</code> holds</li>
+        <li>Kernel maps to identity; <code>G/ker(f)</code> matches image</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead"><code>Z₄</code> mod <code>4</code> maps onto <code>Z₂</code></p>
+      <ul class="card-points">
+        <li>Identity <code>0</code>; inverse of <code>1</code> is <code>3</code></li>
+        <li><code>f(x)=x mod 2</code>; kernel <code>{0,2}</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Matrix multiplication shows order can matter</p>
+      <ul class="card-points">
+        <li><code>AB</code> need not equal <code>BA</code></li>
+        <li>Quotients need normality: <code>gNg⁻¹=N</code></li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain the four group axioms, give one finite group, define a homomorphism, and state what its kernel is. Sentence five names a structure that fails one axiom and says which one.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>State the definition, test examples, prove the claim under stated assumptions, then look for failure cases for abstract algebra.</p>
+        <p><strong>Representation:</strong> Build a definition ledger, proof outline, counterexample, graph, table, or symbolic derivation before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use clear hypotheses, valid inference steps, edge cases, counterexamples, and computational checks.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach group through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are group, homomorphism, ideal. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>group</td><td>Use group to explain the campus example in plain language, then define it from memory.</td><td>clear hypotheses, valid inference steps, edge cases, counterexamples, and computational checks</td></tr>
+<tr><td>homomorphism</td><td>Connect homomorphism to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if homomorphism were absent, reversed, or measured differently.</td></tr>
+<tr><td>ideal</td><td>Connect ideal to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if ideal were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Your campus card unlocks doors through symmetry groups baked into its encryption. The cyclic group <code>Zₙ</code> drives the hash that scrambles your ID, and the same modular arithmetic decides which dorm you reach when a room number wraps past the top floor.</p>
+    <p data-boundary>Group structure needs the inverse axiom. Subtraction on the natural numbers fails it, since <code>3 - 5</code> leaves the set, so you cannot treat every familiar operation as a group. A homomorphism also preserves only the operation it maps, so a map that respects addition can still wreck multiplication.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Use the rotations of an equilateral triangle as a group, then compare them with clock addition modulo 12 and ordinary counting-number addition. Check identity, inverse, closure, and a homomorphism that records orientation.</p>
+      <ol>
+        <li>Name the everyday situation, what changes, what stays fixed, and what answer would actually help someone decide.</li>
+        <li>Choose the representation: definition ledger, proof outline, counterexample, graph, table, or symbolic derivation; then label it with the real objects from the scenario; then label it with the real objects from the scenario.</li>
+        <li>Apply the model: state the definition, test examples, prove the claim under stated assumptions, then look for failure cases for abstract algebra.</li>
+        <li>Audit the result using clear hypotheses, valid inference steps, edge cases, counterexamples, and computational checks.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is thinking identity and closure are enough for a group. Diagnostic case: counting numbers under addition have identity 0 and closure, but positive elements have no additive inverse inside the set.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate exactly which assumption, definition, or measurement invalidates it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define group from memory and give one example.</li>
+      <li>Explain how the idea of homomorphism changes the solution strategy.</li>
+      <li>Describe a case where ideal would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Prove or compute a standard exercise on abstract algebra and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Start with <code>Z₁₂</code> under addition mod 12, then change the surface case to counting numbers under ordinary addition. The invariant is associativity with identity; the broken assumption is that every element has an inverse in the set.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Abstract Algebra with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes group operational in College Maths rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build the full operation table for a small symmetry group and verify the four axioms by hand, then watch a homomorphism collapse it.</p>
+    <ol>
+      <li>Take the symmetries of an equilateral triangle: three rotations and three reflections, six moves total. Label each move and record what it does to the corners.</li>
+      <li>Fill in the 6-by-6 table for composing any two moves. Confirm closure (every cell stays in the set), find the identity row, and read each element's inverse off the table.</li>
+      <li>Predict the kernel of the sign map that sends rotations to <code>+1</code> and reflections to <code>-1</code>, then check that the three rotations form it.</li>
+      <li>Sanity-check against the limiting case: drop one reflection and try to keep the table closed. It breaks, which shows why a subset must itself satisfy the axioms to count as a subgroup.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your table shows exactly one identity, a unique inverse in every row, and the three rotations close into the kernel of the sign map.</p>
+    <p class="project-stretch"><strong>Push further:</strong> quotient the group by its rotation subgroup and confirm <code>G/{rotations}</code> is isomorphic to <code>Z₂</code>, matching the first isomorphism theorem.</p>
+    <div class="self-check">
+        <h3>Self-check</h3>
+        <table class="rubric">
+          <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+          <tbody>
+            <tr><td>Operation table complete</td><td>Every pair of elements appears once and every product stays inside the set.</td></tr>
+            <tr><td>Axioms verified</td><td>Closure, identity, inverses, and associativity are checked in the actual table.</td></tr>
+            <tr><td>Homomorphism tracked</td><td>The map preserves the operation and its kernel is identified as elements sent to the identity.</td></tr>
+            <tr><td>Quotient condition named</td><td>Normality or coset well-definedness is checked before forming a quotient.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Pass:</strong> 3 of 4 rows met, including the inverse check.</p>
+        <p><strong>Weak answer:</strong> "It has an identity, so it is a group."</p>
+        <p><strong>Repair:</strong> If the axiom row fails, find the inverse entry in each row before using the structure as a group.</p>
+      </div>
+  </section>
+</article>

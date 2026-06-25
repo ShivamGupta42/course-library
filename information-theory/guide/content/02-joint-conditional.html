@@ -1,0 +1,251 @@
+<header class="module-header">
+  <p class="module-eyebrow">Module 2</p>
+  <h1 id="main-heading">Joint and Conditional Information</h1>
+  <p class="module-lede">
+    When two variables interact, the chain rule splits their shared uncertainty
+    into a first reveal plus the surprise that remains. This module builds joint
+    entropy, conditional entropy, and that rule.
+  </p>
+</header>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A pair <code>(X, Y)</code> holds some total uncertainty. The chain rule cuts that total into two pieces: the cost of learning <code>X</code> first, then the surprise still left in <code>Y</code> once you know <code>X</code>. The diagram draws those pieces as areas that stack to <code>H(X,Y)</code>.</p>
+    <p data-example>Pair each student's dorm <code>X</code> with their meal plan <code>Y</code> on two linked sign-up sheets. Read the dorm sheet and much of the meal-plan uncertainty collapses, because dorms tie to nearby dining halls. The surprise that survives reading the first sheet is exactly <code>H(Y|X)</code>.</p>
+    <p data-metaphor>Conditional entropy works like a quiz taken after a hint. <code>H(Y)</code> is the difficulty with no hint; <code>H(Y|X)</code> is the difficulty left once hint <code>X</code> is read. A hint that gives away the answer drives the leftover to zero, and a useless hint leaves it untouched.</p>
+    <p data-test>Roll two dice but report only their sum. The pair holds a large <code>H(first die, second die)</code> while <code>H(sum)</code> is small, so most of the joint uncertainty hides in <code>H(dice | sum)</code>. Now make <code>Y</code> a perfect copy of <code>X</code>, then independent of <code>X</code>, and predict whether <code>H(X,Y)</code> drifts toward <code>H(X)</code> or toward <code>H(X)+H(Y)</code>.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/02-joint-conditional.png" alt="A box of total uncertainty H(X,Y) split into an H(X) slice plus a leftover H(Y given X) slice, with the wider H(X)+H(Y) sum drawn alongside for comparison">
+    <figcaption>The chain rule as area accounting: <code>H(X,Y)</code> splits into <code>H(X)</code> plus the leftover slice <code>H(Y|X)</code>, with the larger <code>H(X)+H(Y)</code> shown for comparison.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Joint entropy</h2>
+  <p>
+    <span class="term" data-term="joint entropy">Joint entropy</span> measures
+    uncertainty in a pair:
+  </p>
+  <pre><code>H(X,Y) = - sum_x sum_y p(x,y) log2 p(x,y)</code></pre>
+  <p>
+    If <code>X</code> and <code>Y</code> are independent, then
+    <code>H(X,Y) = H(X) + H(Y)</code>. If they are redundant copies, the joint
+    entropy is not doubled.
+  </p>
+</section>
+
+<section>
+  <h2>Conditional entropy</h2>
+  <p>
+    <span class="term" data-term="conditional entropy">Conditional entropy</span>
+    is uncertainty left after an observation:
+  </p>
+  <pre><code>H(X|Y) = sum_y p(y) H(X | Y = y)</code></pre>
+  <p>
+    If <code>Y</code> determines <code>X</code>, then <code>H(X|Y)=0</code>. If
+    <code>Y</code> tells you nothing about <code>X</code>, then
+    <code>H(X|Y)=H(X)</code>.
+  </p>
+  <div class="callout callout-note">
+    <p class="callout-title">A useful habit</p>
+    <p>
+      When a formula contains a condition, read it as "after I learn..." This
+      keeps the expression tied to a prediction task.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2>The chain rule</h2>
+  <p>
+    The <span class="term" data-term="chain rule">chain rule</span> says you can
+    reveal variables one at a time:
+  </p>
+  <pre><code>H(X,Y) = H(X) + H(Y|X)
+H(X,Y,Z) = H(X) + H(Y|X) + H(Z|X,Y)</code></pre>
+  <p>
+    The rule carries meaning beyond the algebra. The cost of describing a full
+    state equals the cost of the first part plus the cost of whatever remains
+    uncertain after it.
+  </p>
+</section>
+
+<section>
+  <h2>Worked cases</h2>
+  <table>
+    <thead><tr><th>Case</th><th>Result</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr><td>Two independent fair bits</td><td><code>H(X,Y)=2</code></td><td>Each bit contributes one bit.</td></tr>
+      <tr><td><code>Y=X</code> for a fair bit</td><td><code>H(X,Y)=1</code></td><td>The pair contains one real choice.</td></tr>
+      <tr><td><code>Y</code> is a noisy copy</td><td>Between 1 and 2 bits</td><td>The copy helps but also adds noise.</td></tr>
+    </tbody>
+  </table>
+  <div class="quiz" data-quiz-id="m2-chain">
+    <p class="quiz-q">If <code>Y</code> is a perfect copy of fair bit <code>X</code>, what is <code>H(Y|X)</code>?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">0 bits</li>
+      <li data-correct="false">1 bit</li>
+      <li data-correct="false">2 bits</li>
+    </ul>
+    <div class="quiz-explain">After you know <code>X</code>, no uncertainty remains about its copy <code>Y</code>.</div>
+  </div>
+</section>
+
+
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Registrar records pair each student's major <code>X</code> with their assigned advisor <code>Y</code>. Advisors belong to departments, so learning the major cuts advisor uncertainty hard, and <code>H(advisor | major)</code> sits far below <code>H(advisor)</code>. The chain rule then predicts how large the joint major-advisor table has to be.</p>
+    <p data-boundary>The metaphor of a hint that always helps breaks when <code>X</code> and <code>Y</code> are independent. Then <code>H(X|Y)=H(X)</code> and reading <code>Y</code> teaches nothing about <code>X</code>. The drop in entropy is also only an average: a single observed value <code>Y=y</code> can leave you more uncertain about <code>X</code> than you started.</p>
+  </section>
+
+<section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How many bits describe dorm and meal plan together?</p>
+      <ul class="card-points"><li>Naive <code>H(dorm)+H(meal plan)</code> double-counts redundancy</li><li>Dorm may already reveal the meal plan</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Reveal dorm first, then leftover meal-plan surprise</p>
+      <ul class="card-points"><li>Pay <code>H(X)</code> for the dorm</li><li>Then pay <code>H(Y|X)</code>, not naive <code>H(Y)</code></li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Joint distribution <code>p(x,y)</code> sets the pair's uncertainty</p>
+      <ul class="card-points"><li>Total uncertainty is <code>H(X,Y) = -Σ p(x,y) log2 p(x,y)</code></li><li>Average leftover <code>Y</code> surprise over <code>p(x)</code></li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">The chain rule stages the two-variable reveal</p>
+      <ul class="card-points"><li>Compute leftover cost with <code>H(Y|X) = H(X,Y) - H(X)</code></li><li>Upper bound <code>H(X)+H(Y)</code> only under independence</li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Fair bit copied into <code>Y=X</code> costs one joint bit</p>
+      <ul class="card-points"><li>Copy case has <code>H(X,Y)=1</code>, <code>H(X)=1</code>, <code>H(Y|X)=0</code></li><li>Naive sum overshoots by one bit</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Conditioning helps on average, not every outcome</p>
+      <ul class="card-points"><li><code>H(X|Y)</code> never exceeds <code>H(X)</code> on average</li><li>Some <code>H(X | Y=y)</code> can exceed <code>H(X)</code></li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why H(X,Y)=H(X)+H(Y|X), what H(Y|X) means as the description cost of Y once X is known, and why H(X,Y) equals H(X)+H(Y) only under independence. Sentence five must state that conditioning lowers entropy on average but can raise it for a particular observed value of Y.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+  <h2>How to reason about this</h2>
+  <div class="callout callout-note">
+    <p class="callout-title">Expert Check</p>
+    <p>
+      Before trusting any answer, sanity-check it against three anchors: H(X,Y) must lie between max(H(X),H(Y)) and H(X)+H(Y); H(Y|X) must equal H(X,Y) - H(X); and H(Y|X) can never exceed H(Y). If a computed value violates one of these, the joint table is wrong.
+    </p>
+  </div>
+  <div class="callout callout-tip">
+    <p class="callout-title">Study Move</p>
+    <p>
+      Build one 2x2 joint distribution p(x,y) on paper and compute H(X), H(Y), H(X,Y), H(Y|X), and H(X|Y) by hand, then verify both chain-rule expansions H(X)+H(Y|X) and H(Y)+H(X|Y) land on the same H(X,Y). Re-derive it from memory a day later.
+    </p>
+  </div>
+  <h3>Check your understanding</h3>
+  <ul>
+    <li>What joint table <code>p(x,y)</code> did you build, and which rows make <code>Y</code> predictable from <code>X</code>?</li>
+    <li>How do <code>H(X,Y)</code> and <code>H(X)+H(Y|X)</code> match on that same table?</li>
+    <li>What changes when <code>Y</code> switches from copying <code>X</code> to being independent of <code>X</code>?</li>
+  </ul>
+  <h3>Show you understand</h3>
+  <p>
+    Compute the chain rule for two fair-bit cases: <code>Y=X</code> and <code>Y</code> independent of <code>X</code>.
+    Report <code>H(X,Y)</code>, <code>H(Y|X)</code>, the log base, and which assumption makes the conditional term collapse to zero.
+  </p>
+</section>
+
+<section class="build-project" data-build-project>
+  <h2>Build it yourself</h2>
+  <p class="project-goal">Build a chain-rule checker on a real paired dataset and confirm <code>H(X,Y) = H(X) + H(Y|X)</code> on your own numbers.</p>
+  <ol>
+    <li>Collect about 50 rows of a linked pair you can observe, for example each contact's area code <code>X</code> and their carrier <code>Y</code>, or each playlist track's artist <code>X</code> and its genre <code>Y</code>. Tally the joint counts into a small <code>X</code>-by-<code>Y</code> table.</li>
+    <li>Turn the table into <code>p(x,y)</code>, then compute <code>H(X)</code>, <code>H(Y|X) = -Σ p(x,y) log2 p(y|x)</code>, and <code>H(X,Y) = -Σ p(x,y) log2 p(x,y)</code> with a short script.</li>
+    <li>Predict before you run it: artists tie to genres, so <code>H(Y|X)</code> should fall well below <code>H(Y)</code>. Run the script and read whether learning <code>X</code> cut the surprise left in <code>Y</code> as far as you guessed.</li>
+    <li>Sanity-check against the anchor <code>H(X) + H(Y|X)</code>: it must equal your directly computed <code>H(X,Y)</code> to the last decimal, and the joint must land between <code>max(H(X), H(Y))</code> and <code>H(X) + H(Y)</code>.</li>
+  </ol>
+  <p class="project-check"><strong>You have it when</strong> <code>H(X) + H(Y|X)</code> and your direct <code>H(X,Y)</code> agree to within rounding, and a column where <code>Y</code> copies <code>X</code> drives <code>H(Y|X)</code> to 0 while an independent column pushes it back up to <code>H(Y)</code>.</p>
+  <p class="project-stretch"><strong>Push further:</strong> compute <code>H(X) + H(Y) - H(X,Y)</code> to read off the mutual information your pair shares, then rank several column pairs by how much one predicts the other.</p>
+  <div class="self-check">
+    <h3>Self-check</h3>
+    <table class="rubric">
+      <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+      <tbody>
+        <tr><td>Joint table</td><td>Every observed pair is counted once and probabilities sum to 1.</td></tr>
+        <tr><td>Chain rule</td><td><code>H(X)+H(Y|X)</code> matches direct <code>H(X,Y)</code> within rounding.</td></tr>
+        <tr><td>Conditional reading</td><td>Copy columns drive <code>H(Y|X)</code> to 0 and independent columns restore <code>H(Y)</code>.</td></tr>
+        <tr><td>Bounds</td><td>The joint entropy sits between <code>max(H(X),H(Y))</code> and <code>H(X)+H(Y)</code>.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+    <p><strong>Weak answer:</strong> "The joint entropy is the two separate entropies added."</p>
+    <p><strong>Repair:</strong> If the chain rule row fails, rebuild <code>p(y|x)</code> from the joint table and recompute each conditional subtotal.</p>
+  </div>
+</section>
+
+<section class="module-check-pack">
+  <h2>Module check</h2>
+  <p>Each question targets the reasoning behind joint entropy, conditional entropy, and the chain rule rather than recall of the symbols.</p>
+  <div class="quiz" data-quiz-id="02-joint-conditional-q1">
+    <p class="quiz-q">For two fair bits where <code>Y</code> is an exact copy of <code>X</code>, why is <code>H(X,Y)=1</code> rather than <code>2</code>?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Because entropy of a copy is always defined to be half the original.</li>
+      <li data-correct="true">Because once <code>X</code> is revealed nothing is left to learn, so <code>H(Y|X)=0</code> and the chain rule gives <code>H(X)+H(Y|X)=1+0</code>.</li>
+      <li data-correct="false">Because copying a bit destroys one bit of information from the source.</li>
+    </ul>
+    <div class="quiz-explain">The pair has only one genuine free choice, and the chain rule charges nothing for the fully determined second variable.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="02-joint-conditional-q2">
+    <p class="quiz-q">Under what condition does the equality <code>H(X,Y)=H(X)+H(Y)</code> hold exactly?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Whenever <code>X</code> and <code>Y</code> take the same number of values.</li>
+      <li data-correct="true">When <code>X</code> and <code>Y</code> are independent, so that <code>H(Y|X)=H(Y)</code>.</li>
+      <li data-correct="false">For every joint distribution, since entropy is always additive.</li>
+    </ul>
+    <div class="quiz-explain">Independence makes conditioning on <code>X</code> change nothing about <code>Y</code>, collapsing the chain rule into a plain sum.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="02-joint-conditional-q3">
+    <p class="quiz-q">Operationally, what does <code>H(X|Y)</code> count?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">The average extra bits still needed to pin down <code>X</code> after <code>Y</code> has already been observed.</li>
+      <li data-correct="false">The total bits needed to describe both <code>X</code> and <code>Y</code> from scratch.</li>
+      <li data-correct="false">The number of bits by which observing <code>Y</code> increases the uncertainty in <code>X</code>.</li>
+    </ul>
+    <div class="quiz-explain">Conditional entropy is the residual description cost of <code>X</code> once <code>Y</code> is known, averaged over the values of <code>Y</code>.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="02-joint-conditional-q4">
+    <p class="quiz-q">The averaged law <code>H(X|Y) &le; H(X)</code> always holds, yet which related statement is true?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">For every individual value <code>y</code>, the term <code>H(X|Y=y)</code> must also be at most <code>H(X)</code>.</li>
+      <li data-correct="true">A specific outcome <code>Y=y</code> can make <code>H(X|Y=y)</code> exceed <code>H(X)</code>; only the weighted average is guaranteed to drop.</li>
+      <li data-correct="false">Observing <code>Y</code> can never change <code>H(X|Y=y)</code> for any value of <code>y</code>.</li>
+    </ul>
+    <div class="quiz-explain">Conditioning reduces uncertainty on average, but a particular observation can leave you more uncertain than before.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="02-joint-conditional-q5">
+    <p class="quiz-q">Two dice are rolled but only their sum is reported. Compared with a single die, how does <code>H(both dice | sum)</code> behave?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">It is zero, because the sum determines the individual dice exactly.</li>
+      <li data-correct="true">It is positive, because most sums are consistent with several dice pairs, so uncertainty about the pair survives knowing the sum.</li>
+      <li data-correct="false">It equals <code>H(sum)</code>, since conditioning replaces one entropy with the other.</li>
+    </ul>
+    <div class="quiz-explain">A sum like 7 has many realizing pairs, so the leftover conditional entropy of the dice given the sum stays above zero.</div>
+  </div>
+</section>

@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="i8-lab-analysis">
+  <h1>Laboratory Data Analysis</h1>
+  <p class="lede">This module teaches you to fit a model to measured data, propagate uncertainty into your result, and decide whether the residuals support the model you chose.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A measurement is a value plus an uncertainty. When you fit a line through data points, the slope and intercept inherit uncertainty from the scatter, and the leftover gaps between points and the fit line, the residuals, tell you whether the model belongs there.</p>
+    <p data-example>You time a cart rolling down a ramp at five distances and plot distance against time squared. The points cluster near a straight line whose slope gives half the acceleration. Each timing wobbles by about 0.05 s, so the slope carries an uncertainty, and your reported acceleration becomes <code>a = 1.9 &plusmn; 0.1 m/s&sup2;</code> rather than a bare number.</p>
+    <p data-metaphor>A best-fit line balances on the data the way a beam balances on a pivot: it settles where the squared pulls from points above and below cancel. Move one point far off and the line tilts toward it, the same way a heavy mass swings a balance arm.</p>
+    <p data-test>Add error bars twice as large to every point. The fit line stays in nearly the same place, but the uncertainty on the slope roughly doubles, so the model still holds while your confidence in the number shrinks.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i8-lab-analysis.png" alt="Scattered data points with a best-fit line through them, error bars on each point, and the vertical residual gaps between points and the line highlighted">
+    <figcaption>Data points with measurement error bars, a best-fit line whose slope and intercept carry uncertainty, and the residual gaps that test whether the line is the right model.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Cart position data: find acceleration with uncertainty.</p>
+      <ul class="card-points">
+        <li>No single point gives answer.</li>
+        <li>Readings carry error; points miss perfect line.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Best line minimizes disagreement across all noisy points.</p>
+      <ul class="card-points">
+        <li>Each point is blurred true value.</li>
+        <li>Point spread pins line certainty.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Measured pairs, uncertainties, and residuals define least squares.</p>
+      <ul class="card-points">
+        <li>Line residual for each point: <code>r_i = y_i - (m x_i + b)</code>.</li>
+        <li>Weight squares by <code>1/&sigma;_i&sup2;</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Least squares minimizes weighted <code>&chi;&sup2;</code> over line parameters.</p>
+      <ul class="card-points">
+        <li>Weighted fit metric: <code>&chi;&sup2;=&Sigma;(y_i-mx_i-b)&sup2;/&sigma;_i&sup2;</code>.</li>
+        <li>Curvature gives <code>&sigma;_m</code>, <code>&sigma;_b</code>; propagate <code>&sigma;_f&sup2; = &Sigma; (&part;f/&part;x_i)&sup2; &sigma;_i&sup2;</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Fit measured points <code>(1, 2.1), (2, 3.9), (3, 6.1)</code> with equal errors.</p>
+      <ul class="card-points">
+        <li>Slope is <code>2.0</code>; intercept near <code>0</code>.</li>
+        <li>Residuals <code>+0.1, -0.1, +0.1</code> stay inside noise.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Wrong model, dependent errors, or outliers mislead least squares.</p>
+      <ul class="card-points">
+        <li>Curved residuals or one-sided residuals warn.</li>
+        <li>Small <code>&chi;&sup2;</code> may mean overstated error bars.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a residual measures fit quality, why least squares weights points by <code>1/&sigma;&sup2;</code>, how the fit slope inherits uncertainty, and what error propagation does. Sentence five names a residual pattern that signals the wrong model.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Read three things off any fit at once: the slope or intercept you wanted, its uncertainty from the spread of the data, and the residual pattern that says whether the model fits.</p>
+        <p><strong>Representation:</strong> Plot the data with error bars and the fit line, then plot the residuals on their own axis to expose curvature or trend.</p>
+        <p><strong>Evidence check:</strong> Confirm units on slope and intercept, check that <code>&chi;&sup2;</code> per degree of freedom sits near 1, and test a limiting point you can predict by hand.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Fit one small dataset by hand each day, compute the slope, its uncertainty, and the residuals from memory, then change one error bar and predict which number moves.</p>
+        <p><strong>Show you understand:</strong> You can fit a fresh dataset, report the result with its uncertainty, and name what the residuals tell you without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are uncertainty, linearization, and residuals. Learn them as a connected system: definition, representation, calculation, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>uncertainty</td><td>Attach a <code>&plusmn;</code> to every measured value and propagate it through your formula with <code>&sigma;_f&sup2; = &Sigma; (&part;f/&part;x_i)&sup2; &sigma;_i&sup2;</code> so the final answer carries an honest error.</td><td>Confirm the units of the uncertainty match the quantity and that it grows when an input gets noisier.</td></tr>
+<tr><td>linearization</td><td>Transform a curved relation into a straight line, for example plot distance against time squared, so a slope reads off a physical constant.</td><td>Check that the chosen axes make the model linear and that the slope carries the right units.</td></tr>
+<tr><td>residuals</td><td>Subtract the fit from each data point and inspect the leftover gaps for trend, curvature, or a dominant outlier.</td><td>Random scatter near zero supports the model; structure in the residuals means the model is wrong.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>In a physics lab you measure a spring's stretch under five known masses and plot force against extension. The least-squares slope gives the spring constant <code>k</code>, the scatter of your points gives <code>&sigma;_k</code>, and you report <code>k = 24 &plusmn; 1 N/m</code>. A grader trusts the result because the uncertainty and the residual plot back it up, not the single number.</p>
+    <p data-boundary>A straight-line fit only reports a meaningful slope when the underlying relation is linear over your range. Stretch the spring past its elastic limit and the points curve, yet least squares still hands you a confident slope. The residuals, bending all one way, are what reveal the fit no longer describes the data.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> You drop a ball and time its fall from four heights, then linearize by plotting height against time squared. Use this case to make uncertainty, linearization, and residuals visible before solving.</p>
+      <ol>
+        <li>List the measured pairs <code>(t&sup2;, h)</code> and assign each a timing uncertainty, then state that the slope you want equals <code>g/2</code>.</li>
+        <li>Plot height against time squared with error bars, draw the least-squares line, and read its slope and intercept off the graph.</li>
+        <li>Compute the slope, double it to get <code>g</code>, and propagate the timing uncertainty into a <code>&sigma;_g</code> so the answer reads <code>g = 9.7 &plusmn; 0.3 m/s&sup2;</code>.</li>
+        <li>Audit the result: check that <code>g</code> lands near <code>9.8 m/s&sup2;</code>, that the units work, and that the residuals scatter randomly rather than curving.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is reporting a fit slope as an exact number while ignoring its uncertainty and the residuals that judge the fit.</p>
+    <p><strong>Correction move:</strong> Write the bare slope first, then force yourself to attach <code>&sigma;_m</code> from the data spread and inspect the residual plot before you trust the value.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a residual and explain what a curved residual pattern reveals about your model.</li>
+      <li>Explain how linearizing a curved relation lets a slope read off a physical constant.</li>
+      <li>Describe a case where a small <code>&chi;&sup2;</code> per degree of freedom misleads you about fit quality.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Fit a line to five given data points, report the slope with its uncertainty, and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why noisy points should pull the fit less than precise ones.</li>
+      <li><strong>Transfer:</strong> Take a dataset where the residuals curve and explain which conclusion from a straight-line fit still holds and which fails.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Laboratory Data Analysis with four parts: the least-squares definition, a small fit you worked, a residual plot that exposes a bad model, and an error-propagation example. A strong artifact makes uncertainty operational in College Physics rather than naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Measure a physical constant from your own data, report it with an honest uncertainty, and use the residuals to judge whether your model fit.</p>
+    <ol>
+      <li>Gather real inputs: roll a ball or cart down a ramp and time it past several marked distances, recording each distance and time with a realistic timing error.</li>
+      <li>Apply the tool: linearize by plotting distance against time squared, fit a least-squares line, and read the slope as half the acceleration.</li>
+      <li>Predict then check: propagate your timing uncertainty into <code>&sigma;_a</code>, state <code>a = value &plusmn; &sigma;_a</code>, and compare it against the acceleration you expect from the ramp angle.</li>
+      <li>Sanity-check against a limiting case: flatten the ramp toward horizontal and confirm the fitted acceleration trends toward zero as the slope component of gravity vanishes.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your reported acceleration agrees with the geometric prediction inside the combined uncertainty and the residuals scatter randomly around zero with no visible curve.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a deliberate outlier, refit, and show how it tilts the slope, then switch to an error-weighted fit and watch the noisy point lose its grip.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Data with uncertainty</td><td>Each distance and time includes a realistic measurement uncertainty.</td></tr>
+          <tr><td>Linear fit</td><td>Distance is plotted against time squared and the slope is converted to acceleration.</td></tr>
+          <tr><td>Residuals</td><td>Residuals scatter around zero without a visible curve.</td></tr>
+          <tr><td>Uncertainty report</td><td>The final acceleration is reported as value +/- uncertainty and compared with the ramp prediction.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The line was close, so the data fit."</p>
+      <p><strong>Repair:</strong> If residuals curve, try the correct model form before reporting the slope.</p>
+    </div>
+  </section>
+</article>

@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="08-thermo">
+  <h1>Thermal Physics and Fluids</h1>
+  <p class="lede">This module links the random motion of molecules to the quantities you can measure on a gauge: pressure, temperature, and the energy that flows between bodies. You learn to read a thermal or fluid situation as a usable expert habit, not a vocabulary list.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Temperature measures the average kinetic energy of molecules. Heat <code>Q</code> is energy that flows because two bodies sit at different temperatures, and it flows until they match. Pressure is the same molecular bombardment counted as force per unit area, <code>P = F/A</code>.</p>
+    <p data-example>A can of soda from the dorm fridge sits at 4 C and warms to room temperature 22 C over an afternoon. Heat flows into it because the room holds molecules with more average kinetic energy than the soda's. The flow stops when both reach 22 C, and the amount of energy absorbed follows <code>Q = mcΔT</code> with water's specific heat near <code>4186 J/(kg·K)</code>.</p>
+    <p data-metaphor>Temperature acts like the water level in two connected tanks. Heat flows from the higher level to the lower one until the levels equalize, and the level, not the total water, sets the direction of flow.</p>
+    <p data-test>Insulate the can in a foam sleeve and predict the change. Heat still flows from room to soda, so the final temperature stays 22 C, but the sleeve lowers the rate, so the can takes longer to warm.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/08-thermo.png" alt="Two bodies at different temperatures connected by a heat flow arrow pointing from hot to cold, reaching a common equilibrium temperature">
+    <figcaption>Heat <code>Q</code> flows from the hotter body to the colder one until both reach a shared equilibrium temperature; the temperature difference, not the stored energy, drives the flow.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Bike pump heats; spray can cools: what sets gas state?</p>
+      <ul class="card-points">
+        <li>Same gas, different pressure and energy.</li>
+        <li>Changes link temperature, pressure, and volume.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Gas molecules bounce; averages become temperature and pressure.</p>
+      <ul class="card-points">
+        <li>Average kinetic energy reads as temperature.</li>
+        <li>Wall-collision rate reads as pressure.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Molecular speeds and wall collisions produce pressure.</p>
+      <ul class="card-points">
+        <li><code>P = (1/3)(N/V)m⟨v²⟩</code> from momentum per area.</li>
+        <li>Average kinetic energy: <code>(1/2)m⟨v²⟩</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead"><code>PV = nRT</code> and <code>ΔU = Q - W</code> track gas changes.</p>
+      <ul class="card-points">
+        <li><code>R = 8.314 J/(mol·K)</code> links the state variables.</li>
+        <li>Heat added minus work gives internal-energy change.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Heat <code>0.5 kg</code> water from 20 C to 100 C.</p>
+      <ul class="card-points">
+        <li>Heat for water: <code>Q=mcΔT=0.5×4186×80≈167</code> kJ.</li>
+        <li>Doubling mass doubles heat needed.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Crowded or condensing molecules break <code>PV = nRT</code>.</p>
+      <ul class="card-points">
+        <li>Real gas near boiling departs.</li>
+        <li>First law still holds; use real-gas equation.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain Thermal Physics and Fluids using temperature, entropy, and fluids. Sentence five must say when the idea fails or needs a better model.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Track energy transfer, state variables, and microscopic interpretation separately.</p>
+        <p><strong>Representation:</strong> Build a free-body diagram, graph, field sketch, or conservation ledger before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use dimensions, limiting cases, sign conventions, and agreement with measurable behavior.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach temperature through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are temperature, entropy, fluids. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>temperature</td><td>Read temperature as the average molecular kinetic energy, then predict the direction heat flows between two bodies.</td><td>dimensions, limiting cases, sign conventions, and agreement with measurable behavior</td></tr>
+<tr><td>entropy</td><td>Use entropy to say which way a process runs on its own: heat spreads from hot to cold, never the reverse without work.</td><td>Check that total entropy of system plus surroundings never decreases in a real process.</td></tr>
+<tr><td>fluids</td><td>Apply pressure and buoyancy to a fluid at rest or in flow, then name where viscosity or compressibility breaks the simple model.</td><td>Confirm continuity (<code>A₁v₁ = A₂v₂</code>) and that pressure plus kinetic plus potential terms balance along a streamline.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A hot cup of coffee on a lab bench cools toward room temperature on its own, and you can clock the rate with a thermometer and a stopwatch. The same physics sizes the radiator in your dorm, the insulation in a cooler, and the airfoil lift that holds a plane up, since Bernoulli's relation links faster airflow over a wing to lower pressure above it.</p>
+    <p data-boundary>Temperature reports average molecular kinetic energy, so it tells you nothing about how much total energy a body stores. A bathtub of warm water holds far more thermal energy than a spark at thousands of degrees, because energy scales with mass and specific heat, not temperature alone. Reading temperature as stored energy misleads.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A <code>0.3 kg</code> aluminum block at 90 C drops into <code>0.5 kg</code> of water at 20 C. Find the final temperature once they reach equilibrium. Use this small case to make temperature, entropy, and heat flow visible before solving.</p>
+      <ol>
+        <li>Name what changes and what stays fixed: the block cools, the water warms, and total energy is conserved if the cup loses no heat to the room.</li>
+        <li>Choose the representation: an energy ledger setting heat lost by aluminum equal to heat gained by water, <code>m_a c_a (90 - T) = m_w c_w (T - 20)</code>, with <code>c_a ≈ 900</code> and <code>c_w ≈ 4186 J/(kg·K)</code>.</li>
+        <li>Apply the model: solve for <code>T</code>, which lands near 27 C because water's large specific heat resists temperature change.</li>
+        <li>Audit the result: <code>T</code> sits between 20 and 90 C as it must, and closer to the water's start because water dominates the heat budget.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating temperature as the amount of heat a body contains, so a learner expects a large hot object and a small hot object to deliver the same warming.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate which quantity actually carries the energy. Heat transferred depends on mass and specific heat through <code>Q = mcΔT</code>, so temperature alone never fixes the energy.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define temperature in terms of molecular motion and give one example where two bodies at the same temperature hold different total energies.</li>
+      <li>Explain how the second law and entropy fix the direction of heat flow between hot and cold bodies.</li>
+      <li>Describe a case where the ideal gas law would mislead you if applied carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Use <code>Q = mcΔT</code> to find the heat needed to warm a known mass of water by a set amount, and show the expert check on units.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why a swimming pool stays cool on a hot day while sand on the same beach burns, using specific heat.</li>
+      <li><strong>Transfer:</strong> Change the gas from ideal to one near condensation and explain which conclusion from <code>PV = nRT</code> still holds and which fails.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Thermal Physics and Fluids with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes temperature operational in College Physics rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Measure the specific heat of a metal object from your kitchen or lab using only hot water, a thermometer, and an energy balance.</p>
+    <ol>
+      <li>Gather real inputs: weigh a metal object (a spoon or bolt), record its starting temperature, and measure a known mass of water at a known temperature in an insulated cup.</li>
+      <li>Apply the tool: heat the metal in boiling water, drop it into the cup, and use the energy ledger <code>m_metal c_metal (T_hot - T_final) = m_water c_water (T_final - T_cold)</code> to solve for <code>c_metal</code>.</li>
+      <li>Predict then check: before mixing, predict the final temperature assuming a textbook value for the metal, then compare your measured final temperature against it.</li>
+      <li>Sanity-check against a limiting case: if you used twice the water mass, your computed <code>c_metal</code> should stay the same, since specific heat is a property of the metal, not the setup.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your measured specific heat lands within 20 percent of the published value for that metal and stays stable when you repeat the run with a different water mass.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a stirring step and a cooling-correction by tracking the cup's temperature over time, then extrapolate back to the instant of mixing to remove heat lost to the room.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Thermal data</td><td>Metal mass, water mass, starting temperatures, and final temperature are recorded.</td></tr>
+          <tr><td>Energy ledger</td><td>Heat lost by metal equals heat gained by water with units on each term.</td></tr>
+          <tr><td>Value check</td><td>The computed specific heat is compared with a published metal value.</td></tr>
+          <tr><td>Repeat check</td><td>Changing water mass leaves <code>c_metal</code> approximately stable.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The water got warmer, so heat moved."</p>
+      <p><strong>Repair:</strong> If the ledger lacks masses or temperature changes, rebuild <code>mc Delta T</code> before solving for specific heat.</p>
+    </div>
+  </section>
+</article>

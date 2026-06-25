@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="02-kinematics">
+  <h1>Motion in One and Two Dimensions</h1>
+  <p class="lede">This module teaches you to describe position, velocity, and acceleration with graphs and equations. You learn motion as an expert habit you can run on any moving object.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Position, velocity, and acceleration are three layers of the same motion. Velocity is the rate position changes; acceleration is the rate velocity changes. When acceleration stays constant, position grows as <code>x = x0 + v0 t + ½ a t²</code> and velocity grows as <code>v = v0 + a t</code>, so one set of equations describes the whole trajectory.</p>
+    <p data-example>Drop your phone from chest height onto a pillow. It starts at rest, gravity gives it a constant <code>9.8 m/s²</code> downward, and after <code>t</code> seconds it has fallen <code>½ (9.8) t²</code> meters. Time the fall over two different heights and the distances should track that square law.</p>
+    <p data-metaphor>Acceleration is to velocity what velocity is to position: each layer is the slope of the layer above it on a graph. Reading a position-versus-time curve, the slope at each point gives velocity; reading a velocity curve, the slope gives acceleration.</p>
+    <p data-test>Launch a ball horizontally off a desk, then launch it faster. Horizontal speed changes the landing distance, yet both balls hit the floor at the same instant because vertical fall depends on gravity and height, not on horizontal speed.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/02-kinematics.png" alt="Position, velocity, and acceleration graphs for constant-acceleration motion, with a parabolic projectile path showing independent horizontal and vertical components">
+    <figcaption>Constant acceleration links three graphs: position curves as a parabola, velocity rises as a straight line, and acceleration holds flat. A projectile splits into independent horizontal and vertical motion.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">A 10-meter platform diver: time down and impact speed?</p>
+      <ul class="card-points">
+        <li>Known: height and downward gravity.</li>
+        <li>Turn start facts into a full path.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Position, velocity, and acceleration stack through time.</p>
+      <ul class="card-points">
+        <li>Gravity gives steady downward acceleration.</li>
+        <li>Position piles up faster and faster.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Along a chosen axis, <code>x</code>, <code>v</code>, <code>a</code>, and <code>t</code> stack.</p>
+      <ul class="card-points">
+        <li>Constant <code>a</code> adds <code>a t</code> to velocity.</li>
+        <li>Position adds <code>v0 t + ½ a t²</code>; 2D shares the clock.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Constant acceleration gives three kinematic equations.</p>
+      <ul class="card-points">
+        <li>Two equations: <code>v=v0+at</code>; <code>x=x0+v0t+½at²</code>.</li>
+        <li><code>v² = v0² + 2 a (x - x0)</code> drops the clock.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">A coin drops from rest under <code>9.8 m/s²</code>.</p>
+      <ul class="card-points">
+        <li>After <code>0.5 s</code>: <code>1.2 m</code> fallen.</li>
+        <li>Speed after <code>0.5 s</code>: <code>v = 9.8 (0.5) = 4.9 m/s</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Constant-acceleration equations fail when acceleration changes.</p>
+      <ul class="card-points">
+        <li>Coffee filter reaches terminal velocity with air resistance.</li>
+        <li>Curved motion needs vector acceleration.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how position, velocity, and acceleration link through constant-acceleration kinematics, and why a projectile's horizontal and vertical motions stay independent. Sentence five names a case, such as air resistance, where constant acceleration fails.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Choose a coordinate system, draw motion graphs, and use constant-acceleration equations only when acceleration is actually constant.</p>
+        <p><strong>Representation:</strong> Build a free-body diagram, graph, field sketch, or conservation ledger before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use dimensions, limiting cases, sign conventions, and agreement with measurable behavior.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach constant acceleration through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are constant acceleration, projectiles, graphs. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>constant acceleration</td><td>Use constant acceleration to explain the campus example in plain language, then define it from memory.</td><td>dimensions, limiting cases, sign conventions, and agreement with measurable behavior</td></tr>
+<tr><td>projectiles</td><td>Connect projectiles to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if projectiles were absent, reversed, or measured differently.</td></tr>
+<tr><td>graphs</td><td>Connect graphs to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if graphs were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A basketball you shoot follows projectile motion. Once it leaves your hand, only gravity acts, so its horizontal speed stays fixed while its vertical speed slows, stops at the peak, and reverses. Coaches who aim for an arc near 45 to 52 degrees are tuning the launch angle that the kinematic equations say maximizes range for a given speed.</p>
+    <p data-boundary>The clean parabola assumes gravity alone. A real basketball feels drag and backspin, so its true path falls slightly short of the ideal parabola and the optimal angle drops below 45 degrees. Treating every thrown object as a perfect projectile overstates range whenever air resistance is large, as with a beach ball or a badminton shuttlecock.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Model motion in one and two dimensions with a backpack, bike, elevator, ball, circuit kit, lab cart, or cooling drink before touching a formal problem set. Use this small case to make constant acceleration, projectiles, graphs visible before solving.</p>
+      <ol>
+        <li>Name the everyday situation, what changes, what stays fixed, and what answer would actually help someone decide.</li>
+        <li>Choose the representation: free-body diagram, graph, field sketch, or conservation ledger; then label it with the real objects from the scenario; then label it with the real objects from the scenario.</li>
+        <li>Apply the model: choose a coordinate system, draw motion graphs, and use constant-acceleration equations only when acceleration is actually constant.</li>
+        <li>Audit the result using dimensions, limiting cases, sign conventions, and agreement with measurable behavior.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>Students often treat every motion problem as constant acceleration; the first check is whether that model is justified.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate exactly which assumption, definition, or measurement invalidates it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define constant acceleration from memory and give one example.</li>
+      <li>Explain how the idea of projectiles changes the solution strategy.</li>
+      <li>Describe a case where graphs would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Solve a standard exercise on motion in one and two dimensions and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Original case: a ball thrown horizontally from a table. Changed surface case: a coffee filter falling through air. Invariant: vertical position still comes from time data. Broken assumption: acceleration remains constant and drag-free.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Motion in One and Two Dimensions with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes constant acceleration operational in College Physics rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Measure the acceleration of gravity by filming a falling object and fitting it to the constant-acceleration equations.</p>
+    <ol>
+      <li>Film a ball dropping from rest beside a meter stick or wall marked at known heights, using your phone's slow-motion mode so you capture many frames.</li>
+      <li>Read the position at several frames and convert frame numbers to time using the camera's frame rate, then fit the falls to <code>x = ½ a t²</code> and solve for <code>a</code>.</li>
+      <li>Predict the drop time from a new height with your measured <code>a</code>, then film that drop and compare predicted time to measured time.</li>
+      <li>Sanity-check against the limiting case: a heavier ball of the same size should yield the same <code>a</code>, since constant gravitational acceleration ignores mass when drag is small.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your fitted <code>a</code> lands within about 10 percent of <code>9.8 m/s²</code> and your predicted drop time matches the filmed time for a fresh height.</p>
+    <p class="project-stretch"><strong>Push further:</strong> drop a flat coffee filter and a crumpled one of equal mass, watch the constant-acceleration fit fail as drag sets in, and estimate each one's terminal velocity from the frames.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Video scale</td><td>Frame times and positions come from a visible ruler or marked height scale.</td></tr>
+          <tr><td>Acceleration fit</td><td>The position data are fit to <code>x = 1/2 a t^2</code> with units on <code>a</code>.</td></tr>
+          <tr><td>Fresh prediction</td><td>A new drop height is predicted before filming and then checked against the video.</td></tr>
+          <tr><td>Assumption check</td><td>Equal-size balls give similar <code>a</code>, while the coffee-filter case names drag as the failure.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The ball fell faster each frame, so gravity was measured."</p>
+      <p><strong>Repair:</strong> If frame timing or height scale is missing, rebuild the data table before fitting <code>a</code>.</p>
+    </div>
+  </section>
+</article>

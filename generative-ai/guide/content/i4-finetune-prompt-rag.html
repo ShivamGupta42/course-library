@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="i4-finetune-prompt-rag">
+  <h1 id="main-heading">Fine-Tuning vs Prompting vs RAG</h1>
+  <p class="lede">Three levers adapt a base model to your task: prompting changes the instructions you send, retrieval injects fresh facts at request time, and fine-tuning rewrites the weights. Each lever buys a different thing and charges a different cost. Pick by matching the lever to what your failure actually is.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A request flows through three optional stages before the model answers. Prompting shapes the instruction text. Retrieval looks up relevant documents and pastes them into the context. Fine-tuning has already shifted the weights offline. The same question routes through whichever stages you build, and each stage adds latency, tokens, or upfront training cost.</p>
+    <p data-example>Send the prompt "Summarize our refund policy" to a base model and it returns a plausible-sounding policy that names a 14-day window your company never offered. The model output is fluent and wrong. The fix depends on the cause: the model lacks your policy text (retrieval), the model ignores your format rules (prompting), or the model must speak in your support voice across thousands of tickets (fine-tuning).</p>
+    <p data-metaphor>Treat the three levers like layers of a deployment stack. Prompting is a config flag you flip per request with zero redeploy. Retrieval is a database query that joins live data into the response. Fine-tuning is recompiling the binary: slow to build, fast to run, and stale the moment your data changes.</p>
+    <p data-test>Take a task that fails and ask which layer owns the failure. A wrong fact points at retrieval. A wrong format or tone on a one-off points at prompting. A wrong style repeated across thousands of calls, where the prompt grows too long to hold every rule, points at fine-tuning. Route the fix to the layer that owns the failure and the other two stay untouched.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i4-finetune-prompt-rag.png" alt="A pipeline showing a user request passing through a prompting stage, a retrieval stage that pulls from a document store, and a model whose weights were set by offline fine-tuning, ending in the answer">
+    <figcaption>One request, three adaptation stages: prompting edits the instruction, retrieval injects documents from a store, and fine-tuning has already reshaped the weights offline before the model produces the answer.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Which lever fixes an unset refund window?</p>
+      <ul class="card-points">
+        <li>Prompt rewrite, document lookup, or retraining</li>
+        <li>Wrong lever wastes a week</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Match prompt, retrieval, or fine-tune to gap.</p>
+      <ul class="card-points">
+        <li>Prompting changes instructions in context</li>
+        <li>Retrieval adds facts; fine-tuning changes behavior</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">One context window and one weight function.</p>
+      <ul class="card-points">
+        <li>Prompt writes instruction part of window</li>
+        <li>Retrieval writes docs; fine-tuning shifts weights</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Prompting edits prompt; retrieval docs; fine-tuning weights.</p>
+      <ul class="card-points">
+        <li>Output <code>y = f_w(prompt, retrieved_docs)</code> with fixed weights</li>
+        <li>Fine-tuning minimizes labeled loss; fixed training cost upfront</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Return-window fact gap closes with retrieval.</p>
+      <ul class="card-points">
+        <li>Base says 30 days; true answer 45</li>
+        <li>Lookup adds 200ms and 120 prompt tokens</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Fine-tuning is wrong for changing facts.</p>
+      <ul class="card-points">
+        <li>Price list tuned today is wrong next week</li>
+        <li>Needs hundreds to thousands, not ten examples</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain that the model reads a context window and applies weights, that prompting edits the instruction, that retrieval injects per-request facts, and that fine-tuning shifts the weights offline. Sentence five names one task where fine-tuning is the wrong lever, such as answering questions about prices that change weekly.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Name the failure type before naming the lever: is the gap a missing fact, a wrong instruction, or a wrong behavior repeated at scale?</p>
+        <p><strong>Representation:</strong> Write the failing prompt, the model output, and the target output side by side, then label the gap as fact, format, or style.</p>
+        <p><strong>Evidence check:</strong> Confirm the cheaper lever fails before reaching for the expensive one. Try prompting, measure, then add retrieval, measure, before considering fine-tuning.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: classify a failing task by gap type, predict the lever, then estimate the per-request token and latency cost of each candidate lever.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh failing prompt-and-output pair, name the gap, pick the lever, and justify why the other two waste money.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: fine-tuning, tradeoff, and adaptation. Read them as a chain. Classify the adaptation gap, weigh the tradeoff in cost and freshness, then choose fine-tuning only when behavior at scale is the gap.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>adaptation</td><td>Name whether the gap is a missing fact, a wrong instruction, or a wrong behavior, then map it to retrieval, prompting, or fine-tuning.</td><td>Confirm the named gap is the actual cause by reproducing the failure on a real prompt-and-output pair.</td></tr>
+<tr><td>tradeoff</td><td>Compare the levers on upfront cost, per-request tokens, latency, and data freshness for your specific task.</td><td>Check that you priced both the build cost and the per-request cost, not just one.</td></tr>
+<tr><td>fine-tuning</td><td>Choose weight updates only when style or format must hold across thousands of calls and the prompt can no longer carry every rule.</td><td>Verify you have hundreds of clean labeled examples and that the target behavior is stable, not a fact that changes.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You run a script that classifies incoming support emails into "billing," "bug," or "feature request." Your prompt lists the three labels and two examples each, and the model gets 80 percent right. The 20 percent it misses are emails using your product's internal feature names the model never saw. Adding those names as a glossary in the prompt fixes most. The few remaining failures need the model to match your team's exact triage rules across every email, which is when fine-tuning on labeled past tickets starts to pay off over an ever-growing prompt.</p>
+    <p data-boundary>The lever choice holds only when you have measured the failure on real outputs. Guessing the gap from a single anecdote misleads: a "wrong fact" might be the model ignoring a fact already in context, which is a prompting gap, not a retrieval gap. Run an eval on a labeled set before committing to a lever, because the expensive lever is the one you build on a hunch.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A model answers "What is our SLA response time?" with "24 hours" when your contract says "4 hours." You have the contract as a PDF and 50 past support replies. Walk this case to make the gap, the lever, and the cost concrete before building.</p>
+      <ol>
+        <li>Write the failing prompt and the wrong output, then label the gap: is "24 hours" a missing fact, a format error, or a style error.</li>
+        <li>Pick the lever the gap points to, and name why the other two would not fix this specific failure.</li>
+        <li>Estimate the per-request cost of your chosen lever: extra tokens from the injected passage and the latency of the lookup.</li>
+        <li>Define the eval that proves the fix: run 20 SLA questions and score how many return "4 hours."</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap reaches for fine-tuning to teach the model new facts. Fine-tuning shapes behavior and style, and it stores facts poorly, hallucinating or forgetting specifics that change. A model fine-tuned on today's prices answers last week's prices next week.</p>
+    <p><strong>Correction move:</strong> For any "the model does not know X" failure, ask whether X changes over time or differs per customer. If yes, route it to retrieval so the current X enters the context per request, and reserve fine-tuning for stable behavior.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define the three adaptation gaps from memory and apply each to one failing support-bot output.</li>
+      <li>Explain why fine-tuning a model on a price list costs more over time than a retrieval lookup.</li>
+      <li>State what changes in the per-request token count and latency when you add retrieval to a prompt-only pipeline.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Take three failing prompt-and-output pairs, classify each gap, and pick the lever with a one-line cost justification.</li>
+      <li><strong>Conceptual:</strong> Explain to a product manager why the team should try prompting and retrieval before budgeting a fine-tuning run.</li>
+      <li><strong>Transfer:</strong> Original case: the SLA answer should come from the contract PDF. Changed case: plan prices change daily while the desired answer style stays stable. Invariant: current facts must enter the request at answer time. Broken assumption: fine-tuning can safely store changing facts.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page decision for a real task you face. State the failing prompt and output, label the gap, pick the lever, price both the build cost and the per-request cost, and define the eval that proves the fix worked. A strong artifact lets a reader rerun your eval and reach your lever choice from the same evidence.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a small pipeline that answers questions about one document, and prove with an eval that retrieval beats prompting alone for fact questions.</p>
+    <ol>
+      <li>Pick one document with stable facts, such as a product spec or policy page. Write 15 fact questions with known correct answers as your eval set.</li>
+      <li>Build the prompt-only baseline: send each question to the model with no document, and score how many answers match the reference. Record the score and the token count per call.</li>
+      <li>Add retrieval: split the document into passages, retrieve the top passages per question, paste them into the context, and rerun the same 15 questions. Record the new score, token count, and added latency.</li>
+      <li>Sanity-check a limiting case: ask a question whose answer is not in the document and confirm retrieval does not invent one, so you can see where the lever stops helping.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your eval shows the retrieval pipeline scores higher on the 15 fact questions than the prompt-only baseline, and your cost log shows the token and latency price you paid for that gain.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a fourth gap, a style failure, and argue with a rubric score whether prompting more examples or fine-tuning would fix it for less.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Gap type</td><td>The report labels each failure as instruction, stable behavior, current fact, or style.</td></tr>
+          <tr><td>Prompt baseline</td><td>The 15 fact questions run without the document and produce a recorded score and token count.</td></tr>
+          <tr><td>Retrieval comparison</td><td>The same questions run with retrieved passages and report score gain, tokens, and latency.</td></tr>
+          <tr><td>Limit case</td><td>A question absent from the document refuses or fails visibly instead of inventing an answer.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "I would fine-tune because the model got a fact wrong."</p>
+      <p><strong>Repair:</strong> If the lever choice is vague, classify the failed fact as current or stable and rerun the prompt-only versus retrieval comparison.</p>
+    </div>
+  </section>
+</article>

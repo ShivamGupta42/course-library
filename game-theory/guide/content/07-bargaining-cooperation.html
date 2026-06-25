@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="07-bargaining-cooperation">
+  <h1>Bargaining and Cooperation</h1>
+  <p class="lede">Two players who can both gain from a deal still have to split the gain. This module shows you how the disagreement point, the total surplus, and each side's bargaining power fix where the split lands.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A deal creates a surplus only above what each player gets by walking away. Label the two walk-away payoffs as the disagreement point, measure the gain on top of it, and the bargaining solution splits that gain by how much each side can credibly hold out.</p>
+    <p data-example>You and a roommate share one parking spot worth 100 dollars a month to you and 60 to them. If neither deal happens you each pay for street parking, costing you 30 and them 10. The surplus to divide sits above those walk-away costs, and whoever has the cheaper street option claims a larger share of the spot.</p>
+    <p data-metaphor>The disagreement point works like the reserve price at an auction: it sets the floor below which a player refuses to sign. The Nash bargaining solution then splits the surplus above both floors, and a higher floor pulls more of the surplus toward the player who holds it.</p>
+    <p data-test>Lower one player's outside option, say their street parking gets cheaper. Their walk-away payoff rises, their floor rises, and the predicted split shifts surplus toward them even though the total surplus stayed the same.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/07-bargaining-cooperation.png" alt="A bar of total surplus split into two shares above a disagreement point, with each player's outside option marked as a floor and bargaining power setting the cut">
+    <figcaption>Total surplus sits above the disagreement point set by both outside options, and bargaining power fixes where the split between the two shares lands.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How should two students split side-project profit?</p>
+      <ul class="card-points">
+        <li>Both earn more together than apart.</li>
+        <li>The split depends on collapse payoffs.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Walk-away payoffs set the surplus to divide.</p>
+      <ul class="card-points">
+        <li>Deal must beat both disagreement points.</li>
+        <li>Surplus is the amount above them.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Disagreement points <code>d_i</code>, feasible payoffs, and surplus <code>S</code>.</p>
+      <ul class="card-points">
+        <li><code>S = total - d_1 - d_2</code>.</li>
+        <li>Credible walk-away raises <code>d_i</code> and pulls the split.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Nash bargaining maximizes gains over disagreement.</p>
+      <ul class="card-points">
+        <li><code>max (u_1 - d_1)(u_2 - d_2)</code>.</li>
+        <li><code>u_i = d_i + S/2</code>; unequal power <code>α</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Two roommates split a 100 dollar surplus.</p>
+      <ul class="card-points">
+        <li>Floors: <code>d_1 = 30</code>, <code>d_2 = 10</code>; total 140.</li>
+        <li>Equal power: player 1 gets 80, player 2 gets 60.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Bargaining splits move when threats lose credibility.</p>
+      <ul class="card-points">
+        <li>Noncredible threats get discounted.</li>
+        <li>Repetition, hidden outside options, deadlines shift floors.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain Bargaining and Cooperation using disagreement point, surplus, and bargaining power. Sentence five names the case where a threat stops being credible and the predicted split fails.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Separate the total surplus, both outside options, the resulting disagreement point, and each side's credible commitment.</p>
+        <p><strong>Representation:</strong> Draw the surplus as a bar above the disagreement point, mark each floor, and read the split from the bargaining weights.</p>
+        <p><strong>Evidence check:</strong> Verify each walk-away payoff, confirm the surplus is positive, and test whether every threat that sets a floor is one the player would actually carry out.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: write the disagreement point and surplus, solve the Nash split, then move one outside option and predict which way the split shifts before computing it.</p>
+        <p><strong>Show you understand:</strong> You can explain bargaining power with a fresh campus example and name one case where a non-credible threat breaks the predicted split.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The core concepts are disagreement point, surplus, and bargaining power. Learn them as a chain: fix the walk-away payoffs, measure the surplus above them, then split that surplus by credible power.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>disagreement point</td><td>Set each player's walk-away payoff <code>d_i</code> from their best outside option, then read every deal relative to it.</td><td>Confirm each <code>d_i</code> comes from a credible alternative, not a bluff the player would never follow.</td></tr>
+<tr><td>surplus</td><td>Compute <code>S = total - d_1 - d_2</code> to find the gain a deal creates over no deal.</td><td>Check that <code>S</code> is positive, since a non-positive surplus means no agreement beats walking away.</td></tr>
+<tr><td>bargaining power</td><td>Apply the weight <code>α</code> in the Nash product to predict how the surplus splits between the two sides.</td><td>Ask what raises a player's power: a better outside option, a credible commitment, or patience under delay.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A landlord and a returning tenant negotiate next year's rent. The tenant's outside option is the cost and hassle of moving to a comparable unit, and the landlord's is the rent lost while the place sits empty. The surplus is the value of avoiding both, and whoever faces the smaller walk-away cost claims more of it.</p>
+    <p data-boundary>A large disagreement point only helps when the threat behind it is credible. A tenant who threatens to leave but has signed nowhere else holds a floor the landlord discounts, so the predicted split shifts back. Reading bargaining power off stated threats rather than credible ones misleads.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Two teammates split a 90 dollar prize from a hackathon project. Alone, teammate A could enter a solo track worth 40 and teammate B a track worth 10. Use this case to make the disagreement point, surplus, and split visible before solving.</p>
+      <ol>
+        <li>Set the disagreement point from the solo payoffs: <code>d_A = 40</code>, <code>d_B = 10</code>.</li>
+        <li>Measure the surplus the team creates over walking away: <code>S = 90 - 40 - 10 = 40</code>.</li>
+        <li>Apply equal-power Nash: each takes their floor plus half the surplus, so A gets <code>40 + 20 = 60</code> and B gets <code>10 + 20 = 30</code>.</li>
+        <li>Audit the result: raise B's solo track to 30 and recompute, then confirm B's share rises as their floor rises.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is reading bargaining power off who shouts the loudest threat rather than whose outside option is real.</p>
+    <p><strong>Correction move:</strong> Write the threat that sets each disagreement point, then ask whether the player would carry it out if called. Discount any threat they would not.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define the disagreement point from memory and give a campus example where one side's floor is higher.</li>
+      <li>Explain how a positive surplus is the condition for any deal to beat no deal.</li>
+      <li>Describe a case where a stated threat moves the split on paper but fails because it is not credible.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Solve a two-player split with given outside options using the equal-power Nash formula and show each floor.</li>
+      <li><strong>Conceptual:</strong> Explain to a club treasurer why a member with a strong outside offer captures more of the shared budget.</li>
+      <li><strong>Transfer:</strong> Change one outside option, then predict the direction the split moves before you compute the new shares.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page analysis of a real split you faced with four parts: the disagreement point for each side, the surplus, the predicted Nash split, and a check of whether each threat was credible. A strong artifact makes bargaining power operational rather than naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a bargaining calculator and use it to predict the split in a real negotiation you can observe.</p>
+    <ol>
+      <li>Pick a real two-party split you can watch, such as a rent renewal, a shared subscription, or a group-project credit division. Estimate each side's walk-away payoff <code>d_i</code> from their best alternative.</li>
+      <li>Compute the surplus <code>S = total - d_1 - d_2</code> and apply the Nash split <code>u_i = d_i + S/2</code> for equal power, or weight it by <code>α</code> if one side has a stronger position.</li>
+      <li>Predict the actual split, then check it against what the parties agreed to and note the gap.</li>
+      <li>Sanity-check against a limiting case: set one outside option equal to the whole pie and confirm the surplus drops to zero, leaving that player no reason to deal.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your calculator returns each player's floor plus half the surplus for equal power, predicts zero surplus when one outside option equals the total, and lands near the real split once you correct the bargaining weight.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a delay cost so each round of no deal shrinks the surplus, then show how the more patient player captures a larger share.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Disagreement points</td><td>Both walk-away payoffs are credible and tied to real alternatives.</td></tr>
+          <tr><td>Surplus calculation</td><td>S = total - d1 - d2 is computed before any split is proposed.</td></tr>
+          <tr><td>Predicted split</td><td>Each payoff equals the floor plus the correct weighted share of surplus.</td></tr>
+          <tr><td>Threat audit</td><td>A stated threat is removed or discounted if the player would not carry it out.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including Surplus calculation.</p>
+      <p><strong>Weak answer:</strong> "They split the whole 140 evenly because equal splits are fair."</p>
+      <p><strong>Repair:</strong> If Disagreement points are weak, replace each threat with the best alternative the player can actually take.</p>
+    </div>
+  </section>
+</article>

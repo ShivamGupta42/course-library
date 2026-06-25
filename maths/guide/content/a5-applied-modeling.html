@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="a5-applied-modeling">
+  <h1>Applied Modeling Studio</h1>
+  <p class="lede">A model turns a messy real situation into equations you can solve, then sends the answer back to reality for a verdict. You build one in three moves: state assumptions, fit the model to data, and test how the answer reacts when an assumption shifts.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Modeling runs a loop. You strip a real question down to assumptions, write equations, fit constants to data, then check the prediction against new measurements. Each pass through the loop tightens the model or exposes an assumption that fails.</p>
+    <p data-example>Your dorm wants to predict next month's electricity bill. You assume usage grows linearly with cold days, fit a line <code>cost = a + b·(cold days)</code> to last semester's bills, and read off <code>b</code> as dollars per cold day. Predict November from its forecast, then compare to the real bill.</p>
+    <p data-metaphor>A model is a map. It drops detail on purpose so the part you need stands out. A subway map distorts distance to make connections readable, and a good electricity model ignores which lights are on to keep the cold-day trend visible.</p>
+    <p data-test>Change one assumption: let cost grow with the square of cold days instead of linearly. Refit, then predict a very cold month. The quadratic model forecasts a steeper bill, and the gap between the two predictions shows how much the linearity assumption was carrying.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a5-applied-modeling.png" alt="The modeling loop: a real question becomes assumptions, then equations, then a fit to data, then a prediction checked against reality, feeding back to revise the assumptions">
+    <figcaption>The modeling loop turns a real question into assumptions, equations, and a data fit, then checks the prediction against reality and feeds the error back to revise the assumptions.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Which rule maps measured inputs to the needed decision?</p>
+      <ul class="card-points">
+        <li>Budget, tank-empty time, or fastest route</li>
+        <li>Know when to trust the model</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Start with the simplest relationship that fits</p>
+      <ul class="card-points">
+        <li>Line model: <code>y = a + b·x</code></li>
+        <li><code>b</code> is rate; <code>a</code> starting value</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">State variables, parameters, and assumptions before data</p>
+      <ul class="card-points">
+        <li><code>x,y</code> are measured variables</li>
+        <li><code>a,b</code> fitted; relationship assumed linear over range</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Least squares minimizes total squared error</p>
+      <ul class="card-points">
+        <li>Minimize <code>Σ(yᵢ − a − b·xᵢ)²</code></li>
+        <li>Slope and intercept: <code>b=Σ(xᵢ−x̄)(yᵢ−ȳ)/Σ(xᵢ−x̄)²</code>; <code>a=ȳ−b·x̄</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Three points fit <code>y = −1 + 2.5x</code></p>
+      <ul class="card-points">
+        <li><code>(1,2),(2,3),(3,7)</code>; <code>x̄=2</code>, <code>ȳ=4</code></li>
+        <li><code>b=5/2</code>; no point matches exactly</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Good fit does not justify extrapolation</p>
+      <ul class="card-points">
+        <li>Cold-day line can fail in a heat wave</li>
+        <li>Negative bill exposes broken linear assumption</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a model turns a real question into <code>y = a + b·x</code>, what least squares minimizes, what the slope <code>b</code> means in the original units, and how a sensitivity check works. Sentence five names a case where the model fits the data but fails to predict.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>For any model, read three things at once: the assumptions that fix its form, the fitted parameters and their units, and the residuals that show where it misses. A slope of 12 dollars per cold day means nothing until you confirm the residuals stay small across the whole range.</p>
+        <p><strong>Representation:</strong> Plot the data with the fitted line, then plot residuals against the input to spot a curve the line missed.</p>
+        <p><strong>Evidence check:</strong> Compare predictions to held-out data, check units on every parameter, and test the answer at a limiting case where you know the result.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Fit one small dataset by hand each day, then perturb a single point and predict which way the slope moves before recomputing.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh dataset, state its assumptions, fit a line, and name where the model would break.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three ideas drive every model: assumption, fit, and sensitivity. They form a loop you run until the model earns trust.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>assumption</td><td>Fix the form of the model: linear versus quadratic, constant rate versus growing rate, independent versus correlated inputs.</td><td>State each assumption as a sentence you could falsify, then ask which one the data could contradict.</td></tr>
+<tr><td>fit</td><td>Choose parameters that make the model match the data, usually by least squares, which minimizes total squared error.</td><td>Plot residuals against the input; a pattern in them means the assumed form is wrong, not just noisy.</td></tr>
+<tr><td>sensitivity</td><td>Change one assumption or input and measure how much the prediction moves, so you know which choices control the answer.</td><td>Predict the direction of the shift before recomputing, then confirm the size against a held-out point.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>The library tracks how many seats fill each hour during finals week. Fit a line to the morning data and you can predict when the building hits capacity, so you decide whether to leave at 1pm or 3pm. The slope tells you seats lost per hour, and the intercept tells you how full the room starts.</p>
+    <p data-boundary>A line that fits Monday through Thursday can mislead on Friday, when the crowd thins and the linear trend reverses. A model holds only inside the range and conditions you fit it on, so a fit measured on weekdays says nothing reliable about the weekend.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A coffee cart sold 20, 26, and 38 cups on three days when the high temperature was 5, 0, and −5 degrees. Build a model that predicts sales from temperature.</p>
+      <ol>
+        <li>State the assumption: sales fall linearly as temperature rises, so <code>cups = a + b·temp</code> with <code>b</code> negative.</li>
+        <li>Fit by least squares. With <code>temp</code> mean 0 and <code>cups</code> mean 28, the slope is <code>b = (5·−8 + 0 + −5·10)/(25+0+25) = −1.8</code> cups per degree, and <code>a = 28</code>.</li>
+        <li>Predict sales at −2 degrees: <code>28 + (−1.8)(−2) = 31.6</code> cups. Compare against the next cold day.</li>
+        <li>Sensitivity check: warm the forecast to 15 degrees and the model predicts <code>28 − 27 = 1</code> cup, which warns that the line cannot hold that far out.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is reading a high <code>R²</code> or a tight fit as proof the model is correct. A fit only measures how well the chosen form tracks the data you already have. It says nothing about whether the form holds outside that range.</p>
+    <p><strong>Correction move:</strong> After fitting, plot the residuals against the input. A curve or fan shape in the residuals means the assumed form is wrong even when the overall fit looks tight.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>State what the slope <code>b</code> in <code>y = a + b·x</code> means in the original units of a sales model.</li>
+      <li>Explain why least squares squares the errors instead of adding their absolute values.</li>
+      <li>Describe a case where a model fits the data well but predicts badly, and name the assumption that breaks.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Fit a line to four data points by hand using the least-squares formulas, then state the slope with units.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why minimizing squared error gives the line that best balances the points.</li>
+      <li><strong>Transfer:</strong> Swap the linear assumption for a quadratic one on the same data, refit, and explain which prediction changes most and why.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Build a one-page artifact for one real dataset you collected: the stated assumptions, the fitted equation with units, one residual plot, and one sensitivity test. A strong artifact lets a reader judge where your model holds and where it breaks.</p>
+  </section>
+</article>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a linear model from your own data and report how far you trust it. Pick something you can measure twice, like minutes to walk to class versus the time you leave, or coffee cups versus outside temperature.</p>
+    <ol>
+      <li>Gather at least five real data points by measuring the input and output yourself over a week.</li>
+      <li>Fit a line <code>y = a + b·x</code> with the least-squares formulas <code>b = Σ(xᵢ−x̄)(yᵢ−ȳ)/Σ(xᵢ−x̄)²</code> and <code>a = ȳ − b·x̄</code>, then state <code>b</code> with its units.</li>
+      <li>Predict the output for one new input you have not measured, write the prediction down, then measure and compare.</li>
+      <li>Sanity-check a limiting case: push the input to an extreme and confirm the model gives a value you know is wrong, marking the edge of its valid range.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your prediction lands within the spread of your data, your slope carries correct units, and you can name one input value where the model stops making sense.</p>
+    <p class="project-stretch"><strong>Push further:</strong> refit with a quadratic term and compare the residual plots to decide whether the extra parameter earns its place.</p>
+    <div class="self-check">
+        <h3>Self-check</h3>
+        <table class="rubric">
+          <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+          <tbody>
+            <tr><td>Data and units recorded</td><td>Each measured input and output includes units and the fitted slope keeps those units.</td></tr>
+            <tr><td>Least-squares fit shown</td><td>The fitted <code>a</code> and <code>b</code> come from the least-squares formulas or equivalent computation.</td></tr>
+            <tr><td>Residuals inspected</td><td>A residual plot or table is checked for curves, fans, or weekend/weekday pattern breaks.</td></tr>
+            <tr><td>Sensitivity tested</td><td>At least one input or assumption is changed and the prediction movement is reported.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Pass:</strong> 3 of 4 rows met, including residual inspection.</p>
+        <p><strong>Weak answer:</strong> "The line has a high fit score, so I trust all predictions."</p>
+        <p><strong>Repair:</strong> If the residual row fails, plot residuals against the input and mark where the assumed line stops making sense.</p>
+      </div>
+  </section>

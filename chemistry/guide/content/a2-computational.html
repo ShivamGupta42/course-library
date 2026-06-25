@@ -1,0 +1,184 @@
+<!doctype html>
+<article class="module-page" data-module="a2-computational">
+  <h1>Computational Chemistry Studio</h1>
+  <p class="lede">This module teaches you to compare molecular models, energies, and limitations. The upgraded version treats the topic as a usable expert habit, not a vocabulary list.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A calculation starts from atomic coordinates and a basis set, then walks the geometry downhill on a potential energy surface until the forces on every atom vanish. The energy you read off at that minimum is only as honest as the basis set and method you chose.</p>
+    <p data-example>You model caffeine before an exam to predict which conformer dominates in solution. A tiny STO-3G basis returns a flat, wrong geometry in seconds. Switching to 6-31G(d) bends the methyl groups into the shape that matches the crystal structure, and the run still finishes before your coffee cools.</p>
+    <p data-metaphor>The potential energy surface is a landscape of valleys and passes. Geometry optimization rolls the molecule downhill into the nearest valley, and the basis set sets how finely you resolved the terrain. A coarse map drops the molecule into a valley that the real landscape does not have.</p>
+    <p data-test>Shrink the basis set from 6-31G(d) to STO-3G and predict the bond length. The smaller basis cannot describe polarization, so it overshoots the C-O distance and reports an energy that looks lower yet means less.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a2-computational.png" alt="A molecule's atomic coordinates and basis set feeding a geometry optimization that descends a potential energy surface to a minimum-energy structure and its energy">
+    <figcaption>From atomic coordinates and a chosen basis set, geometry optimization descends the potential energy surface to the minimum-energy structure and its energy.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Uncrystallized microsecond intermediate: compute shape and energy.</p>
+      <ul class="card-points">
+        <li>No instrument hands you bond angles.</li>
+        <li>Use electrons and nuclei alone.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Minimized electronic energy predicts resting nuclear positions.</p>
+      <ul class="card-points">
+        <li>Orbitals become sums of simple math functions.</li>
+        <li>Nuclei slide until no atom feels net force.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Coordinates, basis, energy, and gradient drive optimization.</p>
+      <ul class="card-points">
+        <li>Build wavefunction; evaluate electronic energy.</li>
+        <li>Move atoms down negative gradient until zero.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Variational energy and zero gradient mark the minimum.</p>
+      <ul class="card-points">
+        <li>Trial wavefunction energy stays above true ground state.</li>
+        <li>Geometry minimum: <code>∂E/∂R = 0</code>; Hessian positive.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Hartree-Fock 6-31G(d) optimization of H<sub>2</sub>O geometry.</p>
+      <ul class="card-points">
+        <li>O-H near 0.95 Angstrom; H-O-H near 106 degrees.</li>
+        <li>Measured 0.96 Angstrom and 104.5 degrees; correlation gap.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Convergence can still mean saddle or false minimum.</p>
+      <ul class="card-points">
+        <li>Small basis set or wrong starting valley.</li>
+        <li>Lower energy across methods does not prove better structure.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why a molecule's structure is the minimum of its potential energy surface, how a basis set approximates the orbitals, what the energy gradient drives during optimization, and why the variational principle lets a bigger basis lower the energy. Sentence five names a case where a converged run still gives the wrong structure.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>For any result, read three linked facts at once: the method and basis set that produced it, the converged geometry with its energy gradient near zero, and whether the energy is comparable to other runs at the same level of theory.</p>
+        <p><strong>Representation:</strong> Build the optimized structure, the convergence trace of energy versus step, and a vibrational frequency check that confirms a minimum before trusting the answer.</p>
+        <p><strong>Evidence check:</strong> Confirm zero imaginary frequencies, a small final gradient, and energies compared only within one method and basis.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in short cycles: optimize one small molecule, record its bond lengths, then change the basis set and predict which bonds move before you rerun.</p>
+        <p><strong>Show you understand:</strong> You can explain to a peer why a lower energy at a different method does not mean a better geometry.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are basis set, geometry optimization, energy surface. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>basis set</td><td>Use basis set to explain the campus example in plain language, then define it from memory.</td><td>matter balance, charge balance, significant figures, spectra, controls, and yield or error estimates</td></tr>
+<tr><td>geometry optimization</td><td>Connect geometry optimization to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if geometry optimization were absent, reversed, or measured differently.</td></tr>
+<tr><td>energy surface</td><td>Connect energy surface to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if energy surface were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A pharmacology lab screens a candidate drug by optimizing its geometry and computing the binding energy to a protein pocket before anyone runs a synthesis. The team picks a basis set large enough to resolve the hydrogen bonds, then ranks ten candidate molecules by computed energy to decide which three to make in the wet lab.</p>
+    <p data-boundary>A lower computed energy ranks structures only within one method and basis set. Comparing a Hartree-Fock energy to a density-functional energy tells you nothing, because each method defines its own surface, so two numbers from different levels of theory are not on the same scale.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Start computational chemistry studio with a buffer in blood, caffeine extraction, antacid neutralization, a phone battery, or a color-change titration. Use this small case to make basis set, geometry optimization, energy surface visible before solving.</p>
+      <ol>
+        <li>Name the everyday situation, what changes, what stays fixed, and what answer would actually help someone decide.</li>
+        <li>Choose the representation: balanced equation, molecular structure, mechanism arrow-pushing, spectrum, or calibration curve; then label it with the real objects from the scenario; then label it with the real objects from the scenario.</li>
+        <li>Apply the model: track particles and energy while separating structure, thermodynamics, kinetics, and measurement evidence for computational chemistry studio.</li>
+        <li>Audit the result using matter balance, charge balance, significant figures, spectra, controls, and yield or error estimates.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>A common mistake is reporting the lowest-looking computational energy without checking the model and stationary point. Diagnostic case: one imaginary frequency means the optimized geometry is a saddle point even if its total energy looks low.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate exactly which assumption, definition, or measurement invalidates it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define basis set from memory and give one example.</li>
+      <li>Explain how the idea of geometry optimization changes the solution strategy.</li>
+      <li>Describe a case where energy surface would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Analyze a standard exercise on computational chemistry studio and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Original case: water is optimized with STO-3G and 6-31G(d) in Hartree-Fock. Changed surface case: compare Hartree-Fock with a density-functional method. Invariant: geometry needs convergence and frequency checks. Broken assumption: absolute energies from different methods share one scale.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Computational Chemistry Studio with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes basis set operational in College Chemistry rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Optimize the geometry of water at two basis-set sizes and measure how the bond length and energy respond to the model you pick.</p>
+    <ol>
+      <li>Open a free quantum chemistry tool such as Psi4 or WebMO and enter water as your starting structure with rough coordinates.</li>
+      <li>Run a Hartree-Fock geometry optimization twice, once with the STO-3G basis set and once with 6-31G(d), and record the final O-H bond length, H-O-H angle, and energy each time.</li>
+      <li>Predict before the second run: the larger basis adds polarization, so the bond length should shorten toward the measured 0.96 Angstrom and the energy should drop. Check your prediction against the output.</li>
+      <li>Sanity-check against the limiting case: the variational principle says a richer basis can only lower the energy, so confirm the 6-31G(d) energy sits below the STO-3G energy.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your two runs show the larger basis set producing both a lower energy and a geometry closer to the measured 0.96 Angstrom bond and 104.5 degree angle.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a vibrational frequency calculation and confirm zero imaginary frequencies, proving you found a true minimum rather than a saddle point.</p>
+
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Model record</td><td>Method, basis set, starting geometry, and convergence status are written for both runs.</td></tr>
+          <tr><td>Geometry comparison</td><td>O-H bond length and H-O-H angle are compared with experiment for STO-3G and 6-31G(d).</td></tr>
+          <tr><td>Energy trend</td><td>The larger basis gives lower energy and the variational reasoning is stated.</td></tr>
+          <tr><td>Minimum check</td><td>A frequency calculation has zero imaginary frequencies before the structure is reported as a minimum.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The lower-energy output is best, so I reported that number."</p>
+      <p><strong>Repair:</strong> If the minimum row misses, run frequencies and fix any imaginary mode before comparing energies.</p>
+    </div>
+  </section>
+</article>

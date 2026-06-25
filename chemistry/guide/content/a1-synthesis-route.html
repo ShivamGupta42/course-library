@@ -1,0 +1,179 @@
+<!doctype html>
+<article class="module-page" data-module="a1-synthesis-route">
+  <h1>Synthetic Route Project</h1>
+  <p class="lede">This module teaches you to design a synthetic route with selectivity, purification, and characterization. You plan the target backward to cheap starting materials, then defend each step with yield, purity, and a spectrum that proves the structure.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A synthetic route reads backward. You start from the target molecule, break one bond at a time into simpler precursors, and stop when you reach reagents you can buy. Each forward step then needs a reaction that forms the right bond, leaves the other functional groups alone, and gives product you can separate from the mess around it.</p>
+    <p data-example>You want pure caffeine from a tea bag for a lab grade. The leaf holds caffeine, tannins, water, and pigment. Your route is a separation route: hot water pulls caffeine and tannins out, base ties up the tannins as salts, and dichloromethane extracts the free caffeine. The final crystals melt at 235 to 236 C, which confirms you isolated caffeine and not a tannin mixture.</p>
+    <p data-metaphor>Retrosynthesis works like a chess engine searching from checkmate backward. You hold the final position fixed and ask which move could have produced it, then which move produced that, until you reach the opening you already know how to play.</p>
+    <p data-test>Swap the base wash for a stronger oxidizer in the caffeine route. The oxidizer attacks the caffeine ring you wanted to keep, so selectivity collapses and the melting point drops and broadens. Predicting that failure before running it is the skill the route demands.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a1-synthesis-route.png" alt="A target molecule disconnected backward through three precursors to buyable starting materials, with selectivity, purification, and characterization checks marked on the forward arrows">
+    <figcaption>The route runs backward from target to buyable precursors through retrosynthetic disconnections, then forward through reactions checked for selectivity, purification, and characterization.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Target molecule to cheap materials: which route works?</p>
+      <ul class="card-points">
+        <li>Need proof each step forms wanted bond.</li>
+        <li>Bond strengths and functional-group reactivity beat guessing.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Retrosynthesis disconnects targets into synthons and reagents.</p>
+      <ul class="card-points">
+        <li>Cut one bond into two simpler pieces.</li>
+        <li>Repeat until every fragment sits in catalog.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Legal disconnections follow real reactions and selectivity.</p>
+      <ul class="card-points">
+        <li>Primitives: nucleophiles, electrophiles, leaving groups, bond polarity.</li>
+        <li>Matter and charge balance; fastest site wins.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Route yield multiplies through each selective step.</p>
+      <ul class="card-points">
+        <li><code>target =&gt; precursor + reagent</code> means "is made from."</li>
+        <li><code>Y=y1&times;y2&times;...&times;yn</code>; five 80% steps: <code>0.8^5=0.33</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Aspirin from salicylic acid cuts the ester bond.</p>
+      <ul class="card-points">
+        <li>Salicylic acid plus acetic anhydride; phenol acetylates selectively.</li>
+        <li>Water recrystallization; 135 C melt; IR near 1750 cm-1.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Similar reactive sites force protecting groups or milder reagents.</p>
+      <ul class="card-points">
+        <li>Unprotected reaction gives mixtures.</li>
+        <li>95% yield with 60% selectivity discards 40%.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain a synthetic route using retrosynthesis, selectivity, and purification. Name what a disconnection is, how you match a synthon to a reagent, why route yield multiplies, and how a melting point or spectrum confirms the product. Sentence five names a target where two similar sites force a protecting group.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="callout callout-note">
+      <p class="callout-title">Expert Check</p>
+      <p>For any route, read three linked numbers at once: the selectivity at each step, the overall yield as the product of step yields, and the purity the final characterization confirms. Build a balanced equation and one disconnection before committing, and demand a melting point, IR peak, or NMR shift as evidence the structure matches the target.</p>
+    </div>
+    <div class="callout callout-tip">
+      <p class="callout-title">Study Move</p>
+      <p>Keep one route like salicylic acid to aspirin in your head and recompute its single disconnection, its expected yield, and its confirming melting point from memory each day. Once those fall out fast, add a second reactive group to the target and predict where selectivity forces a protecting group.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are retrosynthesis, selectivity, and purification. Learn them as a connected system: disconnect the target, control which site reacts, then separate and confirm the product.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>retrosynthesis</td><td>Break the target at one bond into synthons, then match each synthon to a buyable reagent.</td><td>Every disconnection reverses a known reaction and keeps matter and charge balanced.</td></tr>
+<tr><td>selectivity</td><td>Choose conditions so the bond you want forms faster than every competing bond.</td><td>The rate gap between the target site and the next site is large enough to skip a protecting group.</td></tr>
+<tr><td>purification</td><td>Separate the product from byproducts by recrystallization, extraction, or chromatography, then confirm with a melting point or spectrum.</td><td>The melting point is sharp and the spectrum shows the target peaks with no extra ones.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Your organic lab assigns a two-step synthesis of an ester from an alcohol and an acid. You plan it backward, run the esterification, wash out the leftover acid with bicarbonate, and recrystallize. The melting point you measure against the literature value decides your grade, so selectivity and purification carry as much weight as forming the bond.</p>
+    <p data-boundary>A high step yield does not guarantee a good route. A step that gives 95% yield but forms two products needs a separation that throws away half the mass, so the route yield drops far below what each step suggests. Reading step yield alone, without selectivity and overall route yield, overstates how well the synthesis works.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> You must prepare pure benzocaine from p-aminobenzoic acid and ethanol. Use this case to make retrosynthesis, selectivity, and purification visible before solving.</p>
+      <ol>
+        <li>Name the target, the buyable starting materials, what bond forms, and what byproduct you must remove.</li>
+        <li>Disconnect the ester bond to reveal p-aminobenzoic acid and ethanol, then write the forward Fischer esterification under acid catalysis.</li>
+        <li>Apply the model: the acid catalyst activates the carboxylic acid while the amine stays protonated and unreactive, so the ester forms selectively.</li>
+        <li>Audit the result: neutralize, recrystallize, then confirm the product with a melting point near 90 C and an ester carbonyl peak in the IR.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is judging a route by step yield alone and ignoring selectivity, so a 90% step that forms a hard-to-remove byproduct looks better than an 80% step that gives clean product.</p>
+    <p><strong>Correction move:</strong> Write the tempting high-yield step first, then mark which byproduct it creates and what purification cost that byproduct adds to the route.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a retrosynthetic disconnection from memory and give one example with its forward reaction.</li>
+      <li>Explain how selectivity decides whether a target needs a protecting group.</li>
+      <li>Describe a case where a high step yield still gives a poor route because of purification cost.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Plan a one-step synthesis of aspirin from salicylic acid and show the disconnection, the selectivity argument, and the confirming melting point.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why route yield multiplies across steps and what that means for a long synthesis.</li>
+      <li><strong>Transfer:</strong> Add a second hydroxyl group to a target and explain which step now needs a protecting group and why.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page route card for Synthetic Route Project with four parts: the target and its disconnections, the forward steps with selectivity notes, the purification method, and the characterization that confirms the product. A strong card makes retrosynthesis operational in College Chemistry rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Plan and run a real two-step route to a known product, then measure its overall yield and confirm its identity with a melting point.</p>
+    <ol>
+      <li>Pick a target you can make from lab reagents, for example aspirin from salicylic acid or benzocaine from p-aminobenzoic acid. Write the retrosynthetic disconnection and the forward steps.</li>
+      <li>Run each step, recording the mass in and the mass of clean product out so you can compute each step yield, then multiply them for the route yield.</li>
+      <li>Predict your final melting point from the literature, run the recrystallized product, and check whether it matches within a degree or two.</li>
+      <li>Sanity-check against a limiting case: a perfectly selective, lossless route would give 100% yield and a sharp literature melting point, so the gap between your numbers and that ideal measures where selectivity and purification cost you.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your measured route yield equals the product of your step yields and your product melts at the literature value with a range under two degrees.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a third step that introduces a second reactive group and show where a protecting group becomes the only way to keep selectivity.</p>
+
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Retrosynthesis</td><td>The target is disconnected into plausible precursors that match known forward reactions.</td></tr>
+          <tr><td>Step yields</td><td>Mass in and clean product mass out are recorded for each step.</td></tr>
+          <tr><td>Overall yield</td><td>The final route yield is the product of step yields, not their average.</td></tr>
+          <tr><td>Identity check</td><td>Melting point or another characterization result matches the literature target.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "My two steps were both good, so the route yield is about the average."</p>
+      <p><strong>Repair:</strong> If the overall-yield row misses, convert each step to a fraction and multiply before discussing route quality.</p>
+    </div>
+  </section>
+</article>

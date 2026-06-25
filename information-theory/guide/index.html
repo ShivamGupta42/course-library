@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A hands-on information theory course covering entropy, compression, channels, inference, and modern applications." />
+  <title>Information Theory: First Principles to Practice</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-heading">Skip to content</a>
+
+  <div id="file-banner" class="file-banner" role="alert" hidden>
+    <strong>Heads up:</strong> this guide works best over HTTP because lesson
+    files are loaded with <code>fetch()</code>. From <code>guide/</code>, run
+    <code class="nowrap">python3 -m http.server 8000</code> and open
+    <code class="nowrap">http://localhost:8000/</code>.
+  </div>
+
+  <header class="topbar">
+    <button id="sidebar-toggle" class="icon-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar">
+      <span class="hamburger" aria-hidden="true"></span>
+    </button>
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true">H</span>
+      <span class="brand-text">Information Theory <span class="brand-sub">Zero -> Practice</span></span>
+    </a>
+    <div class="topbar-spacer"></div>
+    <div class="progress-pill" id="progress-pill" title="Modules marked complete">
+      <span id="progress-count">0 / 0</span> done
+    </div>
+    <button id="theme-toggle" class="icon-btn" aria-label="Switch color theme">
+      <span class="theme-icon" aria-hidden="true">T</span>
+    </button>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar" aria-label="Course outline">
+      <nav id="module-nav" class="module-nav"></nav>
+      <div class="sidebar-foot">
+        <div class="progress-track" aria-hidden="true"><div id="progress-bar" class="progress-bar-fill"></div></div>
+        <button id="reset-progress" class="link-btn" type="button">Reset my progress</button>
+      </div>
+    </aside>
+    <div id="sidebar-scrim" class="sidebar-scrim" hidden></div>
+
+    <main id="content" class="content" tabindex="-1"></main>
+  </div>
+
+  <template id="home-template">
+    <section class="home">
+      <h1 id="main-heading" class="home-title">Learn information theory by calculating, coding, and reasoning</h1>
+      <p class="home-lede">
+        A self-contained course from bits and entropy to compression, noisy
+        channels, inference, and modern machine-learning objectives. The lessons
+        combine short explanations, checkable math, browser labs, quizzes, and
+        project prompts.
+      </p>
+      <div class="home-cta">
+        <a class="btn btn-primary" id="home-start" href="#/00-orientation">Start Module 0</a>
+        <a class="btn" id="home-resume" href="#/" hidden>Resume where you left off</a>
+      </div>
+      <section class="home-map" aria-labelledby="home-map-title">
+        <div class="home-map-head">
+          <h2 id="home-map-title">Course Map</h2>
+          <p>Move from measuring uncertainty to building compression, channel, and inference systems.</p>
+        </div>
+        <div class="course-map" role="img" aria-label="Information theory course map diagram" id="home-course-map"></div>
+      </section>
+      <section class="visual-guide-section" aria-labelledby="visual-guide-title" data-visual-guide>
+        <div class="home-map-head">
+          <h2 id="visual-guide-title">Visual Models</h2>
+          <p>Use these diagrams to keep formulas connected to compression, communication, and inference decisions.</p>
+        </div>
+        <figure class="visual-sheet"><img src="assets/course-visual-models.svg" alt="Course-specific visual model overview for Information Theory"><figcaption>Use these as examples of labeled sketches: parts, assumptions, and the check are visible.</figcaption></figure>
+        <div class="visual-guide">
+          <article class="visual-card">
+            <h3>Source-coding loop</h3>
+            <p>Use for entropy, prefix codes, Huffman coding, and compression audits.</p>
+          </article>
+          <article class="visual-card">
+            <h3>Noisy-channel sketch</h3>
+            <p>Use for mutual information, capacity, error correction, and decoder design.</p>
+          </article>
+          <article class="visual-card">
+            <h3>Inference bottleneck</h3>
+            <p>Use for model evaluation, leakage audits, and representation-learning questions.</p>
+          </article>
+        </div>
+      </section>
+      <div class="home-courses" id="home-courses"></div>
+      <section class="home-note callout callout-note">
+        <p>
+          <strong>How the labs work.</strong> The browser labs are small
+          JavaScript instruments: entropy calculators, channel-capacity sliders,
+          Huffman builders, and Bayes updates. They are deliberately transparent
+          so the formulas stay visible.
+        </p>
+      </section>
+    </section>
+  </template>
+
+  <script src="js/manifest.js"></script>
+  <script src="js/glossary.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/labs.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

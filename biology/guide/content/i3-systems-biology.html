@@ -1,0 +1,165 @@
+<!doctype html>
+<article class="module-page" data-module="i3-systems-biology">
+  <h1>Systems Biology</h1>
+  <p class="lede">Systems biology explains how networks of genes, proteins, and cells produce behavior that no single part shows on its own. You read the wiring, the feedback, and the emergent output together.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A biological system is a set of components joined by interactions. Feedback loops route the output of one step back onto an earlier step, so the whole network settles into states that you cannot predict from any component alone. That collective state is the emergent behavior.</p>
+    <p data-example>Your gut microbiome holds hundreds of bacterial species that compete for nutrients and feed each other waste products. After a course of antibiotics wipes out part of the community, the survivors and their feedback loops decide which species rebound and which stay suppressed, so the same drug leaves two roommates with different gut communities a month later.</p>
+    <p data-metaphor>A negative feedback loop in a cell works like a thermostat for a protein: when the protein rises, it represses its own gene, and when it falls, the gene switches back on, holding the concentration near a set point.</p>
+    <p data-test>Cut one repressor edge in the network and predict the result. The protein it once held in check now climbs without a brake, and a circuit that held steady starts to oscillate or lock into one extreme.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i3-systems-biology.png" alt="A network of gene and protein nodes joined by activation and repression edges, with a negative feedback loop holding one node near a set point and an emergent steady state marked">
+    <figcaption>Components joined by activating and repressing edges form a network whose feedback loops produce an emergent steady state that no single node sets alone.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">What wiring makes identical bacteria choose different stress states?</p>
+      <ul class="card-points"><li>Same flask, same genome, different stress program</li><li>Regulatory network response beats parts list</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Nodes and arrows form behavior-changing loops.</p>
+      <ul class="card-points"><li>Genes or proteins are nodes</li><li>Regulatory arrows turn neighbors up or down</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Systems biology tracks topology and flowing concentrations.</p>
+      <ul class="card-points"><li>Nodes: genes, proteins, metabolites</li><li>Directed edges activate or repress at rates</li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Rate equations turn wiring into a network model.</p>
+      <ul class="card-points"><li><code>dX/dt = production - degradation</code></li><li>Steady states occur where every <code>dX/dt = 0</code></li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Self-repression gives one stable concentration state.</p>
+      <ul class="card-points"><li>A pulse triggers stronger repression back down</li><li>Mutual repression adds a two-state toggle</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Parts lists fail once feedback loops close.</p>
+      <ul class="card-points"><li>One switch can lock, toggle, or oscillate</li><li>Sign and strength decide system output</li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how nodes, signed edges, and a feedback loop turn a parts list into emergent behavior. Sentence five names a case where the network model fails or needs added detail.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>For any circuit, read off the topology, the sign of each edge, and the loops the edges form before you guess the behavior. The wiring diagram tells you whether a node can hold steady, toggle, or oscillate.</p>
+        <p><strong>Representation:</strong> Draw the node-and-edge diagram and mark every feedback loop and its net sign first.</p>
+        <p><strong>Evidence check:</strong> Test a prediction by knocking out one edge and watching whether the steady state moves the way the loop sign says it should.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Keep one circuit in your head, such as a single self-repressing gene, and recover its steady state from memory. Then add or flip one edge and predict whether the node now holds steady, toggles, or oscillates before you check.</p>
+        <p><strong>Show you understand:</strong> You can predict a fresh circuit's behavior from its loop signs without rerunning the equations.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>This module rests on three concepts: network, feedback, and robustness. Learn each as definition, mechanism, and the prediction it lets you make.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>network</td><td>List the nodes and signed edges of a circuit, then trace every path that returns to its own start.</td><td>Ask whether the predicted behavior survives if one edge changes sign or drops out.</td></tr>
+<tr><td>feedback</td><td>Find each loop and read its net sign to predict whether the node holds steady, toggles, or oscillates.</td><td>Ask what the node does when the loop opens, and whether the rates support the steady state you assumed.</td></tr>
+<tr><td>robustness</td><td>Test which outputs hold when you perturb one rate or knock out one node.</td><td>Ask which perturbation breaks the output, since robustness to one change rarely means robustness to all.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Your circadian clock runs on a transcription-translation feedback loop. Clock proteins build up through the day, repress the genes that make them, then degrade overnight so the genes fire again, giving a roughly 24-hour cycle. Pulling an all-nighter shifts the loop, which is why your sleep timing drifts for days afterward even once you return to a normal schedule.</p>
+    <p data-boundary>Network thinking misleads when you treat every edge as fixed and equal. Edge strengths change with cell type, nutrient state, and temperature, so a loop that holds a concentration steady in one condition can start oscillating in another. Reading topology without the rates gives the wrong steady state.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A single gene makes a protein that represses its own transcription. Use this one-node circuit to make network, feedback, and robustness concrete before you reach for the math.</p>
+      <ol>
+        <li>Name the parts and the loop: one node (the protein), one edge (repression), and the path that returns the protein to its own gene.</li>
+        <li>Draw the node and its self-repressing edge, then mark the loop sign as negative.</li>
+        <li>Predict the behavior: a negative loop pulls the node back toward a set point, so the circuit holds one steady concentration.</li>
+        <li>Audit the prediction by opening the loop. With repression removed, production no longer falls as the protein rises, so the concentration climbs without a brake.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is predicting a circuit's behavior from its parts list. Knowing a gene activates and another represses does not tell you the output, because the loops the edges form decide whether the system holds steady, toggles, or oscillates.</p>
+    <p><strong>Correction move:</strong> Before you answer, trace every loop and read its net sign. Then state the behavior from the loops, not from the individual edges.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a feedback loop from memory and give one example from a real cell.</li>
+      <li>Explain why a negative loop holds a node near a set point while a positive loop can lock it into one state.</li>
+      <li>Describe a circuit that looks robust to one perturbation yet breaks under a different one.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Given a one-gene autorepressor, find its steady state and confirm a pulse decays back to it.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why two genetically identical cells can take different fates when a mutual-repression loop allows two stable states.</li>
+      <li><strong>Transfer:</strong> Flip one repressing edge to activating and explain which steady states survive, which vanish, and why.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Systems Biology with four parts: the definition of a feedback loop, a one-node worked circuit, the parts-list trap and its correction, and a transfer case where flipping one edge changes the output. A strong artifact lets you predict a new circuit's behavior from its loops rather than naming the terms.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Model a one-gene negative-feedback circuit and predict whether it holds a protein steady or makes it oscillate.</p>
+    <ol>
+      <li>Pick a real autorepressor, such as the <code>p53</code>-<code>Mdm2</code> loop or a bacterial repressor, and gather its two facts: how fast the protein is made and how fast it degrades.</li>
+      <li>Write the rate equation <code>dX/dt = production(X) - degradation(X)</code> where production drops as <code>X</code> rises, then solve for the steady state by setting <code>dX/dt = 0</code> in a three-line script.</li>
+      <li>Predict the response to a pulse: push <code>X</code> above the steady state and state whether feedback pulls it back, then run the equation forward and check.</li>
+      <li>Sanity-check a limiting case: remove the repression edge so production no longer depends on <code>X</code>, and confirm the model now climbs without a brake instead of settling.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your model returns to one steady concentration after a pulse with feedback on, and rises without bound once you delete the repressor edge.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a second mutually repressing gene and find the parameter range where the circuit holds two stable states, the toggle switch that gives identical cells different fates.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+        <tr><td>Circuit diagram</td><td>nodes, signed edges, and at least one feedback loop are labeled.</td></tr>
+        <tr><td>Rate balance</td><td>production and degradation terms explain the steady state.</td></tr>
+        <tr><td>Behavior predicted</td><td>the loop sign predicts stabilization, switching, or oscillation.</td></tr>
+        <tr><td>Perturbation tested</td><td>one removed edge or changed rate produces a specific new output.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including behavior predicted.</p>
+      <p><strong>Weak answer:</strong> "The circuit has a repressor, so the protein goes down."</p>
+      <p><strong>Repair:</strong> If the behavior row is weak, trace the whole loop sign and rate balance before predicting the node value.</p>
+    </div>
+  </section>
+</article>

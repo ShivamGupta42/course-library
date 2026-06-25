@@ -1,0 +1,165 @@
+<!doctype html>
+<article class="module-page" data-module="a5-translational">
+  <h1>Translational Biology Case Study</h1>
+  <p class="lede">This module teaches you to carry a finding from the bench to a diagnosis, therapy, or policy. You learn the pipeline that turns a molecular discovery into a decision a clinician trusts.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Translation moves a finding through fixed stages: a candidate <strong>biomarker</strong> in the lab, a <strong>trial</strong> that tests whether it predicts an outcome in people, and <strong>implementation</strong> that puts the validated test into routine care. Each stage discards candidates that fail, so the survivors earn clinical trust.</p>
+    <p data-example>A campus lab finds that students with high blood levels of a stress protein report more burnout on a survey. That correlation is a candidate biomarker. Before any health center acts on it, a trial must check whether the protein predicts burnout in a fresh group, and whether measuring it changes what counselors decide to do.</p>
+    <p data-metaphor>Translation works like the immune system maturing antibodies. Many crude candidates appear, each round of testing selects the ones that bind the real target, and only the high-affinity survivors get mass-produced. A biomarker that clears a trial is the matured antibody of clinical evidence.</p>
+    <p data-test>Move the cutoff that calls the biomarker positive. Lower it and the test flags more true cases but also more false alarms, so sensitivity rises while specificity falls. Predict how that shift changes which patients a clinic treats before you check the trial's ROC curve.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a5-translational.png" alt="A three-stage pipeline carrying a candidate biomarker through a clinical trial into routine implementation, with failed candidates dropping out at each stage">
+    <figcaption>The translational pipeline: a lab biomarker enters a trial, survives validation against patient outcomes, and reaches implementation as a clinical test.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Should clinics measure a disease-tracking molecule?</p>
+      <ul class="card-points"><li>Lab correlation alone proves nothing clinical</li><li>Evidence must help a doctor act</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">A biomarker stands in for a hidden state.</p>
+      <ul class="card-points"><li>Fever stands in for infection</li><li>Trial tests people not used for discovery</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">A cutoff turns candidate measurements into positive or negative calls.</p>
+      <ul class="card-points"><li>Population, outcome, measurement, control group</li><li>Track true and false calls across cutoffs</li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Sensitivity, specificity, and ROC score biomarker separation.</p>
+      <ul class="card-points"><li>Sensitivity: true positives over actual positives</li><li>AUC 0.5 is coin flip; 1.0 perfect</li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Stress protein tests 100 students for burnout.</p>
+      <ul class="card-points"><li>20 diagnosed; 16 true cases flagged</li><li>64 of 80 healthy cleared; 16 false alarms</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Rare disease breaks impressive sensitivity and specificity.</p>
+      <ul class="card-points"><li>At 2 percent base rate, positives mostly false</li><li>Predictive value collapses despite strong trial accuracy</li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a candidate biomarker becomes a clinical test using a trial and sensitivity, specificity, and the ROC curve. Sentence five names a case where a strong marker still fails because the disease is rare.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Connect structure to function, mechanism to evidence, and individual observations to population or system context for translational biology case study.</p>
+        <p><strong>Representation:</strong> Use a biomarker scorecard with discovery cohort, validation cohort, cutoff, sensitivity, specificity, base rate, and clinical action.</p>
+        <p><strong>Evidence check:</strong> Use controls, replicates, scale, mechanism, uncertainty, and alternative explanations.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach biomarker through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are biomarker, trial, implementation. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>biomarker</td><td>Use biomarker to explain the campus example in plain language, then define it from memory.</td><td>controls, replicates, scale, mechanism, uncertainty, and alternative explanations</td></tr>
+<tr><td>trial</td><td>Connect trial to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if trial were absent, reversed, or measured differently.</td></tr>
+<tr><td>implementation</td><td>Connect implementation to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if implementation were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A rapid antigen test for a campus respiratory outbreak is a translated biomarker. Researchers found a viral protein, a trial measured how often the test caught true infections against a PCR gold standard, and the health center implemented it for walk-in screening. When you swab and read the line, you are using the implementation stage of a pipeline that started years earlier as a lab finding.</p>
+    <p data-boundary>A high area under the ROC curve does not guarantee the test helps in your clinic. The trial population sets the base rate, so a marker validated in a high-prevalence hospital can flood a low-prevalence student clinic with false positives. Reading trial accuracy as if it transfers to any setting overstates what a positive result means.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A stress-protein biomarker separates burnout cases from controls in one lab cohort, then moves to a low-prevalence student clinic. Use this case to make validation, cutoff tradeoffs, base rate, and implementation visible before solving.</p>
+      <ol>
+        <li>Name the everyday situation, what changes, what stays fixed, and what answer would actually help someone decide.</li>
+        <li>Choose the representation: fill a biomarker scorecard with cohort, cutoff, sensitivity, specificity, ROC area, prevalence, PPV, and decision changed.</li>
+        <li>Apply the model: connect structure to function, mechanism to evidence, and individual observations to population or system context for translational biology case study.</li>
+        <li>Audit the result using controls, replicates, scale, mechanism, uncertainty, and alternative explanations.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating a correlated molecule as a usable clinical test. A biomarker must survive validation, cutoff tradeoffs, base-rate changes, and workflow implementation before it can change patient decisions.</p>
+    <p><strong>Correction move:</strong> Move the candidate through discovery, validation, clinical utility, and implementation. If it fails a stage, stop the pipeline there and state what evidence is missing.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define biomarker from memory and give one example.</li>
+      <li>Explain how the idea of trial changes the solution strategy.</li>
+      <li>Describe a case where implementation would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Interpret a standard exercise on translational biology case study and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Start with the burnout biomarker in a high-prevalence clinic, then change the surface case to a low-prevalence student clinic. The invariant is sensitivity and specificity; the broken assumption is that positive predictive value stays fixed.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Translational Biology Case Study with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes biomarker operational in College Biology rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a small biomarker scorecard that takes a candidate measurement and reports whether it separates cases from controls well enough to trust.</p>
+    <ol>
+      <li>Gather real inputs: pick a measurable signal and an outcome you can label, for example hours of sleep last night and whether a classmate felt alert in a morning class, and collect 20 to 30 paired records.</li>
+      <li>Apply the tool: choose a cutoff, then count true positives, false positives, true negatives, and false negatives, and compute sensitivity and specificity from those four counts.</li>
+      <li>Predict then check: guess how sensitivity and specificity move as you slide the cutoff, then recompute at three cutoffs and plot the points as a rough ROC curve.</li>
+      <li>Sanity-check against a limiting case: feed in a useless signal such as a coin flip and confirm its ROC points sit near the 0.5 diagonal, the score a marker with no predictive power must produce.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your scorecard returns sensitivity and specificity that move in opposite directions as the cutoff slides, and a random signal lands on the 0.5 diagonal while your real signal rises above it.</p>
+    <p class="project-stretch"><strong>Push further:</strong> apply a 2 percent base rate to your best cutoff and compute the chance a positive result is a true case, then watch that probability stay low even when sensitivity and specificity both read 0.90.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+        <tr><td>Discovery separated</td><td>the candidate biomarker is not treated as clinical until validation is described.</td></tr>
+        <tr><td>Cutoff tradeoff</td><td>sensitivity and specificity are reported for at least two cutoffs.</td></tr>
+        <tr><td>Base-rate check</td><td>positive predictive value is recalculated for the target setting.</td></tr>
+        <tr><td>Implementation decision</td><td>the scorecard states what clinical action changes if the test is used.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including base-rate check.</p>
+      <p><strong>Weak answer:</strong> "The marker correlates with disease, so doctors should use it."</p>
+      <p><strong>Repair:</strong> If the base-rate row is weak, recompute expected true and false positives in the clinic where the test would run.</p>
+    </div>
+  </section>
+</article>

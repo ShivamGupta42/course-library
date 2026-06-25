@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="i0-real-analysis">
+  <h1>Real Analysis Foundations</h1>
+  <p class="lede">This module makes calculus claims precise with sequences and completeness. You learn to state a bound, prove a limit, and decide when a sequence must converge.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>The real line has no gaps. Every set that stays below some ceiling has a least ceiling, the <span class="term" data-term="supremum">supremum</span>. That single property, completeness, forces bounded monotone sequences to converge and lets Cauchy sequences settle on a real limit.</p>
+    <p data-example>Track the running maximum GPA in your dorm as transcripts post through the term. The values climb and never pass 4.0, so they crowd toward a least ceiling. That ceiling is the supremum, and the sequence of running maxima converges to it because it rises and stays bounded.</p>
+    <p data-metaphor>A Cauchy sequence is a class slowly reaching consensus. Past some point every pair of students sits within a hair of each other on the answer. Completeness says that consensus lands on a real number that actually exists, with no gap where the limit should be.</p>
+    <p data-test>Restrict the same construction to the rationals only. The sequence <code>1, 1.4, 1.41, 1.414, ...</code> stays Cauchy but its limit <code>√2</code> leaves the rationals, so completeness fails and the limit vanishes from the set.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i0-real-analysis.png" alt="A bounded set of points on the real line crowding up against a least upper bound, with a monotone sequence rising toward that supremum">
+    <figcaption>A set bounded above crowds toward its least upper bound, the supremum; completeness guarantees that bound is a real number.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Why do decimal approximations to <code>√2</code> converge?</p>
+      <ul class="card-points">
+        <li>Decimals <code>1,1.4,1.41,1.414,...</code> bunch together</li>
+        <li>No rational number sits at the end</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Every bounded-above set needs a least ceiling</p>
+      <ul class="card-points">
+        <li>That least ceiling is the supremum</li>
+        <li>Completeness separates reals from rationals</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Add supremum existence to ordered field axioms</p>
+      <ul class="card-points">
+        <li>Every nonempty bounded-above set gets a supremum</li>
+        <li>Then monotone, Cauchy, and compactness theorems follow</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Completeness says <code>sup S</code> exists in <code>ℝ</code></p>
+      <ul class="card-points">
+        <li>Convergence: <code>|a_n − L| &lt; ε</code> eventually</li>
+        <li>Cauchy: <code>|a_n − a_m| &lt; ε</code> eventually</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead"><code>a_n = 1 − 1/n</code> rises toward its supremum</p>
+      <ul class="card-points">
+        <li><code>{a_n}</code> is bounded above by <code>1</code></li>
+        <li>No term equals <code>1</code>, but <code>sup=1</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Rational completeness fails for the <code>√2</code> sequence</p>
+      <ul class="card-points">
+        <li>Cauchy terms bunch together</li>
+        <li>No rational limit or supremum remains</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why completeness gives every bounded-above set a supremum, how that forces bounded monotone sequences to converge, and why a Cauchy sequence converges in <code>ℝ</code>. Sentence five names a set where completeness fails and convergence breaks.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>For any sequence, read three facts at once: is it bounded, is it monotone, and is it Cauchy. Bounded and monotone forces convergence. Cauchy forces convergence in <code>ℝ</code>. The limit equals the supremum or infimum of the term set when the sequence rises or falls.</p>
+        <p><strong>Representation:</strong> Sketch the terms on a number line, mark the candidate bound, and check that no smaller bound fits before you call it the supremum.</p>
+        <p><strong>Evidence check:</strong> State the bound, name the <code>N</code> that makes <code>|a_n − L| &lt; ε</code>, and produce a counterexample in <code>ℚ</code> to confirm completeness does the work.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Keep one sequence like <code>a_n = 1 − 1/n</code> in memory. Each day restate its bound, its supremum, and the <code>N</code> that pins it within <code>ε = 0.01</code> of the limit, then switch to <code>ℚ</code> and find where the argument breaks.</p>
+        <p><strong>Show you understand:</strong> You can prove <code>√2</code> has no rational square root and explain why that makes <code>ℚ</code> incomplete, without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry this module: supremum, Cauchy sequences, and compactness. Learn them as one chain, where completeness links each to the next.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>supremum</td><td>Pin the least upper bound of a bounded set, then prove no smaller number bounds it.</td><td>Confirm the candidate bounds every element and that any smaller value is exceeded by some element.</td></tr>
+<tr><td>Cauchy sequence</td><td>Show a sequence converges without naming its limit by bounding <code>|a_n − a_m|</code>.</td><td>Check that for each <code>ε</code> a single <code>N</code> works for every pair past it, and that the limit lives in <code>ℝ</code>.</td></tr>
+<tr><td>compactness</td><td>Guarantee a continuous function on <code>[a, b]</code> attains a maximum and minimum.</td><td>Verify the set is closed and bounded, then apply Bolzano-Weierstrass to extract a convergent subsequence.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A numerical solver that fits your physics lab data refines its estimate each iteration, and successive estimates fall within shrinking distances of each other. That is a Cauchy sequence, and completeness is the reason the solver lands on a real answer instead of chasing a gap that holds no number.</p>
+    <p data-boundary>The supremum need not belong to the set it bounds. The open interval <code>(0, 1)</code> has supremum 1, yet 1 is not inside it, so reading "supremum" as "largest element" misleads. A set has a maximum only when its supremum is itself a member.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Take the set <code>S = {1 − 1/n : n = 1, 2, 3, ...} = {0, 1/2, 2/3, 3/4, ...}</code>. Find its supremum and decide whether that supremum is a maximum.</p>
+      <ol>
+        <li>List the first terms and notice they climb toward 1 without reaching it. Propose <code>sup S = 1</code>.</li>
+        <li>Prove 1 is an upper bound: each term equals <code>1 − 1/n &lt; 1</code>.</li>
+        <li>Prove no smaller bound works: for any <code>b &lt; 1</code>, pick <code>n</code> large enough that <code>1 − 1/n &gt; b</code>, so <code>b</code> fails to bound <code>S</code>.</li>
+        <li>Check membership: 1 is not a term, so <code>S</code> has a supremum but no maximum. The sequence converges to its supremum from below.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is reading "supremum" as "largest element." The set <code>(0, 1)</code> has supremum 1, yet 1 belongs to no point of the set, so the set has no maximum.</p>
+    <p><strong>Correction move:</strong> Before calling a bound the maximum, check whether it sits inside the set. If it does not, you have a supremum without a maximum.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>State the supremum of <code>{1 − 1/n}</code> and prove no smaller number bounds the set.</li>
+      <li>Explain why a Cauchy sequence in <code>ℝ</code> converges but the same sequence in <code>ℚ</code> may not.</li>
+      <li>Give a continuous function on <code>(0, 1)</code> that attains no maximum, and explain which compactness condition fails.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Prove that the bounded monotone sequence <code>a_n = n/(n+1)</code> converges, and identify its limit as a supremum.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why completeness, not the ordered-field axioms, is what separates <code>ℝ</code> from <code>ℚ</code>.</li>
+      <li><strong>Transfer:</strong> Replace the closed interval <code>[0, 1]</code> with the open interval <code>(0, 1)</code> in the extreme value theorem and explain which conclusion fails and why.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Build a one-page artifact for Real Analysis Foundations with four parts: the completeness axiom stated precisely, the worked supremum of <code>{1 − 1/n}</code>, the supremum-versus-maximum correction, and a Cauchy sequence that fails to converge in <code>ℚ</code>. A strong artifact makes completeness operational rather than naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a convergence checker that takes a sequence and decides whether it is Cauchy, then estimates its limit as a supremum or infimum.</p>
+    <ol>
+      <li>Pick three sequences you can generate: <code>a_n = 1 − 1/n</code>, the decimal truncations of <code>√2</code>, and <code>a_n = (−1)^n</code>. Compute the first 50 terms of each.</li>
+      <li>Apply the Cauchy test: for <code>ε = 0.001</code>, find the smallest <code>N</code> where every pair of terms past <code>N</code> sits within <code>ε</code>, or report that no such <code>N</code> exists.</li>
+      <li>Predict each verdict before running: monotone bounded converges, decimal truncations converge in <code>ℝ</code>, and the alternating sequence never settles. Then check against the output.</li>
+      <li>Sanity-check against the limiting case: restrict <code>√2</code> truncations to rationals and confirm the sequence stays Cauchy while its limit leaves the set.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your checker flags <code>(−1)^n</code> as non-Cauchy, returns <code>sup = 1</code> for <code>1 − 1/n</code>, and converges the <code>√2</code> truncations to within <code>0.001</code> of <code>1.41421</code>.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a compactness check that confirms your converging sequences each have a convergent subsequence, and test it on a bounded oscillating sequence to extract one.</p>
+    <div class="self-check">
+        <h3>Self-check</h3>
+        <table class="rubric">
+          <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+          <tbody>
+            <tr><td>Cauchy test explicit</td><td>The checker states an <code>epsilon</code> target and shows tail terms staying within it.</td></tr>
+            <tr><td>Limit located</td><td>Convergent sequences name the limit or the supremum/infimum that supplies it.</td></tr>
+            <tr><td>Supremum separated</td><td>The output distinguishes least upper bound from maximum using membership in the set.</td></tr>
+            <tr><td>Completeness tested</td><td>A rational truncation example shows Cauchy behavior with a limit outside <code>Q</code>.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Pass:</strong> 3 of 4 rows met, including the supremum/membership distinction.</p>
+        <p><strong>Weak answer:</strong> "The sequence seems to settle, so it has a maximum."</p>
+        <p><strong>Repair:</strong> If the supremum row fails, write the candidate bound and then check whether it belongs to the set.</p>
+      </div>
+  </section>
+</article>

@@ -1,0 +1,245 @@
+<header class="module-header">
+  <p class="module-eyebrow">Intermediate 2</p>
+  <h1 id="main-heading">Compression Algorithms</h1>
+  <p class="module-lede">
+    Compression algorithms differ mainly in what structure they assume and how
+    close they get to entropy with finite data.
+  </p>
+</header>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Three coders line up against the same entropy floor. Huffman snaps every symbol to a whole number of bits, arithmetic coding squeezes a whole sequence into a shrinking interval, and Lempel-Ziv grows a dictionary of repeated substrings. Each one closes a different part of the gap between a raw file and its entropy.</p>
+    <p data-example>Zip a folder of lab reports before emailing them. The .zip leans on Lempel-Ziv because every report repeats the same template, headers, and your name, so storing each repeated phrase once shrinks the file more than any per-symbol code could.</p>
+    <p data-metaphor>Huffman is a vending machine that only dispenses whole snacks. A symbol that deserves 1.37 bits still costs 2, because you cannot buy a fractional snack. Arithmetic coding lets you pay the exact fractional price by buying for the whole basket at once.</p>
+    <p data-test>Shrink the alphabet to two symbols and watch the Huffman-to-entropy gap grow, since a 1-bit codeword is now forced on a symbol that may deserve far less. Then repeat a long substring and watch Lempel-Ziv pull ahead where a probability-model coder stays flat.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i2-compression-algorithms.png" alt="Three compressors aligned against an entropy floor: Huffman's integer-bit codewords, arithmetic coding's shrinking interval, and Lempel-Ziv's growing dictionary of repeated substrings">
+    <figcaption>Three compressors lined up against the entropy floor: Huffman's integer-bit codewords, arithmetic coding's shrinking interval, and Lempel-Ziv's growing dictionary of repeated substrings.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Huffman coding</h2>
+  <p>
+    Huffman coding is simple, optimal for one-symbol prefix coding, and a strong
+    baseline. Its weakness is integer codeword length: a symbol cannot receive
+    exactly 1.37 bits.
+  </p>
+  <div class="lab">
+    <p class="lab-title">Lab I2.1 - Huffman overhead <span class="tag tag-lab">Browser lab</span></p>
+    <div class="huffman-lab" data-values="A:50&#10;B:25&#10;C:12&#10;D:8&#10;E:5"></div>
+  </div>
+  <p>
+    Huffman is most useful when symbol probabilities are stable and decoding
+    speed matters. It is less ideal when probabilities drift quickly or when the
+    fractional-bit overhead dominates because the alphabet is small.
+  </p>
+</section>
+
+<section>
+  <h2>Arithmetic coding</h2>
+  <p>
+    <span class="term" data-term="arithmetic coding">Arithmetic coding</span>
+    encodes a sequence as a shrinking interval. Because it codes whole sequences,
+    it can approach fractional bits per symbol closely.
+  </p>
+</section>
+
+<section>
+  <h2>Lempel-Ziv family</h2>
+  <p>
+    LZ methods do not need a fixed probability table. They discover repeated
+    substrings and replace them with references. This is why dictionary methods
+    work well on logs, text, and structured data.
+  </p>
+  <div class="quiz" data-quiz-id="i2-algorithms">
+    <p class="quiz-q">Which method is best described as learning repeated phrases online?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Huffman coding</li>
+      <li data-correct="false">A parity check</li>
+      <li data-correct="true">Lempel-Ziv coding</li>
+    </ul>
+    <div class="quiz-explain">Lempel-Ziv compressors build dictionaries of repeated strings rather than requiring a known symbol distribution.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Algorithm comparison</h2>
+  <table>
+    <thead><tr><th>Algorithm</th><th>Needs probability model?</th><th>Best use</th></tr></thead>
+    <tbody>
+      <tr><td>Huffman</td><td>Yes</td><td>Known discrete symbol distribution, fast decoding.</td></tr>
+      <tr><td>Arithmetic</td><td>Yes</td><td>Near-entropy coding with fractional effective lengths.</td></tr>
+      <tr><td>Lempel-Ziv</td><td>No fixed table</td><td>Repeated phrases and unknown sources.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Implementation exercise</h2>
+  <p>
+    Take a text file and compute three numbers: fixed-width length, empirical
+    entropy, and Huffman average length. The gap from fixed-width to Huffman is
+    redundancy exploited; the gap from Huffman to entropy is coding overhead.
+  </p>
+</section>
+
+
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Zip the folder of lab reports you submit each week and the .zip relies on a Lempel-Ziv dictionary. Every report repeats the same template, the same headers, and your name, so the compressor replaces each repeated phrase with a short reference instead of storing it again. The repeats, not a known symbol table, are what make the file shrink.</p>
+    <p data-boundary>The intuition that Lempel-Ziv always wins fails on a short stream of unrelated symbols with stable, known probabilities. With no repeats to reference, the dictionary becomes pure overhead, and a probability-model coder like arithmetic coding gets closer to entropy.</p>
+  </section>
+
+<section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Why does Huffman miss a 2.0-bit entropy floor?</p>
+      <ul class="card-points"><li>Source A:50 B:25 C:12 D:8 E:5</li><li>Need a coder that closes rounding loss</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Huffman rounds; arithmetic fractions; Lempel-Ziv hunts repeats</p>
+      <ul class="card-points"><li>Whole-bit codewords are cheap to decode</li><li>No probability table needed for Lempel-Ziv</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Whole-bit prefix codes cause Huffman's rounding loss</p>
+      <ul class="card-points"><li>Ideal length is <code>-log2 p(x)</code></li><li>Arithmetic narrows intervals; Lempel-Ziv emits references</li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Entropy is the floor on average bits per symbol</p>
+      <ul class="card-points"><li>Huffman length obeys <code>H ≤ L &lt; H + 1</code></li><li>Length-<code>n</code> arithmetic blocks and Lempel-Ziv approach entropy rates</li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Two-symbol 0.9/0.1 source exposes Huffman overhead</p>
+      <ul class="card-points"><li>Entropy is about 0.47 bits/symbol</li><li>Huffman spends 1.0; arithmetic approaches 0.47</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Distribution drift can beat near-entropy static models</p>
+      <ul class="card-points"><li>Yesterday's Huffman table may lose</li><li>Lempel-Ziv adapts without fixed probabilities</li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why Huffman's integer-bit constraint leaves a gap above entropy, how arithmetic coding closes it by coding whole sequences, and why Lempel-Ziv needs no probability table. Use the redundancy-versus-overhead split from the implementation exercise. Sentence five must name a case where the best algorithm is not the one nearest entropy.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+  <h2>How to reason about this</h2>
+  <div class="callout callout-note">
+    <p class="callout-title">Expert Check</p>
+    <p>
+      For <strong>Compression Algorithms</strong>, an expert reads the implementation exercise's two gaps correctly: fixed-width minus Huffman is redundancy exploited, while Huffman minus entropy is the integer-codeword overhead that only arithmetic coding can recover. Be able to say which algorithm attacks which gap.
+    </p>
+  </div>
+  <div class="callout callout-tip">
+    <p class="callout-title">Study Move</p>
+    <p>
+      Run the implementation exercise on a real text file: compute fixed-width length, empirical entropy, and Huffman average length, then watch the two gaps move as you change the file. Tomorrow, repeat a paragraph and see Lempel-Ziv pull ahead where Huffman cannot.
+    </p>
+  </div>
+  <h3>Check your understanding</h3>
+  <ul>
+    <li>What character distribution from your text file drives the fixed-width, entropy, and Huffman numbers?</li>
+    <li>Which gap is redundancy exploited, and which gap is integer-codeword overhead?</li>
+    <li>What changes when repeated phrases give Lempel-Ziv a dictionary advantage over per-symbol Huffman?</li>
+  </ul>
+  <h3>Show you understand</h3>
+  <p>
+    Score a binary source with <code>P(A)=0.9</code> using fixed-width, entropy, and Huffman average length, then repeat one short phrase four times and predict where zip should beat Huffman.
+    State the bit unit and the assumption that Huffman sees only one symbol at a time.
+  </p>
+</section>
+
+<section class="build-project" data-build-project>
+  <h2>Build it yourself</h2>
+  <p class="project-goal">Build a three-number report on a real text file that exposes the two compression gaps: fixed-width length, empirical entropy, and Huffman average length.</p>
+  <ol>
+    <li>Save 2 KB of your own text, for example a chunk of your class notes or chat history, as a plain <code>.txt</code> file, and tally how often each character appears to get its probability <code>p(x)</code>.</li>
+    <li>Compute the three numbers: fixed-width length <code>log2(alphabet size)</code> bits per symbol, empirical entropy <code>H(X) = -Σ p(x) log2 p(x)</code>, and Huffman average length by building the code from your counts.</li>
+    <li>Predict the two gaps before you read them: fixed-width minus Huffman is redundancy exploited, and Huffman minus entropy is the integer-codeword overhead. Write your guesses, then compute and compare.</li>
+    <li>Sanity-check against a known anchor: for a two-symbol source with <code>P(A)=0.9</code>, Huffman must spend 1.0 bit per symbol while entropy reads about 0.47 bits, so your tool must report a Huffman-to-entropy gap near 0.53 bits there.</li>
+  </ol>
+  <p class="project-check"><strong>You have it when</strong> your report orders the three numbers as fixed-width &ge; Huffman average &ge; entropy on real text, and reproduces the 1.0-bit Huffman length against 0.47-bit entropy on the <code>0.9, 0.1</code> source.</p>
+  <p class="project-stretch"><strong>Push further:</strong> repeat one paragraph four times in the file and measure where a Lempel-Ziv zip beats your Huffman number, since the repeats give the dictionary something to reference that a per-symbol code cannot exploit.</p>
+  <div class="self-check">
+    <h3>Self-check</h3>
+    <table class="rubric">
+      <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+      <tbody>
+        <tr><td>Three numbers</td><td>Fixed-width, entropy, and Huffman averages are reported in bits per symbol.</td></tr>
+        <tr><td>Ordering</td><td>The report satisfies fixed-width <code>&ge;</code> Huffman <code>&ge;</code> entropy.</td></tr>
+        <tr><td>Integer overhead</td><td>The <code>0.9,0.1</code> source shows Huffman stuck at 1 bit.</td></tr>
+        <tr><td>LZ contrast</td><td>Repeated phrases are tested separately from symbol probabilities.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+    <p><strong>Weak answer:</strong> "Huffman is better than fixed width."</p>
+    <p><strong>Repair:</strong> If the ordering row fails, inspect the alphabet size, codeword lengths, and probability weights before comparing against zip.</p>
+  </div>
+</section>
+
+<section class="module-check-pack">
+  <h2>Module check</h2>
+  <p>These questions test why each algorithm sits where it does relative to the entropy floor, and what the implementation exercise's two gaps measure.</p>
+  <div class="quiz" data-quiz-id="i2-compression-algorithms-q1">
+    <p class="quiz-q">A source has a symbol whose ideal length is 1.37 bits. Why does Huffman coding fail to assign exactly that length?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Huffman ignores the symbol probabilities when building the tree.</li>
+      <li data-correct="true">A prefix code assigns each symbol a whole number of bits, so it must round 1.37 up to an integer.</li>
+      <li data-correct="false">Huffman is not optimal, so a better one-symbol prefix code would give 1.37 bits.</li>
+    </ul>
+    <div class="quiz-explain">Huffman is optimal among one-symbol prefix codes, but every codeword has integer length, which forces a gap above entropy.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i2-compression-algorithms-q2">
+    <p class="quiz-q">In the implementation exercise, what does the gap from Huffman average length down to empirical entropy measure?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">The redundancy Huffman successfully removed from the fixed-width encoding.</li>
+      <li data-correct="true">The coding overhead from integer codewords that arithmetic coding could still recover.</li>
+      <li data-correct="false">Channel noise introduced after the message is encoded.</li>
+    </ul>
+    <div class="quiz-explain">Fixed-width to Huffman is redundancy exploited; Huffman to entropy is the leftover integer-length overhead.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i2-compression-algorithms-q3">
+    <p class="quiz-q">Why can arithmetic coding approach fractional bits per symbol when Huffman cannot?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">It encodes a whole sequence as one shrinking interval, spreading cost across many symbols instead of per-symbol codewords.</li>
+      <li data-correct="false">It uses a larger alphabet so every codeword can be shorter.</li>
+      <li data-correct="false">It discards low-probability symbols to save bits.</li>
+    </ul>
+    <div class="quiz-explain">Coding the entire sequence as an interval means no single symbol is forced to an integer length.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i2-compression-algorithms-q4">
+    <p class="quiz-q">A file is a stream of distinct symbols with stable, known probabilities and almost no repeated substrings. What changes for Lempel-Ziv versus a probability-model coder?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Lempel-Ziv reaches entropy fastest because it never needs a probability table.</li>
+      <li data-correct="true">With no repeats to reference, Lempel-Ziv's dictionary adds overhead while a probability-model coder gets closer to entropy.</li>
+      <li data-correct="false">Both algorithms produce identical output because the source is stationary.</li>
+    </ul>
+    <div class="quiz-explain">Lempel-Ziv wins by exploiting repeated substrings; remove the repeats and its dictionary overhead is pure cost.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i2-compression-algorithms-q5">
+    <p class="quiz-q">For a binary source with P(A)=0.9, why does Huffman spend a full 1 bit per symbol while entropy is only about 0.47 bits?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Because entropy is computed in a different log base than Huffman uses.</li>
+      <li data-correct="true">With two symbols, the only prefix code gives each a 1-bit codeword, so the small-alphabet fractional-bit overhead dominates.</li>
+      <li data-correct="false">Because Huffman cannot handle probabilities above 0.5.</li>
+    </ul>
+    <div class="quiz-explain">A two-symbol alphabet forces 1-bit codewords, making the integer-length overhead largest exactly where entropy is lowest.</div>
+  </div>
+</section>

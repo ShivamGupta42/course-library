@@ -1,0 +1,236 @@
+<header class="module-header">
+  <p class="module-eyebrow">Advanced 1</p>
+  <h1 id="main-heading">Project: Build a Tiny Compressor</h1>
+  <p class="module-lede">
+    Build and evaluate a small compressor so the entropy bound becomes a
+    measured engineering target.
+  </p>
+</header>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Read the diagram as the build order for the project. Count your symbols, normalize the counts into probabilities, compute the entropy <code>H</code>, assign Huffman codewords, then measure how far the average codeword length <code>L</code> sits above <code>H</code>.</p>
+    <p data-example>Take a week of your app's log stream: INFO:60, WARN:22, ERROR:10, TIMEOUT:5, PANIC:3. Push it through the lab. Entropy lands near 1.6 bits per line, a naive 3-bit-per-level scheme wastes almost half of that, and a Huffman code comes within a fraction of a bit of <code>H</code>.</p>
+    <p data-metaphor>A good code is a smart game of twenty questions about each log line. The frequent answers like INFO resolve in one short question, the rare ones like PANIC take a longer path, and <code>H</code> is the average number of bits you spend per line once you ask in the best order.</p>
+    <p data-test>Shift the counts so PANIC spikes to match INFO. Entropy climbs toward its five-symbol ceiling of <code>log2 5</code> bits, and the old codeword assignment stops being optimal because the symbol you gave a long code is no longer rare.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a1-compressor-project.png" alt="A compressor pipeline: symbol counts become probabilities, probabilities give the entropy floor H, Huffman assigns codewords, and the average length L is compared against H to read off the overhead">
+    <figcaption>The compressor pipeline: symbol counts become probabilities, probabilities give the entropy floor H, Huffman assigns codewords, and the measured average length L is checked against H to read off the overhead.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Project brief</h2>
+  <p>
+    Choose a small source: log levels, English characters, API status codes, or
+    event names. Estimate the empirical distribution, design a prefix code, and
+    compare actual average length with entropy.
+  </p>
+  <p>
+    Keep the project intentionally small. Ten to twenty symbols are enough. The
+    learning comes from measuring the gap between a naive representation, the
+    entropy bound, and the actual code you can implement.
+  </p>
+</section>
+
+<section>
+  <h2>Starter lab</h2>
+  <div class="lab">
+    <p class="lab-title">Project lab - Code a source distribution <span class="tag tag-lab">Browser lab</span></p>
+    <div class="huffman-lab" data-values="INFO:60&#10;WARN:22&#10;ERROR:10&#10;TIMEOUT:5&#10;PANIC:3"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Report checklist</h2>
+  <ul>
+    <li>Source definition and sample size.</li>
+    <li>Estimated entropy and uncertainty interpretation.</li>
+    <li>Chosen code and average length.</li>
+    <li>Overhead above entropy and why it remains.</li>
+    <li>What would change if the distribution drifted.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Acceptance criteria</h2>
+  <ul>
+    <li>The source distribution is shown as counts and normalized probabilities.</li>
+    <li>The report states whether the distribution is stable or likely to drift.</li>
+    <li>The code table is uniquely decodable and gives common symbols shorter codewords.</li>
+    <li>The measured average length is compared against entropy in bits per symbol.</li>
+  </ul>
+</section>
+
+
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Take a week of your study group's Slack reactions, tally how often each emoji appears, and build a code that gives the most-used reaction the shortest tag. You have compressed a real source the same way this project compresses log levels, and the gap between your average tag length and the entropy is the overhead you would report.</p>
+    <p data-boundary>The shorter-for-common-symbols rule only minimizes length when your measured counts match the true distribution. If you estimate probabilities from 30 log lines and the live traffic differs, the average length <code>L</code> climbs above the <code>H</code> you reported, and the code stops being optimal for the source it now sees.</p>
+  </section>
+
+<section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Can INFO-heavy logs beat fixed 3-bit levels?</p>
+      <ul class="card-points"><li>PANIC is much rarer than INFO</li><li>Ask for a hard lossless floor</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Average surprise is the lossless length floor</p>
+      <ul class="card-points"><li>Rare events get longer codewords</li><li>Common events get short codewords</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Counts like INFO:60 to PANIC:3 become <code>p(x)</code></p>
+      <ul class="card-points"><li>Score symbols by <code>-log2 p(x)</code></li><li>Weighted surprise sum is entropy</li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead"><code>H(X) = -Σ p(x) log2 p(x)</code> gives entropy in bits per symbol</p>
+      <ul class="card-points"><li>No uniquely decodable code averages below <code>H</code></li><li>Huffman overhead is measured as <code>L - H</code></li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">INFO 0.75 and ERROR 0.25 show whole-bit overhead</p>
+      <ul class="card-points"><li><code>H</code> is about 0.81 bits</li><li><code>L=1.0</code>, leaving a 0.19-bit gap</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Bursty logs break the iid entropy floor</p>
+      <ul class="card-points"><li>ERROR is often followed by more ERRORs</li><li>Per-symbol Huffman can be beaten</li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, walk a classmate from raw log counts to a finished compression report: define entropy H as average surprise, explain why H is the lossless floor, describe how Huffman approaches it, and name the overhead L minus H. Sentence five must say when per-symbol H stops being the right floor, such as when consecutive log lines are correlated.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+  <h2>How to reason about this</h2>
+  <div class="callout callout-note">
+    <p class="callout-title">Expert Check</p>
+    <p>
+      For <strong>Project: Build a Tiny Compressor</strong>, you should be able to state three numbers for your chosen source
+      and explain how they relate: the entropy H in bits per symbol, the measured average codeword length L of your code,
+      and the overhead L minus H. A complete answer also names why L can never drop below H for a lossless code.
+    </p>
+  </div>
+  <div class="callout callout-tip">
+    <p class="callout-title">Study Move</p>
+    <p>
+      Compute H by hand for the lab's log-level counts today, then tomorrow rebuild the Huffman table after merging
+      TIMEOUT and PANIC into one rare symbol and predict whether H goes up or down before you check. Finish by writing
+      one sentence on why a real log file usually compresses better than your per-symbol H suggests.
+    </p>
+  </div>
+  <h3>Check your understanding</h3>
+  <ul>
+    <li>Which real source and alphabet did your Huffman compressor tally into <code>p(x)</code>?</li>
+    <li>How do <code>H(X)</code>, predicted average length <code>L</code>, and realized bits per symbol line up?</li>
+    <li>What changes when repeated pairs make an order-1 context model better than a single-symbol code?</li>
+  </ul>
+  <h3>Show you understand</h3>
+  <p>
+    Build Huffman lengths for <code>1/2, 1/4, 1/8, 1/8</code> and for <code>0.9, 0.1</code>, then compare each <code>L</code> to entropy in bits.
+    State which dyadic-probability assumption makes the first case hit the entropy floor exactly.
+  </p>
+</section>
+
+<section class="build-project" data-build-project>
+  <h2>Build it yourself</h2>
+  <p class="project-goal">Build a working Huffman compressor for one real source you control, then measure how close its average codeword length lands to the entropy floor.</p>
+  <ol>
+    <li>Pick a source you can sample and tally it into counts, for example the message-app reactions in your group chat or the status codes in 200 lines of a server log. Aim for ten to twenty distinct symbols and at least a few hundred events.</li>
+    <li>Normalize the counts into probabilities <code>p(x)</code>, compute <code>H(X) = -Σ p(x) log2 p(x)</code>, then build the Huffman code and read off its average length <code>L = Σ p(x) ℓ(x)</code>.</li>
+    <li>Predict the overhead <code>L - H</code> before you encode, then encode the real sample and divide total bits by symbol count to check the realized average against your predicted <code>L</code>.</li>
+    <li>Sanity-check against the floor: confirm <code>L ≥ H</code> always holds, and that for symbols whose probabilities are powers of two the Huffman code hits <code>L = H</code> exactly.</li>
+  </ol>
+  <p class="project-check"><strong>You have it when</strong> your encoder reproduces the source after decoding, the realized bits per symbol match your predicted <code>L</code> within rounding, and the gap <code>L - H</code> stays between 0 and 1 bit.</p>
+  <p class="project-stretch"><strong>Push further:</strong> add an order-1 context model that codes each symbol given the previous one, then show the bursty source now beats your single-symbol <code>H</code>.</p>
+  <div class="self-check">
+    <h3>Self-check</h3>
+    <table class="rubric">
+      <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+      <tbody>
+        <tr><td>Round trip</td><td>Decoding the encoded sample reproduces the original source exactly.</td></tr>
+        <tr><td>Entropy floor</td><td><code>L-H</code> is nonnegative and below 1 bit per symbol.</td></tr>
+        <tr><td>Realized length</td><td>Total encoded bits divided by symbols matches predicted <code>L</code>.</td></tr>
+        <tr><td>Dyadic check</td><td>Power-of-two probabilities make Huffman hit <code>L=H</code>.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+    <p><strong>Weak answer:</strong> "My compressor made the file smaller."</p>
+    <p><strong>Repair:</strong> If the round trip or floor fails, test on a four-symbol dyadic source and fix the tree before returning to real data.</p>
+  </div>
+</section>
+
+<section class="module-check-pack">
+  <h2>Module check</h2>
+  <p>These questions test the reasoning behind the entropy bound, Huffman coding, and the overhead you measure in the lab.</p>
+  <div class="quiz" data-quiz-id="a1-compressor-project-q1">
+    <p class="quiz-q">In the report you compare measured average codeword length L to the entropy H. Why can L never fall below H for a lossless code on this source?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Because Huffman codes always round every codeword up to a whole number of bits.</li>
+      <li data-correct="true">Because H is the minimum average bits per symbol any uniquely decodable code can achieve, a limit Shannon's source coding theorem proves.</li>
+      <li data-correct="false">Because L is computed from counts while H is computed from probabilities, so they use different units.</li>
+    </ul>
+    <div class="quiz-explain">H is the proven information-theoretic floor on average length for lossless coding, so L is bounded below by H.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a1-compressor-project-q2">
+    <p class="quiz-q">For the lab counts INFO:60, WARN:22, ERROR:10, TIMEOUT:5, PANIC:3, what does the entropy value of roughly 1.6 bits per symbol tell you operationally?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">That each log line must be stored in at least 2 bytes after compression.</li>
+      <li data-correct="true">That on average no lossless code can describe each log line in fewer than about 1.6 bits over a long run.</li>
+      <li data-correct="false">That the source has exactly 1.6 distinct symbols worth keeping.</li>
+    </ul>
+    <div class="quiz-explain">Entropy is the average bits per symbol needed, so about 1.6 is the long-run lower bound on description length.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a1-compressor-project-q3">
+    <p class="quiz-q">A naive scheme gives every one of the 5 log levels a fixed 3-bit code. Why is its average length larger than a Huffman code's here?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">Fixed-width spends 3 bits even on the dominant INFO symbol, while Huffman gives frequent symbols shorter codewords, lowering the weighted average.</li>
+      <li data-correct="false">Fixed-width codes are not uniquely decodable, so they need extra separator bits.</li>
+      <li data-correct="false">The 3-bit scheme can only represent 8 symbols, so it wastes the 3 unused patterns at runtime.</li>
+    </ul>
+    <div class="quiz-explain">Average length is the probability-weighted sum of codeword lengths, so giving the common INFO a short codeword shrinks it.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a1-compressor-project-q4">
+    <p class="quiz-q">Your report must state whether the distribution is stable or likely to drift. Suppose you built the code from 30 lines but real traffic has far more PANIC. What happens to your measured average length L?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">L stays the same because the codeword lengths were already fixed when you built the table.</li>
+      <li data-correct="true">L rises above the H you reported, because short codewords were assigned to symbols that turn out to be rarer than assumed.</li>
+      <li data-correct="false">L drops below H, since drift always makes a code more efficient than its design point.</li>
+    </ul>
+    <div class="quiz-explain">A code is optimal only for the distribution it was built on; mismatched probabilities push the realized average length above H.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a1-compressor-project-q5">
+    <p class="quiz-q">The acceptance criteria require the code table to be uniquely decodable. What property of a prefix (Huffman) code guarantees this without separators?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">No codeword is a prefix of any other, so a decoder always knows where one codeword ends and the next begins.</li>
+      <li data-correct="false">Every codeword has the same length, so the decoder splits the stream into equal chunks.</li>
+      <li data-correct="false">The codewords are sorted alphabetically, so the decoder can binary-search each one.</li>
+    </ul>
+    <div class="quiz-explain">The prefix-free property lets a decoder parse the bitstream unambiguously with no delimiters.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a1-compressor-project-q6">
+    <p class="quiz-q">Real logs are bursty: an ERROR often follows another ERROR. Why might this let a coder beat the per-symbol entropy H you computed?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Burstiness increases H, so any code automatically uses fewer bits than the inflated value.</li>
+      <li data-correct="true">Correlation between consecutive symbols means the true information per symbol is below the single-symbol H, so a coder using context can do better.</li>
+      <li data-correct="false">Burstiness makes the code lossy, and lossy codes always use fewer bits than H.</li>
+    </ul>
+    <div class="quiz-explain">Per-symbol H assumes independence; when symbols are correlated the conditional entropy is lower, leaving room below H.</div>
+  </div>
+</section>

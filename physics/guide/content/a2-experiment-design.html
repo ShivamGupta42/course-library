@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="a2-experiment-design">
+  <h1>Experimental Design Studio</h1>
+  <p class="lede">This module teaches you to design a measurement plan with uncertainty controls. You learn to budget error, calibrate against a known reference, and size a signal against the noise that hides it.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A measurement carries two kinds of error. Random noise scatters repeated readings around a center and shrinks as <code>1/√N</code> when you average <code>N</code> trials. A systematic offset shifts the whole center and survives every average. Calibration finds and removes that offset; signal-to-noise tells you whether the effect you want stands above the scatter that remains.</p>
+    <p data-example>You time a cart down a track with a stopwatch and get 1.20 s, 1.24 s, 1.18 s, 1.22 s. Your reaction lag adds about 0.15 s to every press, a systematic offset that no amount of repeating removes. A photogate calibrated against a known interval exposes that 0.15 s and lets you subtract it; averaging the four readings only beats down the random spread.</p>
+    <p data-metaphor>Random error behaves like shot noise on a detector: each photon arrives independently, so the relative fluctuation falls as <code>1/√N</code> with the count. A systematic error behaves like a miscut ruler: it reads the same wrong value every time, and counting more marks never corrects the cut.</p>
+    <p data-test>Add a second, independent random source to the measurement. The variances add, so the combined standard deviation grows as <code>√(σ₁² + σ₂²)</code>, and the signal-to-noise ratio drops even though the systematic offset is untouched.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a2-experiment-design.png" alt="A measured value sitting on top of a noise band, with a calibration step removing a fixed offset and the signal-to-noise ratio set by signal height over noise width">
+    <figcaption>A reading equals true value plus a systematic offset plus random scatter. Calibration removes the offset; averaging shrinks the scatter as <code>1/√N</code>; signal-to-noise compares the effect height to the noise width.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Pendulum period reads 2.03 s: which digits are trustworthy?</p>
+      <ul class="card-points">
+        <li>Claiming 2.030 s needs repeats.</li>
+        <li>Offsets can outlast averaging.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Each reading equals true value plus offset plus noise.</p>
+      <ul class="card-points">
+        <li>Repeats average random draws away.</li>
+        <li>Calibration removes the fixed offset.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">True value, systematic offset, <code>σ</code>, and <code>N</code> set uncertainty.</p>
+      <ul class="card-points">
+        <li>Independent random errors add in quadrature.</li>
+        <li>Systematic errors add directly.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead"><code>σ/√N</code> shrinks random uncertainty; systematics stay fixed.</p>
+      <ul class="card-points">
+        <li>Combine random sources: <code>σ = √(σ₁² + σ₂² + …)</code>.</li>
+        <li>Report value ± uncertainty with dominant term.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Ten timing readings have <code>σ = 0.05</code> s.</p>
+      <ul class="card-points">
+        <li>Mean uncertainty: <code>0.05/√10 = 0.016</code> s.</li>
+        <li>Reaction offset <code>0.15 s</code> dominates past ten trials.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Correlated readings break the <code>1/√N</code> gain.</p>
+      <ul class="card-points">
+        <li>Drift or dominant systematic stops improvement.</li>
+        <li>More trials no longer shrink uncertainty.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain Experimental Design Studio using calibration, systematics, and signal-to-noise. Sentence five must say when the idea fails or needs a better model.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Model the system boundary, choose the conserved quantity or governing law, then validate the scale for experimental design studio.</p>
+        <p><strong>Representation:</strong> Build a free-body diagram, graph, field sketch, or conservation ledger before finalizing the answer.</p>
+        <p><strong>Evidence check:</strong> Use dimensions, limiting cases, sign conventions, and agreement with measurable behavior.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: retrieve the definition, solve one small case, then alter a condition and explain the transfer.</p>
+        <p><strong>Show you understand:</strong> You can teach calibration through a fresh example without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are calibration, systematics, signal-to-noise. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>calibration</td><td>Use calibration to explain the campus example in plain language, then define it from memory.</td><td>dimensions, limiting cases, sign conventions, and agreement with measurable behavior</td></tr>
+<tr><td>systematics</td><td>Connect systematics to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if systematics were absent, reversed, or measured differently.</td></tr>
+<tr><td>signal-to-noise</td><td>Connect signal-to-noise to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if signal-to-noise were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Your intro lab measures <code>g</code> from a dropped ball and a photogate. The class averages dozens of drops and reports 9.78 m/s² with a tight random spread, yet the textbook value is 9.81. That stubborn 0.03 gap is a systematic offset, often air drag or a gate-trigger delay, and no number of extra drops closes it. Calibrating the gate against a known fall distance moves the center back where it belongs.</p>
+    <p data-boundary>Averaging more trials only helps the random part. If a drifting power supply or a warming sensor shifts your readings during the run, the trials are no longer independent draws around a fixed center, so the <code>1/√N</code> rule overstates how fast your uncertainty shrinks and a tight error bar can sit around the wrong value.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Model experimental design studio with a backpack, bike, elevator, ball, circuit kit, lab cart, or cooling drink before touching a formal problem set. Use this small case to make calibration, systematics, signal-to-noise visible before solving.</p>
+      <ol>
+        <li>Name the everyday situation, what changes, what stays fixed, and what answer would actually help someone decide.</li>
+        <li>Choose the representation: free-body diagram, graph, field sketch, or conservation ledger; then label it with the real objects from the scenario; then label it with the real objects from the scenario.</li>
+        <li>Apply the model: model the system boundary, choose the conserved quantity or governing law, then validate the scale for experimental design studio.</li>
+        <li>Audit the result using dimensions, limiting cases, sign conventions, and agreement with measurable behavior.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating calibration as a memorized keyword instead of using it to explain a new case.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate exactly which assumption, definition, or measurement invalidates it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define calibration from memory and give one example.</li>
+      <li>Explain how the idea of systematics changes the solution strategy.</li>
+      <li>Describe a case where signal-to-noise would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Solve a standard exercise on experimental design studio and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Original case: repeated drop times with independent random scatter. Changed surface case: the timer has a fixed reaction lag or sensor drift. Invariant: random uncertainty still scales from the scatter. Broken assumption: the readings are centered on the true value with no systematic offset.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Experimental Design Studio with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes calibration operational in College Physics rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Measure a quantity you can repeat, such as the time for a coin to fall a fixed height or the period of a phone-app pendulum, and report it as value ± uncertainty with the random and systematic parts separated.</p>
+    <ol>
+      <li>Take at least 15 readings of one quantity under fixed conditions, then compute the mean and the standard deviation <code>σ</code> of the readings.</li>
+      <li>Apply the tool: report the random uncertainty on the mean as <code>σ/√N</code>, then hunt for one systematic offset (reaction lag, a miscalibrated scale, a tilted track) and estimate its size separately.</li>
+      <li>Predict, then check: state how much the error bar should shrink if you double <code>N</code> to <code>2N</code> (it falls by <code>1/√2 ≈ 0.71</code>), collect the extra readings, and compare.</li>
+      <li>Sanity-check against a limiting case: as <code>N</code> grows large, the random term should vanish toward zero while your value stalls at a center offset from the accepted value by the systematic you found.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> doubling your trial count shrinks the random uncertainty by about <code>1/√2</code> while the systematic offset stays fixed, and your final value ± uncertainty brackets the accepted value only after you subtract that offset.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a second independent random source, predict the combined spread from <code>√(σ₁² + σ₂²)</code>, and confirm the measured scatter matches before computing the new signal-to-noise ratio.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Repeated readings</td><td>At least 15 trials are listed with mean and standard deviation.</td></tr>
+          <tr><td>Random uncertainty</td><td><code>sigma/sqrt(N)</code> is computed and checked after doubling <code>N</code>.</td></tr>
+          <tr><td>Systematic offset</td><td>A reaction lag, calibration error, or tilted setup is estimated separately.</td></tr>
+          <tr><td>Final report</td><td>The value +/- uncertainty only brackets the accepted value after the offset is handled.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "More trials made the answer accurate."</p>
+      <p><strong>Repair:</strong> If random and systematic terms are mixed, separate the offset before collecting more trials.</p>
+    </div>
+  </section>
+</article>

@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="i0-calculus-toolkit">
+  <h1>Calculus Toolkit for Physics</h1>
+  <p class="lede">This module turns derivatives, integrals, and vector calculus into physical language. A derivative reads a rate, an integral accumulates a total, and a line or flux integral sums a field along a path or through a surface.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Three operations cover most of mechanics and fields. A derivative <code>dx/dt</code> turns position into velocity and velocity into acceleration. An integral <code>∫F dt</code> accumulates a rate back into a total. A flux integral <code>∮E·dA</code> sums a field through a surface.</p>
+    <p data-example>Drop a position sensor on a lab cart rolling down a ramp and log <code>x(t)</code> every 0.01 s. The slope between samples gives velocity, the slope of velocity gives acceleration, and the area under the velocity curve returns the distance traveled. One dataset yields all three by differentiation and integration.</p>
+    <p data-metaphor>A derivative is a speedometer reading the instantaneous rate, and an integral is the odometer accumulating those rates over time. The speedometer and odometer track the same trip from opposite directions, which is the fundamental theorem of calculus.</p>
+    <p data-test>Double the ramp angle and predict the cart's acceleration. The slope of <code>v(t)</code> steepens because the along-ramp gravity component <code>g sin θ</code> grows, while the shape of the integral that recovers distance stays the same.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i0-calculus-toolkit.png" alt="Position differentiated into velocity and acceleration, then velocity integrated back into distance, with a flux integral summing a field through a surface">
+    <figcaption>Differentiation reads rates (position to velocity to acceleration) and integration accumulates them back (velocity to distance), while a flux integral sums a field through a surface.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Ramp cart positions: recover velocity, acceleration, and landing point.</p>
+      <ul class="card-points">
+        <li>Data is positions over time.</li>
+        <li>Answer hides in how the list changes.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Rates read forward; totals accumulate backward.</p>
+      <ul class="card-points">
+        <li>Velocity is position's rate.</li>
+        <li>Impulse is force's running total.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Difference quotient <code>Δx/Δt</code> and Riemann sum become calculus.</p>
+      <ul class="card-points">
+        <li>Shrink <code>Δt</code>: derivative <code>dx/dt</code>.</li>
+        <li>Shrink sums: integral <code>∫f dt</code>; slope and area invert.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Fundamental theorem says accumulated rate equals net change.</p>
+      <ul class="card-points">
+        <li>Net change equation: <code>∫ₐᵇ (df/dt) dt = f(b) - f(a)</code>.</li>
+        <li><code>∫C F·dl</code> gives work; <code>∮S E·dA</code> gives flux.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Constant acceleration integrates to velocity, then position.</p>
+      <ul class="card-points">
+        <li>Velocity after integration: <code>v = v₀ + at</code>.</li>
+        <li><code>x = x₀ + v₀t + ½at²</code>; differentiate twice to <code>a</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Noisy derivatives and missing constants break clean inversion.</p>
+      <ul class="card-points">
+        <li>Jittery positions need smoothing before slopes.</li>
+        <li>Missing initial condition shifts every integral.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a derivative reads velocity and acceleration from position, how an integral recovers distance from velocity, and how the fundamental theorem links them. Sentence five names a case where differentiating noisy data fails.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Read every physics quantity as a derivative or an integral before you compute it. Velocity is <code>dx/dt</code>, force does work <code>∫F·dl</code>, and charge enclosed sets flux <code>∮E·dA</code>.</p>
+        <p><strong>Representation:</strong> Sketch the curve you differentiate or the region you integrate before writing the operation. A slope wants a tangent line; an integral wants an area.</p>
+        <p><strong>Evidence check:</strong> Confirm the units survive the operation. Differentiating position in meters by time in seconds gives m/s; integrating m/s over seconds returns meters.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Practice in short cycles: take a position graph, sketch its velocity by reading slopes, then sketch its acceleration, then integrate back and confirm you return to the original shape.</p>
+        <p><strong>Show you understand:</strong> You can predict which of velocity or acceleration spikes when a position curve has a sharp corner, without computing a single number.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are rates, flux, line integrals. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>rates</td><td>Use rates to explain the campus example in plain language, then define it from memory.</td><td>dimensions, limiting cases, sign conventions, and agreement with measurable behavior</td></tr>
+<tr><td>flux</td><td>Connect flux to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if flux were absent, reversed, or measured differently.</td></tr>
+<tr><td>line integrals</td><td>Connect line integrals to the example, then name one situation where the analogy stops working.</td><td>Ask what would change if line integrals were absent, reversed, or measured differently.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A fitness-tracker app on your phone logs GPS position every second during a run. It differentiates that position stream to show your pace and integrates pace over the run to report total distance and elevation gain. The same calculus that handles a lab cart drives the numbers on your wrist.</p>
+    <p data-boundary>Differentiation trusts smooth data, so a GPS glitch that jumps your position by 5 m produces a phantom sprint in the pace reading. Treating every differentiated spike as real motion misleads; the rate is only as clean as the smoothing applied to the raw signal before the slope is taken.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Model calculus toolkit for physics with a backpack, bike, elevator, ball, circuit kit, lab cart, or cooling drink before touching a formal problem set. Use this small case to make rates, flux, line integrals visible before solving.</p>
+      <ol>
+        <li>Name the everyday situation, what changes, what stays fixed, and what answer would actually help someone decide.</li>
+        <li>Choose the representation: free-body diagram, graph, field sketch, or conservation ledger; then label it with the real objects from the scenario; then label it with the real objects from the scenario.</li>
+        <li>Apply the model: model the system boundary, choose the conserved quantity or governing law, then validate the scale for calculus toolkit for physics.</li>
+        <li>Audit the result using dimensions, limiting cases, sign conventions, and agreement with measurable behavior.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating rates as a memorized keyword instead of using it to explain a new case.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate exactly which assumption, definition, or measurement invalidates it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define rates from memory and give one example.</li>
+      <li>Explain how the idea of flux changes the solution strategy.</li>
+      <li>Describe a case where line integrals would mislead you if used carelessly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Solve a standard exercise on calculus toolkit for physics and show the expert check.</li>
+      <li><strong>Conceptual:</strong> Explain the result in words for a peer who has not seen the formula or formalism.</li>
+      <li><strong>Transfer:</strong> Original case: smooth falling-object position data. Changed surface case: noisy GPS data with jitter. Invariant: derivatives and integrals still connect position, velocity, and acceleration. Broken assumption: the sampled position curve is smooth enough to differentiate directly.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Calculus Toolkit for Physics with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes rates operational in College Physics rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Recover a falling phone's velocity and acceleration from video, using differentiation, then integrate back to predict its drop distance.</p>
+    <ol>
+      <li>Film a ball or phone dropping past a ruler at 60 frames per second. Read its height <code>x(t)</code> off each frame to build a position table sampled every 1/60 s.</li>
+      <li>Differentiate numerically: compute <code>v ≈ Δx/Δt</code> between adjacent frames, then <code>a ≈ Δv/Δt</code>. Then integrate <code>v(t)</code> with a Riemann sum to recover the total distance fallen.</li>
+      <li>Predict that the acceleration column reads near <code>9.8 m/s²</code> and that the integrated distance matches the measured drop, then check both against your frames.</li>
+      <li>Sanity-check the limiting case: over a very short fall the velocity stays near its initial value, so the integral should reduce to <code>x ≈ x₀ + v₀t</code> with the <code>½at²</code> term negligible.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your differentiated acceleration sits within 10 percent of <code>9.8 m/s²</code> and your integrated distance matches the ruler reading at the final frame.</p>
+    <p class="project-stretch"><strong>Push further:</strong> smooth the position data with a 3-point average before differentiating and measure how much the acceleration noise drops, quantifying why differentiation amplifies noise.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Position table</td><td>Each frame has time, position, and units from the same scale.</td></tr>
+          <tr><td>Derivative columns</td><td>Velocity and acceleration use stated finite differences and time steps.</td></tr>
+          <tr><td>Integral check</td><td>Integrating velocity recovers the measured final drop distance.</td></tr>
+          <tr><td>Noise check</td><td>The smoothing step is compared against unsmoothed acceleration noise.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The slope looked like gravity."</p>
+      <p><strong>Repair:</strong> If units disappear between derivative columns, rebuild the table before interpreting acceleration.</p>
+    </div>
+  </section>
+</article>

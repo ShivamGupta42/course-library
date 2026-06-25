@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="a3-computational-physics">
+  <h1>Computational Physics Methods</h1>
+  <p class="lede">This module teaches you to solve physical models with finite difference and Monte Carlo methods, the two workhorses you reach for when an equation has no clean closed form.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Most physical laws are differential equations or integrals. When you cannot solve them with pen and paper, you replace continuous space and time with a grid of points and step the law forward number by number. Two methods cover most cases: <strong>finite difference</strong> turns a derivative into a ratio of nearby grid values, and <strong>Monte Carlo</strong> estimates an integral or average by drawing random samples and averaging.</p>
+    <p data-example>In an intro lab you drop a cooling coffee cup and want its temperature over time. Newton's law of cooling, <code>dT/dt = -k(T - T_room)</code>, has a known solution, but you simulate it on a grid: pick a step <code>Δt</code>, then update <code>T_next = T + (-k(T - T_room)) Δt</code>. Halving <code>Δt</code> halves the error of this Euler step, and the simulated curve lands within a degree of the thermometer reading.</p>
+    <p data-metaphor>Finite difference is a slope read from two nearby fence posts: the closer the posts, the better the ratio <code>(f(x+h) - f(x))/h</code> approximates the true derivative at that point.</p>
+    <p data-test>Shrink the grid spacing <code>h</code> toward zero and the finite-difference slope approaches the analytic derivative; enlarge <code>h</code> and truncation error grows, so the simulated trajectory drifts off the true path.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a3-computational-physics.png" alt="A continuous physical law discretized onto a grid, then stepped forward by finite differences, with Monte Carlo random samples averaged to an estimate bounded by an error bar that shrinks as the sample count grows">
+    <figcaption>A continuous law becomes a grid update through finite differences, while Monte Carlo averages random samples into an estimate whose error bar shrinks as samples grow.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Three gravitating bodies: where are the planets next year?</p>
+      <ul class="card-points">
+        <li>Newton's law has no closed-form path.</li>
+        <li>Prediction becomes repeated tiny steps.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Compute forces now, step time forward, repeat.</p>
+      <ul class="card-points">
+        <li>Each step uses known quantities.</li>
+        <li>A formula-free problem becomes a loop.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">State, rate rule, <code>Δt</code>, and update rule drive computation.</p>
+      <ul class="card-points">
+        <li>Euler position update: <code>x_next = x + v Δt</code>.</li>
+        <li>Euler velocity update: <code>v_next = v + (F/m) Δt</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Finite differences and Monte Carlo cover the field.</p>
+      <ul class="card-points">
+        <li>Forward error <code>h</code>; centered <code>(f(x+h) - f(x-h))/(2h)</code> error <code>h²</code>.</li>
+        <li>Monte Carlo error falls as <code>1/√N</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Estimate <code>π</code> by throwing points into a unit square.</p>
+      <ul class="card-points">
+        <li>Inside-quarter-circle fraction <code>f</code> gives <code>π ≈ 4f</code>.</li>
+        <li>At <code>N = 10,000</code>, result lands near 3.14.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Large steps, slow sampling, stiffness, and rare events break naïve methods.</p>
+      <ul class="card-points">
+        <li>Explicit integrator energy can blow up.</li>
+        <li>Halving Monte Carlo error costs four times samples.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain Computational Physics Methods using finite difference, Monte Carlo, and the error that controls each. Sentence five names a case where the naive method fails, such as a step size that makes an explicit integrator unstable.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>State the governing equation, choose finite difference or Monte Carlo by whether the bottleneck is a derivative or a high-dimensional integral, then quantify the error before trusting a number.</p>
+        <p><strong>Representation:</strong> Sketch the grid for a finite-difference scheme or the sampling region for Monte Carlo before coding the loop.</p>
+        <p><strong>Evidence check:</strong> Halve the step or quadruple the samples and confirm the answer moves the way the error order predicts.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study this in short cycles: derive one update rule, run one small case, then change the step size and explain how the error responds.</p>
+        <p><strong>Show you understand:</strong> You can predict whether halving <code>Δt</code> or quadrupling <code>N</code> buys more accuracy for a given problem without rerunning it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are finite difference, Monte Carlo, and error bounds. Learn them as a connected system: definition, representation, calculation, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>finite difference</td><td>Replace a derivative with a ratio of nearby grid values to step a differential equation forward in time or space.</td><td>Confirm the error shrinks at the order the scheme promises when you halve the spacing <code>h</code>.</td></tr>
+<tr><td>Monte Carlo</td><td>Estimate an integral or expectation by averaging over random samples drawn from the domain.</td><td>Confirm the error bar falls as <code>1/√N</code> when you quadruple the sample count.</td></tr>
+<tr><td>error bounds</td><td>Quote truncation error for finite difference and statistical error for Monte Carlo so a result carries its own uncertainty.</td><td>Check that the simulated answer brackets the analytic value within the stated error on a case you can solve by hand.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>Your dorm-room orbit simulator uses finite-difference steps. Feed it the Sun and Earth masses, a starting position and velocity, and a step of one day; the symplectic update traces a closed ellipse that returns the Earth to its start after 365 steps. The same loop with a careless large step spirals the orbit outward as numerical error pumps in energy.</p>
+    <p data-boundary>A small <code>1/√N</code> error bar reports random scatter, not bias. If your sampler draws from the wrong distribution or your integrator conserves the wrong quantity, the answer converges confidently to the wrong number, so a tight error bar never substitutes for a limiting-case check.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Simulate a mass on a spring, <code>d²x/dt² = -(k/m)x</code>, on a grid before reaching for the analytic sine solution. Use this small case to make finite difference and error bounds visible.</p>
+      <ol>
+        <li>Name the state (position and velocity), the rate rule (acceleration <code>= -(k/m)x</code>), and the answer you want (the period of oscillation).</li>
+        <li>Choose the representation: a time grid with spacing <code>Δt</code>, then label each point with the updated <code>x</code> and <code>v</code>.</li>
+        <li>Apply the update <code>v_next = v - (k/m)x Δt</code> and <code>x_next = x + v_next Δt</code>, stepping until <code>x</code> returns near its start, and read off the period.</li>
+        <li>Audit the result against the analytic period <code>2π√(m/k)</code>, then halve <code>Δt</code> and confirm the simulated period moves closer.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is reading a tight Monte Carlo error bar as proof the answer is correct, when the bar measures only random scatter and says nothing about a biased sampler or a wrong model.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong conclusion first, then run the method on a case with a known answer and check whether the result lands inside its own error band.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define finite difference from memory and write the centered formula for a first derivative.</li>
+      <li>Explain how Monte Carlo error scales with sample count and why that scaling is independent of dimension.</li>
+      <li>Describe a case where a small error bar would mislead you about the accuracy of a simulation.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Code an Euler integrator for a falling object with air drag and show the error check against a halved step.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why a centered difference beats a forward difference for the same spacing <code>h</code>.</li>
+      <li><strong>Transfer:</strong> Switch from estimating <code>π</code> to estimating a 5-dimensional integral and explain why Monte Carlo now beats a grid method.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Computational Physics Methods with four parts: the finite-difference and Monte Carlo definitions, a small simulated case, the error-bar misconception and its correction, and a transfer variant. A strong artifact lets you pick the right method and predict its error before running code.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a finite-difference orbit simulator and measure how its energy error depends on the time step.</p>
+    <ol>
+      <li>Gather real inputs: the Sun and Earth masses, Earth's average orbital radius and speed, and Newton's gravitational constant, all in consistent SI units.</li>
+      <li>Apply the tool: step the two-body equations with a finite-difference update, looping <code>v_next = v + (F/m) Δt</code> and <code>x_next = x + v_next Δt</code> for one simulated year.</li>
+      <li>Predict then check: forecast that a smaller <code>Δt</code> yields a more closed orbit, then plot total energy over time for steps of one day, half a day, and a quarter day.</li>
+      <li>Sanity-check against a limiting case: as <code>Δt</code> shrinks the orbit should close on itself and total energy should stay flat, matching the conservation the analytic two-body problem guarantees.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> the Earth returns within a few percent of its starting position after 365 daily steps, and the energy drift shrinks each time you halve the step.</p>
+    <p class="project-stretch"><strong>Push further:</strong> swap the Euler update for a symplectic leapfrog integrator and show that energy stays bounded even at a large step, where plain Euler spirals the orbit away.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>SI setup</td><td>Masses, radius, speed, and <code>G</code> are all in consistent SI units.</td></tr>
+          <tr><td>Finite update</td><td>Position and velocity update equations are written before plotting.</td></tr>
+          <tr><td>Error trend</td><td>Energy drift shrinks as the step changes from one day to half and quarter days.</td></tr>
+          <tr><td>Integrator comparison</td><td>Leapfrog is compared with Euler on the same orbit and step scale.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The orbit looked circular on the plot."</p>
+      <p><strong>Repair:</strong> If total energy is not plotted, add the energy diagnostic before judging the simulation.</p>
+    </div>
+  </section>
+</article>

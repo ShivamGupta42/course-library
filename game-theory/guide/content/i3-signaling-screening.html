@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="i3-signaling-screening">
+  <h1>Signaling and Screening</h1>
+  <p class="lede">An informed player can spend effort on a costly action to prove a type that words alone cannot prove, and an uninformed player can offer a menu that makes each type sort itself. This module names the incentives, beliefs, and deviations that decide when a signal separates types and when it pools them.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A signal works when the cost of sending it differs by type. High types pay less per unit of signal than low types, so a level of signal exists that high types will buy and low types will refuse. The uninformed side reads that signal and rewards it, and the gap in cost is what keeps the two types apart.</p>
+    <p data-example>You list a hard double-major and a 60-hour research thesis on your resume. A strong student finishes both with spare time; a weak student would burn out or fail. The recruiter cannot watch you study, so they treat the completed thesis as the signal and pay the higher salary only to those who finished it.</p>
+    <p data-metaphor>A separating equilibrium is a turnstile sized so only one type fits through. Set the signal cost so the high type passes at a profit and the low type would lose money imitating, and the beliefs that support it stay correct after every player checks their own deviation.</p>
+    <p data-test>Drop the cost gap between types so both pay the same to signal. The low type now imitates the high type, the recruiter can no longer tell them apart, and the separating equilibrium collapses into pooling where everyone earns the average wage.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i3-signaling-screening.png" alt="A signaling game tree: nature picks a high or low type, the informed player chooses a signal level, and the uninformed player sets a wage, with the separating path where only the high type signals marked">
+    <figcaption>Nature draws a type, the informed player picks a signal whose cost depends on that type, and the uninformed player sets a wage from beliefs. The separating path holds when the high type profits from signaling and the low type would lose by imitating.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">What costly signal separates strong applicants from weak?</p>
+      <ul class="card-points">
+        <li>Recruiter wants to pay strong hires more.</li>
+        <li>Talk is free; everyone claims strength.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Visible type-dependent costs make actions credible.</p>
+      <ul class="card-points">
+        <li>Strong type pays little.</li>
+        <li>Weak type pays a lot and skips.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Signaling uses type, prior, signal cost, beliefs, response.</p>
+      <ul class="card-points">
+        <li>Nature draws type with known prior odds.</li>
+        <li>Cost gap and off-path beliefs move outcomes.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Perfect Bayesian equilibrium joins strategies and beliefs.</p>
+      <ul class="card-points">
+        <li>Beliefs follow Bayes rule on-path.</li>
+        <li>Separating PBE needs high and low incentive constraints.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">High and low worker types choose schooling years.</p>
+      <ul class="card-points">
+        <li>Wage equals productivity expected from recruiter belief.</li>
+        <li>Cost per year: high 1, low 2.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Separation breaks when cost gaps or beliefs shift.</p>
+      <ul class="card-points">
+        <li>Off-path beliefs may be too generous.</li>
+        <li>Intuitive criterion prunes unjustified beliefs.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain Signaling and Screening using signal, screening, and separating equilibrium. Sentence five must say when the idea fails or needs a better model.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Name the type, the prior odds, the signal and its type-dependent cost, the uninformed player's belief after each signal, and the response that belief triggers.</p>
+        <p><strong>Representation:</strong> Draw the signaling game tree with nature's move first, then write the two incentive constraints that a separating equilibrium must satisfy.</p>
+        <p><strong>Evidence check:</strong> Verify that beliefs follow Bayes rule on the path, that no type gains by switching signals, and that the off-path beliefs survive a refinement.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Work in three passes: build the signaling game, solve for a separating perfect Bayesian equilibrium, then shrink the cost gap and predict the shift toward pooling.</p>
+        <p><strong>Show you understand:</strong> You can explain a signal with a fresh example and name one boundary case where the cost gap closes and separation fails.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The core concepts are signal, screening, separating equilibrium. Learn them as a chain: model primitives, strategic reasoning, equilibrium or design conclusion, and welfare critique.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>signal</td><td>Use signal to explain why a costly action the informed side takes can reveal a type that words cannot, then define it from memory.</td><td>Verify the cost differs by type, and that beliefs and payoff comparisons make the signal credible.</td></tr>
+<tr><td>screening</td><td>Connect screening to a menu the uninformed side offers so each type self-selects, then name one case where the menu fails to separate.</td><td>Ask what changes if the type set is continuous, the menu is incentive-incompatible, or the outside option binds.</td></tr>
+<tr><td>separating equilibrium</td><td>Connect separating equilibrium to the case where each type sends a distinct signal, then name a parameter shift that turns it into pooling.</td><td>Ask what changes if the cost gap shrinks, off-path beliefs reward deviators, or a refinement prunes the belief.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A campus club wants committed members and posts a brutal three-week tryout. Students who value the club finish the tryout because the weekly grind costs them little relative to the payoff; students who would coast drop out because the same grind costs them more than membership is worth. The tryout works as a signal precisely because its cost falls harder on the type the club wants to screen out.</p>
+    <p data-boundary>A signal stops separating once both types can pay the same cost. If a "hard" certification becomes easy to fake or buy, weak types acquire it too, beliefs can no longer condition on it, and the market pools at the average wage. Read a costly signal as informative only when the cost truly differs by type, not merely because it looks expensive.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Two worker types, high and low, each choose years of schooling as a signal, and a recruiter sets the wage equal to expected productivity given its belief about the schooling it observes. Use this case to make signal, screening, and separating equilibrium visible before solving.</p>
+      <ol>
+        <li>Name the players, the type set and prior, the signal choices, the timing, and the wage that each belief produces.</li>
+        <li>Choose a representation: a signaling game tree with nature's move, plus a belief label on each schooling level the recruiter might see.</li>
+        <li>Apply the model: find a schooling level the high type buys for the wage jump and the low type refuses, and set off-path beliefs that support it.</li>
+        <li>Audit the answer by checking both incentive constraints, the on-path Bayes update, and whether a refinement keeps the off-path beliefs.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is treating any expensive action as a signal, when only a cost that differs by type can separate.</p>
+    <p><strong>Correction move:</strong> Write the wage the low type earns by imitating the high type's signal, then check whether that imitation pays. If it pays, the signal pools rather than separates.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define a signal from memory and explain why its cost must differ by type to separate.</li>
+      <li>Explain how screening flips the timing relative to signaling and lets each type self-select a contract.</li>
+      <li>Describe a case where a separating equilibrium collapses into pooling once the cost gap shrinks.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Solve a two-type schooling-signal game and show both incentive constraints and the off-path beliefs.</li>
+      <li><strong>Conceptual:</strong> Explain to a product designer why a costly-to-fake feature can screen serious users from casual ones.</li>
+      <li><strong>Transfer:</strong> Change the cost gap, the prior odds, or the off-path beliefs and predict whether separation survives.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page strategic analysis with four parts: model primitives, solution concept, misconception correction, and welfare or design critique. A strong artifact makes signal operational rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a two-type signaling game from a real screening device you have faced and find the cost gap that separates the types.</p>
+    <ol>
+      <li>Pick a real screen you passed or skipped: a club tryout, an unpaid internship, a hard prerequisite, or a long application. Record the two types it sorts and the payoff each type gets from passing versus skipping.</li>
+      <li>Apply the model: estimate each type's cost of the signal and the reward for passing, then write the two incentive constraints a separating equilibrium needs.</li>
+      <li>Predict whether the screen separates or pools, then check by asking whether the weak type would profit from imitating the strong type's effort.</li>
+      <li>Sanity-check against the limiting case: set both types' costs equal and confirm your model predicts pooling at the average payoff.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your two incentive constraints both hold for a separating signal level, and setting the cost gap to zero flips your model to pooling.</p>
+    <p class="project-stretch"><strong>Push further:</strong> apply the intuitive criterion to your game and check whether it selects the least-cost separating equilibrium over any pooling one.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Types and signal</td><td>The high and low types, signal cost for each, and reward are explicitly listed.</td></tr>
+          <tr><td>Incentive constraints</td><td>The high type wants to signal and the low type does not want to imitate.</td></tr>
+          <tr><td>Beliefs</td><td>Receiver beliefs after each observed signal match the proposed separating or pooling outcome.</td></tr>
+          <tr><td>Cost-gap limit</td><td>Setting equal costs changes the prediction to pooling.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including Incentive constraints.</p>
+      <p><strong>Weak answer:</strong> "The certificate is expensive, so it separates strong applicants."</p>
+      <p><strong>Repair:</strong> If Cost-gap limit is weak, set both signal costs equal and check whether the low type still imitates profitably.</p>
+    </div>
+  </section>
+</article>

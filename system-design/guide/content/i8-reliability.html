@@ -1,0 +1,181 @@
+<!doctype html>
+<article class="module-page" data-module="i8-reliability">
+  <h1 id="main-heading">Reliability, Failover, and Recovery</h1>
+  <p class="lede">Every component you deploy will fail at some rate, so reliability is the practice of designing the system to keep serving requests while parts of it are down. You buy availability with redundancy, switch to spare capacity through failover, and you cap the damage of any one failure by shrinking its blast radius.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>Reliability rests on three moves. Run more copies than you strictly need so a dead copy still leaves a live one (redundancy). Detect the dead copy and route traffic to a healthy one within seconds (failover). Partition the system so one failure cannot reach every user at once (blast radius). A request enters a load balancer, hits one of three stateless app replicas, and reads from a database with one primary and two followers. Kill any single box and the request still completes.</p>
+    <p data-example>A payments API serves 4,000 requests per second across 3 availability zones. Each zone runs 4 app replicas, so 12 replicas carry the load. If one zone dies, 8 replicas must absorb 4,000 rps, which is 500 rps each instead of 333 rps. Provision each replica for 600 rps and the system survives a full zone loss with headroom to spare.</p>
+    <p data-metaphor>Redundancy is a post office with three sorting lines open when two could clear the mail. When one jams, the queue spreads across the other two and letters keep moving. Failover is the supervisor who waves the next customer to an open window the moment a clerk steps away.</p>
+    <p data-test>Drop the replica count per zone from 4 to 2 and recompute the surviving load. After a zone loss, 4 replicas carry 4,000 rps at 1,000 rps each. Check that against your 600 rps ceiling. The system now oversaturates on a single zone failure, which shows the redundancy was too thin to absorb the blast radius you designed for.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i8-reliability.png" alt="A request flowing from a client through a load balancer to three app replicas spread across availability zones, then to a database with one primary and two followers, with a health check marking one replica dead and traffic rerouting to the survivors">
+    <figcaption>A reliable request path: the load balancer health-checks replicas across three zones, drops the failed one, and reroutes to survivors while the database fails over from primary to a promoted follower.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How does 99.99% payments outlive 99.9% servers?</p>
+      <ul class="card-points">
+        <li>99.9% means 8.8 hours down/year.</li>
+        <li>99.99% allows only 52 minutes/year.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Independent copies, health checks, routers, and isolation.</p>
+      <ul class="card-points">
+        <li>Router sends traffic only to live copies.</li>
+        <li>Zones or units contain shared faults.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Redundant servers, health checks, failover, zones.</p>
+      <ul class="card-points">
+        <li>Ping every 2 seconds; remove after 3 failures.</li>
+        <li>Three zones lose one third, not everything.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Redundancy multiplies availability only when failures are independent.</p>
+      <ul class="card-points">
+        <li>At least one alive: <code>A_system = 1 - (1 - A)^N</code>; A=0.99 gives 0.9999.</li>
+        <li>Series: <code>A_total = A_1 * A_2 * ... * A_k</code>; <code>RPO = 30s</code> for 30-second lag.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Database availability dominates a 99.84% request path.</p>
+      <ul class="card-points">
+        <li><code>0.9999 * 0.9995 * 0.999 = 0.9984</code>, about 14 hours/year.</li>
+        <li>DB follower lifts path to <code>0.9994</code>, about 5 hours/year.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Shared dependencies and global changes defeat redundancy math.</p>
+      <ul class="card-points">
+        <li>Three replicas in one rack share power.</li>
+        <li>Bad config pushed everywhere is correlated failure.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why one machine cannot reach 99.99%, how N redundant copies raise availability through the <code>1 - (1 - A)^N</code> rule, how a health check plus a router perform failover, and how zones shrink the blast radius. Sentence five names a correlated failure, such as a shared rack or a global config push, where the independence assumption breaks.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Name every component on the request path, mark which are redundant, and ask what happens when each one dies.</p>
+        <p><strong>Representation:</strong> Draw the request path as a chain and label each hop with its availability and its replica count, then compute the series product.</p>
+        <p><strong>Evidence check:</strong> For the single largest component, confirm that losing one instance still leaves enough capacity to carry full load within your provisioned ceiling.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Study in three passes: trace one request end to end, kill one component and re-trace, then compute the surviving capacity per instance and compare it to the provisioned limit.</p>
+        <p><strong>Show you understand:</strong> You can take a fresh architecture, name its single point of failure, and propose the redundancy that removes it with a capacity number to back it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry the module: redundancy, failover, and blast radius. Read them as a sequence. Add redundant copies so a failure leaves a survivor, wire up failover so traffic moves to the survivor fast, then partition the copies so one fault cannot reach everyone.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody><tr><td>redundancy</td><td>Run N copies of each component and size each copy to carry full load when N-1 survive.</td><td>Confirm the copies fail independently; reject the count if all N share a rack, zone, or config.</td></tr>
+<tr><td>failover</td><td>Add a health check and a router that drops a dead instance and promotes a follower within your RTO target.</td><td>Measure detection time plus promotion time and check it against the downtime budget.</td></tr>
+<tr><td>blast radius</td><td>Group copies into isolated cells or zones so one fault degrades one unit, not the whole fleet.</td><td>Trace the worst single fault and confirm it touches at most one cell of users.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A photo-sharing service stores 200 TB of images on a cluster with replication factor 3, so every object lives on 3 separate nodes. When a 4 TB disk fails, the cluster re-replicates the 4 TB of under-replicated objects from the surviving 2 copies to a fresh node. At a 200 MB/s rebuild rate that recovery takes about 5.5 hours, during which those objects sit at replication factor 2. The replication factor is the redundancy and the rebuild window is the recovery time you are exposed during.</p>
+    <p data-boundary>The replication-factor math protects you against independent disk failures only. If the same buggy storage daemon runs on all 3 nodes and a poisoned object crashes it, all 3 copies become unreadable at once and replication factor 3 buys nothing. Reading a high replication factor as blanket safety misleads when the failure is a shared software fault rather than independent hardware loss.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A read-heavy API serves 9,000 requests per second from a database with 1 primary and 2 followers, reads split evenly across all 3 nodes. Walk this case to make redundancy, failover, and surviving load concrete before sizing anything.</p>
+      <ol>
+        <li>Name the components and their counts: 1 primary, 2 followers, each handling 3,000 rps of read traffic.</li>
+        <li>Kill the primary and trace failover: a follower is promoted, leaving 2 nodes to carry all 9,000 read rps at 4,500 rps each.</li>
+        <li>Check the surviving per-node load against a provisioned ceiling of 5,000 rps and confirm it fits with margin.</li>
+        <li>Compute the RPO: with 30-second async replication lag, confirm up to 30 seconds of writes can be lost on promotion.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The common trap reads "we have 3 replicas" as "we are safe from any failure." Three replicas in one availability zone all die when the zone loses power, so the redundancy does nothing for a zone-level fault.</p>
+    <p><strong>Correction move:</strong> For each redundant set, name the largest shared dependency the copies have in common: a rack, a zone, a deploy pipeline, a config source. If one fault can take all copies at once, the copies are not independent and the availability math overstates your real protection.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define blast radius from memory and apply it to a fleet of 12 replicas split across 3 zones.</li>
+      <li>Explain why 3 replicas in one rack do not give the availability that the <code>1 - (1 - A)^N</code> formula predicts.</li>
+      <li>State what happens to RPO when you switch a database follower from async replication with 30-second lag to synchronous replication.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Compute the series availability of a 3-hop request path and identify which hop to make redundant first.</li>
+      <li><strong>Conceptual:</strong> Explain failover and blast radius in words to a product manager deciding how many zones to pay for.</li>
+      <li><strong>Transfer:</strong> Original case: app replicas are spread across three zones. Changed surface case: every replica depends on the same config service and deploy pipeline. Invariant: availability math needs independent failure domains. Broken assumption: replica count alone proves the service survives one fault.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Write a one-page reliability analysis of a service you use or build. List each component on the request path with an availability estimate and a replica count, compute the series availability, name the single point of failure, and propose the redundancy that removes it with a surviving-capacity number. A strong artifact lets a reader recompute the availability product and the post-failure load per instance.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Write a one-page design doc that makes a 3-service request path survive any single-zone failure, with a capacity estimate that proves the survivors can carry full load.</p>
+    <ol>
+      <li>Pick a real service and state its target load in requests per second and its availability target, such as 6,000 rps at 99.99%. Draw the request path: load balancer, app tier, database.</li>
+      <li>Choose a zone count and a replica count per zone for the app tier, then compute per-replica load under normal operation and after one zone fails. Name a provisioned per-replica ceiling.</li>
+      <li>Specify database redundancy: 1 primary and 2 followers, the replication mode, and the resulting RPO and RTO on a primary failure.</li>
+      <li>Sanity-check the limiting case: set the surviving zone count to the minimum after a failure and confirm per-replica load stays under your ceiling. If it exceeds the ceiling, raise the replica count and recompute.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your worked QPS-per-replica after a zone loss is within 2x of the value a reader recomputes from your numbers, that value sits under your stated per-replica ceiling, and your doc names the bottleneck component that would fail first if load doubled.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a correlated-failure analysis. Identify one shared dependency across all replicas, such as a config service or a deploy pipeline, and propose a mitigation like staged rollout that bounds its blast radius to one cell.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Survivor capacity</td><td>Normal and post-zone-failure per-replica load are both under the stated ceiling.</td></tr>
+          <tr><td>Availability math</td><td>Series availability and the weakest term are computed from component estimates.</td></tr>
+          <tr><td>Data recovery</td><td>Database replication mode states RPO and RTO for primary failure.</td></tr>
+          <tr><td>Correlation check</td><td>One shared dependency across replicas is named with a blast-radius mitigation.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met, including survivor capacity.</p>
+      <p><strong>Weak answer:</strong> "Run three replicas in three zones for high availability."</p>
+      <p><strong>Repair:</strong> If replicas share a hidden dependency, redesign the failure domain before trusting the availability product.</p>
+    </div>
+  </section>
+</article>

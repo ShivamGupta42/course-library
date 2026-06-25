@@ -1,0 +1,226 @@
+<header class="module-header">
+  <p class="module-eyebrow">Module 7</p>
+  <h1 id="main-heading">Inference and Learning</h1>
+  <p class="module-lede">
+    Inference turns observations into beliefs. Information theory measures how
+    much uncertainty those observations remove.
+  </p>
+</header>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>You start with a prior belief, evidence arrives, and you move to a posterior belief. The bits the evidence bought for a hypothesis are <code>log2(posterior/prior)</code>, the arrow between the two beliefs.</p>
+    <p data-example>The campus health center screens for a condition that 1 in 100 students carry. You test positive on a 95%-accurate test. Your prior was 0.01, your posterior climbs to about 0.16, so the result bought roughly <code>log2(0.16/0.01) = 4</code> bits of belief, yet you are still more likely well than sick.</p>
+    <p data-metaphor>A Bayes update is a tutor grading your problem sets. The prior is their starting guess about how well you know a topic, each graded answer is evidence, and the posterior is their revised estimate. A strong grade on a topic you usually miss shifts that belief far more than a routine pass.</p>
+    <p data-test>Drop the base rate from 1 in 100 to 1 in 1000 and keep the same test. The posterior after a positive falls because false positives now swamp the few true positives, even though the test itself never changed.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/07-inference-learning.png" alt="A prior belief and incoming evidence feeding a Bayes update that produces a posterior belief, with the information gain log2 of posterior over prior marked as the shift between them">
+    <figcaption>A Bayes update: the prior belief and incoming evidence produce a posterior, and <code>log2(posterior/prior)</code> measures the bits the evidence shifted that belief.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Bayes updates as information gain</h2>
+  <p>
+    A <span class="term" data-term="bayes update">Bayes update</span> combines a
+    prior with evidence. When evidence raises the probability of a hypothesis,
+    the information gain for that hypothesis is <code>log2(posterior/prior)</code>.
+  </p>
+  <div class="lab">
+    <p class="lab-title">Lab 7.1 - Base rates and information gain <span class="tag tag-lab">Browser lab</span></p>
+    <p class="objective">Change the prior and false-alarm rate to see why strong tests can still yield modest posteriors for rare events.</p>
+    <div class="bayes-lab" data-prior="0.01" data-hit="0.95" data-false="0.05"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Sufficient statistics</h2>
+  <p>
+    A <span class="term" data-term="sufficient statistic">sufficient statistic</span>
+    compresses data without losing information about a parameter. It is a
+    precise way to talk about what a representation preserves.
+  </p>
+</section>
+
+<section>
+  <h2>Machine-learning connections</h2>
+  <ul>
+    <li>Classification with log loss minimizes <span class="term" data-term="cross-entropy">cross-entropy</span>.</li>
+    <li>Variational models often balance reconstruction against a KL penalty.</li>
+    <li>The <span class="term" data-term="data processing inequality">data processing inequality</span> warns that feature pipelines cannot create signal about a hidden label.</li>
+    <li>The <span class="term" data-term="information bottleneck">information bottleneck</span> frames representation learning as compressing irrelevant detail while preserving prediction-relevant information.</li>
+  </ul>
+  <div class="quiz" data-quiz-id="m7-base-rate">
+    <p class="quiz-q">Why can a positive test still imply a low posterior for a very rare event?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Bayes' rule ignores the prior.</li>
+      <li data-correct="true">False positives can outnumber true positives when the base rate is tiny.</li>
+      <li data-correct="false">Sensitivity and false-alarm rate are always equal.</li>
+    </ul>
+    <div class="quiz-explain">The posterior depends on both evidence quality and the prior probability of the hypothesis.</div>
+  </div>
+</section>
+
+
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>The spam filter on your student email starts with a prior on how often messages are junk, then treats each word it reads as evidence and updates toward a posterior probability of spam. Training that filter on log loss is the same as minimizing the cross-entropy between its predicted distribution and the true junk-or-not labels.</p>
+    <p data-boundary>The data processing inequality fixes the limit of that picture. Running the email text through extra feature transforms can preserve or lose information about the hidden label, never add to it, so no clever pipeline manufactures signal that the raw words did not already carry.</p>
+  </section>
+
+<section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Why does a 95% positive rare-illness test leave doubt?</p>
+      <ul class="card-points"><li>Base rate keeps real sickness chance low</li><li>Measure belief movement in bits</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Evidence moves a prior into a posterior belief</p>
+      <ul class="card-points"><li>Evidence bits equal <code>log2(posterior/prior)</code></li><li>Very unlikely hypotheses can stay unlikely</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Prior and likelihoods renormalize into <code>P(H|E)</code></p>
+      <ul class="card-points"><li>Use <code>P(H)</code>, <code>P(E|H)</code>, and <code>P(E|not H)</code></li><li>Evidence buys <code>log2(P(H|E)/P(H))</code> bits</li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Bayes' rule updates hypotheses; DPI caps downstream signal</p>
+      <ul class="card-points"><li>Bayes formula updates the hypothesis: <code>P(H|E) = P(E|H) P(H) / P(E)</code></li><li><code>T(X)</code> sufficient keeps every parameter bit</li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Prior 0.01 and 95% hit rate still yield 0.16</p>
+      <ul class="card-points"><li>False-alarm rate is 5%</li><li>Positive test gains <code>log2(0.16/0.01) = 4</code> bits</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">A 95% test is not a 95% posterior</p>
+      <ul class="card-points"><li>Base rate breaks that intuition</li><li>Feature pipelines cannot boost hidden-label information</li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a Bayes update turns a prior into a posterior, why log2(posterior/prior) measures the bits of information an observation gives, and how minimizing log loss is the same as minimizing cross-entropy. Mention what a sufficient statistic preserves. Sentence five must name a case where the posterior stays low despite strong evidence, or where the data processing inequality blocks a hoped-for gain.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+  <h2>How to reason about this</h2>
+  <div class="callout callout-note">
+    <p class="callout-title">Expert Check</p>
+    <p>
+      For inference and learning, write Bayes' rule, the information gain <code>log2(posterior/prior)</code>,
+      and cross-entropy from memory, then say what each one decides: which hypothesis to believe, how many bits an
+      observation bought you, and what a classifier's log loss is minimizing. Name one condition under which a strong-looking
+      result still leaves the belief barely changed, such as a tiny base rate or a lossy feature map bounded by the data processing inequality.
+    </p>
+  </div>
+  <div class="callout callout-tip">
+    <p class="callout-title">Study Move</p>
+    <p>
+      Re-run the rare-disease calculation by hand at three base rates (1%, 10%, 50%) and watch the posterior climb as the prior rises,
+      then redo one case as an information-gain count in bits. Tomorrow, swap the test for a noisier one and predict the posterior before
+      computing it; the gap between your guess and the answer is exactly the base-rate intuition you are trying to retrain.
+    </p>
+  </div>
+  <h3>Check your understanding</h3>
+  <ul>
+    <li>What prior <code>P(frequent)</code> and likelihoods <code>P(fast|frequent)</code>, <code>P(fast|not frequent)</code> does your classifier use?</li>
+    <li>How does <code>log2(posterior/prior)</code> read as bits gained from the fast-reply clue?</li>
+    <li>What changes when the same test is applied to a rarer sender group?</li>
+  </ul>
+  <h3>Show you understand</h3>
+  <p>
+    Work the rare-event case with prior <code>0.01</code>, hit rate <code>0.95</code>, and false-alarm rate <code>0.05</code>.
+    Then change only the prior to <code>0.10</code> and report how the posterior and bit gain move under the same likelihoods.
+  </p>
+</section>
+
+<section class="build-project" data-build-project>
+  <h2>Build it yourself</h2>
+  <p class="project-goal">Build a tiny Bayes classifier that flags a sender as a frequent emailer and report how many bits each clue buys.</p>
+  <ol>
+    <li>Open your sent folder and tally real counts: how many of your last 100 emails went to your three most-frequent contacts versus everyone else. Turn those tallies into a prior <code>P(frequent)</code> and likelihoods <code>P(reply within an hour | frequent)</code> and <code>P(reply within an hour | not frequent)</code> from the reply times you can read off.</li>
+    <li>Apply Bayes' rule to one fresh message: <code>P(frequent | fast reply) = P(fast | frequent) P(frequent) / P(fast)</code>, where <code>P(fast)</code> is the weighted sum across both groups.</li>
+    <li>Compute the information gain <code>log2(posterior/prior)</code> in bits, predict whether the sender is a frequent contact, then check the prediction against who they actually are.</li>
+    <li>Sanity-check against the rare-event anchor: set the prior near 0.01 and confirm even a strong likelihood ratio leaves the posterior small, matching the base-rate case in this module.</li>
+  </ol>
+  <p class="project-check"><strong>You have it when</strong> your classifier returns a posterior that rises above the prior for a fast reply, reports the gain as <code>log2(posterior/prior)</code> bits, and reproduces the roughly 0.16 posterior from a 0.01 prior with a 0.95 hit rate and 0.05 false-alarm rate.</p>
+  <p class="project-stretch"><strong>Push further:</strong> feed the same data through log loss across many messages and confirm that minimizing it drives your predicted probabilities toward the true frequent-or-not labels, the cross-entropy this module connects to.</p>
+  <div class="self-check">
+    <h3>Self-check</h3>
+    <table class="rubric">
+      <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+      <tbody>
+        <tr><td>Prior and likelihoods</td><td>Counts define <code>P(frequent)</code>, hit rate, and false-alarm rate.</td></tr>
+        <tr><td>Bayes update</td><td>The posterior uses the weighted evidence probability in the denominator.</td></tr>
+        <tr><td>Information gain</td><td><code>log2(posterior/prior)</code> is reported with a bit interpretation.</td></tr>
+        <tr><td>Rare-event anchor</td><td>The <code>0.01</code> prior case stays below one half despite strong evidence.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+    <p><strong>Weak answer:</strong> "A fast reply means the sender is frequent."</p>
+    <p><strong>Repair:</strong> If the posterior row fails, rebuild the denominator from both groups and rerun the rare-prior anchor before trusting predictions.</p>
+  </div>
+</section>
+
+<section class="module-check-pack">
+  <h2>Module check</h2>
+  <p>These questions check whether you can reason about Bayes updates, information gain, sufficient statistics, and the learning objectives this module connects them to.</p>
+  <div class="quiz" data-quiz-id="07-inference-learning-q1">
+    <p class="quiz-q">A positive result on a 95%-accurate test for a condition with a 1% base rate gives a posterior near 0.16. What does the value log2(0.16/0.01) = 4 bits represent?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">The probability that the person actually has the condition after the test.</li>
+      <li data-correct="true">The information gain the positive result provided for the "has the condition" hypothesis.</li>
+      <li data-correct="false">The number of additional tests needed to reach certainty.</li>
+    </ul>
+    <div class="quiz-explain">log2(posterior/prior) counts the bits by which the evidence raised that hypothesis's probability, even though the posterior itself stays below one half.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="07-inference-learning-q2">
+    <p class="quiz-q">Why can a strong, accurate test still leave the posterior for a rare event well below 50%?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">When the base rate is tiny, false positives from the large healthy group can outnumber true positives.</li>
+      <li data-correct="false">Because the information gain from the test is always less than one bit.</li>
+      <li data-correct="false">Because Bayes' rule weights the likelihood and ignores the prior.</li>
+    </ul>
+    <div class="quiz-explain">The posterior multiplies the prior by the likelihood ratio, so a near-zero prior keeps the posterior low even when the evidence is strong.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="07-inference-learning-q3">
+    <p class="quiz-q">If a statistic T(X) is sufficient for a parameter, what is preserved when you keep only T(X) and discard the rest of the data?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">The raw data can be reconstructed exactly from T(X).</li>
+      <li data-correct="true">All of the information the data carries about that parameter.</li>
+      <li data-correct="false">The marginal distribution of every individual observation.</li>
+    </ul>
+    <div class="quiz-explain">Sufficiency means inference about the parameter is just as good from T(X) as from the full data, even though the original samples cannot generally be recovered.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="07-inference-learning-q4">
+    <p class="quiz-q">Training a classifier by minimizing log loss is equivalent to minimizing which information-theoretic quantity?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">The mutual information between the features and the label.</li>
+      <li data-correct="true">The cross-entropy between the predicted distribution and the true labels.</li>
+      <li data-correct="false">The channel capacity of the feature-to-label mapping.</li>
+    </ul>
+    <div class="quiz-explain">Log loss is the average negative log-probability assigned to the true labels, which is exactly cross-entropy between the model and the data.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="07-inference-learning-q5">
+    <p class="quiz-q">By the data processing inequality, what happens to the information about a hidden label when you push features through an extra deterministic transform?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">It can only stay the same or decrease, never increase.</li>
+      <li data-correct="false">It increases because the transform extracts new signal.</li>
+      <li data-correct="false">It is unchanged only if the transform is invertible, and otherwise grows.</li>
+    </ul>
+    <div class="quiz-explain">Processing cannot create information about an upstream variable, so a feature pipeline can preserve or lose signal about the label but never manufacture it.</div>
+  </div>
+</section>

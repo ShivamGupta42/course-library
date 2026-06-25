@@ -1,0 +1,249 @@
+<header class="module-header">
+  <p class="module-eyebrow">Advanced 3</p>
+  <h1 id="main-heading">Privacy and Leakage Audit</h1>
+  <p class="module-lede">
+    Mutual information gives you a disciplined way to ask what a feature,
+    release, or side channel reveals.
+  </p>
+</header>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A release <code>R</code> carries the sensitive attribute <code>S</code> whenever seeing <code>R</code> sharpens a guess about <code>S</code>. Mutual information <code>I(S;R)</code> measures that sharpening: the bits of uncertainty about <code>S</code> that the release removes. An audit drives that number down.</p>
+    <p data-example>A course-evaluation export drops student names but keeps section, year, and letter grade. If one student in a section earned the only A, that row re-identifies them, and the grade leaks even though no name appears. The release <code>R</code> still tells you the sensitive <code>S</code>.</p>
+    <p data-metaphor>Reading a release is like guessing the contents of a sealed package. Weight, X-ray shape, and the shipping label each cut down the possibilities, the way every retained field cuts the attacker's uncertainty about <code>S</code>. The total cut is <code>I(S;R)</code>.</p>
+    <p data-test>Coarsen one released field, say report an age band instead of an exact age, and <code>I(S;R)</code> falls or holds. Now hand the attacker one more auxiliary table and the conditional <code>I(S;R|A)</code> can jump, even when the marginal looks safe.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a3-leakage-audit.png" alt="A sensitive attribute S, a released representation R, and an attacker's side knowledge A, with mutual information I(S;R) marking the uncertainty about S that the release removes">
+    <figcaption>The sensitive attribute <code>S</code>, the released representation <code>R</code>, and the attacker's side knowledge <code>A</code>. Mutual information <code>I(S;R)</code> is the leakage an audit tries to drive down.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Leakage framing</h2>
+  <p>
+    Let <code>S</code> be a sensitive attribute and <code>R</code> be a released
+    representation. Leakage asks whether <code>R</code> reduces uncertainty
+    about <code>S</code>, which covers far more than the cases where <code>R</code>
+    carries <code>S</code> directly.
+  </p>
+  <pre><code>leakage lens: I(S;R)</code></pre>
+  <p>
+    If an attacker also knows auxiliary variable <code>A</code>, the better
+    question is often conditional leakage: how much more does the release reveal
+    after accounting for public background knowledge?
+  </p>
+  <pre><code>conditional leakage lens: I(S;R | A)</code></pre>
+</section>
+
+<section>
+  <h2>Audit worksheet</h2>
+  <ol>
+    <li>Name the sensitive variable.</li>
+    <li>Name the released or observable variable.</li>
+    <li>List auxiliary variables an attacker may know.</li>
+    <li>Ask whether processing forms a plausible Markov chain that reduces leakage.</li>
+    <li>Test the claim with a prediction task where possible.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Mitigation patterns</h2>
+  <ul>
+    <li>Coarsen or aggregate the release.</li>
+    <li>Add calibrated noise.</li>
+    <li>Remove high-leakage features.</li>
+    <li>Limit joins with auxiliary datasets.</li>
+  </ul>
+  <div class="quiz" data-quiz-id="a3-leakage">
+    <p class="quiz-q">What does high <code>I(S;R)</code> suggest?</p>
+    <ul class="quiz-options">
+      <li data-correct="true"><code>R</code> reduces uncertainty about sensitive variable <code>S</code>.</li>
+      <li data-correct="false"><code>R</code> is necessarily encrypted.</li>
+      <li data-correct="false"><code>S</code> and <code>R</code> are independent.</li>
+    </ul>
+    <div class="quiz-explain">Mutual information is a dependence measure, so high value means the release carries information about the sensitive variable.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Worked audit example</h2>
+  <p>
+    A dataset removes names but keeps ZIP code, age, timestamp, and diagnosis.
+    The sensitive variable is diagnosis. The release may still leak diagnosis
+    because ZIP code and age can join to external records. A useful audit tests
+    whether an attacker can predict diagnosis from the released fields better
+    than from the public base rate.
+  </p>
+</section>
+
+<section>
+  <h2>Deliverable</h2>
+  <p>
+    Produce a one-page leakage memo with the sensitive variable, release
+    variable, auxiliary knowledge, prediction test, mitigation, and residual
+    risk. State which assumptions would make the memo invalid.
+  </p>
+</section>
+
+
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>The registrar publishes anonymized GPA statistics broken down by major and entry year. A public LinkedIn profile lists the same major and year, so joining the two pins down one graduate's GPA even though the file holds no name. The released fields are the representation <code>R</code>, and that join is the auxiliary knowledge <code>A</code>.</p>
+    <p data-boundary>The audit stops being trustworthy when you measure <code>I(S;R)</code> without modeling <code>A</code>. A field that looks harmless on its own can become a near-perfect identifier once joined with an outside table, so the marginal number can sit near zero while the real leakage, captured by <code>I(S;R|A)</code>, is large.</p>
+  </section>
+
+<section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">What did anonymized data reveal after names were deleted?</p>
+      <ul class="card-points"><li>Analyst still recovers who is who</li><li>Measure the revelation before naming leakage</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Leakage is the attacker's improved guess of <code>S</code></p>
+      <ul class="card-points"><li>Compare before and after seeing <code>R</code></li><li>Pinned-down <code>S</code> means large leakage</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Sensitive <code>S</code> and released <code>R</code> form a joint distribution</p>
+      <ul class="card-points"><li>Prior <code>p(S)</code> updates to <code>p(S | R)</code></li><li>Leakage averages uncertainty drop across releases</li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead"><code>I(S;R)</code> is the average uncertainty drop</p>
+      <ul class="card-points"><li>Compute average drop with <code>I(S;R) = H(S) - H(S | R)</code></li><li>Auxiliary joins use <code>I(S;R | A)</code></li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">A 0.9-faithful release leaks a sensitive bit</p>
+      <ul class="card-points"><li><code>S</code> is diagnosis at base rate 1/2</li><li><code>I(S;R)</code> goes to 1 bit, or 0</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Marginal leakage can hide auxiliary-data fingerprints</p>
+      <ul class="card-points"><li><code>I(S;R)</code> near zero may miss <code>I(S;R|A)</code></li><li>Joined <code>A</code> flips the safety verdict</li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how <code>I(S;R)</code> quantifies leakage of a sensitive attribute, what conditional leakage <code>I(S;R|A)</code> adds when an attacker holds side knowledge, and how a prediction test makes the number concrete. Sentence five must name a case (such as a strong auxiliary join) where the unconditional measure understates the real risk.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+  <h2>How to reason about this</h2>
+  <div class="callout callout-note">
+    <p class="callout-title">Expert Check</p>
+    <p>
+      For <strong>Privacy and Leakage Audit</strong>, tie the formal quantity <code>I(S;R)</code> to a concrete attacker task:
+      it upper-bounds how much better any adversary can predict the sensitive <code>S</code> from the release <code>R</code> than from the base rate alone.
+      State that operational reading, then name the auxiliary join that makes the unconditional measure dangerously optimistic.
+    </p>
+  </div>
+  <div class="callout callout-tip">
+    <p class="callout-title">Study Move</p>
+    <p>
+      Practice the audit worksheet as a drill: pick a real release, name <code>S</code>, <code>R</code>, and a plausible auxiliary table <code>A</code>,
+      then run a prediction test that estimates leakage against the base rate. Repeat tomorrow with a coarsened release and explain which mitigation moved the number.
+    </p>
+  </div>
+  <h3>Check your understanding</h3>
+  <ul>
+    <li>Which sensitive attribute <code>S</code>, release <code>R</code>, and auxiliary table <code>A</code> does your audit name?</li>
+    <li>How do <code>I(S;R)</code> and the base-rate prediction test agree on leakage?</li>
+    <li>What changes when the attacker conditions on <code>A</code> and you measure <code>I(S;R|A)</code>?</li>
+  </ul>
+  <h3>Show you understand</h3>
+  <p>
+    Use a fair-bit sensitive value <code>S</code> with one release that copies it and one release independent of it.
+    Compute <code>I(S;R)</code> for both in bits, then add an auxiliary join that separates the independent-looking release into revealing groups.
+  </p>
+</section>
+
+<section class="build-project" data-build-project>
+  <h2>Build it yourself</h2>
+  <p class="project-goal">Audit a real dataset you can build, measuring the bits of a sensitive attribute its "anonymized" release leaks.</p>
+  <ol>
+    <li>Gather a small roster you control, for example 30 classmates with their major <code>S</code> (the sensitive attribute) and a release <code>R</code> of entry year plus dorm. Tally the joint counts of <code>(S, R)</code> into a table.</li>
+    <li>Estimate <code>I(S;R) = H(S) - H(S|R)</code> in bits from those counts, by hand for a few cells or with a short script that sums <code>p(s,r) log2 [p(s,r) / (p(s) p(r))]</code>.</li>
+    <li>Predict <code>S</code> from <code>R</code> with the simple rule "guess the most common major in each release group," then check its accuracy against the base-rate guess. A release that beats the base rate confirms the positive <code>I(S;R)</code> you computed.</li>
+    <li>Sanity-check against the anchors: a release <code>R</code> that copies <code>S</code> must read <code>I(S;R) = H(S)</code>, and a release drawn independently of <code>S</code> must read 0 bits.</li>
+  </ol>
+  <p class="project-check"><strong>You have it when</strong> your measured <code>I(S;R)</code> matches the worked anchors (0 bits for an independent release, <code>H(S)</code> for a copy) and your most-common-major rule beats the base rate exactly when <code>I(S;R)</code> is positive.</p>
+  <p class="project-stretch"><strong>Push further:</strong> add an auxiliary table <code>A</code> such as a public club-membership list, recompute <code>I(S;R|A)</code>, and find a release that reads near 0 bits alone yet leaks heavily once joined with <code>A</code>.</p>
+  <div class="self-check">
+    <h3>Self-check</h3>
+    <table class="rubric">
+      <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+      <tbody>
+        <tr><td>Threat variables</td><td><code>S</code>, <code>R</code>, and attacker side information are named.</td></tr>
+        <tr><td>Leakage bits</td><td><code>I(S;R)</code> is computed from the joint counts in bits.</td></tr>
+        <tr><td>Attack test</td><td>The prediction rule beats the base rate exactly when leakage is positive.</td></tr>
+        <tr><td>Auxiliary join</td><td><code>I(S;R|A)</code> is checked for a join that changes the risk.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+    <p><strong>Weak answer:</strong> "The release looks anonymous because names are gone."</p>
+    <p><strong>Repair:</strong> If the attack test fails, rebuild the most-common-value predictor for each release group and compare it to the base-rate guess.</p>
+  </div>
+</section>
+
+<section class="module-check-pack">
+  <h2>Module check</h2>
+  <p>These questions test why the leakage measures behave the way they do and what they mean for a real release.</p>
+  <div class="quiz" data-quiz-id="a3-leakage-audit-q1">
+    <p class="quiz-q">A release <code>R</code> is statistically independent of the sensitive attribute <code>S</code>. What does that force <code>I(S;R)</code> to be, and why?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Exactly 1 bit, because any release carries at least one bit about <code>S</code>.</li>
+      <li data-correct="true">Exactly 0, because independence means observing <code>R</code> never changes the distribution of <code>S</code>, so no uncertainty is removed.</li>
+      <li data-correct="false">Undefined, because mutual information needs <code>S</code> and <code>R</code> to be correlated.</li>
+    </ul>
+    <div class="quiz-explain">Mutual information is the expected reduction in uncertainty about <code>S</code> from seeing <code>R</code>, and independence reduces nothing.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a3-leakage-audit-q2">
+    <p class="quiz-q">An audit finds <code>I(S;R)</code> near 0 but <code>I(S;R|A)</code> large. Operationally, what does this mean for the release?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">The release is provably safe, since attackers can only exploit the unconditional leakage.</li>
+      <li data-correct="true">The release looks safe in isolation but leaks heavily once an attacker joins it with the auxiliary data <code>A</code>.</li>
+      <li data-correct="false">It is a contradiction, because conditioning on more information can never raise mutual information.</li>
+    </ul>
+    <div class="quiz-explain">Conditioning on <code>A</code> can increase mutual information, which is exactly the de-anonymization-by-join risk an audit must catch.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a3-leakage-audit-q3">
+    <p class="quiz-q">Why does coarsening the release (e.g., reporting an age band instead of exact age) tend to reduce <code>I(S;R)</code>?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">Mapping <code>R</code> through a coarser function can only preserve or destroy dependence on <code>S</code>, never create new dependence, so leakage cannot rise.</li>
+      <li data-correct="false">Coarsening adds independent noise that increases the entropy of <code>S</code> itself.</li>
+      <li data-correct="false">Coarsening renames the sensitive variable, so the audit measures a different <code>S</code>.</li>
+    </ul>
+    <div class="quiz-explain">By the data-processing inequality, post-processing the release cannot increase the information it carries about <code>S</code>.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a3-leakage-audit-q4">
+    <p class="quiz-q">In the audit, why is "can an attacker predict <code>S</code> better than the base rate?" a sound operational test of leakage?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Because a classifier's accuracy equals <code>I(S;R)</code> in bits.</li>
+      <li data-correct="true">Because any predictability of <code>S</code> from <code>R</code> beyond the base rate requires <code>R</code> to share information with <code>S</code>, which is what positive mutual information detects.</li>
+      <li data-correct="false">Because base-rate prediction is impossible whenever the name column is removed.</li>
+    </ul>
+    <div class="quiz-explain">Beating the base rate is only possible when <code>R</code> reduces uncertainty about <code>S</code>, the same condition that makes <code>I(S;R)</code> positive.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="a3-leakage-audit-q5">
+    <p class="quiz-q">In the tiny case where <code>S</code> is a fair bit and <code>R=S</code> with probability <code>p</code>, what happens to <code>I(S;R)</code> as <code>p</code> moves from 0.5 toward 1?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">It stays constant at 1 bit because <code>S</code> always carries one bit of entropy.</li>
+      <li data-correct="true">It rises from 0 toward 1 bit, since the release goes from a useless coin flip to a perfect copy of <code>S</code>.</li>
+      <li data-correct="false">It falls toward 0 because higher <code>p</code> makes <code>R</code> more predictable and therefore less informative.</li>
+    </ul>
+    <div class="quiz-explain">At <code>p=0.5</code> the release is independent of <code>S</code> (0 bits); at <code>p=1</code> it determines <code>S</code> (1 bit).</div>
+  </div>
+</section>

@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="04-derivatives">
+  <h1>Derivatives and Optimization</h1>
+  <p class="lede">This module connects rates, linearization, and extrema into one usable habit. You read a curve through its slope and turn that slope into decisions about where a quantity peaks or bottoms out.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>The derivative <code>f'(x)</code> is the slope of the tangent line at a point, the limit of the average rate of change <code>(f(x+h) - f(x)) / h</code> as <code>h</code> shrinks to zero. Where that slope hits zero, the curve stops rising or falling, which marks a candidate peak or valley.</p>
+    <p data-example>Track your cumulative GPA as you add credits each term. The derivative is how fast your GPA moves per credit. A strong term pulls the slope up; a weak term pushes it down. When one more average term no longer moves the running GPA, the slope is near zero and your GPA has leveled off.</p>
+    <p data-metaphor>The derivative is the speedometer of a function. Position tells you where you are; the speedometer reads how fast that position changes right now. A reading of zero means you are momentarily stopped, which is exactly what happens at the top of a hill or the bottom of a dip.</p>
+    <p data-test>Take <code>f(x) = x^2</code>, where <code>f'(x) = 2x</code> gives a single critical point at <code>x = 0</code>. Now shift to <code>f(x) = x^3</code>, where <code>f'(x) = 3x^2</code> is still zero at <code>x = 0</code> but never changes sign. The slope flattens without producing a peak or valley, so a zero derivative alone fails to locate an extremum.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/04-derivatives.png" alt="A curve with a tangent line touching it at one point, the tangent flattening to horizontal at the curve's peak where the derivative equals zero">
+    <figcaption>The tangent slope <code>f'(x)</code> reads the rate of change at each point and falls to zero at a critical point, where the curve peaks or bottoms out.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How fast is change at one exact instant?</p>
+      <ul class="card-points">
+        <li>Average speed over an hour hides variation</li>
+        <li>One pair of points is insufficient</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Slide the second point toward the first</p>
+      <ul class="card-points">
+        <li>Secant slope settles into tangent slope</li>
+        <li>That limit is instantaneous rate</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Start with <code>f(x)</code> and shrink the step <code>h</code></p>
+      <ul class="card-points">
+        <li>Average rate: <code>(f(x+h) - f(x)) / h</code></li>
+        <li>Limit as <code>h</code> approaches zero gives <code>f'(x)</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead"><code>f'(x)</code> is the limit of the difference quotient</p>
+      <ul class="card-points">
+        <li>Critical: <code>f'(x)=0</code> or nonexistent</li>
+        <li><code>f''&gt;0</code> min; <code>f''&lt;0</code> max; <code>f''=0</code> inconclusive</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead"><code>x^2 - 4x + 7</code> bottoms out at <code>x = 2</code></p>
+      <ul class="card-points">
+        <li><code>f'(x)=2x-4</code>, zero at <code>2</code></li>
+        <li>Second derivative <code>f''=2&gt;0</code>; value <code>f(2)=3</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead"><code>f'(x)=0</code> does not guarantee an extremum</p>
+      <ul class="card-points">
+        <li><code>x^3</code> keeps rising through <code>x=0</code></li>
+        <li>Closed intervals also require endpoint checks</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why the derivative is a limit of average rates, how a tangent slope reads instantaneous change, what a critical point is, and how the second derivative classifies it. Sentence five names a case where a zero derivative is not an extremum.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>For any smooth function, read three linked facts at once: the derivative <code>f'(x)</code> as the instantaneous rate, the critical points where <code>f'(x) = 0</code>, and the second derivative <code>f''(x)</code> that sorts each critical point into a maximum, a minimum, or an inflection.</p>
+        <p><strong>Representation:</strong> Sketch the curve, mark the tangent slope along it, and label where the slope crosses zero before trusting an algebraic answer.</p>
+        <p><strong>Evidence check:</strong> Confirm the function is differentiable on the interval, test interior critical points and endpoints, and verify the classification with the sign of <code>f''</code>.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Keep one worked function like <code>f(x) = x^2 - 4x + 7</code> in your head and recompute <code>f'(x)</code>, its critical point, and the sign of <code>f''(x)</code> from memory each day.</p>
+        <p><strong>Show you understand:</strong> You can locate and classify the extremum of a fresh quadratic without copying the module steps.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are derivative, tangent, critical point. Learn them as a connected system: definition, representation, calculation or mechanism, and evidence.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>derivative</td><td>Read the instantaneous rate of change of a quantity, then define it as the limit of average rates from memory.</td><td>Confirm the limit exists and the function is differentiable at the point.</td></tr>
+<tr><td>tangent</td><td>Draw the line that touches the curve at a point with slope <code>f'(x)</code>, then use it to linearize the function nearby.</td><td>Check that the tangent matches both the value and the slope of <code>f</code> at the point.</td></tr>
+<tr><td>critical point</td><td>Find where <code>f'(x) = 0</code> or fails to exist, then classify it with the sign of <code>f''(x)</code>.</td><td>Test whether the slope actually changes sign, since <code>x^3</code> shows a zero slope that is no extremum.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>You schedule study hours across two exams and want the split that maximizes your total score. Model total score as a function of hours on the first exam, take the derivative, and set it to zero. The split where one more hour stops raising your combined score is the critical point, and it usually beats dumping every hour into one subject.</p>
+    <p data-boundary>A zero derivative locates a candidate, not an answer. On a closed schedule the best split can sit at an endpoint, such as all hours on the harder exam, where the derivative never reaches zero. Treating every critical point as the maximum, and skipping the endpoints, sends you to the wrong split.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> A campus food cart sells <code>q</code> sandwiches a day, and daily profit is <code>P(q) = -2q^2 + 80q - 150</code>. Use this case to make derivative, tangent, and critical point visible before optimizing.</p>
+      <ol>
+        <li>Name what changes (the count <code>q</code>) and what you want (the <code>q</code> that maximizes profit <code>P</code>).</li>
+        <li>Take the derivative: <code>P'(q) = -4q + 80</code>, the marginal profit from one more sandwich.</li>
+        <li>Set <code>P'(q) = 0</code> to find the critical point <code>q = 20</code>, then predict it is a maximum.</li>
+        <li>Check with <code>P''(q) = -4 &lt; 0</code>, which confirms a maximum, and read off <code>P(20) = 650</code>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>A zero derivative is a candidate for an extremum, not a guarantee.</p>
+    <p><strong>Correction move:</strong> Write the tempting wrong answer first, then annotate exactly which assumption, definition, or measurement invalidates it.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define the derivative from memory as a limit and give one example.</li>
+      <li>Explain how the tangent slope changes your strategy for finding a maximum.</li>
+      <li>Describe a case where a zero derivative would mislead you about an extremum.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Compute <code>f'(x)</code> for a polynomial, find its critical points, and classify each with <code>f''</code>.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why the maximum of a profit function happens where marginal profit equals zero.</li>
+      <li><strong>Transfer:</strong> Change the interval of an optimization problem to a closed one and explain why an endpoint can now win.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Derivatives and Optimization with four parts: core definition, small case, misconception correction, and transfer variant. A strong artifact makes the derivative operational in College Maths rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Build a small optimizer that finds and classifies the extremum of a real quantity you can model with a quadratic.</p>
+    <ol>
+      <li>Gather real inputs: pick a quantity you control, such as hours studied per subject or sandwiches sold per day, and fit a simple model <code>f(x)</code> from a few data points.</li>
+      <li>Apply the tool: compute <code>f'(x)</code>, set it to zero to find each critical point, and use <code>f''(x)</code> to label each as a maximum or minimum.</li>
+      <li>Predict then check: state which <code>x</code> you expect to be best, then evaluate <code>f</code> at that point and at a few neighbors to confirm it is highest or lowest.</li>
+      <li>Sanity-check against a limiting case: for a downward parabola the critical point must be the single maximum, and pushing <code>x</code> far in either direction must lower <code>f</code>.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your optimizer returns <code>q = 20</code> as the maximizer of <code>P(q) = -2q^2 + 80q - 150</code>, confirms it with <code>P''(q) &lt; 0</code>, and beats every neighbor you test.</p>
+    <p class="project-stretch"><strong>Push further:</strong> add a closed interval and check the endpoints too, then show a case where the boundary beats the interior critical point.</p>
+    <div class="self-check">
+        <h3>Self-check</h3>
+        <table class="rubric">
+          <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+          <tbody>
+            <tr><td>Derivative equation solved</td><td>The optimizer computes <code>P'(q)</code>, sets it to zero, and solves for the candidate quantity.</td></tr>
+            <tr><td>Candidate classified</td><td>The sign of <code>P''(q)</code> or a sign chart explains maximum versus minimum.</td></tr>
+            <tr><td>Boundary checked</td><td>Endpoint or neighbor values are compared so a boundary maximum cannot be missed.</td></tr>
+            <tr><td>Units retained</td><td>The answer states the maximizing input and output in the original profit or quantity units.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Pass:</strong> 3 of 4 rows met, including candidate classification.</p>
+        <p><strong>Weak answer:</strong> "I found <code>P'(q)=0</code>, so that is the answer."</p>
+        <p><strong>Repair:</strong> If the classification row fails, compute <code>P''</code> or test values on both sides before trusting the critical point.</p>
+      </div>
+  </section>
+</article>

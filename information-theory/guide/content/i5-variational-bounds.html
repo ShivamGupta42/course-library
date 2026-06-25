@@ -1,0 +1,258 @@
+<header class="module-header">
+  <p class="module-eyebrow">Intermediate 5</p>
+  <h1 id="main-heading">Variational Bounds and Modern ML</h1>
+  <p class="module-lede">
+    KL divergence and cross-entropy run the engines of modern probabilistic
+    modeling and representation learning. The same coding ideas reappear as the
+    objectives you train against.
+  </p>
+</header>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>The true log-likelihood of your data is hard to compute, so you optimize a lower bound instead. The ELBO is that bound: a reconstruction reward minus a KL penalty that charges the encoder for moving its latent guesses away from the prior.</p>
+    <p data-example>A photo app squeezes your selfie into a handful of latent numbers, then rebuilds it. The reconstruction term rewards a face that looks like yours, and the KL term taxes every extra latent bit the encoder spends. The app keeps detail only when it earns back more in reconstruction quality than it costs against the prior.</p>
+    <p data-metaphor>The ELBO reads like a student loan statement. The reconstruction term is the value you got from borrowing, the KL term is the interest you pay for pulling latent information away from the prior, and training maximizes the net.</p>
+    <p data-test>Raise the weight on the KL term. The encoder now finds latent bits more expensive, so it spends fewer, and reconstructions blur. Watch the KL side of the ELBO shrink first while reconstruction quality follows.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i5-variational-bounds.png" alt="The true log-likelihood sitting above a variational lower bound built from an expected-reconstruction term minus a KL-to-prior penalty">
+    <figcaption>An ELBO sketch: the true log-likelihood sits above a variational bound made of an expected-reconstruction term minus a KL-to-prior penalty.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>The ELBO pattern</h2>
+  <p>
+    The <span class="term" data-term="elbo">ELBO</span> trades off fit and
+    regularization:
+  </p>
+  <pre><code>ELBO = expected log likelihood - KL(approx posterior || prior)</code></pre>
+  <p>
+    The KL term prevents the latent representation from using unlimited
+    information unless it improves reconstruction enough.
+  </p>
+  <p>
+    In a variational autoencoder, the first term rewards explaining the observed
+    data and the KL term charges the encoder for moving the latent distribution
+    away from the prior. The objective is therefore a rate-distortion style
+    compromise: spend latent bits only when they buy reconstruction quality.
+  </p>
+</section>
+
+<section>
+  <h2>Contrastive bounds</h2>
+  <p>
+    Many self-supervised objectives estimate or bound mutual information by
+    distinguishing positive pairs from negative pairs. The engineering question
+    is whether that bound aligns with the downstream task.
+  </p>
+  <p>
+    InfoNCE-style objectives read like mutual-information meters, but their value
+    depends on negative sampling, batch size, encoder capacity, and the augmenting
+    process that defines a positive pair. A high score sometimes reflects useful
+    semantic information. Other times the model learned shortcuts that the
+    augmentation pipeline happened to preserve.
+  </p>
+</section>
+
+<section>
+  <h2>Cross-entropy in classification</h2>
+  <p>
+    Cross-entropy asks a model to assign high probability to observed labels.
+    Minimizing it is equivalent to minimizing expected code length for labels
+    under the model distribution.
+  </p>
+  <div class="quiz" data-quiz-id="i5-elbo">
+    <p class="quiz-q">What role does a KL term often play in a variational objective?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">It makes the loss unitless but has no modeling effect.</li>
+      <li data-correct="true">It penalizes mismatch between an approximate distribution and a reference distribution.</li>
+      <li data-correct="false">It guarantees zero reconstruction error.</li>
+    </ul>
+    <div class="quiz-explain">A KL term is a distribution-mismatch penalty with a coding interpretation.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Worked objective translation</h2>
+  <table>
+    <thead><tr><th>ML term</th><th>Information-theory reading</th></tr></thead>
+    <tbody>
+      <tr><td>Negative log likelihood</td><td>Code length assigned by the model to observed data.</td></tr>
+      <tr><td>Cross-entropy loss</td><td>Expected code length for labels under predicted probabilities.</td></tr>
+      <tr><td>KL to prior</td><td>Extra bits spent moving a representation away from a reference distribution.</td></tr>
+      <tr><td>Contrastive loss</td><td>Pressure to preserve information shared by positive pairs and discard distractors.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Exercises</h2>
+  <ol>
+    <li>For a classifier that assigns probability <code>0.8</code> to the true class, compute the log loss in bits.</li>
+    <li>In an ELBO, identify which term rewards fit and which term limits latent information.</li>
+    <li>List one shortcut a contrastive learner might exploit if augmentations are poorly chosen.</li>
+  </ol>
+</section>
+
+
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>The recommendation feed in your campus housing app runs a contrastive objective. It pulls listings you clicked toward your profile and pushes random listings away, which bounds the mutual information between what you browse and what it shows you next. A higher bound means the feed shares more information with your true preferences.</p>
+    <p data-boundary>That story breaks when the augmentations leak a shortcut. A contrastive score can climb on information the positive pairs happen to share, such as a watermark or a crop pattern, while the features stay useless for ranking real listings. Once the bound tracks an artifact instead of your taste, reading a high score as captured meaning misleads you.</p>
+  </section>
+
+<section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How optimize log-likelihood with an intractable latent integral?</p>
+      <ul class="card-points"><li>Generative model has latent variables</li><li>Marginal likelihood cannot be computed directly</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Optimize a lower bound using a cheap posterior</p>
+      <ul class="card-points"><li>Reward reconstruction of data</li><li>Charge drift from the prior</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">ELBO pieces are <code>x</code>, <code>z</code>, prior, decoder, and <code>q(z|x)</code></p>
+      <ul class="card-points"><li>Multiply and divide by <code>q(z|x)</code></li><li>Jensen yields reconstruction plus KL</li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">ELBO lower-bounds <code>log p(x)</code> with reconstruction minus KL</p>
+      <ul class="card-points"><li>ELBO formula keeps reconstruction minus prior KL: <code>log p(x)≥E_q[log p(x|z)]-KL(q(z|x)||p(z))</code></li><li>ELBO gap is <code>KL(q(z|x) || p(z|x))</code></li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Classifier true-label probability 0.8 gives 0.32 bits</p>
+      <ul class="card-points"><li>Cross-entropy value is <code>-log2(0.8)</code></li><li>Minimizing it minimizes truth code length</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Poor posteriors and shortcut augmentations loosen the bound</p>
+      <ul class="card-points"><li>Reconstructions can look fine while ELBO stays low</li><li>InfoNCE can reward preserved shortcuts</li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why the ELBO lower-bounds the log-likelihood, what its reconstruction and KL terms each measure in bits, and how cross-entropy and contrastive losses are the same coding idea in disguise. Sentence five must say when the bound goes slack and stops reflecting the quantity you care about.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+  <h2>How to reason about this</h2>
+  <div class="callout callout-note">
+    <p class="callout-title">Expert Check</p>
+    <p>
+      Treat every ML loss here as a coding statement. For each one, say which quantity it bounds (log-likelihood,
+      KL to prior, or mutual information), what minimizing it buys you operationally, and one setup
+      where the bound goes loose enough that pushing the loss down no longer improves the thing you care about.
+    </p>
+  </div>
+  <div class="callout callout-tip">
+    <p class="callout-title">Study Move</p>
+    <p>
+      Derive one bound by hand each session: today rewrite the ELBO as log-likelihood minus a KL gap and confirm the gap is non-negative,
+      tomorrow show cross-entropy equals entropy plus a KL term, then write a note on why a tighter posterior tightens the bound.
+    </p>
+  </div>
+  <h3>Check your understanding</h3>
+  <ul>
+    <li>Which forecast distribution <code>q</code> assigns probabilities to your binary events, and what empirical base rate <code>p</code> judges it?</li>
+    <li>In <code>H(p,q)=H(p)+KL(p||q)</code>, which term can training move on a fixed dataset?</li>
+    <li>What breaks when <code>q</code> gives probability 0 to an event that occurs?</li>
+  </ul>
+  <h3>Show you understand</h3>
+  <p>
+    Score two binary events where the true outcome receives probability <code>0.75</code>, then compare the average loss with a flat <code>0.5</code> forecaster.
+    Change only the calibration assumption by using the empirical base rate as <code>q</code>, and split the result into fixed entropy plus KL gap.
+  </p>
+</section>
+
+<section class="build-project" data-build-project>
+  <h2>Build it yourself</h2>
+  <p class="project-goal">Build a cross-entropy meter that scores your own probabilistic forecasts in bits and shows which forecaster spends fewer bits on the truth.</p>
+  <ol>
+    <li>Log 30 real binary events you can verify, for example whether you finished each day's first task before noon, and write down the probability you assign to each before you learn the outcome.</li>
+    <li>Apply the module's tool to each event: cross-entropy charges <code>-log2(p)</code> bits when you assigned probability <code>p</code> to what actually happened. Average those bit costs across all 30 events.</li>
+    <li>Predict which scores lower, your calibrated guesses or a flat <code>0.5</code> forecaster, then compute both averages and check. The flat forecaster pays exactly 1 bit per event.</li>
+    <li>Sanity-check against the decomposition <code>H(p,q) = H(p) + KL(p||q)</code>: estimate the true base rate <code>p</code> from your 30 outcomes, confirm a forecaster reporting that base rate every time scores near <code>H(p)</code>, and that any other constant forecaster scores higher by its KL gap.</li>
+  </ol>
+  <p class="project-check"><strong>You have it when</strong> your meter returns 1 bit for the flat <code>0.5</code> forecaster, a lower average for a forecaster that matches the base rate, and refuses to score any event where you assigned probability 0 to the outcome that occurred because <code>-log2(0)</code> is infinite.</p>
+  <p class="project-stretch"><strong>Push further:</strong> extend the meter to a 3-class forecast, then split each score into the fixed entropy term and the KL term and watch only the KL term move as you recalibrate your probabilities.</p>
+  <div class="self-check">
+    <h3>Self-check</h3>
+    <table class="rubric">
+      <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+      <tbody>
+        <tr><td>Forecast log</td><td>Each event has a probability written before the outcome is known.</td></tr>
+        <tr><td>Bit loss</td><td>The true outcome is charged <code>-log2(p)</code> and averaged.</td></tr>
+        <tr><td>KL split</td><td>The constant base-rate forecaster separates entropy from mismatch cost.</td></tr>
+        <tr><td>Zero-probability case</td><td>The meter refuses or marks infinite loss when the true event had <code>p=0</code>.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+    <p><strong>Weak answer:</strong> "My calibrated guesses scored better than 0.5."</p>
+    <p><strong>Repair:</strong> If the KL split fails, estimate the empirical base rate and rescore both the flat and base-rate forecasters before interpreting calibration.</p>
+  </div>
+</section>
+
+<section class="module-check-pack">
+  <h2>Module check</h2>
+  <p>These questions probe why the bounds hold and what each term means once you start training real models.</p>
+  <div class="quiz" data-quiz-id="i5-variational-bounds-q1">
+    <p class="quiz-q">Why is the ELBO called a lower bound on the log-likelihood rather than equal to it?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Because the expected-reconstruction term is always negative, dragging the objective below the likelihood.</li>
+      <li data-correct="true">Because it differs from the log-likelihood by the KL divergence between the approximate and true posteriors, which is non-negative.</li>
+      <li data-correct="false">Because the KL-to-prior term is subtracted, so the result is mechanically smaller.</li>
+    </ul>
+    <div class="quiz-explain">log p(x) equals the ELBO plus KL(approx posterior || true posterior), and that KL is at least zero, so the ELBO never exceeds log p(x).</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i5-variational-bounds-q2">
+    <p class="quiz-q">A classifier assigns probability 0.5 to the true label on every example. What is its cross-entropy loss in bits per example?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">0 bits, because the model is unbiased between the options.</li>
+      <li data-correct="true">1 bit, since -log2(0.5) = 1.</li>
+      <li data-correct="false">0.5 bits, equal to the probability assigned.</li>
+    </ul>
+    <div class="quiz-explain">Cross-entropy is the expected code length -log2(p) the model assigns to the truth, so probability 0.5 costs exactly one bit.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i5-variational-bounds-q3">
+    <p class="quiz-q">In a VAE, you sharply increase the weight on the KL-to-prior term. What is the most likely operational effect?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Reconstructions get sharper because the encoder is forced to store more detail.</li>
+      <li data-correct="true">The encoder uses fewer latent bits and reconstructions get blurrier, because moving away from the prior is now more expensive.</li>
+      <li data-correct="false">The log-likelihood term is unaffected since the two terms are independent.</li>
+    </ul>
+    <div class="quiz-explain">A heavier KL penalty raises the price of latent information, so the encoder spends fewer bits and reconstruction quality drops.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i5-variational-bounds-q4">
+    <p class="quiz-q">An InfoNCE objective reaches a very high score, yet the learned features fail on the downstream task. What is the most plausible explanation?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">A high InfoNCE score is impossible without high downstream accuracy, so the evaluation must be broken.</li>
+      <li data-correct="true">The augmentations preserved a shortcut, so the bound is high on information that the positive-pair construction shares but the task does not need.</li>
+      <li data-correct="false">InfoNCE measures exact mutual information, so the features must already be optimal.</li>
+    </ul>
+    <div class="quiz-explain">InfoNCE only bounds the information shared by positive pairs; if augmentations leak a shortcut, that information inflates the score without being useful downstream.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i5-variational-bounds-q5">
+    <p class="quiz-q">Why is minimizing cross-entropy equivalent to minimizing a KL divergence in classification?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Because cross-entropy and KL are literally the same quantity for any pair of distributions.</li>
+      <li data-correct="true">Because cross-entropy equals the data's entropy plus KL(true || model), and the entropy term is fixed, so only the KL moves with the model.</li>
+      <li data-correct="false">Because the model's entropy is what cross-entropy measures, and driving it to zero minimizes the KL.</li>
+    </ul>
+    <div class="quiz-explain">H(p,q) = H(p) + KL(p||q); since H(p) does not depend on the model, lowering cross-entropy lowers the KL between the true and predicted label distributions.</div>
+  </div>
+</section>

@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="a1-simulation-project">
+  <h1>Numerical Simulation Project</h1>
+  <p class="lede">You build a numerical integrator that steps a dynamical system forward in time, then you check its output against a case you can solve exactly. A simulation you trust earns that trust by reproducing known physics before you point it at the unknown.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A simulation turns a differential equation into a recipe: read the current state, evaluate the force or rate, and step forward by a small time step <code>Δt</code>. Stability decides whether those steps stay bounded; convergence decides whether shrinking <code>Δt</code> drives the answer toward the true trajectory.</p>
+    <p data-example>Simulate a dorm-room pendulum released from 10 degrees. Step it with forward Euler at <code>Δt = 0.1 s</code> and the swing amplitude grows each cycle, which a real pendulum never does. Switch to a symplectic step or shrink <code>Δt</code> and the energy stops drifting, so the simulated swing matches the one you time with your phone.</p>
+    <p data-metaphor>A time step works like a camera frame rate. Too few frames per second and fast motion smears or jumps; enough frames and the recorded motion tracks the real thing. The integrator samples a continuous trajectory the way frames sample continuous motion.</p>
+    <p data-test>Double the time step and predict the result before running it. For an explicit method the error per step scales with a power of <code>Δt</code>, so doubling <code>Δt</code> raises the error and can push a marginal scheme past its stability limit into blow-up.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/a1-simulation-project.png" alt="A simulation pipeline: the current state and time step feed a force evaluation, which produces the next state, with a stability check and a convergence check on the loop">
+    <figcaption>One simulation step: take the current state and a time step <code>Δt</code>, evaluate the governing force or rate, and produce the next state. Stability keeps the loop bounded; convergence ties the result to the true trajectory as <code>Δt</code> shrinks.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">Damped driven pendulum: trace <code>θ(t)</code> without closed form?</p>
+      <ul class="card-points">
+        <li>Newton's law exists; formula does not.</li>
+        <li>Advance trajectory one time step at a time.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Slice time; update position and velocity by <code>Δt</code>.</p>
+      <ul class="card-points">
+        <li>Compute acceleration from force law.</li>
+        <li>Repeat until the whole path appears.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">State vector, rate law, and <code>Δt</code> build the simulation.</p>
+      <ul class="card-points">
+        <li>Rate law <code>dy/dt = f(y, t)</code> supplies physics.</li>
+        <li>Forward Euler update: <code>y(t+Δt) = y(t) + Δt·f(y, t)</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Finite-difference ODE updates need error and stability checks.</p>
+      <ul class="card-points">
+        <li>Global error scales as <code>O(Δt^p)</code>.</li>
+        <li>Explicit Euler stability: <code>|1 + Δt·λ| ≤ 1</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Euler test integrates <code>dy/dt = -y</code> from <code>y(0) = 1</code>.</p>
+      <ul class="card-points">
+        <li><code>Δt = 0.5</code> gives factor <code>0.5y</code>.</li>
+        <li><code>Δt = 2.5</code> gives <code>-1.5</code>; oscillates and diverges.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Tiny steps can lose to round-off or stiffness.</p>
+      <ul class="card-points">
+        <li>Floating-point error eventually accumulates faster.</li>
+        <li>Stiff systems need implicit methods.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain how a numerical simulation steps a system forward using time step, stability, and convergence. Sentence five names when the method fails, such as a stiff system or a time step that violates the stability limit.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>Before trusting a run, write the governing ODE, pick a method, and state its order and stability limit on <code>Δt</code>. Then confirm a conserved quantity such as energy stays bounded over a long run.</p>
+        <p><strong>Representation:</strong> Plot the trajectory and a conserved quantity against time, and overlay the exact solution on any case that has one.</p>
+        <p><strong>Evidence check:</strong> Halve the time step and confirm the global error drops by the factor the method's order predicts.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Work in short cycles: code one integrator, test it on <code>dy/dt = -y</code> where the answer is <code>e^{-t}</code>, then change the time step and predict the error before running.</p>
+        <p><strong>Show you understand:</strong> You can explain why one method blows up at a time step where another stays stable, citing the stability condition.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>Three concepts carry this module: time step, stability, and convergence. They form a connected system, so a run fails when any one of them is mishandled.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>What it controls</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>time step <code>Δt</code></td><td>The size of each forward jump in time, set against the fastest timescale in the system.</td><td>Resolve the fastest oscillation with several steps per period, not one.</td></tr>
+<tr><td>stability</td><td>Whether numerical errors stay bounded as steps accumulate, or grow geometrically.</td><td>Check <code>Δt</code> against the method's stability limit, for example <code>|1 + Δt·λ| ≤ 1</code> for explicit Euler.</td></tr>
+<tr><td>convergence</td><td>Whether the numerical path approaches the true trajectory as <code>Δt</code> goes to zero.</td><td>Halve <code>Δt</code> and confirm the global error drops by <code>2^p</code> for a method of order <code>p</code>.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>The physics-lab projectile demo runs on a simulation like this. Type in a launch speed and angle, and a solver steps the equations of motion forward at some <code>Δt</code> to draw the arc you compare against the ball you actually throw across the room. Game physics engines and orbit predictors run the same loop at a different scale.</p>
+    <p data-boundary>A simulation that looks smooth can still be wrong. A stable, energy-drifting integrator produces a clean curve that slowly violates conservation, so a pretty plot is not evidence of correctness. Trust comes from convergence under <code>Δt</code> refinement and from matching a case with a known answer, not from how the output looks.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> Simulate radioactive-style decay, <code>dN/dt = -N</code> with <code>N(0) = 1</code>, whose exact solution is <code>N(t) = e^{-t}</code>. This case exposes time step, stability, and convergence because you can compare every numerical value to the truth.</p>
+      <ol>
+        <li>Write the forward-Euler update <code>N(t+Δt) = N(t) + Δt·(-N(t)) = (1 - Δt)·N(t)</code> and identify the per-step growth factor <code>1 - Δt</code>.</li>
+        <li>Run <code>Δt = 0.5</code> to <code>t = 4</code> and tabulate <code>N</code> against <code>e^{-t}</code>; the curve decays and tracks the exact one with a visible offset.</li>
+        <li>Halve the time step to <code>Δt = 0.25</code> and confirm the error at <code>t = 4</code> drops by about half, the signature of a first-order method.</li>
+        <li>Push <code>Δt = 2.5</code> so the factor <code>1 - Δt = -1.5</code> has magnitude above 1, then watch the solution oscillate and blow up; that is the stability limit failing.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is reading a smooth, stable plot as a correct one. A stable method keeps the numbers bounded, yet it can still drift away from the true trajectory or quietly leak energy over a long run.</p>
+    <p><strong>Correction move:</strong> Separate stability from accuracy. Demand convergence under time-step refinement and agreement with a known case, and treat a clean-looking curve as no evidence on its own.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>State the explicit-Euler stability condition for <code>dy/dt = λy</code> and explain what happens when <code>Δt</code> exceeds it.</li>
+      <li>For a method of order <code>p</code>, predict how the global error changes when you halve the time step.</li>
+      <li>Describe a stiff system and explain why an explicit method handles it poorly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Code forward Euler for <code>dy/dt = -y</code>, run it at two time steps, and report the global error against <code>e^{-t}</code> at a fixed final time.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why the same time step keeps one method stable and sends another to infinity, using the per-step growth factor.</li>
+      <li><strong>Transfer:</strong> Swap the decay equation for an undamped oscillator and explain which integrator conserves energy over many periods and why forward Euler does not.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Build a one-page reference for your own integrator: the update rule, its order, its stability condition on <code>Δt</code>, and one convergence plot showing global error shrinking as you refine the time step. A strong page lets you defend a run rather than display it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Write a forward-Euler integrator for a damped pendulum, then measure its convergence order and find the time step where it goes unstable.</p>
+    <ol>
+      <li>Gather real inputs: measure a small pendulum's length and time ten swings with your phone to get the period, which fixes the natural frequency in <code>d²θ/dt² = -(g/L)sinθ - b·dθ/dt</code>.</li>
+      <li>Apply the tool: code the forward-Euler update on the state <code>(θ, ω)</code> with step <code>Δt</code>, and run it for 20 seconds of simulated time.</li>
+      <li>Predict then check: halve <code>Δt</code>, predict that the global error in <code>θ(20s)</code> drops by about half for a first-order method, and confirm it against a fine-step reference run.</li>
+      <li>Sanity-check against a limiting case: set damping <code>b = 0</code> and a tiny angle so the system reduces to <code>θ(t) = θ₀cos(√(g/L)·t)</code>, and verify your integrator reproduces that exact solution.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> halving <code>Δt</code> halves the global error, the undamped small-angle run matches the cosine solution to within a few percent, and you can name the <code>Δt</code> at which the simulation oscillates and diverges.</p>
+    <p class="project-stretch"><strong>Push further:</strong> replace forward Euler with a symplectic (leapfrog) step and show that energy stays bounded over thousands of periods where forward Euler drifts.</p>
+    <div class="self-check">
+      <h3>Self-check</h3>
+      <table class="rubric">
+        <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+        <tbody>
+          <tr><td>Model inputs</td><td>Pendulum length, damping choice, state variables, and time step are stated.</td></tr>
+          <tr><td>Update rule</td><td>The forward-Euler equations for <code>theta</code> and <code>omega</code> are shown.</td></tr>
+          <tr><td>Convergence</td><td>Halving <code>Delta t</code> produces the expected first-order error drop.</td></tr>
+          <tr><td>Stability</td><td>The unstable step size and small-angle cosine limit are both checked.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+      <p><strong>Weak answer:</strong> "The simulation ran and made a pendulum curve."</p>
+      <p><strong>Repair:</strong> If halving the step is untested, run the convergence table before trusting the trajectory.</p>
+    </div>
+  </section>
+</article>

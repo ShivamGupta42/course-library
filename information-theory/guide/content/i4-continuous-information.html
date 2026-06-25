@@ -1,0 +1,246 @@
+<header class="module-header">
+  <p class="module-eyebrow">Intermediate 4</p>
+  <h1 id="main-heading">Continuous Information</h1>
+  <p class="module-lede">
+    For continuous variables, differential entropy behaves differently from
+    discrete entropy. It can go negative and shifts when you change units, while
+    mutual information keeps a stable operational meaning.
+  </p>
+</header>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A continuous source has a probability density <code>f(x)</code>. Differential entropy <code>h(X) = -integral f log f dx</code> measures how spread out that density is. Fix the variance and the Gaussian spreads the most, which sets the noise model behind the AWGN capacity <code>C = (1/2) log2(1 + SNR)</code>.</p>
+    <p data-example>Picture the temperature in your dorm room as a continuous reading. A thermostat that holds the room within a tenth of a degree gives a tight density and low differential entropy. A drafty room that swings several degrees gives a wide density and higher differential entropy, even though both rooms have a single true temperature at any instant.</p>
+    <p data-metaphor>Differential entropy is a thermometer reading with no unit attached. The number 37 tells you almost nothing until you say Celsius or Fahrenheit, and switching units changes the number while the room stays the same temperature. Mutual information is the gap between two readings, which holds steady no matter which scale you picked.</p>
+    <p data-test>Measure the same length in centimeters instead of meters, scaling <code>X</code> by 100. Differential entropy rises by <code>log2(100)</code> bits while nothing physical changes, and mutual information <code>I(X;Y)</code> stays fixed because the scale terms cancel.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i4-continuous-information.png" alt="A probability density f(x) with its differential entropy integral shaded, the fixed-variance Gaussian that maximizes it, and the AWGN capacity curve C = (1/2) log2(1 + SNR)">
+    <figcaption>From a density <code>f(x)</code> and its differential entropy integral to the fixed-variance Gaussian that maximizes it and the AWGN capacity <code>C = (1/2) log2(1 + SNR)</code> it implies.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Differential entropy</h2>
+  <p>
+    For a density <code>f(x)</code>, differential entropy is:
+  </p>
+  <pre><code>h(X) = - integral f(x) log f(x) dx</code></pre>
+  <p>
+    Discrete entropy stays non-negative. Differential entropy can go below zero,
+    and it changes under coordinate transformations. Read it as a bit count only
+    when a measurement precision or reference measure is fixed.
+  </p>
+  <p>
+    Measure the same physical quantity in meters or in centimeters and the
+    density changes by a scale factor, so differential entropy changes too.
+    Continuous entropy counts bits of uncertainty only once the problem pins down
+    a measurement precision or a reference measure.
+  </p>
+</section>
+
+<section>
+  <h2>Gaussian maximum entropy</h2>
+  <p>
+    Among real-valued variables with fixed variance, the Gaussian has maximum
+    differential entropy. This is why Gaussian noise is the conservative
+    worst-case noise model in many settings.
+  </p>
+</section>
+
+<section>
+  <h2>AWGN capacity</h2>
+  <p>
+    For the <span class="term" data-term="awgn">AWGN</span> channel, capacity is:
+  </p>
+  <pre><code>C = (1/2) log2(1 + SNR)</code></pre>
+  <p>
+    Power, noise, and bandwidth now shape the reliable communication limit.
+  </p>
+  <div class="quiz" data-quiz-id="i4-diff">
+    <p class="quiz-q">Why is differential entropy trickier than discrete entropy?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">It depends on the coordinate scale and can be negative.</li>
+      <li data-correct="false">It is always zero.</li>
+      <li data-correct="false">It only applies to fair coins.</li>
+    </ul>
+    <div class="quiz-explain">Mutual information is usually safer to interpret for continuous variables because coordinate effects cancel.</div>
+  </div>
+</section>
+
+<section>
+  <h2>What remains stable</h2>
+  <p>
+    Mutual information between continuous variables is usually better behaved
+    because coordinate scale terms cancel. The question "how much does observing
+    <code>Y</code> reduce uncertainty about <code>X</code>?" still has a stable
+    operational meaning when the joint density is well defined.
+  </p>
+</section>
+
+<section>
+  <h2>Exercises</h2>
+  <ol>
+    <li>Explain why a very narrow Gaussian can have negative differential entropy.</li>
+    <li>Compute AWGN capacity for <code>SNR=3</code> using <code>0.5 log2(1+SNR)</code>.</li>
+    <li>Name one reason continuous mutual information is easier to interpret than raw differential entropy.</li>
+  </ol>
+</section>
+
+
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>The campus Wi-Fi link is an AWGN channel. Your laptop's transmit power and the noise floor set the SNR, and <code>C = (1/2) log2(1 + SNR)</code> caps how many bits per channel use you can push to the router before errors become unavoidable. At high SNR, doubling your power buys only about half a bit per use, which is why a stronger signal helps far less than it seems.</p>
+    <p data-boundary>The thermometer metaphor stops once you read <code>h(X)</code> as a literal bit count. Switch from meters to centimeters and <code>h</code> jumps by <code>log2(100)</code> bits even though nothing physical changed. Only mutual information or a fixed measurement precision gives an honest bit total.</p>
+  </section>
+
+<section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How measure uncertainty for real-valued voltage or temperature?</p>
+      <ul class="card-points"><li>Exact continuous values have probability zero</li><li>Discrete entropy formula <code>H = -sum p log p</code> breaks</li></ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead">Differential entropy averages density logs, not outcome probabilities</p>
+      <ul class="card-points"><li>Use integral formula <code>h(X) = -integral f log f dx</code></li><li>Tight densities can make it negative</li></ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">A density <code>f(x)</code> replaces discrete probabilities</p>
+      <ul class="card-points"><li>Average <code>-log2 f(x)</code> against the density</li><li>Rescaling <code>X</code> changes the units-dependent value</li></ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Differential entropy and mutual information handle continuous channels</p>
+      <ul class="card-points"><li>Gaussian maximizes <code>h(X)</code> at fixed variance</li><li>AWGN <code>C=(1/2)log2(1+SNR)</code>; invariant <code>I=h(X)-h(X|Y)</code></li></ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Uniform density on <code>[0,a]</code> has <code>h(X)=log2(a)</code></p>
+      <ul class="card-points"><li><code>a=1</code> gives 0 bits</li><li><code>a=0.25</code> gives -2 bits</li></ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">Differential entropy is not invariant bit-count entropy</p>
+      <ul class="card-points"><li>Rescale by <code>c</code>; add <code>log2|c|</code></li><li><code>I(X;Y)</code> survives because scale terms cancel</li></ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, define differential entropy h(X) = -integral f log f dx, explain why it can be negative and is not coordinate-invariant, state that the Gaussian maximizes it at fixed variance, and give AWGN capacity C = (1/2) log2(1 + SNR). Sentence five must say that mutual information, not h(X) alone, is the quantity to trust operationally.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+  <h2>How to reason about this</h2>
+  <div class="callout callout-note">
+    <p class="callout-title">Expert Check</p>
+    <p>
+      An expert never quotes <code>h(X)</code> as a bit count without naming the measurement units or reference measure. Be able to say why the Gaussian is the worst-case noise, since it maximizes entropy at fixed variance, and why AWGN capacity grows only logarithmically in SNR, so doubling power adds less than one bit per channel use at high SNR.
+    </p>
+  </div>
+  <div class="callout callout-tip">
+    <p class="callout-title">Study Move</p>
+    <p>
+      Compute h(X) for a uniform and a Gaussian by hand today, then tomorrow rescale each variable by a constant and re-derive how h shifts by log2|c| while I(X;Y) stays fixed. Finish by plotting C = (1/2) log2(1 + SNR) over a few SNR values so the diminishing returns become muscle memory.
+    </p>
+  </div>
+  <h3>Check your understanding</h3>
+  <ul>
+    <li>Why can differential entropy go negative when discrete entropy never does?</li>
+    <li>Which distribution maximizes differential entropy at fixed variance, and why does that make it the worst-case noise?</li>
+    <li>What happens to <code>h(X)</code> and to <code>I(X;Y)</code> when you rescale <code>X</code> by a constant?</li>
+  </ul>
+  <h3>Show you understand</h3>
+  <p>
+    Compute <code>h(X)</code> for a uniform density on <code>[0, a]</code>, then give a case where it goes negative. State the log base, the units of <code>x</code>, and what the value means once a measurement precision is fixed.
+  </p>
+</section>
+
+<section class="build-project" data-build-project>
+  <h2>Build it yourself</h2>
+  <p class="project-goal">Estimate the differential entropy of a real continuous measurement you log yourself, then watch it shift when you change units.</p>
+  <ol>
+    <li>Log one continuous quantity 50 times: your dorm room temperature on the hour, your commute time to class, or the voltage from a phone sensor app. Record the raw numbers in a text file.</li>
+    <li>Bin the values into equal-width bins of width <code>Δ</code>, count the fraction in each bin to get a density estimate <code>f</code>, and compute <code>h(X) = -Σ f log2 f · Δ</code> across the bins.</li>
+    <li>Predict what happens to <code>h(X)</code> if you rescale every reading by 100 (say meters to centimeters), then recompute and confirm it rose by <code>log2(100) ≈ 6.64</code> bits while the physical spread never changed.</li>
+    <li>Sanity-check against the uniform anchor: feed your script 50 values spread evenly across <code>[0, a]</code> and confirm it returns <code>log2(a)</code>, which is <code>0</code> for <code>a = 1</code> and negative for <code>a &lt; 1</code>.</li>
+  </ol>
+  <p class="project-check"><strong>You have it when</strong> your script returns close to <code>log2(a)</code> for a uniform spread on <code>[0, a]</code>, prints a negative value for <code>a &lt; 1</code>, and shows <code>h(X)</code> rising by about <code>6.64</code> bits after the unit rescale.</p>
+  <p class="project-stretch"><strong>Push further:</strong> log a second variable that depends on the first, estimate <code>I(X;Y) = h(X) - h(X|Y)</code> from the joint bins, and confirm it stays fixed when you rescale either axis.</p>
+  <div class="self-check">
+    <h3>Self-check</h3>
+    <table class="rubric">
+      <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+      <tbody>
+        <tr><td>Density estimate</td><td>Bin width <code>Delta</code> and density values are used consistently.</td></tr>
+        <tr><td>Differential entropy</td><td><code>h(X)</code> can be negative for intervals shorter than 1.</td></tr>
+        <tr><td>Unit shift</td><td>Rescaling by 100 adds about <code>log2(100)</code> bits.</td></tr>
+        <tr><td>Stable MI</td><td>Mutual information is checked as invariant under the same rescale.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Pass:</strong> 3 of 4 rows met.</p>
+    <p><strong>Weak answer:</strong> "The entropy changed because centimeters are more detailed."</p>
+    <p><strong>Repair:</strong> If the unit row fails, test a uniform <code>[0,a]</code> sample and apply the rescale formula before using real measurements.</p>
+  </div>
+</section>
+
+<section class="module-check-pack">
+  <h2>Module check</h2>
+  <p>These questions test reasoning about differential entropy, the Gaussian entropy bound, and AWGN capacity.</p>
+  <div class="quiz" data-quiz-id="i4-continuous-information-q1">
+    <p class="quiz-q">A uniform density on [0, 0.25] has differential entropy h(X) = log2(0.25) = -2 bits. Why does a negative value here not signal an error?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">It does signal an error; entropy can never be negative under any definition.</li>
+      <li data-correct="true">Differential entropy measures spread relative to a unit length, and a density concentrated in less than one unit yields a negative value.</li>
+      <li data-correct="false">The log base must be e, not 2, so the negative sign is a unit artifact that disappears.</li>
+    </ul>
+    <div class="quiz-explain">Unlike discrete entropy, h(X) is not a count of bits and legitimately goes negative for tightly concentrated densities.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i4-continuous-information-q2">
+    <p class="quiz-q">You measure the same length in centimeters instead of meters, scaling X by 100. What happens to h(X)?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">It stays the same, because the physical uncertainty did not change.</li>
+      <li data-correct="true">It increases by log2(100) bits, because differential entropy shifts by log2|c| under a scaling by c.</li>
+      <li data-correct="false">It is halved, because variance scales with the square of the factor.</li>
+    </ul>
+    <div class="quiz-explain">Differential entropy is not coordinate-invariant; rescaling by c adds log2|c|, which is why h(X) alone is not an absolute bit count.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i4-continuous-information-q3">
+    <p class="quiz-q">Why is the Gaussian treated as the worst-case noise distribution for a fixed noise power?</p>
+    <ul class="quiz-options">
+      <li data-correct="true">At fixed variance it has the maximum differential entropy, so it is the least predictable and hardest to defeat.</li>
+      <li data-correct="false">It has the smallest differential entropy, leaving the receiver the least to decode.</li>
+      <li data-correct="false">It is the only noise distribution for which capacity can be computed at all.</li>
+    </ul>
+    <div class="quiz-explain">Maximum entropy at fixed variance makes Gaussian noise the conservative, hardest-to-beat assumption.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i4-continuous-information-q4">
+    <p class="quiz-q">At high SNR, you double the transmit power on an AWGN link. By roughly how much does C = (1/2) log2(1 + SNR) rise?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">It doubles, since capacity is proportional to power.</li>
+      <li data-correct="true">By about half a bit per channel use, because doubling SNR adds (1/2) log2(2) = 0.5 bit.</li>
+      <li data-correct="false">By exactly one bit, matching the doubling of power.</li>
+    </ul>
+    <div class="quiz-explain">Capacity grows logarithmically in SNR, so doubling power buys only about half a bit per use at high SNR.</div>
+  </div>
+
+  <div class="quiz" data-quiz-id="i4-continuous-information-q5">
+    <p class="quiz-q">For continuous X and Y, why is mutual information I(X;Y) safer to interpret than h(X) alone?</p>
+    <ul class="quiz-options">
+      <li data-correct="false">Because I(X;Y) is always larger than h(X), so it dominates rounding errors.</li>
+      <li data-correct="true">Because it is a difference of differential entropies, so the coordinate-scaling terms cancel and it keeps a stable operational meaning.</li>
+      <li data-correct="false">Because mutual information ignores the joint density and depends only on the marginals.</li>
+    </ul>
+    <div class="quiz-explain">Writing I(X;Y) = h(X) - h(X|Y) cancels the scale-dependent terms, so it stays invariant and operationally meaningful.</div>
+  </div>
+</section>

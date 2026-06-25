@@ -1,0 +1,183 @@
+<!doctype html>
+<article class="module-page" data-module="i6-statistics">
+  <h1>Statistics and Inference</h1>
+  <p class="lede">This module teaches you to estimate an unknown quantity from a sample and decide whether the data support a claim. You learn to read an estimator, a confidence interval, and a hypothesis test as one connected habit.</p>
+
+<section class="lesson-diagram" data-lesson-diagram>
+  <div class="lesson-diagram-copy">
+    <h2>Picture the idea</h2>
+    <p>A sample mean <code>x̄</code> estimates an unknown population mean <code>μ</code>. The estimate carries a standard error <code>s/√n</code> that sets the width of a confidence interval, and a hypothesis test asks whether the gap between <code>x̄</code> and a claimed value is larger than that error explains.</p>
+    <p data-example>You weigh 30 random scoops from the dining hall to estimate the average portion. The sample mean lands at 142 g. Because the data scatter, you report 142 g give or take a margin, so you trust the estimate as a range rather than a single number.</p>
+    <p data-metaphor>An estimator is a measuring instrument with a known shake. The sample mean points at the truth on average, and the standard error <code>s/√n</code> is the width of the needle's wobble. More readings steady the needle by the factor <code>√n</code>.</p>
+    <p data-test>Quadruple the sample size from 30 to 120. The standard error <code>s/√n</code> halves, the confidence interval shrinks by half, and a test that was borderline can now reject the null because the same gap spans more standard errors.</p>
+  </div>
+  <figure class="diagram-art">
+    <img src="assets/diagrams/i6-statistics.png" alt="A sample feeding an estimator x-bar with standard error s over root n, widening into a confidence interval, then a hypothesis test comparing the gap to that error">
+    <figcaption>From a sample to the estimate <code>x̄</code>, to a confidence interval of half-width <code>z·s/√n</code>, to a test that weighs the observed gap against the standard error.</figcaption>
+  </figure>
+</section>
+
+  <section class="first-principles-path">
+  <h2>Figure it out from scratch</h2>
+  <div class="first-principles-grid">
+    <div>
+      <h3>Start With a Real Question</h3>
+      <p class="card-lead">How far is one sample mean from truth?</p>
+      <ul class="card-points">
+        <li>Exam scores sample an unseen class average</li>
+        <li>Two samples give two means</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Say It in Plain Words</h3>
+      <p class="card-lead"><code>x̄</code> is a random pointer at fixed <code>μ</code></p>
+      <ul class="card-points">
+        <li>Standard error is its landing spread</li>
+        <li>More data shrinks that spread</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What It Is Made Of</h3>
+      <p class="card-lead">Independent draws average into the estimator <code>x̄=(1/n)ΣXᵢ</code></p>
+      <ul class="card-points">
+        <li><code>E[x̄]=μ</code>, so the estimator is unbiased</li>
+        <li>Variance <code>σ²/n</code>; spread falls as <code>√n</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Now Write the Equation</h3>
+      <p class="card-lead">Standard error drives intervals and tests</p>
+      <ul class="card-points">
+        <li>CLT: <code>x̄</code> approximately normal with <code>s/√n</code></li>
+        <li><code>x̄ ± z·s/√n</code>; <code>t=(x̄−μ₀)/(s/√n)</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Try the Simplest Case</h3>
+      <p class="card-lead">Four scores give <code>x̄=85</code> and <code>s≈3.83</code></p>
+      <ul class="card-points">
+        <li>Scores: <code>80,84,88,88</code>; <code>s/√4≈1.9</code></li>
+        <li>95% interval: <code>[81.2,88.8]</code>; <code>μ=90</code> outside</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find Where It Breaks</h3>
+      <p class="card-lead">A 95% interval is not a posterior probability</p>
+      <ul class="card-points">
+        <li>The true mean <code>μ</code> is fixed</li>
+        <li>95% is long-run capture rate</li>
+      </ul>
+    </div>
+  </div>
+  <div class="teach-back">
+    <h3>Explain It to a Friend</h3>
+    <p>In five sentences, explain why <code>x̄</code> estimates <code>μ</code>, how the standard error <code>s/√n</code> sets interval width, how a t-statistic turns a gap into a count of standard errors, and what a 95% interval claims. Sentence five names a case where the normal approximation fails, such as a tiny skewed sample.</p>
+  </div>
+</section>
+
+<section class="expert-upgrade">
+    <h2>How to reason about this</h2>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>Expert Check</h3>
+        <p>For any sample, read three linked numbers at once: the estimate <code>x̄</code>, the standard error <code>s/√n</code> that scales it, and the t-statistic that counts how many standard errors separate <code>x̄</code> from the claimed value. The standard error drives the interval width and the test together.</p>
+        <p><strong>Representation:</strong> Write the estimator, its standard error, and the null value on one line before computing a p-value.</p>
+        <p><strong>Evidence check:</strong> State the independence and sample-size assumptions, check the interval brackets plausible values, and confirm the test direction matches the claim.</p>
+      </div>
+      <div class="persona-card">
+        <h3>Study Move</h3>
+        <p>Keep one sample like <code>80, 84, 88, 88</code> in your head and recompute <code>x̄</code>, <code>s</code>, and <code>s/√n</code> from memory each day. Once they fall out fast, multiply the sample size by 4 and predict how the interval width moves before checking.</p>
+        <p><strong>Show you understand:</strong> You can build a confidence interval for a fresh dataset and state what the confidence level means without copying the module wording.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Ideas</h2>
+    <p>The concepts for this module are estimator, confidence interval, hypothesis test. Learn them as a connected system: each rests on the standard error <code>s/√n</code>.</p>
+    <table>
+      <thead><tr><th>Concept</th><th>Use it to do this</th><th>Expert check</th></tr></thead>
+      <tbody>
+        <tr><td>estimator</td><td>Average the sample into <code>x̄</code> to point at <code>μ</code>, and confirm <code>E[x̄] = μ</code> so the pointer is unbiased.</td><td>Check the estimator's variance <code>σ²/n</code> falls as the sample grows.</td></tr>
+<tr><td>confidence interval</td><td>Build <code>x̄ ± z·s/√n</code> to report the estimate as a range whose width tracks the standard error.</td><td>Ask how the interval width changes when <code>n</code> quadruples or the data spread doubles.</td></tr>
+<tr><td>hypothesis test</td><td>Compute <code>t = (x̄ − μ₀)/(s/√n)</code> to count how many standard errors separate the data from the claim.</td><td>Ask whether the gap survives a larger sample, and whether the test direction matches the claim.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="real-world-anchor" data-real-world-anchor>
+    <h2>Where this shows up</h2>
+    <p data-campus>A campus poll of 200 students reports 54% support for a later library closing time with a margin of 7 points. That margin is <code>z·s/√n</code>, so the interval runs from 47% to 61%. Because it crosses 50%, the poll cannot claim majority support, and doubling the sample to 800 halves the margin and could settle the question.</p>
+    <p data-boundary>A 95% confidence interval does not say <code>μ</code> falls inside this interval 95% of the time. The true value is fixed and either sits in your interval or does not. The 95% counts how often the method traps the truth across many samples, so reading it as a probability about one interval misleads.</p>
+  </section>
+
+  <section>
+    <h2>Try a Small Case</h2>
+    <div class="example-box">
+      <p><strong>Scenario:</strong> You time how long 5 friends wait for the campus shuttle: 4, 6, 5, 9, 6 minutes. Use this case to make the estimator, its standard error, and a test of the claim "the wait averages 5 minutes" visible before solving.</p>
+      <ol>
+        <li>Name the unknown <code>μ</code> (true mean wait), the data (the five times), and the decision (is the 5-minute claim credible).</li>
+        <li>Compute the estimator <code>x̄ = 6</code> and the sample standard deviation <code>s ≈ 1.87</code>, then the standard error <code>s/√5 ≈ 0.84</code>.</li>
+        <li>Build the interval <code>6 ± 2·0.84 = [4.3, 7.7]</code> and the t-statistic <code>t = (6 − 5)/0.84 ≈ 1.19</code>.</li>
+        <li>Audit the result: 5 minutes sits inside the interval and <code>t ≈ 1.19</code> stays below the rejection cutoff, so the data do not contradict the claim.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="misconception-check">
+    <h2>Common Trap</h2>
+    <p>The trap is reading a failure to reject the null as proof the null is true. A wide interval that contains <code>μ₀</code> means the data lack the precision to rule it out, not that the claim holds.</p>
+    <p><strong>Correction move:</strong> Write the tempting conclusion "the means are equal" first, then annotate that a larger sample shrinks the standard error and could reject the same null the small sample accepted.</p>
+  </section>
+
+  <section>
+    <h2>Check Your Understanding</h2>
+    <ul>
+      <li>Define the standard error <code>s/√n</code> from memory and explain why it shrinks as the sample grows.</li>
+      <li>Explain how widening the confidence level from 90% to 99% changes the interval width and why.</li>
+      <li>Describe a case where a statistically significant result still reflects a tiny, unimportant effect.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice in Levels</h2>
+    <ol class="practice-ladder">
+      <li><strong>Direct:</strong> Compute <code>x̄</code>, <code>s/√n</code>, and a 95% confidence interval for a 6-number dataset, then show the standard error step.</li>
+      <li><strong>Conceptual:</strong> Explain to a peer why a 95% interval does not give a 95% probability that <code>μ</code> lies inside it.</li>
+      <li><strong>Transfer:</strong> Change the sample size from 25 to 100 in a borderline test and explain why the conclusion can flip while the data spread stays the same.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make It Yours</h2>
+    <p>Create a one-page artifact for Statistics and Inference with four parts: the estimator and its standard error, a worked confidence interval, the common trap about non-significance, and a transfer case where changing <code>n</code> flips the test. A strong artifact makes the standard error operational rather than merely naming it.</p>
+  </section>
+
+  <section class="build-project" data-build-project>
+    <h2>Build it yourself</h2>
+    <p class="project-goal">Estimate a real campus average and test a claim about it, reporting an estimate, a confidence interval, and a decision.</p>
+    <ol>
+      <li>Gather real inputs: collect at least 30 measurements you can sample, such as minutes spent in line, steps between two buildings, or prices of a lunch item across vendors.</li>
+      <li>Apply the tool: compute the sample mean <code>x̄</code>, the sample standard deviation <code>s</code>, the standard error <code>s/√n</code>, and a 95% interval <code>x̄ ± 2·s/√n</code>.</li>
+      <li>Predict then check: pick a round claim <code>μ₀</code>, predict whether the test rejects it, then compute <code>t = (x̄ − μ₀)/(s/√n)</code> and compare to 2.</li>
+      <li>Sanity-check against a limiting case: drop to the first 4 measurements and confirm the interval widens by about <code>√(30/4) ≈ 2.7×</code>, since less data means more uncertainty.</li>
+    </ol>
+    <p class="project-check"><strong>You have it when</strong> your interval brackets the full-sample mean, halving the data widens it by about <code>√2</code>, and your test decision agrees with whether <code>μ₀</code> sits inside the interval.</p>
+    <p class="project-stretch"><strong>Push further:</strong> bootstrap the interval by resampling your data 1000 times with replacement and compare the bootstrap interval to the <code>x̄ ± 2·s/√n</code> formula.</p>
+    <div class="self-check">
+        <h3>Self-check</h3>
+        <table class="rubric">
+          <thead><tr><th>Criterion</th><th>Looks good when...</th></tr></thead>
+          <tbody>
+            <tr><td>Sampling record clear</td><td>The dataset lists what was measured, how many observations, and the units.</td></tr>
+            <tr><td>Uncertainty computed</td><td>The mean, sample standard deviation, standard error, and interval are shown.</td></tr>
+            <tr><td>Test decision linked</td><td>The t-statistic decision matches whether <code>μ₀</code> sits inside the interval.</td></tr>
+            <tr><td>Sample-size sensitivity tested</td><td>A smaller or larger <code>n</code> case shows how standard error and the decision can change.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Pass:</strong> 3 of 4 rows met, including uncertainty computation.</p>
+        <p><strong>Weak answer:</strong> "My sample average is 6, so the true average is 6."</p>
+        <p><strong>Repair:</strong> If the uncertainty row fails, compute <code>s/√n</code> and rebuild the interval before making a claim.</p>
+      </div>
+  </section>
+</article>
